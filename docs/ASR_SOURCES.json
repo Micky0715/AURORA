@@ -1,0 +1,20 @@
+{
+ "sensevoice": {
+  "source": "https://huggingface.co/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17",
+  "filename": "model.int8.onnx",
+  "size": 239233841,
+  "localSha256": "c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51",
+  "commit": "2365baeacb507f821a0c8120fcee3d484dba7a07",
+  "sourceSha256": "c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51",
+  "matches": true
+ },
+ "paraformer": {
+  "source": "https://huggingface.co/csukuangfj/sherpa-onnx-paraformer-zh-small-2024-03-09",
+  "filename": "model.int8.onnx",
+  "size": 81828675,
+  "localSha256": "3ef6c19369b912f7caf3cef8e545c5ccd1a33d9d7ec792a46668dc41c4b229ec",
+  "commit": "63ddc3cd0f2810b68289a7b3876e62ef5d53d6df",
+  "sourceSha256": "3ef6c19369b912f7caf3cef8e545c5ccd1a33d9d7ec792a46668dc41c4b229ec",
+  "matches": true
+ }
+}

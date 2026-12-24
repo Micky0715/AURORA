@@ -1,0 +1,23 @@
+load 162.0.8222.0
+home 15.5 front
+closed 16.9 front
+slit 18.4 front
+half 20.1 front
+open 22.0 front
+hinge 25.0 front
+face 26.9 front
+drl 28.3 front
+headlight 29.7 front
+blink0 30.4 front
+blink1 31.0 front
+blink2 31.7 front
+rear 33.0 front
+all 37.3 front
+tail 38.5 front
+drive 49.6 inside
+beam0 [0, 0]
+lit 51.7 inside
+beam1 [468, 468]
+left 54.5 inside
+wide 56.8 inside
+PASS

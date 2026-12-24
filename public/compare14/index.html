@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AURORA · 设计与实景</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c0d0f;color:#fff;font:14px/1.5 system-ui}main{max-width:1330px;margin:auto;padding:22px}header,nav,footer{display:flex;flex-wrap:wrap;align-items:center;gap:9px}header{margin-bottom:22px}header b{letter-spacing:3px;font:900 italic 20px Arial;margin-right:auto}header i{color:#f72c37}a{color:#c7c8cf;text-decoration:none}button{border:0;padding:10px 17px;border-radius:30px;color:#ddd;background:#222327;cursor:pointer}button[aria-pressed=true]{background:#fff;color:#141418}figure{position:relative;margin:15px 0;background:#131417;border-radius:12px;overflow:hidden}img{display:block;width:100%;max-height:72dvh;object-fit:contain}#old{position:absolute;inset:0;height:100%;clip-path:inset(0 calc(100% - var(--cut)) 0 0)}input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}figure i{position:absolute;top:0;bottom:0;left:var(--cut);width:2px;background:white}figure i:after{content:'‹　›';position:absolute;top:50%;left:1px;transform:translate(-50%,-50%);border-radius:50%;width:42px;height:42px;text-align:center;font:700 18px/42px Arial;background:white;color:black}footer{justify-content:space-between}small{color:#bbb}h1{font-size:18px;margin-right:auto}
+</style>
+<main><header><b>AURORA <i>///</i></b><a href="studio.png">展厅设计图 ↗</a>　<a href="driver.png">驾驶设计图 ↗</a></header>
+<nav></nav><figure><img id="new" alt="新版实景"><img id="old" alt="对照画面"><i></i><input aria-label="左侧画面占比" type="range" min="0" max="100" value="50"></figure>
+<footer><button id="left"></button><small>拖动查看两侧画面，点击按钮看全图</small><button id="right"></button></footer></main>
+<script>
+const $=q=>document.querySelector(q),r=$('input');
+function move(v){r.value=v;$('figure').style.setProperty('--cut',v+'%')}
+r.oninput=()=>move(r.value);$('#left').onclick=()=>move(100);$('#right').onclick=()=>move(0);
+for(let [title,l,n,a,b] of [
+['展厅改版','previous','home','早期展厅','新版展厅'],
+['第一人称','oldcar','driverReal','上一版驾驶席','新版驾驶席'],
+['转动方向盘','left','right','向左转','向右转'],
+['展厅设计对照','studio','home','概念图','网页截图'],
+['驾驶设计对照','driver','full','概念图','演示模式截图'],
+['收起与展开','home','drawer','默认展厅','打开选配'],
+['驾驶与观景','full','road','驾驶席','车头观景']]){
+ const btn=document.createElement('button');btn.textContent=title;$('nav').append(btn);
+ btn.onclick=()=>{for(const item of $('nav').children)item.setAttribute('aria-pressed',String(item===btn));
+ $('#old').src=l+'.png';$('#new').src=n+'.png';$('#left').textContent=a;$('#right').textContent=b;move(50)}
+}
+$('nav button').click()
+</script></html>

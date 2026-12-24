@@ -1,0 +1,100 @@
+#experienceButton{position:relative;display:flex;align-items:center;gap:0;margin-left:auto;border-radius:32px;background:#131416c9;border:1px solid #ffffff40;z-index:9}
+#experienceButton #startTour{border:none;background:transparent;padding:10px 12px 10px 17px;margin-left:0;border-radius:24px 0 0 24px}
+#experienceButton #pickCut{display:grid;place-items:center;margin:0;border-radius:0 22px 22px 0;width:32px;min-width:32px;padding:0 3px 0 0;height:36px;color:#f4f4f4;background:none}
+#experienceButton #pickCut::before{content:"";display:block;position:absolute;width:1px;height:14px;background:#fff3;right:33px;top:calc(50% - 7px)}
+#experienceButton :is(#startTour,#pickCut):hover,#experienceButton #pickCut[aria-expanded=true]{background:#ffffff12}
+#cutList{position:absolute;right:0;top:calc(100% + 10px);width:176px;background:#121316ef;padding:7px;border:1px solid #ffffff25;box-shadow:0 9px 22px #0009;backdrop-filter:blur(15px);border-radius:17px}
+#cutList button{display:flex;align-items:center;justify-content:space-between;width:100%;background:transparent;border:0;color:white;padding:12px 13px;font-size:14px}
+#cutList small{font-size:12px;color:#b1b1b6}
+#cutList button:hover{border-radius:11px;background:#ffffff15}
+body:is(.driving,.presenting,[data-tool=tools]) #experienceButton,#cutList[hidden],#handoff[hidden],#tour [hidden],#partInfo[hidden],body.touring #viewer .assembly,body.touring #windowView,body.touring #notice,body.touring #partInfo{display:none!important}
+#partInfo{position:fixed;bottom:calc(4.7vh + 56px);left:3.4%;border-left:2px solid #f3313c;border-radius:0 10px 10px 0;background:#101115da;backdrop-filter:blur(12px);width:min(285px,90%);padding:12px 30px 11px 17px;z-index:8}
+#partInfo b{font-size:15px}#partInfo p{font-size:12px;line-height:1.65;color:#c6c8cb;margin:6px 0}
+#partInfo button{position:absolute;right:5px;top:4px;font-size:19px;color:#999;padding:6px}
+#tour{isolation:isolate;outline:none;z-index:50;background:linear-gradient(#03060b54,transparent 18%,transparent 74%,#02040977);font-family:Arial,'Microsoft YaHei',sans-serif;color:white}
+#tour :is(#curtain,#caption,#tourHeading,#labelMode,#filmEnd,#filmParts,#filmBrand){pointer-events:none}
+#tour #curtain{z-index:1;background:#060708}
+#tourHeading{position:absolute;top:6.8%;left:5.2%;text-align:left;color:#fff;z-index:3;filter:drop-shadow(0 3px 14px #09090a66);text-shadow:0 1px 10px #0009}
+#tourHeading>div{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+#tourHeading #tourCount{font:600 11px/1.2 Arial;letter-spacing:.18em;display:flex;align-items:center;gap:10px;margin:0;padding:0;color:#ffffffdc;font-variant-numeric:tabular-nums}
+#tourHeading #tourCount::before{content:'';height:2px;width:28px;background:#f2212d}
+#tourCount:after{display:none}
+#tourHeading #tourTitle{font:italic 900 clamp(21px,2.14vw,46px)/1.06 'Arial Black',Arial,sans-serif;letter-spacing:-.035em}
+#tourHeading #tourSub{display:block;font-size:clamp(12px,.87vw,17px);font-weight:400;letter-spacing:.35em;margin:8px 0 0 1px;color:#ffffffd7}
+#labelMode{font-size:clamp(10px,.78vw,14px);letter-spacing:.08em;color:#ffffffc7;position:absolute;right:4%;top:5%;z-index:3;text-shadow:0 1px 5px #000;background:#10111450;padding:5px 10px;border:1px solid #ffffff2a;border-radius:20px}
+#filmBrand{position:absolute;top:48%;left:50%;z-index:4;text-align:center;transform:translate(-50%,-50%);filter:drop-shadow(0 1px 18px #0009)}
+#filmBrand b,.turnKicker{font:italic 900 clamp(32px,4.2vw,84px)/1 'Arial Black',Arial,sans-serif;letter-spacing:.06em;color:#fff;white-space:nowrap}
+#filmBrand i,.turnKicker i{display:inline-block;width:.54em;height:.67em;margin-left:.24em;transform:skew(-27deg);background:linear-gradient(to right,#ff182a 25%,transparent 25% 37%,#ff182a 37% 62%,transparent 62% 74%,#ff182a 74%)}
+#filmBrand small{display:block;font-size:clamp(9px,.89vw,18px);letter-spacing:.73em;padding-left:.7em;margin-top:1.35em}
+#caption{position:absolute;bottom:8.7%;left:50%;transform:translateX(-50%);max-width:94%;display:flex;align-items:center;gap:16px;white-space:nowrap;z-index:3;filter:drop-shadow(0 2px 5px #000);text-shadow:0 1px 6px #000;transition:bottom .2s}
+#castName{font-size:clamp(11px,.94vw,17px);letter-spacing:.06em;font-weight:600;color:#eee;padding:3px 13px 3px 0;border-right:2px solid #ff2435}
+#castLine{font-size:clamp(16px,1.46vw,29px);font-weight:500;letter-spacing:.07em}
+#caption[data-speaker=aurora] #castName{font-weight:900;font-family:'Arial Black',Arial,sans-serif;font-style:italic;letter-spacing:.04em}
+body.filmControls #caption{bottom:max(15%,92px)}
+#filmParts{position:absolute;display:flex;align-items:center;gap:16px;top:14%;right:4%;font-size:13px;font-variant-numeric:tabular-nums;text-shadow:0 1px 5px #000}
+#filmParts em{width:8.2vw;height:2px;background:#ffffff42}
+#partPercent{text-align:right;min-width:38px}
+#partBand{display:block;background:#fc2b3f;height:100%;transform-origin:left}
+#filmEnd{position:absolute;top:31%;left:6.2%;text-shadow:0 4px 24px #0009;z-index:3}
+#filmEnd b,.turnContent h1{font:italic 900 clamp(45px,6.7vw,124px)/.98 'Arial Black',Arial,sans-serif;letter-spacing:-.065em;margin:0}
+#filmEnd span,.turnContent em{color:#ff2335}
+#filmEnd p,.turnContent p{font-size:clamp(16px,1.31vw,25px);letter-spacing:.1em;margin:18px 0 0}
+#tour #tourBar{z-index:5;transition:opacity .19s;bottom:4%;max-width:97%;padding:6px 12px;gap:2px}
+#tour #tourBar button{color:#e4e5e8}
+#tour #tourBar :is(#tourMusic,#tourLoop)[aria-pressed=true]{color:white;background:#ffffff17}
+#tour #tourBar :is(#tourMusic,#tourLoop)[aria-pressed=false]{background:none;color:#a5a5aa}
+#tour #tourBar #tourMusic[aria-pressed=false]{text-decoration:line-through}
+#tour #tourBar #tourMute[aria-pressed=true]{color:#ff7080}
+#tour #tourBar button:hover{background:#ffffff28}
+#tour #tourBar #tourPlay{background:#e01626}
+#tour #tourProgress{z-index:6;height:2px}
+#tour:not([hidden]) #tourMark{font-size:12px;margin:0 7px 0 10px;font-weight:600}
+#tourTime{font-size:11px;color:#a7a8af;font-variant-numeric:tabular-nums;padding-right:9px}
+body.touring:not(.filmControls) #tour #tourBar{opacity:0;pointer-events:none}
+#handoff{position:fixed;inset:0;z-index:39;color:white;text-align:left;background:linear-gradient(90deg,#07080be8,#08090b80 42%,transparent 92%);display:flex;align-items:center}
+.turnContent{padding:3vh 6.2vw 0;text-shadow:0 1px 14px #0005;animation:takeIn .56s ease both}
+@keyframes takeIn{from{opacity:0;transform:translateY(8px)}}
+.turnKicker{font-size:16px;margin-bottom:20px}
+.suggestions,.takeActions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.suggestions{margin:36px 0 25px}
+#handoff button{border-radius:28px;white-space:nowrap;color:white;background:#12131684;border:1px solid #eee4;padding:10px 17px;backdrop-filter:blur(12px);font-size:14px}
+#handoff button:hover{border-color:#fff9;background:#45474bb5}
+#handoff .takeActions button{font-size:15px;font-weight:600;background:none;border:none;padding:13px 17px;backdrop-filter:none}
+#handoff .takeActions button:hover{background:#ffffff20}
+#handoff .takeActions #takeVoice{background:#da1424;display:flex;align-items:center;gap:8px;padding:14px 23px}
+#handoff .takeActions #takeVoice:hover{background:#f32131}
+@media(max-width:780px){
+ #experienceButton #startTour{padding:8px 8px 8px 13px}
+ #tour #tourBar button{font-size:11px;min-width:28px;padding:0 6px}
+ #tour #tourBar{padding:3px 5px}
+ #tourMark{display:none}
+ #tourTime{margin-left:8px}
+ #castName{font-size:11px}#castLine{font-size:14px}
+ .turnContent{padding:4%;max-width:95%}
+ #handoff button,#handoff .takeActions button{padding:9px 12px;font-size:13px}
+}
+@media(max-width:550px){
+ #tourTime,#tourLoop,#tourRestart{display:none!important}
+ #filmParts em{display:none}
+ #filmParts{top:auto;bottom:22%;gap:5px}
+ #caption{gap:9px}#castLine{font-size:13px}
+ .suggestions{gap:6px;margin:23px 0 18px}
+ #handoff .suggestions button{font-size:12px;padding:7px 9px}
+}
+
+#viewer .assembly #explore{padding:0 2px 0 0;background:none;border:0;font:inherit;color:#fff;cursor:pointer}
+#viewer .assembly #explore:disabled{opacity:.62;cursor:default}
+body.exploring:not(.touring) #viewer .assembly{border-color:#ffffff52;background:#101116ec}
+#filmParts #partBand{width:100%;height:100%;margin:0;transform-origin:left;border:0;border-radius:1px;background:#ff2937}
+
+#mixSettings select,#seatSettings select{border:1px solid #ffffff33;border-radius:7px;padding:5px 7px;background:#1a1b20;color:#eee;max-width:55%;font:inherit}
+body.resting :is(header,#dock,#viewer .assembly){opacity:.56}
+header,#dock,#viewer .assembly{transition:opacity .38s}
+body.resting #viewer canvas{cursor:default}
+
+/* The opening frame is live WebGL. Reserve the dock while the rear cameras compile. */
+body:has(#loading:not([hidden])) :is(#dock,.assembly,#experienceButton,#full){visibility:hidden}
+body:has(#loading:not([hidden])) canvas{pointer-events:none}
+#loading:not([hidden]){width:max-content;max-width:min(80vw,380px);background:transparent;color:#dedee1;font-size:13px;font-weight:400;letter-spacing:1.9px;z-index:20;padding:19px 2px;border-radius:0;text-align:center}
+#loading:not([hidden]):not(.preview)::before{content:'AURORA';display:block;font:italic 900 clamp(27px,4vw,54px)/1 'Arial Black',Arial,sans-serif;color:#fff;letter-spacing:.08em;margin-bottom:24px}
+#loading.preview{top:auto;bottom:4vh;transform:translateX(-50%);background:#0a0b0db5;border-radius:6px;padding:12px 20px;letter-spacing:.1em}

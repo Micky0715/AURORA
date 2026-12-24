@@ -1,0 +1,37 @@
+load 162.0.8222.0
+home 16.1 front
+play 90 loop True
+1 5 5.012 5 welcome  0
+1 16 16.017 16.011 rim3  0
+1 32 32.006 32.011 dark  0
+1 44 44.006 44.021 restore  0
+1 55 55.006 55.229 instrument  0
+1 63 63.006 63.24 rev  0
+1 75 75.012 75.269 eyes  0
+1 84 84.023 84.28 more  0
+2 5 5.017 5.011 welcome  0
+2 16 16.008 16.08 rim3  0
+2 32 32.006 32.091 dark  0
+2 44 44.006 44.091 restore  0
+2 55 55.006 55.091 instrument  0
+2 63 63.006 63.101 rev  0
+2 75 75.012 75.131 eyes  0
+2 84 84.017 84.131 more  0
+3 5 5.012 5.011 welcome  0
+3 16 16.017 16.021 rim3  0
+3 32 32.006 32.021 dark  0
+3 44 44.006 44.021 restore  0
+3 55 55.006 55.021 instrument  0
+3 63 63.006 63.032 rev  0
+3 75 75.012 75.051 eyes  0
+3 84 84.03 84.08 more  0
+mix {'origin': 0, 'next': 13008896, 'sr': 48000, 'gaps': 0, 'bytes': 104071168} mic calls 0 ctx 1
+handoff 438.5 inside
+run 1 90.251 90.251 end [89.98759999999903, 90.26133333333334, 108033.5, 0, 0, 942.232822329743, 1] ['wake', 'design', 'interaction', 'assembly', 'enter', 'ignition', 'drive', 'intelligence', 'turn'] 17 held 0 audio skew median+max 0.0107 0.276 mem [135, 75, 229, 152180693]
+run 2 90.109 90.112 end [89.999599999999, 180.392, 198160.90000000037, 0, 0, 954.9116870036561, 1] ['wake', 'design', 'interaction', 'assembly', 'enter', 'ignition', 'drive', 'intelligence', 'turn'] 17 held 0 audio skew median+max 0.0817 0.1218 mem [135, 75, 229, 183061720]
+run 3 90.048 90.051 end [89.99349999999907, 270.4506666666667, 288220.5, 0, 0, 942.1261456270412, 1] ['wake', 'design', 'interaction', 'assembly', 'enter', 'ignition', 'drive', 'intelligence', 'turn'] 17 held 0 audio skew median+max 0.0135 0.0637 mem [135, 75, 229, 233891665]
+three rounds verified
+manual / exit front 0 False
+revisit 444.5 front
+drive 459.0 inside
+PASS loop & handoff False 1 {'ready': True, 'id': None, 'collisions': 0}

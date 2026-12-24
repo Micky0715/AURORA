@@ -1,0 +1,5 @@
+loaded
+ready
+sky {'scenic': False, 'mirrors': [6, 0, 0], 'woodland': {'count': 188, 'grass': [997, 1014, 1013], 'trees': 96, 'near': [142, 189, 86], 'far': 9603, 'passes': 8}, 'sky': 1, 'pinned': 0, 'load': 0, 'shifts': 0, 'coasting': False, 'samples': 6, 'lookX': 0, 'lookY': 0, 'autoYaw': 0, 'preview': False, 'active': True, 'paused': False, 'speed': 0, 'travel': 0, 'offset': -1.53, 'heading': 0, 'gear': 1, 'rpm': 919.8829633009702, 'peak': 0.11779941618442535}
+lap 02 37199.6 1710.043679291709 2586 71.30000000000291 3
+returned []

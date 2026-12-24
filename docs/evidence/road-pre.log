@@ -1,0 +1,41 @@
+207 再开大一。 [{"tool":"set_window","arguments":{"side":"driver","openRatio":0.51}}] 工具或参数不符 主驾车窗开度 51% [ 'windowL' ]
+208 再关小一 [{"tool":"set_window","arguments":{"side":"driver","openRatio":0.49}}] 工具或参数不符 主驾车窗开度 49% [ 'windowL' ]
+209 把主驾车窗再开大一 [{"tool":"set_window","arguments":{"side":"driver","openRatio":0.51}}] 工具或参数不符 主驾车窗开度 51% [ 'windowL' ]
+210 再开多一 [{"tool":"set_window","arguments":{"side":"driver","openRatio":0.51}}] 工具或参数不符 主驾车窗开度 51% [ 'windowL' ]
+211 再开大雨啊 [{"tool":"set_window","arguments":{"side":"driver","openRatio":0.7}}] 工具或参数不符 主驾车窗开度 70% [ 'windowL' ]
+212 再开大鱼 [{"tool":"set_window","arguments":{"side":"driver","openRatio":0.7}}] 工具或参数不符 主驾车窗开度 70% [ 'windowL' ]
+213 再开大爷 [{"tool":"set_window","arguments":{"side":"driver","openRatio":0.7}}] 工具或参数不符 主驾车窗开度 70% [ 'windowL' ]
+214 再开大一点五 [{"tool":"set_window","arguments":{"side":"driver","openRatio":0.55}}] 工具或参数不符 主驾车窗开度 55% [ 'windowL' ]
+215 再开大百分之 [{"tool":"set_window","arguments":{"side":"driver","openRatio":1}}] 工具或参数不符 主驾车窗已打开 [ 'windowL' ]
+216 另一边也不一样。 [{"tool":"set_window","arguments":{"side":"passenger","openRatio":0.5}}] 工具或参数不符 副驾车窗开度 50% [ 'windowR' ]
+218 另一边也不同 [{"tool":"set_window","arguments":{"side":"passenger","openRatio":0.5}}] 工具或参数不符 副驾车窗开度 50% [ 'windowR' ]
+219 另一边不跟着动 [{"tool":"set_window","arguments":{"side":"passenger","openRatio":0.5}}] 工具或参数不符 副驾车窗开度 50% [ 'windowR' ]
+220 另一侧也不 [{"tool":"set_window","arguments":{"side":"passenger","openRatio":0.5}}] 工具或参数不符 副驾车窗开度 50% [ 'windowR' ]
+221 另一边有羊 [{"tool":"set_window","arguments":{"side":"passenger","openRatio":0.5}}] 工具或参数不符 副驾车窗开度 50% [ 'windowR' ]
+222 另一边也一样吗 [{"tool":"set_window","arguments":{"side":"passenger","openRatio":0.5}}] 工具或参数不符 副驾车窗开度 50% [ 'windowR' ]
+223 另一边也 [{"tool":"set_window","arguments":{"side":"passenger","openRatio":0.5}}] 工具或参数不符 副驾车窗开度 50% [ 'windowR' ]
+224 另一边不必开 [{"tool":"set_window","arguments":{"side":"passenger","openRatio":0.5}}] 工具或参数不符 副驾车窗开度 50% [ 'windowR' ]
+226 再开大一小点 [{"tool":"set_window","arguments":{"side":"driver","openRatio":0.3}}] 工具或参数不符 主驾车窗开度 30% [ 'windowL' ]
+232 再开到一半 [{"tool":"set_window","arguments":{"side":"driver","openRatio":0.7}}] 工具或参数不符 主驾车窗开度 70% [ 'windowL' ]
+{
+  mode: 'text · real planner and actuator scheduler · isolated scene port',
+  count: 233,
+  categories: {
+    '基础': 33,
+    '同义': 40,
+    '比例': 18,
+    '上下文': 34,
+    '复合': 13,
+    '模糊': 7,
+    '约束': 10,
+    '异常': 78
+  },
+  intent: 216,
+  tool: 216,
+  arguments: 214,
+  allowed: 145,
+  achieved: 143,
+  blocked: 6,
+  blockedExpected: 6,
+  passed: 214
+}

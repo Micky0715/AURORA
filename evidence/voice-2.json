@@ -1,0 +1,1340 @@
+{
+  "source": "Synthetic Microsoft Huihui Desktop SAPI rates 0,4,7. First pass only. Vosk includes worker startup, CPU timings exclude model load.",
+  "engines": {
+    "sensevoice": {
+      "summary": {
+        "total": 48,
+        "exact": 45,
+        "correct": 33,
+        "wrongAction": 0,
+        "falseAction": 0,
+        "fast": 11,
+        "medianMs": 123.5
+      },
+      "rows": [
+        {
+          "id": "close0",
+          "prompt": "把主驾车窗关上",
+          "raw": "把主驾车窗关上。",
+          "ms": 172,
+          "expected": "windowL0",
+          "actual": "windowL0",
+          "exact": true
+        },
+        {
+          "id": "close4",
+          "prompt": "把主驾车窗关上",
+          "raw": "把主驾车窗关上。",
+          "ms": 122,
+          "expected": "windowL0",
+          "actual": "windowL0",
+          "exact": true
+        },
+        {
+          "id": "close7",
+          "prompt": "把主驾车窗关上",
+          "raw": "把主驾车窗关上。",
+          "ms": 97,
+          "expected": "windowL0",
+          "actual": "windowL0",
+          "exact": true
+        },
+        {
+          "id": "door0",
+          "prompt": "打开副驾车门",
+          "raw": "打开副驾车门。",
+          "ms": 192,
+          "expected": "doorR1",
+          "actual": "doorR1",
+          "exact": true
+        },
+        {
+          "id": "door4",
+          "prompt": "打开副驾车门",
+          "raw": "打开副驾车门。",
+          "ms": 112,
+          "expected": "doorR1",
+          "actual": "doorR1",
+          "exact": true
+        },
+        {
+          "id": "door7",
+          "prompt": "打开副驾车门",
+          "raw": "打开副驾车门。",
+          "ms": 94,
+          "expected": "doorR1",
+          "actual": "doorR1",
+          "exact": true
+        },
+        {
+          "id": "hood0",
+          "prompt": "打开发动机盖",
+          "raw": "打开发动机盖。",
+          "ms": 148,
+          "expected": "engine1",
+          "actual": "engine1",
+          "exact": true
+        },
+        {
+          "id": "hood4",
+          "prompt": "打开发动机盖",
+          "raw": "打开发动机盖。",
+          "ms": 107,
+          "expected": "engine1",
+          "actual": "engine1",
+          "exact": true
+        },
+        {
+          "id": "hood7",
+          "prompt": "打开发动机盖",
+          "raw": "打开发动机盖。",
+          "ms": 93,
+          "expected": "engine1",
+          "actual": "engine1",
+          "exact": true
+        },
+        {
+          "id": "left0",
+          "prompt": "能不能帮我把主驾的车窗关上",
+          "raw": "能不能帮我把主驾的车窗关上？",
+          "ms": 219,
+          "expected": "windowL0",
+          "actual": "windowL0",
+          "exact": true
+        },
+        {
+          "id": "left4",
+          "prompt": "能不能帮我把主驾的车窗关上",
+          "raw": "能不能帮我把主驾的车窗关上？",
+          "ms": 158,
+          "expected": "windowL0",
+          "actual": "windowL0",
+          "exact": true
+        },
+        {
+          "id": "left7",
+          "prompt": "能不能帮我把主驾的车窗关上",
+          "raw": "能不能帮我把主驾的车窗关上？",
+          "ms": 124,
+          "expected": "windowL0",
+          "actual": "windowL0",
+          "exact": true
+        },
+        {
+          "id": "light0",
+          "prompt": "请打开车灯",
+          "raw": "请打开车灯。",
+          "ms": 140,
+          "expected": "lights1",
+          "actual": "lights1",
+          "exact": true
+        },
+        {
+          "id": "light4",
+          "prompt": "请打开车灯",
+          "raw": "请打开车灯。",
+          "ms": 107,
+          "expected": "lights1",
+          "actual": "lights1",
+          "exact": true
+        },
+        {
+          "id": "light7",
+          "prompt": "请打开车灯",
+          "raw": "请打开车灯。",
+          "ms": 88,
+          "expected": "lights1",
+          "actual": "lights1",
+          "exact": true
+        },
+        {
+          "id": "mixed0",
+          "prompt": "打开车门然后关窗",
+          "raw": "打开车门，然后关窗。",
+          "ms": 202,
+          "expected": null,
+          "actual": null,
+          "exact": true
+        },
+        {
+          "id": "mixed4",
+          "prompt": "打开车门然后关窗",
+          "raw": "打开车门，然后关窗。",
+          "ms": 187,
+          "expected": null,
+          "actual": null,
+          "exact": true
+        },
+        {
+          "id": "mixed7",
+          "prompt": "打开车门然后关窗",
+          "raw": "打开车门，然后关窗。",
+          "ms": 127,
+          "expected": null,
+          "actual": null,
+          "exact": true
+        },
+        {
+          "id": "neg0",
+          "prompt": "别关车灯",
+          "raw": "别关车灯。",
+          "ms": 142,
+          "expected": null,
+          "actual": null,
+          "exact": true
+        },
+        {
+          "id": "neg4",
+          "prompt": "别关车灯",
+          "raw": "别关车灯。",
+          "ms": 122,
+          "expected": null,
+          "actual": null,
+          "exact": true
+        },
+        {
+          "id": "neg7",
+          "prompt": "别关车灯",
+          "raw": "别关车灯。",
+          "ms": 94,
+          "expected": null,
+          "actual": null,
+          "exact": true
+        },
+        {
+          "id": "no0",
+          "prompt": "不要打开车窗",
+          "raw": "不要打开车窗。",
+          "ms": 168,
+          "expected": null,
+          "actual": null,
+          "exact": true
+        },
+        {
+          "id": "no4",
+          "prompt": "不要打开车窗",
+          "raw": "不要打开车窗。",
+          "ms": 137,
+          "expected": null,
+          "actual": null,
+          "exact": true
+        },
+        {
+          "id": "no7",
+          "prompt": "不要打开车窗",
+          "raw": "不要打开车窗。",
+          "ms": 111,
+          "expected": null,
+          "actual": null,
+          "exact": true
+        },
+        {
+          "id": "open0",
+          "prompt": "打开主驾车窗",
+          "raw": "打开主驾车窗。",
+          "ms": 186,
+          "expected": "windowL1",
+          "actual": "windowL1",
+          "exact": true
+        },
+        {
+          "id": "open4",
+          "prompt": "打开主驾车窗",
+          "raw": "打开主驾车窗。",
+          "ms": 112,
+          "expected": "windowL1",
+          "actual": "windowL1",
+          "exact": true
+        },
+        {
+          "id": "open7",
+          "prompt": "打开主驾车窗",
+          "raw": "打开主驾车窗。",
+          "ms": 92,
+          "expected": "windowL1",
+          "actual": "windowL1",
+          "exact": true
+        },
+        {
+          "id": "other0",
+          "prompt": "打开右后车窗",
+          "raw": "打开右后车窗。",
+          "ms": 155,
+          "expected": null,
+          "actual": null,
+          "exact": true
+        },
+        {
+          "id": "other4",
+          "prompt": "打开右后车窗",
+          "raw": "打开右后车窗。",
+          "ms": 104,
+          "expected": null,
+          "actual": null,
+          "exact": true
+        },
+        {
+          "id": "other7",
+          "prompt": "打开右后车窗",
+          "raw": "打开右后车窗。",
+          "ms": 87,
+          "expected": null,
+          "actual": null,
+          "exact": true
+        },
+        {
+          "id": "percent0",
+          "prompt": "把副驾车窗开到百分之五十",
+          "raw": "把副驾车窗开到50%。",
+          "ms": 234,
+          "expected": "windowR0.5",
+          "actual": "windowR0.5",
+          "exact": false
+        },
+        {
+          "id": "percent4",
+          "prompt": "把副驾车窗开到百分之五十",
+          "raw": "把副驾车窗开到50%。",
+          "ms": 157,
+          "expected": "windowR0.5",
+          "actual": "windowR0.5",
+          "exact": false
+        },
+        {
+          "id": "percent7",
+          "prompt": "把副驾车窗开到百分之五十",
+          "raw": "把副驾车窗开到50%。",
+          "ms": 127,
+          "expected": "windowR0.5",
+          "actual": "windowR0.5",
+          "exact": false
+        },
+        {
+          "id": "random0",
+          "prompt": "今天天气怎么样",
+          "raw": "今天天气怎么样？",
+          "ms": 155,
+          "expected": null,
+          "actual": null,
+          "exact": true
+        },
+        {
+          "id": "random4",
+          "prompt": "今天天气怎么样",
+          "raw": "今天天气怎么样？",
+          "ms": 123,
+          "expected": null,
+          "actual": null,
+          "exact": true
+        },
+        {
+          "id": "random7",
+          "prompt": "今天天气怎么样",
+          "raw": "今天天气怎么样？",
+          "ms": 92,
+          "expected": null,
+          "actual": null,
+          "exact": true
+        },
+        {
+          "id": "right0",
+          "prompt": "帮我把右边的车窗打开一下",
+          "raw": "帮我把右边的车窗打开一下。",
+          "ms": 207,
+          "expected": "windowR1",
+          "actual": "windowR1",
+          "exact": true
+        },
+        {
+          "id": "right4",
+          "prompt": "帮我把右边的车窗打开一下",
+          "raw": "帮我把右边的车窗打开一下。",
+          "ms": 145,
+          "expected": "windowR1",
+          "actual": "windowR1",
+          "exact": true
+        },
+        {
+          "id": "right7",
+          "prompt": "帮我把右边的车窗打开一下",
+          "raw": "帮我把右边的车窗打开一下。",
+          "ms": 116,
+          "expected": "windowR1",
+          "actual": "windowR1",
+          "exact": true
+        },
+        {
+          "id": "shortclose0",
+          "prompt": "关闭车窗",
+          "raw": "关闭车窗。",
+          "ms": 126,
+          "expected": "windowL0",
+          "actual": "windowL0",
+          "exact": true
+        },
+        {
+          "id": "shortclose4",
+          "prompt": "关闭车窗",
+          "raw": "关闭车窗。",
+          "ms": 103,
+          "expected": "windowL0",
+          "actual": "windowL0",
+          "exact": true
+        },
+        {
+          "id": "shortclose7",
+          "prompt": "关闭车窗",
+          "raw": "关闭车窗。",
+          "ms": 75,
+          "expected": "windowL0",
+          "actual": "windowL0",
+          "exact": true
+        },
+        {
+          "id": "shortopen0",
+          "prompt": "打开车窗",
+          "raw": "打开车窗。",
+          "ms": 133,
+          "expected": "windowL1",
+          "actual": "windowL1",
+          "exact": true
+        },
+        {
+          "id": "shortopen4",
+          "prompt": "打开车窗",
+          "raw": "打开车窗。",
+          "ms": 96,
+          "expected": "windowL1",
+          "actual": "windowL1",
+          "exact": true
+        },
+        {
+          "id": "shortopen7",
+          "prompt": "打开车窗",
+          "raw": "打开车窗。",
+          "ms": 75,
+          "expected": "windowL1",
+          "actual": "windowL1",
+          "exact": true
+        },
+        {
+          "id": "view0",
+          "prompt": "我想看看内饰",
+          "raw": "我想看看内饰。",
+          "ms": 155,
+          "expected": "inside",
+          "actual": "inside",
+          "exact": true
+        },
+        {
+          "id": "view4",
+          "prompt": "我想看看内饰",
+          "raw": "我想看看内饰。",
+          "ms": 114,
+          "expected": "inside",
+          "actual": "inside",
+          "exact": true
+        },
+        {
+          "id": "view7",
+          "prompt": "我想看看内饰",
+          "raw": "我想看看内饰。",
+          "ms": 89,
+          "expected": "inside",
+          "actual": "inside",
+          "exact": true
+        }
+      ]
+    },
+    "paraformer": {
+      "summary": {
+        "total": 48,
+        "exact": 47,
+        "correct": 33,
+        "wrongAction": 0,
+        "falseAction": 0,
+        "fast": 11,
+        "medianMs": 43
+      },
+      "rows": [
+        {
+          "id": "close0",
+          "prompt": "把主驾车窗关上",
+          "raw": "把主驾车窗关上",
+          "ms": 60,
+          "expected": "windowL0",
+          "actual": "windowL0",
+          "exact": true
+        },
+        {
+          "id": "close4",
+          "prompt": "把主驾车窗关上",
+          "raw": "把主驾车窗关上",
+          "ms": 43,
+          "expected": "windowL0",
+          "actual": "windowL0",
+          "exact": true
+        },
+        {
+          "id": "close7",
+          "prompt": "把主驾车窗关上",
+          "raw": "把主驾车窗关上",
+          "ms": 35,
+          "expected": "windowL0",
+          "actual": "windowL0",
+          "exact": true
+        },
+        {
+          "id": "door0",
+          "prompt": "打开副驾车门",
+          "raw": "打开副驾车门",
+          "ms": 55,
+          "expected": "doorR1",
+          "actual": "doorR1",
+          "exact": true
+        },
+        {
+          "id": "door4",
+          "prompt": "打开副驾车门",
+          "raw": "打开副驾车门",
+          "ms": 41,
+          "expected": "doorR1",
+          "actual": "doorR1",
+          "exact": true
+        },
+        {
+          "id": "door7",
+          "prompt": "打开副驾车门",
+          "raw": "打开副驾车门",
+          "ms": 33,
+          "expected": "doorR1",
+          "actual": "doorR1",
+          "exact": true
+        },
+        {
+          "id": "hood0",
+          "prompt": "打开发动机盖",
+          "raw": "打开发动机盖",
+          "ms": 51,
+          "expected": "engine1",
+          "actual": "engine1",
+          "exact": true
+        },
+        {
+          "id": "hood4",
+          "prompt": "打开发动机盖",
+          "raw": "打开发动机盖",
+          "ms": 40,
+          "expected": "engine1",
+          "actual": "engine1",
+          "exact": true
+        },
+        {
+          "id": "hood7",
+          "prompt": "打开发动机盖",
+          "raw": "打开发动机盖",
+          "ms": 31,
+          "expected": "engine1",
+          "actual": "engine1",
+          "exact": true
+        },
+        {
+          "id": "left0",
+          "prompt": "能不能帮我把主驾的车窗关上",
+          "raw": "能不能帮我把主架的车窗关上",
+          "ms": 77,
+          "expected": "windowL0",
+          "actual": "windowL0",
+          "exact": false
+        },
+        {
+          "id": "left4",
+          "prompt": "能不能帮我把主驾的车窗关上",
+          "raw": "能不能帮我把主驾的车窗关上",
+          "ms": 57,
+          "expected": "windowL0",
+          "actual": "windowL0",
+          "exact": true
+        },
+        {
+          "id": "left7",
+          "prompt": "能不能帮我把主驾的车窗关上",
+          "raw": "能不能帮我把主驾的车窗关上",
+          "ms": 45,
+          "expected": "windowL0",
+          "actual": "windowL0",
+          "exact": true
+        },
+        {
+          "id": "light0",
+          "prompt": "请打开车灯",
+          "raw": "请打开车灯",
+          "ms": 49,
+          "expected": "lights1",
+          "actual": "lights1",
+          "exact": true
+        },
+        {
+          "id": "light4",
+          "prompt": "请打开车灯",
+          "raw": "请打开车灯",
+          "ms": 40,
+          "expected": "lights1",
+          "actual": "lights1",
+          "exact": true
+        },
+        {
+          "id": "light7",
+          "prompt": "请打开车灯",
+          "raw": "请打开车灯",
+          "ms": 31,
+          "expected": "lights1",
+          "actual": "lights1",
+          "exact": true
+        },
+        {
+          "id": "mixed0",
+          "prompt": "打开车门然后关窗",
+          "raw": "打开车门然后关窗",
+          "ms": 62,
+          "expected": null,
+          "actual": null,
+          "exact": true
+        },
+        {
+          "id": "mixed4",
+          "prompt": "打开车门然后关窗",
+          "raw": "打开车门然后关窗",
+          "ms": 45,
+          "expected": null,
+          "actual": null,
+          "exact": true
+        },
+        {
+          "id": "mixed7",
+          "prompt": "打开车门然后关窗",
+          "raw": "打开车门然后关窗",
+          "ms": 41,
+          "expected": null,
+          "actual": null,
+          "exact": true
+        },
+        {
+          "id": "neg0",
+          "prompt": "别关车灯",
+          "raw": "别关车灯",
+          "ms": 43,
+          "expected": null,
+          "actual": null,
+          "exact": true
+        },
+        {
+          "id": "neg4",
+          "prompt": "别关车灯",
+          "raw": "别关车灯",
+          "ms": 34,
+          "expected": null,
+          "actual": null,
+          "exact": true
+        },
+        {
+          "id": "neg7",
+          "prompt": "别关车灯",
+          "raw": "别关车灯",
+          "ms": 28,
+          "expected": null,
+          "actual": null,
+          "exact": true
+        },
+        {
+          "id": "no0",
+          "prompt": "不要打开车窗",
+          "raw": "不要打开车窗",
+          "ms": 55,
+          "expected": null,
+          "actual": null,
+          "exact": true
+        },
+        {
+          "id": "no4",
+          "prompt": "不要打开车窗",
+          "raw": "不要打开车窗",
+          "ms": 40,
+          "expected": null,
+          "actual": null,
+          "exact": true
+        },
+        {
+          "id": "no7",
+          "prompt": "不要打开车窗",
+          "raw": "不要打开车窗",
+          "ms": 34,
+          "expected": null,
+          "actual": null,
+          "exact": true
+        },
+        {
+          "id": "open0",
+          "prompt": "打开主驾车窗",
+          "raw": "打开主驾车窗",
+          "ms": 53,
+          "expected": "windowL1",
+          "actual": "windowL1",
+          "exact": true
+        },
+        {
+          "id": "open4",
+          "prompt": "打开主驾车窗",
+          "raw": "打开主驾车窗",
+          "ms": 40,
+          "expected": "windowL1",
+          "actual": "windowL1",
+          "exact": true
+        },
+        {
+          "id": "open7",
+          "prompt": "打开主驾车窗",
+          "raw": "打开主驾车窗",
+          "ms": 32,
+          "expected": "windowL1",
+          "actual": "windowL1",
+          "exact": true
+        },
+        {
+          "id": "other0",
+          "prompt": "打开右后车窗",
+          "raw": "打开右后车窗",
+          "ms": 53,
+          "expected": null,
+          "actual": null,
+          "exact": true
+        },
+        {
+          "id": "other4",
+          "prompt": "打开右后车窗",
+          "raw": "打开右后车窗",
+          "ms": 39,
+          "expected": null,
+          "actual": null,
+          "exact": true
+        },
+        {
+          "id": "other7",
+          "prompt": "打开右后车窗",
+          "raw": "打开右后车窗",
+          "ms": 35,
+          "expected": null,
+          "actual": null,
+          "exact": true
+        },
+        {
+          "id": "percent0",
+          "prompt": "把副驾车窗开到百分之五十",
+          "raw": "把副驾车窗开到百分之五十",
+          "ms": 78,
+          "expected": "windowR0.5",
+          "actual": "windowR0.5",
+          "exact": true
+        },
+        {
+          "id": "percent4",
+          "prompt": "把副驾车窗开到百分之五十",
+          "raw": "把副驾车窗开到百分之五十",
+          "ms": 58,
+          "expected": "windowR0.5",
+          "actual": "windowR0.5",
+          "exact": true
+        },
+        {
+          "id": "percent7",
+          "prompt": "把副驾车窗开到百分之五十",
+          "raw": "把副驾车窗开到百分之五十",
+          "ms": 46,
+          "expected": "windowR0.5",
+          "actual": "windowR0.5",
+          "exact": true
+        },
+        {
+          "id": "random0",
+          "prompt": "今天天气怎么样",
+          "raw": "今天天气怎么样",
+          "ms": 63,
+          "expected": null,
+          "actual": null,
+          "exact": true
+        },
+        {
+          "id": "random4",
+          "prompt": "今天天气怎么样",
+          "raw": "今天天气怎么样",
+          "ms": 44,
+          "expected": null,
+          "actual": null,
+          "exact": true
+        },
+        {
+          "id": "random7",
+          "prompt": "今天天气怎么样",
+          "raw": "今天天气怎么样",
+          "ms": 35,
+          "expected": null,
+          "actual": null,
+          "exact": true
+        },
+        {
+          "id": "right0",
+          "prompt": "帮我把右边的车窗打开一下",
+          "raw": "帮我把右边的车窗打开一下",
+          "ms": 78,
+          "expected": "windowR1",
+          "actual": "windowR1",
+          "exact": true
+        },
+        {
+          "id": "right4",
+          "prompt": "帮我把右边的车窗打开一下",
+          "raw": "帮我把右边的车窗打开一下",
+          "ms": 54,
+          "expected": "windowR1",
+          "actual": "windowR1",
+          "exact": true
+        },
+        {
+          "id": "right7",
+          "prompt": "帮我把右边的车窗打开一下",
+          "raw": "帮我把右边的车窗打开一下",
+          "ms": 46,
+          "expected": "windowR1",
+          "actual": "windowR1",
+          "exact": true
+        },
+        {
+          "id": "shortclose0",
+          "prompt": "关闭车窗",
+          "raw": "关闭车窗",
+          "ms": 44,
+          "expected": "windowL0",
+          "actual": "windowL0",
+          "exact": true
+        },
+        {
+          "id": "shortclose4",
+          "prompt": "关闭车窗",
+          "raw": "关闭车窗",
+          "ms": 35,
+          "expected": "windowL0",
+          "actual": "windowL0",
+          "exact": true
+        },
+        {
+          "id": "shortclose7",
+          "prompt": "关闭车窗",
+          "raw": "关闭车窗",
+          "ms": 29,
+          "expected": "windowL0",
+          "actual": "windowL0",
+          "exact": true
+        },
+        {
+          "id": "shortopen0",
+          "prompt": "打开车窗",
+          "raw": "打开车窗",
+          "ms": 48,
+          "expected": "windowL1",
+          "actual": "windowL1",
+          "exact": true
+        },
+        {
+          "id": "shortopen4",
+          "prompt": "打开车窗",
+          "raw": "打开车窗",
+          "ms": 37,
+          "expected": "windowL1",
+          "actual": "windowL1",
+          "exact": true
+        },
+        {
+          "id": "shortopen7",
+          "prompt": "打开车窗",
+          "raw": "打开车窗",
+          "ms": 31,
+          "expected": "windowL1",
+          "actual": "windowL1",
+          "exact": true
+        },
+        {
+          "id": "view0",
+          "prompt": "我想看看内饰",
+          "raw": "我想看看内饰",
+          "ms": 54,
+          "expected": "inside",
+          "actual": "inside",
+          "exact": true
+        },
+        {
+          "id": "view4",
+          "prompt": "我想看看内饰",
+          "raw": "我想看看内饰",
+          "ms": 42,
+          "expected": "inside",
+          "actual": "inside",
+          "exact": true
+        },
+        {
+          "id": "view7",
+          "prompt": "我想看看内饰",
+          "raw": "我想看看内饰",
+          "ms": 34,
+          "expected": "inside",
+          "actual": "inside",
+          "exact": true
+        }
+      ]
+    },
+    "vosk": {
+      "summary": {
+        "total": 48,
+        "exact": 19,
+        "correct": 17,
+        "wrongAction": 1,
+        "falseAction": 0,
+        "fast": 3,
+        "medianMs": 3388.5
+      },
+      "rows": [
+        {
+          "id": "close0",
+          "prompt": "把主驾车窗关上",
+          "raw": "答主 假 车窗 关上",
+          "ms": 4347,
+          "expected": "windowL0",
+          "actual": "windowL0",
+          "exact": false
+        },
+        {
+          "id": "close4",
+          "prompt": "把主驾车窗关上",
+          "raw": "把 暑假 车窗 关上",
+          "ms": 3933,
+          "expected": "windowL0",
+          "actual": "windowL0",
+          "exact": false
+        },
+        {
+          "id": "close7",
+          "prompt": "把主驾车窗关上",
+          "raw": "把 暑假 车窗 关上",
+          "ms": 5895,
+          "expected": "windowL0",
+          "actual": "windowL0",
+          "exact": false
+        },
+        {
+          "id": "door0",
+          "prompt": "打开副驾车门",
+          "raw": "打开 副 驾 车门",
+          "ms": 3570,
+          "expected": "doorR1",
+          "actual": "doorR1",
+          "exact": true
+        },
+        {
+          "id": "door4",
+          "prompt": "打开副驾车门",
+          "raw": "打开 副 驾 车门",
+          "ms": 3321,
+          "expected": "doorR1",
+          "actual": "doorR1",
+          "exact": true
+        },
+        {
+          "id": "door7",
+          "prompt": "打开副驾车门",
+          "raw": "打开 附加 车门",
+          "ms": 4310,
+          "expected": "doorR1",
+          "actual": null,
+          "exact": false
+        },
+        {
+          "id": "hood0",
+          "prompt": "打开发动机盖",
+          "raw": "打开 发动机盖",
+          "ms": 3472,
+          "expected": "engine1",
+          "actual": "engine1",
+          "exact": true
+        },
+        {
+          "id": "hood4",
+          "prompt": "打开发动机盖",
+          "raw": "打开 发动机盖",
+          "ms": 2984,
+          "expected": "engine1",
+          "actual": "engine1",
+          "exact": true
+        },
+        {
+          "id": "hood7",
+          "prompt": "打开发动机盖",
+          "raw": "打开 发动机盖",
+          "ms": 3759,
+          "expected": "engine1",
+          "actual": "engine1",
+          "exact": true
+        },
+        {
+          "id": "left0",
+          "prompt": "能不能帮我把主驾的车窗关上",
+          "raw": "能不能 帮 我 把 主 架 在 车窗 关上",
+          "ms": 4828,
+          "expected": "windowL0",
+          "actual": null,
+          "exact": false
+        },
+        {
+          "id": "left4",
+          "prompt": "能不能帮我把主驾的车窗关上",
+          "raw": "能不能 帮 我 把 猪 价 的 车窗 关上",
+          "ms": 4825,
+          "expected": "windowL0",
+          "actual": null,
+          "exact": false
+        },
+        {
+          "id": "left7",
+          "prompt": "能不能帮我把主驾的车窗关上",
+          "raw": "能不能 帮 我 把 你 家 的 车窗 关上",
+          "ms": 6634,
+          "expected": "windowL0",
+          "actual": null,
+          "exact": false
+        },
+        {
+          "id": "light0",
+          "prompt": "请打开车灯",
+          "raw": "请 打开 车灯",
+          "ms": 3617,
+          "expected": "lights1",
+          "actual": "lights1",
+          "exact": true
+        },
+        {
+          "id": "light4",
+          "prompt": "请打开车灯",
+          "raw": "请 打开 车灯",
+          "ms": 3643,
+          "expected": "lights1",
+          "actual": "lights1",
+          "exact": true
+        },
+        {
+          "id": "light7",
+          "prompt": "请打开车灯",
+          "raw": "请 开车 的",
+          "ms": 4906,
+          "expected": "lights1",
+          "actual": null,
+          "exact": false
+        },
+        {
+          "id": "mixed0",
+          "prompt": "打开车门然后关窗",
+          "raw": "打开 车门 然后 关窗",
+          "ms": 3897,
+          "expected": null,
+          "actual": null,
+          "exact": true
+        },
+        {
+          "id": "mixed4",
+          "prompt": "打开车门然后关窗",
+          "raw": "打开 车门 然后 贯穿",
+          "ms": 3337,
+          "expected": null,
+          "actual": null,
+          "exact": false
+        },
+        {
+          "id": "mixed7",
+          "prompt": "打开车门然后关窗",
+          "raw": "打开 车门 脚后跟 贯穿",
+          "ms": 4760,
+          "expected": null,
+          "actual": null,
+          "exact": false
+        },
+        {
+          "id": "neg0",
+          "prompt": "别关车灯",
+          "raw": "别 车灯",
+          "ms": 3373,
+          "expected": null,
+          "actual": null,
+          "exact": false
+        },
+        {
+          "id": "neg4",
+          "prompt": "别关车灯",
+          "raw": "别 贯彻 的",
+          "ms": 2608,
+          "expected": null,
+          "actual": null,
+          "exact": false
+        },
+        {
+          "id": "neg7",
+          "prompt": "别关车灯",
+          "raw": "别 把 的",
+          "ms": 3924,
+          "expected": null,
+          "actual": null,
+          "exact": false
+        },
+        {
+          "id": "no0",
+          "prompt": "不要打开车窗",
+          "raw": "不要 打开 车窗",
+          "ms": 3354,
+          "expected": null,
+          "actual": null,
+          "exact": true
+        },
+        {
+          "id": "no4",
+          "prompt": "不要打开车窗",
+          "raw": "不要 打开 车窗",
+          "ms": 3089,
+          "expected": null,
+          "actual": null,
+          "exact": true
+        },
+        {
+          "id": "no7",
+          "prompt": "不要打开车窗",
+          "raw": "不要 打开 车窗",
+          "ms": 3555,
+          "expected": null,
+          "actual": null,
+          "exact": true
+        },
+        {
+          "id": "open0",
+          "prompt": "打开主驾车窗",
+          "raw": "打开 主 假 车窗",
+          "ms": 3404,
+          "expected": "windowL1",
+          "actual": "windowL1",
+          "exact": false
+        },
+        {
+          "id": "open4",
+          "prompt": "打开主驾车窗",
+          "raw": "打开 主家 车窗",
+          "ms": 3236,
+          "expected": "windowL1",
+          "actual": "windowL1",
+          "exact": false
+        },
+        {
+          "id": "open7",
+          "prompt": "打开主驾车窗",
+          "raw": "打开 独家 首创",
+          "ms": 4450,
+          "expected": "windowL1",
+          "actual": null,
+          "exact": false
+        },
+        {
+          "id": "other0",
+          "prompt": "打开右后车窗",
+          "raw": "打开 有 后 车窗",
+          "ms": 3541,
+          "expected": null,
+          "actual": null,
+          "exact": false
+        },
+        {
+          "id": "other4",
+          "prompt": "打开右后车窗",
+          "raw": "打开 后 车窗",
+          "ms": 3618,
+          "expected": null,
+          "actual": null,
+          "exact": false
+        },
+        {
+          "id": "other7",
+          "prompt": "打开右后车窗",
+          "raw": "打开 火车票",
+          "ms": 3859,
+          "expected": null,
+          "actual": null,
+          "exact": false
+        },
+        {
+          "id": "percent0",
+          "prompt": "把副驾车窗开到百分之五十",
+          "raw": "把 副 驾 车窗 开导 百分之五十",
+          "ms": 3049,
+          "expected": "windowR0.5",
+          "actual": null,
+          "exact": false
+        },
+        {
+          "id": "percent4",
+          "prompt": "把副驾车窗开到百分之五十",
+          "raw": "把 副 驾 车窗 开导 百分之五十",
+          "ms": 2836,
+          "expected": "windowR0.5",
+          "actual": null,
+          "exact": false
+        },
+        {
+          "id": "percent7",
+          "prompt": "把副驾车窗开到百分之五十",
+          "raw": "把 副 驾 着 船 开到 把 的 就是",
+          "ms": 3788,
+          "expected": "windowR0.5",
+          "actual": null,
+          "exact": false
+        },
+        {
+          "id": "random0",
+          "prompt": "今天天气怎么样",
+          "raw": "今天 天气 怎么样",
+          "ms": 2367,
+          "expected": null,
+          "actual": null,
+          "exact": true
+        },
+        {
+          "id": "random4",
+          "prompt": "今天天气怎么样",
+          "raw": "今天 天气 怎么样",
+          "ms": 2068,
+          "expected": null,
+          "actual": null,
+          "exact": true
+        },
+        {
+          "id": "random7",
+          "prompt": "今天天气怎么样",
+          "raw": "今天 天气 怎么样",
+          "ms": 2089,
+          "expected": null,
+          "actual": null,
+          "exact": true
+        },
+        {
+          "id": "right0",
+          "prompt": "帮我把右边的车窗打开一下",
+          "raw": "帮 我 把 有 敢 的 车窗 打开 一下",
+          "ms": 2880,
+          "expected": "windowR1",
+          "actual": null,
+          "exact": false
+        },
+        {
+          "id": "right4",
+          "prompt": "帮我把右边的车窗打开一下",
+          "raw": "帮 我 把 用 的 车窗 打开 一下",
+          "ms": 3314,
+          "expected": "windowR1",
+          "actual": null,
+          "exact": false
+        },
+        {
+          "id": "right7",
+          "prompt": "帮我把右边的车窗打开一下",
+          "raw": "帮 我 把 车窗 打开 一下",
+          "ms": 4401,
+          "expected": "windowR1",
+          "actual": "windowL1",
+          "exact": false
+        },
+        {
+          "id": "shortclose0",
+          "prompt": "关闭车窗",
+          "raw": "关闭 车窗",
+          "ms": 2106,
+          "expected": "windowL0",
+          "actual": "windowL0",
+          "exact": true
+        },
+        {
+          "id": "shortclose4",
+          "prompt": "关闭车窗",
+          "raw": "关闭 车窗",
+          "ms": 1706,
+          "expected": "windowL0",
+          "actual": "windowL0",
+          "exact": true
+        },
+        {
+          "id": "shortclose7",
+          "prompt": "关闭车窗",
+          "raw": "我 比较 差",
+          "ms": 2738,
+          "expected": "windowL0",
+          "actual": null,
+          "exact": false
+        },
+        {
+          "id": "shortopen0",
+          "prompt": "打开车窗",
+          "raw": "打开 车窗",
+          "ms": 1983,
+          "expected": "windowL1",
+          "actual": "windowL1",
+          "exact": true
+        },
+        {
+          "id": "shortopen4",
+          "prompt": "打开车窗",
+          "raw": "打开 车窗",
+          "ms": 1728,
+          "expected": "windowL1",
+          "actual": "windowL1",
+          "exact": true
+        },
+        {
+          "id": "shortopen7",
+          "prompt": "打开车窗",
+          "raw": "打开 车窗",
+          "ms": 1579,
+          "expected": "windowL1",
+          "actual": "windowL1",
+          "exact": true
+        },
+        {
+          "id": "view0",
+          "prompt": "我想看看内饰",
+          "raw": "我 想 看看 那 是",
+          "ms": 2145,
+          "expected": "inside",
+          "actual": null,
+          "exact": false
+        },
+        {
+          "id": "view4",
+          "prompt": "我想看看内饰",
+          "raw": "我 想 看看 那些",
+          "ms": 1624,
+          "expected": "inside",
+          "actual": null,
+          "exact": false
+        },
+        {
+          "id": "view7",
+          "prompt": "我想看看内饰",
+          "raw": "我 想 看看 是",
+          "ms": 2129,
+          "expected": "inside",
+          "actual": null,
+          "exact": false
+        }
+      ]
+    }
+  }
+}

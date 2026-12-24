@@ -1,0 +1,28 @@
+load 162.0.8222.0
+home 15.6 front
+split 17.3 front
+drag range 0-100-0 ok
+wheel 19.7 wheel
+rear 21.4 rear
+opened 25.4 front
+warm entry seconds 0.552
+driver 28.5 inside
+lens at rest {'hdr': True, 'width': 1066, 'height': 828, 'shutterDistance': 0}
+hands 30.2 inside
+driver-left 31.6 inside
+driver-left 1.3669444444444445 [60, 56, 0]
+driver-right 32.8 inside
+driver-right -1.3618055555555555 [83, 57, 22]
+GPU ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)
+drag mouse + all three mirrors + pin check ok
+a 35.5 inside
+a -0.9405138889712094
+d 37.6 inside
+d 0.9406906666818822
+lake 39.6 inside
+lap 1710.2786281282454 02 2960 37220.50000000001 79.52606762402438 18.200000000004366 36.400000000001455 1 -0.25694209968708315 0.5085736711220236 [1376, 1350, 22] 28
+max shutter 0.8676866755472772 paused {'hdr': True, 'width': 1440, 'height': 900, 'shutterDistance': 0}
+live drive ok
+phone 81.1 front
+phoneDrive 83.4 inside
+portrait check ok

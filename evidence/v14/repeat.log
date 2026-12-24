@@ -1,0 +1,5 @@
+loaded
+ready
+sky {'grips': 38, 'wheel': -0.0, 'scenic': False, 'mirrors': [8, 0, 0], 'woodland': {'count': 188, 'grass': [997, 1014, 1013], 'trees': 99, 'near': [142, 189, 86], 'far': 9603, 'passes': 11}, 'sky': 1, 'pinned': 0, 'load': 0, 'shifts': 0, 'coasting': False, 'samples': 6, 'lookX': 0, 'lookY': 0, 'autoYaw': 0, 'preview': False, 'active': True, 'paused': False, 'speed': 0, 'travel': 0, 'offset': -1.53, 'heading': 0, 'gear': 1, 'rpm': 919.9880170170898, 'peak': 0.18068066239356995}
+lap 02 37199.6 1710.250549983614 2190 28.80000000000291 0
+returned, paint, explode, cabin, mobile []

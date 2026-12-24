@@ -1,0 +1,4 @@
+loaded
+ready
+sky {'woodland': {'count': 188, 'trees': 96}, 'sky': 1, 'pinned': 0, 'load': 0, 'shifts': 0, 'coasting': False, 'samples': 6, 'lookX': 0, 'lookY': 0, 'autoYaw': 0, 'preview': False, 'active': True, 'paused': False, 'speed': 0, 'travel': 0, 'offset': -1.53, 'heading': 0, 'gear': 1, 'rpm': 919.9347981689234, 'peak': 0.15395314991474152}
+{'start': 30048.4, 'avgFps': 164.19687204958754, 'p95': 6.200000000000728, 'max': 12.200000000000728, 'over33': 0, 'over100': 0, 'travel': 163.9179810973992, 'tasks': []}

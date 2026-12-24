@@ -1,0 +1,23 @@
+# Preserve the byte-for-byte V17 build, model licenses and evidence on every OS.
+* -text
+models/*/model.int8.onnx filter=lfs diff=lfs merge=lfs -text
+*.blend binary
+*.glb binary
+*.onnx -text
+*.wasm binary
+*.exr binary
+*.hdr binary
+*.bin binary
+*.pcm binary
+*.wav binary
+*.ogg binary
+*.mp3 binary
+*.png binary
+*.jpg binary
+*.webm binary
+*.gz binary
+*.zip binary
+*.exe binary
+*.lib binary
+*.dll binary
+*.pyd binary

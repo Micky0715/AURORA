@@ -1,0 +1,35 @@
+[
+  {
+    "timings": [
+      {
+        "provider": "sensevoice",
+        "decodeMs": 213
+      },
+      {
+        "provider": "paraformer",
+        "decodeMs": 80
+      }
+    ],
+    "capture": {
+      "detector": "Silero",
+      "durationMs": 3456,
+      "peak": 0.998,
+      "reason": "silence"
+    },
+    "started": "2026-12-17T20:43:14.831Z",
+    "prompt": "打开主驾车窗",
+    "comparison": [
+      "打开车窗。",
+      "打开车窗"
+    ],
+    "provider": "dual",
+    "outcome": "final",
+    "value": "打开车窗。",
+    "suggestion": "主驾车窗 100%",
+    "network": "",
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.0.0 Safari/537.36",
+    "language": "zh-CN",
+    "elapsedMs": 5199,
+    "speechEndToFinalMs": 348
+  }
+]

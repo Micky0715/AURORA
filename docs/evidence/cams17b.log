@@ -1,0 +1,15 @@
+load 162.0.8222.0
+home 16.4 front
+DRL 17.4 front
+REVEAL 18.2 front
+DARK 19.1 front
+SPOILER 20.0 front
+CAM_07 20.9 front
+PANE 21.8 front
+CAM_08 23.3 front
+HINGE 24.3 front
+CAM_09 25.5 front
+SECTION 26.7 front
+TRACK 28.4 inside
+FOLLOW 29.8 inside
+state {'ready': True, 'id': 'FOLLOW', 'collisions': 0} 54

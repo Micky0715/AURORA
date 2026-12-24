@@ -1,0 +1,13 @@
+loaded
+ready
+sky {'scenic': False, 'woodland': {'count': 188, 'trees': 96, 'near': [142, 189, 86], 'far': 9603, 'passes': 13}, 'sky': 1, 'pinned': 0, 'load': 0, 'shifts': 0, 'coasting': False, 'samples': 6, 'lookX': 0, 'lookY': 0, 'autoYaw': 0, 'preview': False, 'active': True, 'paused': False, 'speed': 0, 'travel': 0, 'offset': -1.53, 'heading': 0, 'gear': 1, 'rpm': 919.9880050281133, 'peak': 0.12093101441860199}
+front None
+frontmove None
+centre None
+centremove None
+left None
+leftmove None
+right None
+rightmove None
+hill None
+returned

@@ -1,0 +1,74 @@
+{
+  "source": "Synthetic Microsoft Huihui test audio in Chrome and Edge, not human speech",
+  "actions": [
+    {
+      "provider": "sensevoice",
+      "spread": 0,
+      "fixture": "close7",
+      "source": "Synthetic audio via browser test microphone",
+      "browser": "159.0.4402.55",
+      "raw": "听到「把主驾车窗关上。」",
+      "message": "主驾车窗已关闭",
+      "openness": 0
+    },
+    {
+      "provider": "sensevoice",
+      "spread": 1,
+      "fixture": "explode4",
+      "source": "Synthetic audio via browser test microphone",
+      "browser": "159.0.4402.55",
+      "raw": "听到「拆开整车。」",
+      "message": "已展开整车",
+      "openness": 0
+    },
+    {
+      "provider": "sensevoice",
+      "spread": 0,
+      "fixture": "shortopen7",
+      "source": "Synthetic audio via browser test microphone",
+      "browser": "161.0.8212.0",
+      "raw": "听到「打开车窗。」",
+      "message": "主驾车窗已打开",
+      "openness": 1
+    },
+    {
+      "provider": "dual",
+      "spread": 1,
+      "fixture": "no7",
+      "source": "Synthetic audio via browser test microphone",
+      "browser": "159.0.4402.55",
+      "raw": "SenseVoice「不要打开车窗。」 · Paraformer「不要打开车窗」",
+      "message": "未得到一致的有效指令，未执行，请重试",
+      "openness": 0
+    },
+    {
+      "provider": "dual",
+      "spread": 0,
+      "fixture": "open7",
+      "source": "Synthetic audio via browser test microphone",
+      "browser": "161.0.8212.0",
+      "raw": "SenseVoice「打开主驾车窗。」 · Paraformer「打开主驾车窗」",
+      "message": "主驾车窗已打开",
+      "openness": 1
+    }
+  ],
+  "diagnostic": [
+    {
+      "started": "2026-12-17T09:46:37.468Z",
+      "prompt": "打开主驾车窗",
+      "comparison": [
+        "打开车窗。",
+        "打开车窗"
+      ],
+      "provider": "dual",
+      "outcome": "final",
+      "value": "打开车窗。",
+      "suggestion": "主驾车窗 100%",
+      "network": "",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.0.0 Safari/537.36",
+      "language": "zh-CN",
+      "elapsedMs": 3932,
+      "speechEndToFinalMs": 246
+    }
+  ]
+}

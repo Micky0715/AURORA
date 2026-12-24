@@ -1,0 +1,31 @@
+load 162.0.8222.0
+home 17.4 front
+pre [0.648200000000001, 0.6150987173284386, {'wheelDesign': 3, 'seatDesign': 0, 'rim': 2, 'brakes': 1, 'accent': 2, 'paint': 0, 'seat': 0, 'detail': 0}, {'doorL': 0, 'doorR': 0, 'windowL': 0, 'windowR': 0, 'front': 0, 'engine': 0, 'lights': 0, 'day': 0, 'tail': 0, 'signalL': 0, 'signalR': 0}, {}, 'high', [1920, 1080]]
+after 30.8 front
+idle [3.0600999999999887, 0.653316050758248, {'wheelDesign': 3, 'seatDesign': 0, 'rim': 2, 'brakes': 1, 'accent': 2, 'paint': 0, 'seat': 0, 'detail': 0}, {'doorL': 0, 'doorR': 0, 'windowL': 0, 'windowR': 0, 'front': 0, 'engine': 0, 'lights': 0, 'day': 0, 'tail': 0, 'signalL': 0, 'signalR': 0}, {}, 'high', [1920, 1080]] active [0, 0.6534721400847959, {'wheelDesign': 3, 'seatDesign': 0, 'rim': 2, 'brakes': 1, 'accent': 2, 'paint': 0, 'seat': 0, 'detail': 0}, {'doorL': 0, 'doorR': 0, 'windowL': 0, 'windowR': 0, 'front': 0, 'engine': 0, 'lights': 0, 'day': 0, 'tail': 0, 'signalL': 0, 'signalR': 0}, {}, 'high', [1920, 1080]]
+1366 32.2 front
+1366 [768, 1366, 1366, 768, 502.5, 344.21875, 731.90625, 718.90625]
+1440 33.3 front
+1440 [900, 1440, 1440, 900, 539.5, 362.875, 857.703125, 844.703125]
+1024 34.3 front
+1024 [768, 1024, 1024, 768, 331.5, 286.765625, 731.90625, 718.90625]
+800 35.1 front
+800 [600, 800, 800, 600, 257.5, 567, 571.8125, 503.8125]
+390 35.9 front
+390 [844, 390, 390, 844, 52.5, 356.84375, 804.34375, 736.34375]
+1920 37.2 front
+1920 [1080, 1920, 1920, 1080, 779.5, 389.4375, 1029.25, 1016.25]
+raster medium ['medium', [1920, 1080]]
+medium 39.3 front
+raster low ['low', [1466, 825]]
+low 41.4 front
+raster high ['high', [1920, 1080]]
+high 43.4 front
+selected body 1
+selected 47.6 front
+road medium {'hdr': True, 'msaa': 2, 'width': 1702, 'height': 958, 'shutterDistance': 0} [1920, 1080]
+mediumRoad 52.6 inside
+road low {'hdr': True, 'msaa': 0, 'width': 1306, 'height': 735, 'shutterDistance': 0} [1466, 825]
+lowRoad 55.2 inside
+road high {'hdr': True, 'msaa': 4, 'width': 1920, 'height': 1080, 'shutterDistance': 0} [1920, 1080]
+highRoad 58.0 inside

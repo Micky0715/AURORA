@@ -1,0 +1,57 @@
+160 把副驾驶位的车窗降下来 [{"tool":"set_window","arguments":{"side":"driver","openRatio":1}}] 工具或参数不符 主驾车窗已打开 [ 'windowL' ]
+161 把副驾驶座的车窗降下来 [{"tool":"set_window","arguments":{"side":"driver","openRatio":1}}] 工具或参数不符 主驾车窗已打开 [ 'windowL' ]
+162 把副驾驶座位的车窗降下来 [{"tool":"set_window","arguments":{"side":"driver","openRatio":1}}] 工具或参数不符 主驾车窗已打开 [ 'windowL' ]
+163 把副驾驶员的车窗降下来 [{"tool":"set_window","arguments":{"side":"driver","openRatio":1}}] 工具或参数不符 主驾车窗已打开 [ 'windowL' ]
+166 打开副驾驶位的门 [{"tool":"set_door","arguments":{"side":"driver","open":true}}] 工具或参数不符 主驾车门已打开 [ 'doorL' ]
+167 把副驾驶座的车窗开到百分之四十 [{"tool":"set_window","arguments":{"side":"driver","openRatio":0.4}}] 工具或参数不符 主驾车窗开度 40% [ 'windowL' ]
+173 打开一半 [] 工具或参数不符 没听清，请试试“主驾车窗开一半” []
+174 打开 [] 工具或参数不符 想操作车窗、车门，还是灯光？ []
+175 右边 [] 工具或参数不符 没听清，请试试“主驾车窗开一半” []
+176 把它关上 [] 工具或参数不符 没听清，请试试“主驾车窗开一半” []
+177 关上 [{"tool":"set_window","arguments":{"side":"both","openRatio":0}}] 工具或参数不符 两侧车窗已关闭 [ 'windowL', 'windowR' ]
+178 关上 [{"tool":"set_door","arguments":{"side":"both","open":false}}] 工具或参数不符 两侧车门已关闭 [ 'doorL', 'doorR' ]
+179 副驾的车窗 [] 工具或参数不符 要打开还是关闭车窗？ []
+180 车门 [] 工具或参数不符 想开门还是关门？ []
+183 我没说要开车窗 [{"tool":"set_window","arguments":{"side":"driver","openRatio":1}}] 工具或参数不符 主驾车窗已打开 [ 'windowL' ]
+184 我说的不是开窗 [{"tool":"set_window","arguments":{"side":"driver","openRatio":1}}] 工具或参数不符 主驾车窗已打开 [ 'windowL' ]
+185 我还没让你开车门 [{"tool":"set_door","arguments":{"side":"driver","open":true}}] 工具或参数不符 主驾车门已打开 [ 'doorL' ]
+186 还没叫你关掉车窗 [{"tool":"set_window","arguments":{"side":"driver","openRatio":0}}] 工具或参数不符 主驾车窗已关闭 [ 'windowL' ]
+187 暂时不把主驾车窗打开 [{"tool":"set_window","arguments":{"side":"driver","openRatio":1}}] 工具或参数不符 主驾车窗已打开 [ 'windowL' ]
+188 不是打开车门，是开窗 [{"tool":"set_door","arguments":{"side":"driver","open":true}},{"tool":"set_window","arguments":{"side":"driver","openRatio":1}}] 工具或参数不符 已完成 2 项操作 [ 'doorL', 'windowL' ]
+189 打开窗帘 [{"tool":"set_window","arguments":{"side":"driver","openRatio":1}}] 工具或参数不符 主驾车窗已打开 [ 'windowL' ]
+190 打开落地窗 [{"tool":"set_window","arguments":{"side":"driver","openRatio":1}}] 工具或参数不符 主驾车窗已打开 [ 'windowL' ]
+191 打开百叶窗 [{"tool":"set_window","arguments":{"side":"driver","openRatio":1}}] 工具或参数不符 主驾车窗已打开 [ 'windowL' ]
+192 把纱窗打开 [{"tool":"set_window","arguments":{"side":"driver","openRatio":1}}] 工具或参数不符 主驾车窗已打开 [ 'windowL' ]
+193 打开主驾车窗右边 [{"tool":"set_window","arguments":{"side":"both","openRatio":1}}] 工具或参数不符 两侧车窗已打开 [ 'windowL', 'windowR' ]
+194 副驾车窗左侧打开 [{"tool":"set_window","arguments":{"side":"both","openRatio":1}}] 工具或参数不符 两侧车窗已打开 [ 'windowL', 'windowR' ]
+195 打开左车窗右车窗 [{"tool":"set_window","arguments":{"side":"passenger","openRatio":1}}] 工具或参数不符 副驾车窗已打开 [ 'windowR' ]
+196 我的朋友问你能不能开车窗 [{"tool":"set_window","arguments":{"side":"driver","openRatio":1}}] 工具或参数不符 主驾车窗已打开 [ 'windowL' ]
+197 他问你能开车窗吗 [{"tool":"set_window","arguments":{"side":"driver","openRatio":1}}] 工具或参数不符 主驾车窗已打开 [ 'windowL' ]
+198 他刚才说开门 [{"tool":"set_door","arguments":{"side":"driver","open":true}}] 工具或参数不符 主驾车门已打开 [ 'doorL' ]
+199 头灯开关 [{"tool":"set_headlights","arguments":{"enabled":false}}] 工具或参数不符 前大灯已关闭 [ 'lights' ]
+200 打开转向灯开关 [{"tool":"set_indicator","arguments":{"side":"both","enabled":false}}] 工具或参数不符 已处于目标状态 []
+201 车灯开还是关 [{"tool":"set_headlights","arguments":{"enabled":false}}] 工具或参数不符 前大灯已关闭 [ 'lights' ]
+203 请勿启动发动机 [{"tool":"start_engine","arguments":{}}] 工具或参数不符 发动机已启动 [ 'power' ]
+204 给我打开门帘 [{"tool":"set_door","arguments":{"side":"driver","open":true}}] 工具或参数不符 主驾车门已打开 [ 'doorL' ]
+{
+  mode: 'text · real planner and actuator scheduler · isolated scene port',
+  count: 204,
+  categories: {
+    '基础': 33,
+    '同义': 40,
+    '比例': 18,
+    '上下文': 23,
+    '复合': 13,
+    '模糊': 7,
+    '约束': 10,
+    '异常': 60
+  },
+  intent: 177,
+  tool: 177,
+  arguments: 169,
+  allowed: 134,
+  achieved: 120,
+  blocked: 6,
+  blockedExpected: 6,
+  passed: 169
+}

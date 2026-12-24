@@ -1,0 +1,7 @@
+Chapters {'orbit': 0, 'color': 72, 'wheel': 121, 'body': 169, 'engine': 217, 'voice': 265, 'interior': 337, 'assembly': 385, 'renders': 481, 'lake': 523, 'drive': 619, 'mirrors': 721, 'finish': 781}
+engine 1.73 9.54 ratio 0.9080886627906977
+bytes 59294925
+  Duration: 00:00:27.77, start: 0.000000, bitrate: 17083 kb/s
+[Parsed_volumedetect_0 @ 00000218513586c0] mean_volume: -20.1 dB
+[Parsed_volumedetect_0 @ 00000218513586c0] max_volume: -6.9 dB
+Verified 833 frames and audio, 13 chapters

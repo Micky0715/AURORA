@@ -1,0 +1,76 @@
+{
+ "name": "AURORA-Studio-V17-45s.mp4",
+ "bytes": 99265411,
+ "sha256": "8f2777b33adf86d2565e4d521aaf529e8631f5ab0e627dff84592846ba4e7db3",
+ "duration": "00:00:45.00",
+ "capture": "WebGL + DOM stepped in Chrome at 30 fps after rear lake update, aligned to unchanged real Web Audio master (run 3)",
+ "FPS": 30,
+ "frames": 1350,
+ "display": "1920x1080 H.264 High @4.1 4:2:0 BT.709",
+ "audio": "AAC LC stereo 48000 Hz",
+ "audioGainDb": 4.2,
+ "integratedLUFS": -16.8,
+ "truePeakDb": -1.9,
+ "decode": "all frames, ffmpeg -xerror",
+ "ch": [
+  "wake",
+  "design",
+  "interaction",
+  "assembly",
+  "enter",
+  "ignition",
+  "drive",
+  "turn"
+ ],
+ "maxSpread": 1,
+ "maxParts": {
+  "doorL": 1,
+  "doorR": 1,
+  "windowL": 1,
+  "windowR": 1,
+  "front": 1,
+  "engine": 1,
+  "lights": 1,
+  "day": 1,
+  "tail": 1,
+  "signalL": 1,
+  "signalR": 1
+ },
+ "conflicts": 0,
+ "stalls": 0,
+ "lastSpeed": 0,
+ "endWindowL": 0.5,
+ "endWindowR": 0,
+ "cues": [
+  {
+   "line": "欢迎来到 AURORA。",
+   "time": 1.533,
+   "id": "speech/welcome",
+   "cue": 1.545,
+   "deltaMs": -1.5
+  },
+  {
+   "line": "把左边车窗打开一半。",
+   "time": 37.3,
+   "id": "speech/quick",
+   "cue": 37.309,
+   "deltaMs": -7.5
+  },
+  {
+   "line": "已打开一半。",
+   "time": 40.0,
+   "id": "speech/opened",
+   "cue": 39.993,
+   "deltaMs": -30.5
+  },
+  {
+   "line": "车辆已停稳。",
+   "time": 42.6,
+   "id": "speech/stop",
+   "cue": 42.587,
+   "deltaMs": -31.4
+  }
+ ],
+ "maxDeltaMS": 31.4,
+ "pcmSha256": "685968c30931422ee0e7d76f0915755b1dc454cbd741ba7b851d7f31af098da6"
+}

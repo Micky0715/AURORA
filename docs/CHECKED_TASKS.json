@@ -1,0 +1,4802 @@
+{
+ "stats": {
+  "mode": "generated recording → real model → real planner and scheduler · isolated scene port",
+  "count": 36,
+  "categories": {
+   "sensevoice 1x": 12,
+   "sensevoice 1.2x": 12,
+   "sensevoice 1.4x": 12
+  },
+  "intent": 36,
+  "tool": 36,
+  "arguments": 36,
+  "allowed": 36,
+  "achieved": 36,
+  "blocked": 0,
+  "blockedExpected": 0,
+  "passed": 36,
+  "byRate": [
+   {
+    "key": "sensevoice 1x",
+    "n": 12,
+    "exact": 10,
+    "err": 3,
+    "chars": 96,
+    "intent": 12,
+    "tool": 12,
+    "args": 12,
+    "pass": 12
+   },
+   {
+    "key": "sensevoice 1.2x",
+    "n": 12,
+    "exact": 9,
+    "err": 4,
+    "chars": 96,
+    "intent": 12,
+    "tool": 12,
+    "args": 12,
+    "pass": 12
+   },
+   {
+    "key": "sensevoice 1.4x",
+    "n": 12,
+    "exact": 9,
+    "err": 4,
+    "chars": 96,
+    "intent": 12,
+    "tool": 12,
+    "args": 12,
+    "pass": 12
+   }
+  ]
+ },
+ "results": [
+  {
+   "record": {
+    "clip": "black",
+    "expected": "把它换成曜石黑。",
+    "rate": 1,
+    "provider": "sensevoice",
+    "text": "把它换成曜石黑。",
+    "decodeMs": 196,
+    "chars": 7,
+    "errors": 0,
+    "exact": true,
+    "secondary": "把它换成钥匙黑"
+   },
+   "id": 1,
+   "category": "sensevoice 1x",
+   "text": "把它换成曜石黑。",
+   "initial": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "off",
+    "speed": 0,
+    "active": false,
+    "view": "front",
+    "spread": 0,
+    "revving": false
+   },
+   "context": {},
+   "expectedIntent": [
+    "set_car_color"
+   ],
+   "expectedActions": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "black"
+     }
+    }
+   ],
+   "expectedFinal": {
+    "paint": 5
+   },
+   "expectedRefusal": "",
+   "normalized": "把它换成曜石黑",
+   "actualGroups": [
+    [
+     {
+      "tool": "set_car_color",
+      "arguments": {
+       "color": "black"
+      }
+     }
+    ]
+   ],
+   "executed": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "black"
+     }
+    }
+   ],
+   "result": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 5,
+    "seat": 0,
+    "detail": 0,
+    "power": "off",
+    "speed": 0,
+    "active": false,
+    "view": "front",
+    "spread": 0,
+    "revving": false
+   },
+   "message": "已切换至曜石黑",
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "events": [],
+   "unchanged": false,
+   "intents": true,
+   "selection": true,
+   "args": true,
+   "pass": true,
+   "why": ""
+  },
+  {
+   "record": {
+    "clip": "doors",
+    "expected": "打开两边的车门。",
+    "rate": 1,
+    "provider": "sensevoice",
+    "text": "打开两边的车门。",
+    "decodeMs": 206,
+    "chars": 7,
+    "errors": 0,
+    "exact": true,
+    "secondary": "打开两边的车门"
+   },
+   "id": 2,
+   "category": "sensevoice 1x",
+   "text": "打开两边的车门。",
+   "initial": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "off",
+    "speed": 0,
+    "active": false,
+    "view": "front",
+    "spread": 0,
+    "revving": false
+   },
+   "context": {},
+   "expectedIntent": [
+    "set_door"
+   ],
+   "expectedActions": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "expectedFinal": {
+    "doorL": 1,
+    "doorR": 1
+   },
+   "expectedRefusal": "",
+   "normalized": "打开全部的车门",
+   "actualGroups": [
+    [
+     {
+      "tool": "set_door",
+      "arguments": {
+       "side": "both",
+       "open": true
+      }
+     }
+    ]
+   ],
+   "executed": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "result": {
+    "doorL": 1,
+    "doorR": 1,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "off",
+    "speed": 0,
+    "active": false,
+    "view": "front",
+    "spread": 0,
+    "revving": false
+   },
+   "message": "两侧车门已打开",
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "events": [
+    [
+     "move",
+     "doorL",
+     1
+    ],
+    [
+     "move",
+     "doorR",
+     1
+    ],
+    [
+     "finish",
+     "doorL",
+     1
+    ],
+    [
+     "finish",
+     "doorR",
+     1
+    ]
+   ],
+   "unchanged": false,
+   "intents": true,
+   "selection": true,
+   "args": true,
+   "pass": true,
+   "why": ""
+  },
+  {
+   "record": {
+    "clip": "panes",
+    "expected": "把两边车窗降下来。",
+    "rate": 1,
+    "provider": "sensevoice",
+    "text": "把两边车窗降下来。",
+    "decodeMs": 230,
+    "chars": 8,
+    "errors": 0,
+    "exact": true,
+    "secondary": "把两边车窗降下来"
+   },
+   "id": 3,
+   "category": "sensevoice 1x",
+   "text": "把两边车窗降下来。",
+   "initial": {
+    "doorL": 1,
+    "doorR": 1,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "off",
+    "speed": 0,
+    "active": false,
+    "view": "front",
+    "spread": 0,
+    "revving": false
+   },
+   "context": {},
+   "expectedIntent": [
+    "set_window"
+   ],
+   "expectedActions": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 1
+     }
+    }
+   ],
+   "expectedFinal": {
+    "windowL": 1,
+    "windowR": 1
+   },
+   "expectedRefusal": "",
+   "normalized": "把全部车窗打开",
+   "actualGroups": [
+    [
+     {
+      "tool": "set_window",
+      "arguments": {
+       "side": "both",
+       "openRatio": 1
+      }
+     }
+    ]
+   ],
+   "executed": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 1
+     }
+    }
+   ],
+   "result": {
+    "doorL": 1,
+    "doorR": 1,
+    "windowL": 1,
+    "windowR": 1,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "off",
+    "speed": 0,
+    "active": false,
+    "view": "front",
+    "spread": 0,
+    "revving": false
+   },
+   "message": "两侧车窗已打开",
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "events": [
+    [
+     "move",
+     "windowL",
+     1
+    ],
+    [
+     "move",
+     "windowR",
+     1
+    ],
+    [
+     "finish",
+     "windowL",
+     1
+    ],
+    [
+     "finish",
+     "windowR",
+     1
+    ]
+   ],
+   "unchanged": false,
+   "intents": true,
+   "selection": true,
+   "args": true,
+   "pass": true,
+   "why": ""
+  },
+  {
+   "record": {
+    "clip": "engineering",
+    "expected": "我想看看它的内部。",
+    "rate": 1,
+    "provider": "sensevoice",
+    "text": "我想看看他的那部。",
+    "decodeMs": 204,
+    "chars": 8,
+    "errors": 2,
+    "exact": false,
+    "secondary": "我想看看他的内部"
+   },
+   "id": 4,
+   "category": "sensevoice 1x",
+   "text": "我想看看他的内部",
+   "initial": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "off",
+    "speed": 0,
+    "active": false,
+    "view": "front",
+    "spread": 0,
+    "revving": false
+   },
+   "context": {},
+   "expectedIntent": [
+    "set_exploded_view"
+   ],
+   "expectedActions": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "expectedFinal": {
+    "spread": 1
+   },
+   "expectedRefusal": "",
+   "normalized": "我想看看他的内部",
+   "actualGroups": [
+    [
+     {
+      "tool": "set_exploded_view",
+      "arguments": {
+       "amount": 1
+      }
+     }
+    ]
+   ],
+   "executed": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "result": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "off",
+    "speed": 0,
+    "active": false,
+    "view": "front",
+    "spread": 1,
+    "revving": false
+   },
+   "message": "拆解至 100%",
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "events": [
+    [
+     "spread",
+     "assembly",
+     1
+    ]
+   ],
+   "unchanged": false,
+   "intents": true,
+   "selection": true,
+   "args": true,
+   "pass": true,
+   "why": ""
+  },
+  {
+   "record": {
+    "clip": "enter",
+    "expected": "帮我打开车门，我想坐进去。",
+    "rate": 1,
+    "provider": "sensevoice",
+    "text": "帮我打开车门，我想坐进去。",
+    "decodeMs": 277,
+    "chars": 11,
+    "errors": 0,
+    "exact": true,
+    "secondary": "帮我打开车门我想坐进去"
+   },
+   "id": 5,
+   "category": "sensevoice 1x",
+   "text": "帮我打开车门，我想坐进去。",
+   "initial": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "off",
+    "speed": 0,
+    "active": false,
+    "view": "front",
+    "spread": 0,
+    "revving": false
+   },
+   "context": {},
+   "expectedIntent": [
+    "set_door",
+    "enter_cockpit"
+   ],
+   "expectedActions": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "driver",
+      "open": true
+     }
+    },
+    {
+     "tool": "enter_cockpit",
+     "arguments": {}
+    }
+   ],
+   "expectedFinal": {
+    "doorL": 1,
+    "view": "inside"
+   },
+   "expectedRefusal": "",
+   "normalized": "打开车门，我想坐进去",
+   "actualGroups": [
+    [
+     {
+      "tool": "set_door",
+      "arguments": {
+       "side": "driver",
+       "open": true
+      }
+     }
+    ],
+    [
+     {
+      "tool": "enter_cockpit",
+      "arguments": {}
+     }
+    ]
+   ],
+   "executed": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "driver",
+      "open": true
+     }
+    },
+    {
+     "tool": "enter_cockpit",
+     "arguments": {}
+    }
+   ],
+   "result": {
+    "doorL": 1,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "off",
+    "speed": 0,
+    "active": false,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "message": "已进入驾驶席",
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "events": [
+    [
+     "move",
+     "doorL",
+     1
+    ],
+    [
+     "finish",
+     "doorL",
+     1
+    ]
+   ],
+   "unchanged": false,
+   "intents": true,
+   "selection": true,
+   "args": true,
+   "pass": true,
+   "why": ""
+  },
+  {
+   "record": {
+    "clip": "start",
+    "expected": "启动发动机。",
+    "rate": 1,
+    "provider": "sensevoice",
+    "text": "启动发动机。",
+    "decodeMs": 213,
+    "chars": 5,
+    "errors": 0,
+    "exact": true,
+    "secondary": "启动发动机"
+   },
+   "id": 6,
+   "category": "sensevoice 1x",
+   "text": "启动发动机。",
+   "initial": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "off",
+    "speed": 0,
+    "active": false,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "context": {},
+   "expectedIntent": [
+    "start_engine"
+   ],
+   "expectedActions": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    }
+   ],
+   "expectedFinal": {
+    "power": "on"
+   },
+   "expectedRefusal": "",
+   "normalized": "启动发动机",
+   "actualGroups": [
+    [
+     {
+      "tool": "start_engine",
+      "arguments": {}
+     }
+    ]
+   ],
+   "executed": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    }
+   ],
+   "result": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "on",
+    "speed": 0,
+    "active": false,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "message": "发动机已启动",
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "events": [
+    [
+     "ignition",
+     "",
+     0
+    ]
+   ],
+   "unchanged": false,
+   "intents": true,
+   "selection": true,
+   "args": true,
+   "pass": true,
+   "why": ""
+  },
+  {
+   "record": {
+    "clip": "rev",
+    "expected": "让我听听它的声音。",
+    "rate": 1,
+    "provider": "sensevoice",
+    "text": "让我听听他的声音。",
+    "decodeMs": 254,
+    "chars": 8,
+    "errors": 1,
+    "exact": false,
+    "secondary": "让我听听他的声音"
+   },
+   "id": 7,
+   "category": "sensevoice 1x",
+   "text": "让我听听他的声音。",
+   "initial": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "on",
+    "speed": 0,
+    "active": false,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "context": {},
+   "expectedIntent": [
+    "rev_engine"
+   ],
+   "expectedActions": [
+    {
+     "tool": "rev_engine",
+     "arguments": {}
+    }
+   ],
+   "expectedFinal": {
+    "power": "on",
+    "revving": false
+   },
+   "expectedRefusal": "",
+   "normalized": "让我听听他的声音",
+   "actualGroups": [
+    [
+     {
+      "tool": "rev_engine",
+      "arguments": {}
+     }
+    ]
+   ],
+   "executed": [
+    {
+     "tool": "rev_engine",
+     "arguments": {}
+    }
+   ],
+   "result": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "on",
+    "speed": 0,
+    "active": false,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "message": "已回到怠速",
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "events": [
+    [
+     "rev",
+     "",
+     0
+    ]
+   ],
+   "unchanged": false,
+   "intents": true,
+   "selection": true,
+   "args": true,
+   "pass": true,
+   "why": ""
+  },
+  {
+   "record": {
+    "clip": "drive",
+    "expected": "AURORA，带我出去兜兜风。",
+    "rate": 1,
+    "provider": "sensevoice",
+    "text": "奥罗拉带我出去兜兜风。",
+    "decodeMs": 260,
+    "chars": 10,
+    "errors": 0,
+    "exact": true,
+    "secondary": "好罗拉带我出去兜兜风"
+   },
+   "id": 8,
+   "category": "sensevoice 1x",
+   "text": "奥罗拉带我出去兜兜风。",
+   "initial": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "on",
+    "speed": 0,
+    "active": false,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "context": {},
+   "expectedIntent": [
+    "start_test_drive"
+   ],
+   "expectedActions": [
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "expectedFinal": {
+    "active": true
+   },
+   "expectedRefusal": "",
+   "normalized": "带我出去兜兜风",
+   "actualGroups": [
+    [
+     {
+      "tool": "start_test_drive",
+      "arguments": {}
+     }
+    ]
+   ],
+   "executed": [
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "result": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "on",
+    "speed": 0,
+    "active": true,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "message": "已进入试驾",
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "events": [],
+   "unchanged": false,
+   "intents": true,
+   "selection": true,
+   "args": true,
+   "pass": true,
+   "why": ""
+  },
+  {
+   "record": {
+    "clip": "quick",
+    "expected": "把左边车窗打开一半。",
+    "rate": 1,
+    "provider": "sensevoice",
+    "text": "把左边车窗打开一半。",
+    "decodeMs": 242,
+    "chars": 9,
+    "errors": 0,
+    "exact": true,
+    "secondary": "把左边车窗打开一半"
+   },
+   "id": 9,
+   "category": "sensevoice 1x",
+   "text": "把左边车窗打开一半。",
+   "initial": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "on",
+    "speed": 16,
+    "active": true,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "context": {},
+   "expectedIntent": [
+    "set_window"
+   ],
+   "expectedActions": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "expectedFinal": {
+    "windowL": 0.5
+   },
+   "expectedRefusal": "",
+   "normalized": "把主驾车窗打开一半",
+   "actualGroups": [
+    [
+     {
+      "tool": "set_window",
+      "arguments": {
+       "side": "driver",
+       "openRatio": 0.5
+      }
+     }
+    ]
+   ],
+   "executed": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "result": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0.5,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "on",
+    "speed": 16,
+    "active": true,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "message": "主驾车窗开度 50%",
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "events": [
+    [
+     "move",
+     "windowL",
+     0.5
+    ],
+    [
+     "finish",
+     "windowL",
+     0.5
+    ]
+   ],
+   "unchanged": false,
+   "intents": true,
+   "selection": true,
+   "args": true,
+   "pass": true,
+   "why": ""
+  },
+  {
+   "record": {
+    "clip": "half",
+    "expected": "有点闷，把左边车窗打开一半。",
+    "rate": 1,
+    "provider": "sensevoice",
+    "text": "有点闷，把左边车窗打开一半。",
+    "decodeMs": 295,
+    "chars": 12,
+    "errors": 0,
+    "exact": true,
+    "secondary": "有点闷把左边车窗打开一半"
+   },
+   "id": 10,
+   "category": "sensevoice 1x",
+   "text": "有点闷，把左边车窗打开一半。",
+   "initial": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "on",
+    "speed": 16,
+    "active": true,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "context": {},
+   "expectedIntent": [
+    "set_window"
+   ],
+   "expectedActions": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "expectedFinal": {
+    "windowL": 0.5
+   },
+   "expectedRefusal": "",
+   "normalized": "把主驾车窗打开一半",
+   "actualGroups": [
+    [
+     {
+      "tool": "set_window",
+      "arguments": {
+       "side": "driver",
+       "openRatio": 0.5
+      }
+     }
+    ]
+   ],
+   "executed": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "result": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0.5,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "on",
+    "speed": 16,
+    "active": true,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "message": "主驾车窗开度 50%",
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "events": [
+    [
+     "move",
+     "windowL",
+     0.5
+    ],
+    [
+     "finish",
+     "windowL",
+     0.5
+    ]
+   ],
+   "unchanged": false,
+   "intents": true,
+   "selection": true,
+   "args": true,
+   "pass": true,
+   "why": ""
+  },
+  {
+   "record": {
+    "clip": "more",
+    "expected": "再开大一点。",
+    "rate": 1,
+    "provider": "sensevoice",
+    "text": "再开大一点。",
+    "decodeMs": 194,
+    "chars": 5,
+    "errors": 0,
+    "exact": true,
+    "secondary": "再开大一点"
+   },
+   "id": 11,
+   "category": "sensevoice 1x",
+   "text": "再开大一点。",
+   "initial": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0.5,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "on",
+    "speed": 16,
+    "active": true,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "context": {
+    "last": {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.5
+     }
+    }
+   },
+   "expectedIntent": [
+    "set_window"
+   ],
+   "expectedActions": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "expectedFinal": {
+    "windowL": 0.7
+   },
+   "expectedRefusal": "",
+   "normalized": "再开大一点",
+   "actualGroups": [
+    [
+     {
+      "tool": "set_window",
+      "arguments": {
+       "side": "driver",
+       "openRatio": 0.7
+      }
+     }
+    ]
+   ],
+   "executed": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "result": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0.7,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "on",
+    "speed": 16,
+    "active": true,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "message": "主驾车窗开度 70%",
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "events": [
+    [
+     "move",
+     "windowL",
+     0.7
+    ],
+    [
+     "finish",
+     "windowL",
+     0.7
+    ]
+   ],
+   "unchanged": false,
+   "intents": true,
+   "selection": true,
+   "args": true,
+   "pass": true,
+   "why": ""
+  },
+  {
+   "record": {
+    "clip": "match",
+    "expected": "另一边也一样。",
+    "rate": 1,
+    "provider": "sensevoice",
+    "text": "另一边也一样。",
+    "decodeMs": 196,
+    "chars": 6,
+    "errors": 0,
+    "exact": true,
+    "secondary": "另一边也一样"
+   },
+   "id": 12,
+   "category": "sensevoice 1x",
+   "text": "另一边也一样。",
+   "initial": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0.7,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "on",
+    "speed": 16,
+    "active": true,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "context": {
+    "last": {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.7
+     }
+    }
+   },
+   "expectedIntent": [
+    "set_window"
+   ],
+   "expectedActions": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "passenger",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "expectedFinal": {
+    "windowL": 0.7,
+    "windowR": 0.7
+   },
+   "expectedRefusal": "",
+   "normalized": "另一边也一样",
+   "actualGroups": [
+    [
+     {
+      "tool": "set_window",
+      "arguments": {
+       "side": "passenger",
+       "openRatio": 0.7
+      }
+     }
+    ]
+   ],
+   "executed": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "passenger",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "result": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0.7,
+    "windowR": 0.7,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "on",
+    "speed": 16,
+    "active": true,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "message": "副驾车窗开度 70%",
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "events": [
+    [
+     "move",
+     "windowR",
+     0.7
+    ],
+    [
+     "finish",
+     "windowR",
+     0.7
+    ]
+   ],
+   "unchanged": false,
+   "intents": true,
+   "selection": true,
+   "args": true,
+   "pass": true,
+   "why": ""
+  },
+  {
+   "record": {
+    "clip": "black",
+    "expected": "把它换成曜石黑。",
+    "rate": 1.2,
+    "provider": "sensevoice",
+    "text": "把它换成曜石黑。",
+    "decodeMs": 200,
+    "chars": 7,
+    "errors": 0,
+    "exact": true,
+    "secondary": "把它换成钥石黑"
+   },
+   "id": 13,
+   "category": "sensevoice 1.2x",
+   "text": "把它换成曜石黑。",
+   "initial": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "off",
+    "speed": 0,
+    "active": false,
+    "view": "front",
+    "spread": 0,
+    "revving": false
+   },
+   "context": {},
+   "expectedIntent": [
+    "set_car_color"
+   ],
+   "expectedActions": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "black"
+     }
+    }
+   ],
+   "expectedFinal": {
+    "paint": 5
+   },
+   "expectedRefusal": "",
+   "normalized": "把它换成曜石黑",
+   "actualGroups": [
+    [
+     {
+      "tool": "set_car_color",
+      "arguments": {
+       "color": "black"
+      }
+     }
+    ]
+   ],
+   "executed": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "black"
+     }
+    }
+   ],
+   "result": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 5,
+    "seat": 0,
+    "detail": 0,
+    "power": "off",
+    "speed": 0,
+    "active": false,
+    "view": "front",
+    "spread": 0,
+    "revving": false
+   },
+   "message": "已切换至曜石黑",
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "events": [],
+   "unchanged": false,
+   "intents": true,
+   "selection": true,
+   "args": true,
+   "pass": true,
+   "why": ""
+  },
+  {
+   "record": {
+    "clip": "doors",
+    "expected": "打开两边的车门。",
+    "rate": 1.2,
+    "provider": "sensevoice",
+    "text": "打开两边的车门。",
+    "decodeMs": 185,
+    "chars": 7,
+    "errors": 0,
+    "exact": true,
+    "secondary": "打开两边的车门"
+   },
+   "id": 14,
+   "category": "sensevoice 1.2x",
+   "text": "打开两边的车门。",
+   "initial": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "off",
+    "speed": 0,
+    "active": false,
+    "view": "front",
+    "spread": 0,
+    "revving": false
+   },
+   "context": {},
+   "expectedIntent": [
+    "set_door"
+   ],
+   "expectedActions": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "expectedFinal": {
+    "doorL": 1,
+    "doorR": 1
+   },
+   "expectedRefusal": "",
+   "normalized": "打开全部的车门",
+   "actualGroups": [
+    [
+     {
+      "tool": "set_door",
+      "arguments": {
+       "side": "both",
+       "open": true
+      }
+     }
+    ]
+   ],
+   "executed": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "result": {
+    "doorL": 1,
+    "doorR": 1,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "off",
+    "speed": 0,
+    "active": false,
+    "view": "front",
+    "spread": 0,
+    "revving": false
+   },
+   "message": "两侧车门已打开",
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "events": [
+    [
+     "move",
+     "doorL",
+     1
+    ],
+    [
+     "move",
+     "doorR",
+     1
+    ],
+    [
+     "finish",
+     "doorL",
+     1
+    ],
+    [
+     "finish",
+     "doorR",
+     1
+    ]
+   ],
+   "unchanged": false,
+   "intents": true,
+   "selection": true,
+   "args": true,
+   "pass": true,
+   "why": ""
+  },
+  {
+   "record": {
+    "clip": "panes",
+    "expected": "把两边车窗降下来。",
+    "rate": 1.2,
+    "provider": "sensevoice",
+    "text": "把两边车窗降下来。",
+    "decodeMs": 242,
+    "chars": 8,
+    "errors": 0,
+    "exact": true,
+    "secondary": "把两边车窗降下来"
+   },
+   "id": 15,
+   "category": "sensevoice 1.2x",
+   "text": "把两边车窗降下来。",
+   "initial": {
+    "doorL": 1,
+    "doorR": 1,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "off",
+    "speed": 0,
+    "active": false,
+    "view": "front",
+    "spread": 0,
+    "revving": false
+   },
+   "context": {},
+   "expectedIntent": [
+    "set_window"
+   ],
+   "expectedActions": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 1
+     }
+    }
+   ],
+   "expectedFinal": {
+    "windowL": 1,
+    "windowR": 1
+   },
+   "expectedRefusal": "",
+   "normalized": "把全部车窗打开",
+   "actualGroups": [
+    [
+     {
+      "tool": "set_window",
+      "arguments": {
+       "side": "both",
+       "openRatio": 1
+      }
+     }
+    ]
+   ],
+   "executed": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 1
+     }
+    }
+   ],
+   "result": {
+    "doorL": 1,
+    "doorR": 1,
+    "windowL": 1,
+    "windowR": 1,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "off",
+    "speed": 0,
+    "active": false,
+    "view": "front",
+    "spread": 0,
+    "revving": false
+   },
+   "message": "两侧车窗已打开",
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "events": [
+    [
+     "move",
+     "windowL",
+     1
+    ],
+    [
+     "move",
+     "windowR",
+     1
+    ],
+    [
+     "finish",
+     "windowL",
+     1
+    ],
+    [
+     "finish",
+     "windowR",
+     1
+    ]
+   ],
+   "unchanged": false,
+   "intents": true,
+   "selection": true,
+   "args": true,
+   "pass": true,
+   "why": ""
+  },
+  {
+   "record": {
+    "clip": "engineering",
+    "expected": "我想看看它的内部。",
+    "rate": 1.2,
+    "provider": "sensevoice",
+    "text": "我想看看他的那部。",
+    "decodeMs": 202,
+    "chars": 8,
+    "errors": 2,
+    "exact": false,
+    "secondary": "我想看一看他的内部"
+   },
+   "id": 16,
+   "category": "sensevoice 1.2x",
+   "text": "我想看一看他的内部",
+   "initial": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "off",
+    "speed": 0,
+    "active": false,
+    "view": "front",
+    "spread": 0,
+    "revving": false
+   },
+   "context": {},
+   "expectedIntent": [
+    "set_exploded_view"
+   ],
+   "expectedActions": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "expectedFinal": {
+    "spread": 1
+   },
+   "expectedRefusal": "",
+   "normalized": "我想看看他的内部",
+   "actualGroups": [
+    [
+     {
+      "tool": "set_exploded_view",
+      "arguments": {
+       "amount": 1
+      }
+     }
+    ]
+   ],
+   "executed": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "result": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "off",
+    "speed": 0,
+    "active": false,
+    "view": "front",
+    "spread": 1,
+    "revving": false
+   },
+   "message": "拆解至 100%",
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "events": [
+    [
+     "spread",
+     "assembly",
+     1
+    ]
+   ],
+   "unchanged": false,
+   "intents": true,
+   "selection": true,
+   "args": true,
+   "pass": true,
+   "why": ""
+  },
+  {
+   "record": {
+    "clip": "enter",
+    "expected": "帮我打开车门，我想坐进去。",
+    "rate": 1.2,
+    "provider": "sensevoice",
+    "text": "帮我打开车门，我想坐进去。",
+    "decodeMs": 275,
+    "chars": 11,
+    "errors": 0,
+    "exact": true,
+    "secondary": "帮我打开车门我想坐进去"
+   },
+   "id": 17,
+   "category": "sensevoice 1.2x",
+   "text": "帮我打开车门，我想坐进去。",
+   "initial": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "off",
+    "speed": 0,
+    "active": false,
+    "view": "front",
+    "spread": 0,
+    "revving": false
+   },
+   "context": {},
+   "expectedIntent": [
+    "set_door",
+    "enter_cockpit"
+   ],
+   "expectedActions": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "driver",
+      "open": true
+     }
+    },
+    {
+     "tool": "enter_cockpit",
+     "arguments": {}
+    }
+   ],
+   "expectedFinal": {
+    "doorL": 1,
+    "view": "inside"
+   },
+   "expectedRefusal": "",
+   "normalized": "打开车门，我想坐进去",
+   "actualGroups": [
+    [
+     {
+      "tool": "set_door",
+      "arguments": {
+       "side": "driver",
+       "open": true
+      }
+     }
+    ],
+    [
+     {
+      "tool": "enter_cockpit",
+      "arguments": {}
+     }
+    ]
+   ],
+   "executed": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "driver",
+      "open": true
+     }
+    },
+    {
+     "tool": "enter_cockpit",
+     "arguments": {}
+    }
+   ],
+   "result": {
+    "doorL": 1,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "off",
+    "speed": 0,
+    "active": false,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "message": "已进入驾驶席",
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "events": [
+    [
+     "move",
+     "doorL",
+     1
+    ],
+    [
+     "finish",
+     "doorL",
+     1
+    ]
+   ],
+   "unchanged": false,
+   "intents": true,
+   "selection": true,
+   "args": true,
+   "pass": true,
+   "why": ""
+  },
+  {
+   "record": {
+    "clip": "start",
+    "expected": "启动发动机。",
+    "rate": 1.2,
+    "provider": "sensevoice",
+    "text": "启动发动机。",
+    "decodeMs": 178,
+    "chars": 5,
+    "errors": 0,
+    "exact": true,
+    "secondary": "启动发动机"
+   },
+   "id": 18,
+   "category": "sensevoice 1.2x",
+   "text": "启动发动机。",
+   "initial": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "off",
+    "speed": 0,
+    "active": false,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "context": {},
+   "expectedIntent": [
+    "start_engine"
+   ],
+   "expectedActions": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    }
+   ],
+   "expectedFinal": {
+    "power": "on"
+   },
+   "expectedRefusal": "",
+   "normalized": "启动发动机",
+   "actualGroups": [
+    [
+     {
+      "tool": "start_engine",
+      "arguments": {}
+     }
+    ]
+   ],
+   "executed": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    }
+   ],
+   "result": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "on",
+    "speed": 0,
+    "active": false,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "message": "发动机已启动",
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "events": [
+    [
+     "ignition",
+     "",
+     0
+    ]
+   ],
+   "unchanged": false,
+   "intents": true,
+   "selection": true,
+   "args": true,
+   "pass": true,
+   "why": ""
+  },
+  {
+   "record": {
+    "clip": "rev",
+    "expected": "让我听听它的声音。",
+    "rate": 1.2,
+    "provider": "sensevoice",
+    "text": "让我听听他的声音。",
+    "decodeMs": 215,
+    "chars": 8,
+    "errors": 1,
+    "exact": false,
+    "secondary": "让我听听他的声音"
+   },
+   "id": 19,
+   "category": "sensevoice 1.2x",
+   "text": "让我听听他的声音。",
+   "initial": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "on",
+    "speed": 0,
+    "active": false,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "context": {},
+   "expectedIntent": [
+    "rev_engine"
+   ],
+   "expectedActions": [
+    {
+     "tool": "rev_engine",
+     "arguments": {}
+    }
+   ],
+   "expectedFinal": {
+    "power": "on",
+    "revving": false
+   },
+   "expectedRefusal": "",
+   "normalized": "让我听听他的声音",
+   "actualGroups": [
+    [
+     {
+      "tool": "rev_engine",
+      "arguments": {}
+     }
+    ]
+   ],
+   "executed": [
+    {
+     "tool": "rev_engine",
+     "arguments": {}
+    }
+   ],
+   "result": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "on",
+    "speed": 0,
+    "active": false,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "message": "已回到怠速",
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "events": [
+    [
+     "rev",
+     "",
+     0
+    ]
+   ],
+   "unchanged": false,
+   "intents": true,
+   "selection": true,
+   "args": true,
+   "pass": true,
+   "why": ""
+  },
+  {
+   "record": {
+    "clip": "drive",
+    "expected": "AURORA，带我出去兜兜风。",
+    "rate": 1.2,
+    "provider": "sensevoice",
+    "text": "好罗拉带我出去兜兜风。",
+    "decodeMs": 250,
+    "chars": 10,
+    "errors": 1,
+    "exact": false,
+    "secondary": "好罗拉带我出去兜兜风"
+   },
+   "id": 20,
+   "category": "sensevoice 1.2x",
+   "text": "好罗拉带我出去兜兜风。",
+   "initial": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "on",
+    "speed": 0,
+    "active": false,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "context": {},
+   "expectedIntent": [
+    "start_test_drive"
+   ],
+   "expectedActions": [
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "expectedFinal": {
+    "active": true
+   },
+   "expectedRefusal": "",
+   "normalized": "好罗拉带我出去兜兜风",
+   "actualGroups": [
+    [
+     {
+      "tool": "start_test_drive",
+      "arguments": {}
+     }
+    ]
+   ],
+   "executed": [
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "result": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "on",
+    "speed": 0,
+    "active": true,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "message": "已进入试驾",
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "events": [],
+   "unchanged": false,
+   "intents": true,
+   "selection": true,
+   "args": true,
+   "pass": true,
+   "why": ""
+  },
+  {
+   "record": {
+    "clip": "quick",
+    "expected": "把左边车窗打开一半。",
+    "rate": 1.2,
+    "provider": "sensevoice",
+    "text": "把左边车窗打开一半。",
+    "decodeMs": 226,
+    "chars": 9,
+    "errors": 0,
+    "exact": true,
+    "secondary": "把左边车窗打开一半"
+   },
+   "id": 21,
+   "category": "sensevoice 1.2x",
+   "text": "把左边车窗打开一半。",
+   "initial": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "on",
+    "speed": 16,
+    "active": true,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "context": {},
+   "expectedIntent": [
+    "set_window"
+   ],
+   "expectedActions": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "expectedFinal": {
+    "windowL": 0.5
+   },
+   "expectedRefusal": "",
+   "normalized": "把主驾车窗打开一半",
+   "actualGroups": [
+    [
+     {
+      "tool": "set_window",
+      "arguments": {
+       "side": "driver",
+       "openRatio": 0.5
+      }
+     }
+    ]
+   ],
+   "executed": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "result": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0.5,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "on",
+    "speed": 16,
+    "active": true,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "message": "主驾车窗开度 50%",
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "events": [
+    [
+     "move",
+     "windowL",
+     0.5
+    ],
+    [
+     "finish",
+     "windowL",
+     0.5
+    ]
+   ],
+   "unchanged": false,
+   "intents": true,
+   "selection": true,
+   "args": true,
+   "pass": true,
+   "why": ""
+  },
+  {
+   "record": {
+    "clip": "half",
+    "expected": "有点闷，把左边车窗打开一半。",
+    "rate": 1.2,
+    "provider": "sensevoice",
+    "text": "有点闷，把左边车窗打开一半。",
+    "decodeMs": 303,
+    "chars": 12,
+    "errors": 0,
+    "exact": true,
+    "secondary": "有点闷把左边车窗打开一半"
+   },
+   "id": 22,
+   "category": "sensevoice 1.2x",
+   "text": "有点闷，把左边车窗打开一半。",
+   "initial": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "on",
+    "speed": 16,
+    "active": true,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "context": {},
+   "expectedIntent": [
+    "set_window"
+   ],
+   "expectedActions": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "expectedFinal": {
+    "windowL": 0.5
+   },
+   "expectedRefusal": "",
+   "normalized": "把主驾车窗打开一半",
+   "actualGroups": [
+    [
+     {
+      "tool": "set_window",
+      "arguments": {
+       "side": "driver",
+       "openRatio": 0.5
+      }
+     }
+    ]
+   ],
+   "executed": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "result": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0.5,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "on",
+    "speed": 16,
+    "active": true,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "message": "主驾车窗开度 50%",
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "events": [
+    [
+     "move",
+     "windowL",
+     0.5
+    ],
+    [
+     "finish",
+     "windowL",
+     0.5
+    ]
+   ],
+   "unchanged": false,
+   "intents": true,
+   "selection": true,
+   "args": true,
+   "pass": true,
+   "why": ""
+  },
+  {
+   "record": {
+    "clip": "more",
+    "expected": "再开大一点。",
+    "rate": 1.2,
+    "provider": "sensevoice",
+    "text": "再开大一点。",
+    "decodeMs": 176,
+    "chars": 5,
+    "errors": 0,
+    "exact": true,
+    "secondary": "再开大一点"
+   },
+   "id": 23,
+   "category": "sensevoice 1.2x",
+   "text": "再开大一点。",
+   "initial": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0.5,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "on",
+    "speed": 16,
+    "active": true,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "context": {
+    "last": {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.5
+     }
+    }
+   },
+   "expectedIntent": [
+    "set_window"
+   ],
+   "expectedActions": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "expectedFinal": {
+    "windowL": 0.7
+   },
+   "expectedRefusal": "",
+   "normalized": "再开大一点",
+   "actualGroups": [
+    [
+     {
+      "tool": "set_window",
+      "arguments": {
+       "side": "driver",
+       "openRatio": 0.7
+      }
+     }
+    ]
+   ],
+   "executed": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "result": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0.7,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "on",
+    "speed": 16,
+    "active": true,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "message": "主驾车窗开度 70%",
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "events": [
+    [
+     "move",
+     "windowL",
+     0.7
+    ],
+    [
+     "finish",
+     "windowL",
+     0.7
+    ]
+   ],
+   "unchanged": false,
+   "intents": true,
+   "selection": true,
+   "args": true,
+   "pass": true,
+   "why": ""
+  },
+  {
+   "record": {
+    "clip": "match",
+    "expected": "另一边也一样。",
+    "rate": 1.2,
+    "provider": "sensevoice",
+    "text": "另一边也一样。",
+    "decodeMs": 176,
+    "chars": 6,
+    "errors": 0,
+    "exact": true,
+    "secondary": "另一边也一样"
+   },
+   "id": 24,
+   "category": "sensevoice 1.2x",
+   "text": "另一边也一样。",
+   "initial": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0.7,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "on",
+    "speed": 16,
+    "active": true,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "context": {
+    "last": {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.7
+     }
+    }
+   },
+   "expectedIntent": [
+    "set_window"
+   ],
+   "expectedActions": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "passenger",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "expectedFinal": {
+    "windowL": 0.7,
+    "windowR": 0.7
+   },
+   "expectedRefusal": "",
+   "normalized": "另一边也一样",
+   "actualGroups": [
+    [
+     {
+      "tool": "set_window",
+      "arguments": {
+       "side": "passenger",
+       "openRatio": 0.7
+      }
+     }
+    ]
+   ],
+   "executed": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "passenger",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "result": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0.7,
+    "windowR": 0.7,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "on",
+    "speed": 16,
+    "active": true,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "message": "副驾车窗开度 70%",
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "events": [
+    [
+     "move",
+     "windowR",
+     0.7
+    ],
+    [
+     "finish",
+     "windowR",
+     0.7
+    ]
+   ],
+   "unchanged": false,
+   "intents": true,
+   "selection": true,
+   "args": true,
+   "pass": true,
+   "why": ""
+  },
+  {
+   "record": {
+    "clip": "black",
+    "expected": "把它换成曜石黑。",
+    "rate": 1.4,
+    "provider": "sensevoice",
+    "text": "把它换成曜石黑。",
+    "decodeMs": 187,
+    "chars": 7,
+    "errors": 0,
+    "exact": true,
+    "secondary": "把它换成钥匙黑"
+   },
+   "id": 25,
+   "category": "sensevoice 1.4x",
+   "text": "把它换成曜石黑。",
+   "initial": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "off",
+    "speed": 0,
+    "active": false,
+    "view": "front",
+    "spread": 0,
+    "revving": false
+   },
+   "context": {},
+   "expectedIntent": [
+    "set_car_color"
+   ],
+   "expectedActions": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "black"
+     }
+    }
+   ],
+   "expectedFinal": {
+    "paint": 5
+   },
+   "expectedRefusal": "",
+   "normalized": "把它换成曜石黑",
+   "actualGroups": [
+    [
+     {
+      "tool": "set_car_color",
+      "arguments": {
+       "color": "black"
+      }
+     }
+    ]
+   ],
+   "executed": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "black"
+     }
+    }
+   ],
+   "result": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 5,
+    "seat": 0,
+    "detail": 0,
+    "power": "off",
+    "speed": 0,
+    "active": false,
+    "view": "front",
+    "spread": 0,
+    "revving": false
+   },
+   "message": "已切换至曜石黑",
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "events": [],
+   "unchanged": false,
+   "intents": true,
+   "selection": true,
+   "args": true,
+   "pass": true,
+   "why": ""
+  },
+  {
+   "record": {
+    "clip": "doors",
+    "expected": "打开两边的车门。",
+    "rate": 1.4,
+    "provider": "sensevoice",
+    "text": "打开两边的车门。",
+    "decodeMs": 185,
+    "chars": 7,
+    "errors": 0,
+    "exact": true,
+    "secondary": "打开两边的车门"
+   },
+   "id": 26,
+   "category": "sensevoice 1.4x",
+   "text": "打开两边的车门。",
+   "initial": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "off",
+    "speed": 0,
+    "active": false,
+    "view": "front",
+    "spread": 0,
+    "revving": false
+   },
+   "context": {},
+   "expectedIntent": [
+    "set_door"
+   ],
+   "expectedActions": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "expectedFinal": {
+    "doorL": 1,
+    "doorR": 1
+   },
+   "expectedRefusal": "",
+   "normalized": "打开全部的车门",
+   "actualGroups": [
+    [
+     {
+      "tool": "set_door",
+      "arguments": {
+       "side": "both",
+       "open": true
+      }
+     }
+    ]
+   ],
+   "executed": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "result": {
+    "doorL": 1,
+    "doorR": 1,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "off",
+    "speed": 0,
+    "active": false,
+    "view": "front",
+    "spread": 0,
+    "revving": false
+   },
+   "message": "两侧车门已打开",
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "events": [
+    [
+     "move",
+     "doorL",
+     1
+    ],
+    [
+     "move",
+     "doorR",
+     1
+    ],
+    [
+     "finish",
+     "doorL",
+     1
+    ],
+    [
+     "finish",
+     "doorR",
+     1
+    ]
+   ],
+   "unchanged": false,
+   "intents": true,
+   "selection": true,
+   "args": true,
+   "pass": true,
+   "why": ""
+  },
+  {
+   "record": {
+    "clip": "panes",
+    "expected": "把两边车窗降下来。",
+    "rate": 1.4,
+    "provider": "sensevoice",
+    "text": "把两边车窗降下来。",
+    "decodeMs": 228,
+    "chars": 8,
+    "errors": 0,
+    "exact": true,
+    "secondary": "把两边车窗降下来"
+   },
+   "id": 27,
+   "category": "sensevoice 1.4x",
+   "text": "把两边车窗降下来。",
+   "initial": {
+    "doorL": 1,
+    "doorR": 1,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "off",
+    "speed": 0,
+    "active": false,
+    "view": "front",
+    "spread": 0,
+    "revving": false
+   },
+   "context": {},
+   "expectedIntent": [
+    "set_window"
+   ],
+   "expectedActions": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 1
+     }
+    }
+   ],
+   "expectedFinal": {
+    "windowL": 1,
+    "windowR": 1
+   },
+   "expectedRefusal": "",
+   "normalized": "把全部车窗打开",
+   "actualGroups": [
+    [
+     {
+      "tool": "set_window",
+      "arguments": {
+       "side": "both",
+       "openRatio": 1
+      }
+     }
+    ]
+   ],
+   "executed": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 1
+     }
+    }
+   ],
+   "result": {
+    "doorL": 1,
+    "doorR": 1,
+    "windowL": 1,
+    "windowR": 1,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "off",
+    "speed": 0,
+    "active": false,
+    "view": "front",
+    "spread": 0,
+    "revving": false
+   },
+   "message": "两侧车窗已打开",
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "events": [
+    [
+     "move",
+     "windowL",
+     1
+    ],
+    [
+     "move",
+     "windowR",
+     1
+    ],
+    [
+     "finish",
+     "windowL",
+     1
+    ],
+    [
+     "finish",
+     "windowR",
+     1
+    ]
+   ],
+   "unchanged": false,
+   "intents": true,
+   "selection": true,
+   "args": true,
+   "pass": true,
+   "why": ""
+  },
+  {
+   "record": {
+    "clip": "engineering",
+    "expected": "我想看看它的内部。",
+    "rate": 1.4,
+    "provider": "sensevoice",
+    "text": "我想看看他的那部。",
+    "decodeMs": 185,
+    "chars": 8,
+    "errors": 2,
+    "exact": false,
+    "secondary": "我想看看他的内部"
+   },
+   "id": 28,
+   "category": "sensevoice 1.4x",
+   "text": "我想看看他的内部",
+   "initial": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "off",
+    "speed": 0,
+    "active": false,
+    "view": "front",
+    "spread": 0,
+    "revving": false
+   },
+   "context": {},
+   "expectedIntent": [
+    "set_exploded_view"
+   ],
+   "expectedActions": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "expectedFinal": {
+    "spread": 1
+   },
+   "expectedRefusal": "",
+   "normalized": "我想看看他的内部",
+   "actualGroups": [
+    [
+     {
+      "tool": "set_exploded_view",
+      "arguments": {
+       "amount": 1
+      }
+     }
+    ]
+   ],
+   "executed": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "result": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "off",
+    "speed": 0,
+    "active": false,
+    "view": "front",
+    "spread": 1,
+    "revving": false
+   },
+   "message": "拆解至 100%",
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "events": [
+    [
+     "spread",
+     "assembly",
+     1
+    ]
+   ],
+   "unchanged": false,
+   "intents": true,
+   "selection": true,
+   "args": true,
+   "pass": true,
+   "why": ""
+  },
+  {
+   "record": {
+    "clip": "enter",
+    "expected": "帮我打开车门，我想坐进去。",
+    "rate": 1.4,
+    "provider": "sensevoice",
+    "text": "帮我打开车门，我想坐进去。",
+    "decodeMs": 238,
+    "chars": 11,
+    "errors": 0,
+    "exact": true,
+    "secondary": "帮我打开车门我想坐进去"
+   },
+   "id": 29,
+   "category": "sensevoice 1.4x",
+   "text": "帮我打开车门，我想坐进去。",
+   "initial": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "off",
+    "speed": 0,
+    "active": false,
+    "view": "front",
+    "spread": 0,
+    "revving": false
+   },
+   "context": {},
+   "expectedIntent": [
+    "set_door",
+    "enter_cockpit"
+   ],
+   "expectedActions": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "driver",
+      "open": true
+     }
+    },
+    {
+     "tool": "enter_cockpit",
+     "arguments": {}
+    }
+   ],
+   "expectedFinal": {
+    "doorL": 1,
+    "view": "inside"
+   },
+   "expectedRefusal": "",
+   "normalized": "打开车门，我想坐进去",
+   "actualGroups": [
+    [
+     {
+      "tool": "set_door",
+      "arguments": {
+       "side": "driver",
+       "open": true
+      }
+     }
+    ],
+    [
+     {
+      "tool": "enter_cockpit",
+      "arguments": {}
+     }
+    ]
+   ],
+   "executed": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "driver",
+      "open": true
+     }
+    },
+    {
+     "tool": "enter_cockpit",
+     "arguments": {}
+    }
+   ],
+   "result": {
+    "doorL": 1,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "off",
+    "speed": 0,
+    "active": false,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "message": "已进入驾驶席",
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "events": [
+    [
+     "move",
+     "doorL",
+     1
+    ],
+    [
+     "finish",
+     "doorL",
+     1
+    ]
+   ],
+   "unchanged": false,
+   "intents": true,
+   "selection": true,
+   "args": true,
+   "pass": true,
+   "why": ""
+  },
+  {
+   "record": {
+    "clip": "start",
+    "expected": "启动发动机。",
+    "rate": 1.4,
+    "provider": "sensevoice",
+    "text": "启动发动机。",
+    "decodeMs": 186,
+    "chars": 5,
+    "errors": 0,
+    "exact": true,
+    "secondary": "启动发动机"
+   },
+   "id": 30,
+   "category": "sensevoice 1.4x",
+   "text": "启动发动机。",
+   "initial": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "off",
+    "speed": 0,
+    "active": false,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "context": {},
+   "expectedIntent": [
+    "start_engine"
+   ],
+   "expectedActions": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    }
+   ],
+   "expectedFinal": {
+    "power": "on"
+   },
+   "expectedRefusal": "",
+   "normalized": "启动发动机",
+   "actualGroups": [
+    [
+     {
+      "tool": "start_engine",
+      "arguments": {}
+     }
+    ]
+   ],
+   "executed": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    }
+   ],
+   "result": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "on",
+    "speed": 0,
+    "active": false,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "message": "发动机已启动",
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "events": [
+    [
+     "ignition",
+     "",
+     0
+    ]
+   ],
+   "unchanged": false,
+   "intents": true,
+   "selection": true,
+   "args": true,
+   "pass": true,
+   "why": ""
+  },
+  {
+   "record": {
+    "clip": "rev",
+    "expected": "让我听听它的声音。",
+    "rate": 1.4,
+    "provider": "sensevoice",
+    "text": "让我听听他的声音。",
+    "decodeMs": 182,
+    "chars": 8,
+    "errors": 1,
+    "exact": false,
+    "secondary": "让我听听他的声音"
+   },
+   "id": 31,
+   "category": "sensevoice 1.4x",
+   "text": "让我听听他的声音。",
+   "initial": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "on",
+    "speed": 0,
+    "active": false,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "context": {},
+   "expectedIntent": [
+    "rev_engine"
+   ],
+   "expectedActions": [
+    {
+     "tool": "rev_engine",
+     "arguments": {}
+    }
+   ],
+   "expectedFinal": {
+    "power": "on",
+    "revving": false
+   },
+   "expectedRefusal": "",
+   "normalized": "让我听听他的声音",
+   "actualGroups": [
+    [
+     {
+      "tool": "rev_engine",
+      "arguments": {}
+     }
+    ]
+   ],
+   "executed": [
+    {
+     "tool": "rev_engine",
+     "arguments": {}
+    }
+   ],
+   "result": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "on",
+    "speed": 0,
+    "active": false,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "message": "已回到怠速",
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "events": [
+    [
+     "rev",
+     "",
+     0
+    ]
+   ],
+   "unchanged": false,
+   "intents": true,
+   "selection": true,
+   "args": true,
+   "pass": true,
+   "why": ""
+  },
+  {
+   "record": {
+    "clip": "drive",
+    "expected": "AURORA，带我出去兜兜风。",
+    "rate": 1.4,
+    "provider": "sensevoice",
+    "text": "好罗拉带我出去兜兜风。",
+    "decodeMs": 221,
+    "chars": 10,
+    "errors": 1,
+    "exact": false,
+    "secondary": "好罗拉带我出去兜兜风"
+   },
+   "id": 32,
+   "category": "sensevoice 1.4x",
+   "text": "好罗拉带我出去兜兜风。",
+   "initial": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "on",
+    "speed": 0,
+    "active": false,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "context": {},
+   "expectedIntent": [
+    "start_test_drive"
+   ],
+   "expectedActions": [
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "expectedFinal": {
+    "active": true
+   },
+   "expectedRefusal": "",
+   "normalized": "好罗拉带我出去兜兜风",
+   "actualGroups": [
+    [
+     {
+      "tool": "start_test_drive",
+      "arguments": {}
+     }
+    ]
+   ],
+   "executed": [
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "result": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "on",
+    "speed": 0,
+    "active": true,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "message": "已进入试驾",
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "events": [],
+   "unchanged": false,
+   "intents": true,
+   "selection": true,
+   "args": true,
+   "pass": true,
+   "why": ""
+  },
+  {
+   "record": {
+    "clip": "quick",
+    "expected": "把左边车窗打开一半。",
+    "rate": 1.4,
+    "provider": "sensevoice",
+    "text": "把左边车窗打开一半。",
+    "decodeMs": 192,
+    "chars": 9,
+    "errors": 0,
+    "exact": true,
+    "secondary": "把左边车窗打开一半"
+   },
+   "id": 33,
+   "category": "sensevoice 1.4x",
+   "text": "把左边车窗打开一半。",
+   "initial": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "on",
+    "speed": 16,
+    "active": true,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "context": {},
+   "expectedIntent": [
+    "set_window"
+   ],
+   "expectedActions": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "expectedFinal": {
+    "windowL": 0.5
+   },
+   "expectedRefusal": "",
+   "normalized": "把主驾车窗打开一半",
+   "actualGroups": [
+    [
+     {
+      "tool": "set_window",
+      "arguments": {
+       "side": "driver",
+       "openRatio": 0.5
+      }
+     }
+    ]
+   ],
+   "executed": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "result": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0.5,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "on",
+    "speed": 16,
+    "active": true,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "message": "主驾车窗开度 50%",
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "events": [
+    [
+     "move",
+     "windowL",
+     0.5
+    ],
+    [
+     "finish",
+     "windowL",
+     0.5
+    ]
+   ],
+   "unchanged": false,
+   "intents": true,
+   "selection": true,
+   "args": true,
+   "pass": true,
+   "why": ""
+  },
+  {
+   "record": {
+    "clip": "half",
+    "expected": "有点闷，把左边车窗打开一半。",
+    "rate": 1.4,
+    "provider": "sensevoice",
+    "text": "有点闷，把左边车窗打开一半。",
+    "decodeMs": 248,
+    "chars": 12,
+    "errors": 0,
+    "exact": true,
+    "secondary": "有点闷把左边车窗打开一半"
+   },
+   "id": 34,
+   "category": "sensevoice 1.4x",
+   "text": "有点闷，把左边车窗打开一半。",
+   "initial": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "on",
+    "speed": 16,
+    "active": true,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "context": {},
+   "expectedIntent": [
+    "set_window"
+   ],
+   "expectedActions": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "expectedFinal": {
+    "windowL": 0.5
+   },
+   "expectedRefusal": "",
+   "normalized": "把主驾车窗打开一半",
+   "actualGroups": [
+    [
+     {
+      "tool": "set_window",
+      "arguments": {
+       "side": "driver",
+       "openRatio": 0.5
+      }
+     }
+    ]
+   ],
+   "executed": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "result": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0.5,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "on",
+    "speed": 16,
+    "active": true,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "message": "主驾车窗开度 50%",
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "events": [
+    [
+     "move",
+     "windowL",
+     0.5
+    ],
+    [
+     "finish",
+     "windowL",
+     0.5
+    ]
+   ],
+   "unchanged": false,
+   "intents": true,
+   "selection": true,
+   "args": true,
+   "pass": true,
+   "why": ""
+  },
+  {
+   "record": {
+    "clip": "more",
+    "expected": "再开大一点。",
+    "rate": 1.4,
+    "provider": "sensevoice",
+    "text": "再开大一点。",
+    "decodeMs": 172,
+    "chars": 5,
+    "errors": 0,
+    "exact": true,
+    "secondary": "再开大一点"
+   },
+   "id": 35,
+   "category": "sensevoice 1.4x",
+   "text": "再开大一点。",
+   "initial": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0.5,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "on",
+    "speed": 16,
+    "active": true,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "context": {
+    "last": {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.5
+     }
+    }
+   },
+   "expectedIntent": [
+    "set_window"
+   ],
+   "expectedActions": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "expectedFinal": {
+    "windowL": 0.7
+   },
+   "expectedRefusal": "",
+   "normalized": "再开大一点",
+   "actualGroups": [
+    [
+     {
+      "tool": "set_window",
+      "arguments": {
+       "side": "driver",
+       "openRatio": 0.7
+      }
+     }
+    ]
+   ],
+   "executed": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "result": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0.7,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "on",
+    "speed": 16,
+    "active": true,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "message": "主驾车窗开度 70%",
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "events": [
+    [
+     "move",
+     "windowL",
+     0.7
+    ],
+    [
+     "finish",
+     "windowL",
+     0.7
+    ]
+   ],
+   "unchanged": false,
+   "intents": true,
+   "selection": true,
+   "args": true,
+   "pass": true,
+   "why": ""
+  },
+  {
+   "record": {
+    "clip": "match",
+    "expected": "另一边也一样。",
+    "rate": 1.4,
+    "provider": "sensevoice",
+    "text": "另一边也一样。",
+    "decodeMs": 157,
+    "chars": 6,
+    "errors": 0,
+    "exact": true,
+    "secondary": "另一边也一样"
+   },
+   "id": 36,
+   "category": "sensevoice 1.4x",
+   "text": "另一边也一样。",
+   "initial": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0.7,
+    "windowR": 0,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "on",
+    "speed": 16,
+    "active": true,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "context": {
+    "last": {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.7
+     }
+    }
+   },
+   "expectedIntent": [
+    "set_window"
+   ],
+   "expectedActions": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "passenger",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "expectedFinal": {
+    "windowL": 0.7,
+    "windowR": 0.7
+   },
+   "expectedRefusal": "",
+   "normalized": "另一边也一样",
+   "actualGroups": [
+    [
+     {
+      "tool": "set_window",
+      "arguments": {
+       "side": "passenger",
+       "openRatio": 0.7
+      }
+     }
+    ]
+   ],
+   "executed": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "passenger",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "result": {
+    "doorL": 0,
+    "doorR": 0,
+    "windowL": 0.7,
+    "windowR": 0.7,
+    "front": 0,
+    "engine": 0,
+    "lights": 0,
+    "day": 0,
+    "tail": 0,
+    "signalL": 0,
+    "signalR": 0,
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0,
+    "power": "on",
+    "speed": 16,
+    "active": true,
+    "view": "inside",
+    "spread": 0,
+    "revving": false
+   },
+   "message": "副驾车窗开度 70%",
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "events": [
+    [
+     "move",
+     "windowR",
+     0.7
+    ],
+    [
+     "finish",
+     "windowR",
+     0.7
+    ]
+   ],
+   "unchanged": false,
+   "intents": true,
+   "selection": true,
+   "args": true,
+   "pass": true,
+   "why": ""
+  }
+ ]
+}

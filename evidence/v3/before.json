@@ -1,0 +1,1 @@
+{"provider": "sensevoice", "spread": 1, "fixture": "pauseopen", "source": "Synthetic audio via browser test microphone", "browser": "161.0.8212.0", "raw": "听到「帮我。」", "message": "没有听清目标和动作，请重试", "openness": 0}

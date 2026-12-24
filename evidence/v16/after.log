@@ -1,0 +1,9 @@
+load 162.0.8222.0
+home 10.0 front
+inside 13.3 inside
+lake 14.6 inside
+start 42.57477129143553 9.993205111302212 {'hdr': True, 'width': 1440, 'height': 900, 'shutterDistance': 0.18922120573971346}
+curve 80.48974894027859 40.01873020055786 {'hdr': True, 'width': 1440, 'height': 900, 'shutterDistance': 0.35773221751234935}
+bend 97.70829827601511 63.205882770354975 {'hdr': True, 'width': 1440, 'height': 900, 'shutterDistance': 0.43425910344895613}
+cockpit 114.76555712997971 94.78986534345553 {'hdr': True, 'width': 1440, 'height': 900, 'shutterDistance': 0.5100691427999097}
+matched views ready

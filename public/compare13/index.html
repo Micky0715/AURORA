@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AURORA · 试驾环境对比</title>
+<style>
+*{box-sizing:border-box}body{background:#101115;color:#f8f8fa;margin:0 auto;max-width:1106px;padding:20px;font:14px/1.5 system-ui}header,nav,footer{display:flex;gap:8px;flex-wrap:wrap;align-items:center}h1{font-size:20px;margin:0 auto 0 0}a{color:#c6cbd8}nav{margin:14px 0}button{cursor:pointer;color:#d7d9df;font:inherit;background:#23252b;padding:6px 13px;border-radius:20px;border:0}button[aria-pressed=true]{color:#16171c;background:#fff}figure{position:relative;margin:0;--x:50%;background:#000;overflow:hidden;border-radius:10px}figure.zoom img{transform:scale(1.85);transform-origin:50% 54%}figure.zoom #old{clip-path:inset(0 calc(50% - (var(--x) - 50%) / 1.85) 0 0)}figure img{display:block;width:100%;max-height:72vh;object-fit:contain}#old{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}i{position:absolute;height:100%;top:0;left:var(--x);width:2px;background:#fff;box-shadow:0 0 4px #000}i:after{content:"‹  ›";position:absolute;top:50%;left:1px;transform:translate(-50%,-50%);border-radius:100%;width:38px;text-align:center;background:white;color:black;font:700 22px/38px system-ui}input{position:absolute;inset:0;opacity:0;cursor:ew-resize;width:100%;height:100%;margin:0}figure:focus-within{outline:2px solid #ffa49c}footer{margin-top:12px;color:#b6bbc4;justify-content:space-between}small{color:#adb1bc}
+</style>
+<style>body{max-width:1250px}h1{font-weight:600}button[aria-pressed=true]{background:#e7ae67;color:#18110b}button:hover{outline:1px solid #e7ae67}footer span{color:#d1b089}small{color:#bbb}figure{max-height:72vh;margin-inline:auto;max-width:115.2vh}a{color:#f3ca9b}#detail{display:grid;grid-template-columns:1fr 1fr;gap:18px}.crop{margin-top:8px;background-repeat:no-repeat;border-radius:10px;aspect-ratio:2.45}#detail[hidden]{display:none}b{color:#ddd;font-weight:500}</style><header><h1>SF90 XX　/　秋日湖岸 · 实时后视镜</h1><a href="../compare12/index.html" target="_blank">查看山林与湖面优化 ↗</a></header>
+<nav></nav><div style="margin-bottom:10px"><button id="zoom" aria-pressed="false">放大检查细节　×1.85</button></div>
+<figure><img id="latest" alt="优化后"><img id="old" alt="优化前"><i></i><input aria-label="优化前画面占比" type="range" value="50" min="0" max="100"></figure>
+<footer><button id="left">上一版全图</button><span>左侧上一版 · 拖动分界线 · 右侧新版</span><button id="right">新版全图</button></footer>
+<p><small>Chrome · 1440 × 900　/　原始浏览器截图。停车与行驶各采集一次，行驶画面按油门时长采集，实际位置可能略有不同。下方特写取自新版同一机位。</small></p><section id="detail"><div><b>起步前</b><div class="crop" id="still"></div></div><div><b>加速后</b><div class="crop" id="motion"></div></div></section>
+<script>
+const get=q=>document.querySelector(q),slider=get('input');
+function split(v){slider.value=v;get('figure').style.setProperty('--x',v+'%')}
+slider.oninput=()=>split(slider.value);get('#left').onclick=()=>split(100);get('#right').onclick=()=>split(0);
+for(const [id,name] of Object.entries({centre:'中央镜',centremove:'中央镜 · 行驶',left:'左外镜',leftmove:'左外镜 · 行驶',right:'右外镜',rightmove:'右外镜 · 行驶',hill:'路肩草丛',front:'驾驶席',frontmove:'驾驶中'})){
+ const btn=document.createElement('button');btn.textContent=name;
+ btn.onclick=()=>{for(const b of get('nav').children)b.setAttribute('aria-pressed',String(b===btn));
+ const key=id.replace('move',''),focus={centre:[46.5,44.3,4.2],left:[37.6,65.2,7],right:[37.6,61,9]}[key];get('#detail').hidden=!focus;
+ if(focus)for(const [id,suffix] of [['still',''],['motion','move']]){
+  const [x,y,z]=focus,box=get('#'+id);box.style.backgroundImage='url(after'+key+suffix+'.png)';
+  box.style.backgroundSize=(100*z)+'% auto';box.style.backgroundPosition=((z*x-50)/(z-1))+'% '+((z*2.45/1.6*y-50)/(z*2.45/1.6-1))+'%';
+ }
+ get('#latest').src='after'+id+'.png';get('#old').src='before'+id+'.png';split(50)};
+ get('nav').append(btn);
+}
+get('#zoom').onclick=()=>get('#zoom').setAttribute('aria-pressed',String(get('figure').classList.toggle('zoom')));
+get('nav button').click()
+</script></html>

@@ -1,0 +1,922 @@
+{
+ "images/film17-home.png": {
+  "size": 1195271,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "51836c420313edcd4de60d08593713db57c8f00e8d7527d5af8115f10b7c8aaf"
+ },
+ "images/detail17-home.png": {
+  "size": 1201617,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "0ba2916fa732a58bb0fbe9e197fa7fdc13cf30b7be56b6a9f1c9db0b3d5d75ff"
+ },
+ "images/p4-closed.png": {
+  "size": 1149743,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "a7f9e3b42155013f698e7d6c97a86c8af7d1a6732153284297eae6725a6194bf"
+ },
+ "images/p4b-closed.png": {
+  "size": 1139643,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "cc3b8eb580e6cce8b8835a9ebe9da8567c39982040b54e74ca7d941a3922fc5a"
+ },
+ "images/p3-turn.png": {
+  "size": 2667338,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "4bd47571c7b0090cf536c04dec20ecd4a7f34a19606fa360a9702dcc73d818d3"
+ },
+ "images/p3b-turn.png": {
+  "size": 2638941,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "4a62ccd833b2215691d75ba0a95ed15ead17aca2fd661ef8e5143e44407e00c2"
+ },
+ "images/carb0-r150.png": {
+  "size": 3334041,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "9bf5c264da436091d7a15fbcad67cf5cc9d6e0b47554a0601e683f49e87f7190"
+ },
+ "images/carb1-r150.png": {
+  "size": 3417357,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "7dcbe93228a045ff25bc2ea928f75741373713c97e892540d98f7e023ceb4cd3"
+ },
+ "images/ridingEdge-rightMirror.png": {
+  "size": 2160663,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "3d8f6d7fca6f414b6734a635a7ea32e3f89f3bb04f8075d9ae6f8889d6620875"
+ },
+ "images/mirrorNew-rightMirror.png": {
+  "size": 2162826,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "5ac40898e00b777aae2c5902b8fd4a6be294fac470be6d0b20f9fd052b9d65dd"
+ },
+ "images/studio17-home.png": {
+  "size": 1208325,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "b2713dc8a4b853a9090ceccada5dff9cd62d4e721bffaeb300b29f82925b4b92"
+ },
+ "images/studio17-standby.png": {
+  "size": 1249587,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "329fafdb186d0bba11e92507d62908420b8be06a7b75cdc9ec360ee0f4b58ec1"
+ },
+ "images/studio17-red.png": {
+  "size": 1208326,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "4df759761f814de44b221af7efc1cb2ecfb4dc8bdbb1995ebaff04e1a3d7a04b"
+ },
+ "images/studio17-black.png": {
+  "size": 1164783,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "f6ab5b563f71e246cff15cc557e08cc90bebb280dd5961897ced992562a9e459"
+ },
+ "images/studio17-doors.png": {
+  "size": 1187549,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "81cd6855912d6a65ed70496966b1fd3de80967478f392da6b185b911793ad86d"
+ },
+ "images/studio17-closed.png": {
+  "size": 1133065,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "3e8cef5eb0b1cae91849135b467181d57f048c499cfee77828977b075a1d2158"
+ },
+ "images/studio17-window50.png": {
+  "size": 1135038,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "e8432fdb95785a58e6a497bcddf0b71900a0209c6393b617a1bd98a53812b122"
+ },
+ "images/studio17-window100.png": {
+  "size": 1133624,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "2d9fae71b7dcc9aed652cb822d309e04a7e0a243ba09842f19de26ee5aec2a39"
+ },
+ "images/studio17-all.png": {
+  "size": 1296446,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "55ba9708035eed43fb69340a0e8b2c419900c991c97c593e8b0e0cbd785a8455"
+ },
+ "images/studio17-assembly50.png": {
+  "size": 1478489,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "81395f116a832e89893d099a2abbae00381154481ba475bc919f779f5ce2db48"
+ },
+ "images/studio17-assembly100.png": {
+  "size": 1444179,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "9c560221dafeca2cf694567afc3281442ad4c139ad620e87748aded535a8b04e"
+ },
+ "images/studio17-assembly0.png": {
+  "size": 1208998,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "6870f4868593dffa88913730832adfea4f0fd3751806ac6a6693770f5d54287b"
+ },
+ "images/studio17-spec.png": {
+  "size": 1188247,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "ad736512f5310ea01b337351726c91e7424d4014d58aab0486bef4b7d9f0534a"
+ },
+ "images/studio17-interior.png": {
+  "size": 2162106,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "560a436e0b4e0fdcac908395855f46222f5e407431c60578b010592f86331beb"
+ },
+ "images/studio17-seats.png": {
+  "size": 2113235,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "5fe03ae00d1c8b49f62798d47473d354ce354009b1c15bf5485afdfc97570a40"
+ },
+ "images/studio17-rear.png": {
+  "size": 1270908,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "b35d1d40e59176ba5eee7cc826ac5d637fc3d5ab2630e695bc97773e3a9af349"
+ },
+ "images/p4b-half.png": {
+  "size": 1161414,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "4d2f932132735e7370e71d431bfb0f8c0491cdf70de86e0eed3b55e168bfc8a2"
+ },
+ "images/p4b-open.png": {
+  "size": 1170197,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "d334dc3b8dcfbb2db55922f5643849c3ca4ab32cb1e15a00688542fdb827905e"
+ },
+ "images/p4b-hinge.png": {
+  "size": 1229322,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "93cc907452700c4d779dd6a6a61336cbec2ad5b60ddb3578e3535d5676c618c1"
+ },
+ "images/p4b-drl.png": {
+  "size": 1065483,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "45bea1d1ee5ab0973791055db3d180ed8d3e51a9abe3133b40a2ed99c05525c1"
+ },
+ "images/p4b-headlight.png": {
+  "size": 1065435,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "f1feab3f53aa190d4d0bc4bd2814c5bf9ca9184a5e6e497ff518c6d01adaea34"
+ },
+ "images/p4b-tail.png": {
+  "size": 1590726,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "281ad5c9fc0d2af9dcec89dfbfda0f123fe52760071b8d457fc89a102447cde3"
+ },
+ "images/p4b-blink1.png": {
+  "size": 1081928,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "13973b83e55eacabb1a58de80c0ed7ded20c5d4ab705bb4fbca28d125c3379ba"
+ },
+ "images/ridingEdge-compact.png": {
+  "size": 2518299,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "9c56642192f3dc04bebb1cd9a15ed031b4c05c034259700a7dcd36c491303f68"
+ },
+ "images/ridingEdge-full.png": {
+  "size": 2561694,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "32561b494dfcb450a1261c8ecf1a5dd510424f0d77186cb557c6a28a6bd3483f"
+ },
+ "images/ridingEdge-none.png": {
+  "size": 2425259,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "5a0148c19ab39af8d0f7c538fb289278d910b7b65df1c6349a3e46252ec7439b"
+ },
+ "images/ridingEdge-left.png": {
+  "size": 2597027,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "493cae9b6b9c4557efdbc089bbfa7f4bb75d64fed57a9292ae81ed6e8f75cf49"
+ },
+ "images/ridingEdge-right.png": {
+  "size": 2322368,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "afdc0bfe456afa3f6242f1759795683c4e831760e926e2a0497fa25b7741244b"
+ },
+ "images/ridingEdge-sun.png": {
+  "size": 2519681,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "6208422251ad5b3a1bbd67aa8c30e66fe73a96c6c6dd81350acb2d839c2e5575"
+ },
+ "images/ridingEdge-shade.png": {
+  "size": 2158343,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "460099271bfef904540a6a2052bccf7974a66d87d9d661210a6f43b99f05523f"
+ },
+ "images/ridingEdge-chase.png": {
+  "size": 2835075,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "35ef7091da27a274e0df5d9fbdf81d321e42f202fa5d812d81fae73fd071f887"
+ },
+ "images/ridingEdge-scenic.png": {
+  "size": 3709942,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "e94ccf8242ea037a4833aa1318d9121c4e688bda16a1e8973f200ba66cd31849"
+ },
+ "images/ridingEdge-passenger.png": {
+  "size": 1755987,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "2e472defcbfe153ec7f18ef8d976203ee4fa0076d6542f47b3ac5f071fd781e4"
+ },
+ "images/ridingEdge-settings.png": {
+  "size": 2284181,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "503fe654bc46f2c94564678d125fa7c1793641b44d341eb00b3acd0e741132ab"
+ },
+ "images/mirrorNew-mirrors.png": {
+  "size": 3310490,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "878bee1678ad97243300b958f56f6501ebc670a9ad1902d0f330171c9fdc5f5e"
+ },
+ "images/mirrorNew-centreMirror.png": {
+  "size": 2198111,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "30ce04b74358f113995ec418bbb6423ca4b1ba0286a07d6409a9bba654f4c412"
+ },
+ "images/mirrorNew-movingMirror.png": {
+  "size": 2044548,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "4c5b542458f3a33796b482e0847bf0e9c12beec9158e21329a1eac8d06902a3e"
+ },
+ "images/mirrorNew-movingLeft.png": {
+  "size": 2435328,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "5d4748de37a77494f97cb50e83fd2600b2eb9454207f843d6e3a36b4c740dfaa"
+ },
+ "images/mirrorNew-haze.png": {
+  "size": 2124375,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "8928e340fd25d6a55ee0e7ddf6fad7a0ad9d8804d570e92b353778a1648d0dc8"
+ },
+ "images/mirrorNew-chase.png": {
+  "size": 2793001,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "2366baca86c3df6463083553a382fd4ac4fcd624963750fec1271ca12af6afa8"
+ },
+ "images/mirrorNew-scenic.png": {
+  "size": 2519467,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "832dd40057b08fe16d8f61c116576bec1cbbadb4d7807d09558d8ec3cfbc82e0"
+ },
+ "images/speech17-listen.png": {
+  "size": 1206195,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "228234ce13fba4de7d126bea4d7f5b06f64d42c0d4debc37c6d9a62ebafd7889"
+ },
+ "images/speech17-interim.png": {
+  "size": 1205703,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "91ff69f0d1a84d8408accb1d9ccd21626eaedc7c31bd60e68bc5656cbe0de522"
+ },
+ "images/speech17-asr.png": {
+  "size": 1225690,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "4bb8eeba9060ff43cb12557d7dd6361f4ccbd3f43149716be132dc69ad13aba9"
+ },
+ "images/speech17-action.png": {
+  "size": 1224191,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "738947bcf3cdc99ebf9fde3dd6cbeed5df3af35e04d9bc758c3b63833cf89cae"
+ },
+ "images/speech17-done.png": {
+  "size": 1207095,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "0376775dab3593a56b6b2c5d182ff25bd05b2fca9a307b398cbd765798126cf1"
+ },
+ "images/speech17-cancel.png": {
+  "size": 1218113,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "d04ad829e2aa4ea37e23f424a80650b850499472fcb2f343d5005d76b9f1880e"
+ },
+ "images/speech17-settings.png": {
+  "size": 1179955,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "a3fda35c61dd6d8cf19282562f8e5ac2081153da22f775d479397b7c21171b92"
+ },
+ "images/micblocked-denied.png": {
+  "size": 1205499,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "baab557e64174a9d238675abdd08103fed8533ca357609f8062b0e50c2742678"
+ },
+ "images/talk17-passenger.png": {
+  "size": 1222586,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "4acf7a0eb3d3526fda9706f58ee34dcba472fdac5f5596ed5454b30c21e0a50b"
+ },
+ "images/talk17-clarify.png": {
+  "size": 1207813,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "8171b32455ccae4a13bd2b072f30f3fcafca5b341589ea02aa0d1ea77ff0378e"
+ },
+ "images/talk17-compound.png": {
+  "size": 1824816,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "d7d491a35755f87eec37966d209acadbd835ef4a3ba8cf3f13268528d21e4d43"
+ },
+ "images/talk17-refuse.png": {
+  "size": 2227502,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "8c80d0e463e8615caaafdce3518f3e426163199759bce7fcfa6ebe0f87f31294"
+ },
+ "images/talk17-brake.png": {
+  "size": 2294537,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "49609f8f58080609d9c03fe3d7ae74e7ffda26b22e6529fe433a1b265ea2a742"
+ },
+ "images/film90-0034.jpg": {
+  "size": 278212,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "3124ffe83a6727e55eae813c53d70c8e6b3ad39e9f986405c52a2104a77cb621"
+ },
+ "images/film90-0154.jpg": {
+  "size": 415688,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "31d4a45c3c7d3e10e6a8f24d520ad57e7277a11d6e141605bbde11657528d676"
+ },
+ "images/film90-0322.jpg": {
+  "size": 406399,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "8c3c615a268e9927ffe2e990b4a80fa42534cf2a91e0402c608884f6b902d4e5"
+ },
+ "images/film90-0407.jpg": {
+  "size": 453675,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "66e42b11ed6453eee5b9b7004411b0420c1a4e94a72d4206133c04416ae26094"
+ },
+ "images/film90-0610.jpg": {
+  "size": 396237,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "fe0fc967d49f6842ffc2d18861625b251e20ce1b20c9f0f5c1ab6de08c39386f"
+ },
+ "images/film90-0750.jpg": {
+  "size": 346686,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "5fa03cdf72b7f95e42b9a0abde60eaac5dc3b687559a97a2e82c217ee2bf728c"
+ },
+ "images/film90-0893.jpg": {
+  "size": 404292,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "e066b01a5b002455cdc26b09872fa67e40253ac78fa3d2c48c386c21d830da9d"
+ },
+ "images/film90-1192.jpg": {
+  "size": 366586,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "0aaa54f9a7e06293c488d835d3f230ef4c11eed10507d93dbe40e9627e901b0a"
+ },
+ "images/film90-1463.jpg": {
+  "size": 430611,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "a6abd8f73f38b718fbf68a0d6f01c5222fffe6ea3cfdd1ad4b77294bbc3ca632"
+ },
+ "images/film90-1624.jpg": {
+  "size": 588562,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "901b915264c10fe872417ded1d71e351dbf702c2a8f5fa6a296f60562d91efb8"
+ },
+ "images/film90-1720.jpg": {
+  "size": 547316,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "ec9225dd38baeffe3095603fb2d32f2d6091c5615debf3907c02f23eed07185c"
+ },
+ "images/film90-2010.jpg": {
+  "size": 640798,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "ce5f2529f87c83422ff76f4c72efe0f486bfb7ae7f885947b7181329da62b6f3"
+ },
+ "images/film90-2119.jpg": {
+  "size": 690265,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "b25971a8fd38fedadf68afe8b3f426d83ae1039224c3aaf2ca75292e7219d265"
+ },
+ "images/film90-2366.jpg": {
+  "size": 613765,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "9b8103a6f289f5b13623333278ca192f8a2243e85d951c206ffc10461d2588ac"
+ },
+ "images/film90-2446.jpg": {
+  "size": 616272,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "c143e803966d11bb0b23ec37a2ccf433496e5dcbb626d2cbbcb8ad726c850292"
+ },
+ "images/film90-2520.jpg": {
+  "size": 431008,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "19b369e0c6a0b1581487f9552b7066c9235e0ba37dd9711572c1db9837854da1"
+ },
+ "images/film90-2648.jpg": {
+  "size": 556783,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "c62b097c8efb5b6136b7e8880e86a88174b37540413bcbdb574aabc6b3481142"
+ },
+ "images/roll90-handoff.png": {
+  "size": 2033915,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "340b4d649f6fa47b50b8b7e1224cbe4de7f0310b2a03517729a2dbb2fce9e550"
+ },
+ "images/film45-0032.jpg": {
+  "size": 356557,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "cfbb2e74aa4d2ecb79e5c322b5623c3e88696cd77d52a84baf4fb8b33c582c8b"
+ },
+ "images/film45-0180.jpg": {
+  "size": 252517,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "51728d1bd7fab7915b78dd81c5b423711acad152a810ee8bcc3548e6dfa59dfb"
+ },
+ "images/film45-0211.jpg": {
+  "size": 436537,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "158e433b441e09a731a90caa9314abded9972551a1643610fbed50810ac0ed80"
+ },
+ "images/film45-0390.jpg": {
+  "size": 395765,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "6af9d30dc6328b333a902b6300fc747c4cd6cea28dafbe77fb319d621c92fa0a"
+ },
+ "images/film45-0570.jpg": {
+  "size": 358767,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "922ac2b26e90d778cb7efc4026f4048964f17f80e0da4bc6b990ea044eb58435"
+ },
+ "images/film45-0750.jpg": {
+  "size": 436485,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "e7df3810f4cde13151fbc0aae4c16b702c7685e7ceef0fee836fece58268dc9e"
+ },
+ "images/film45-0934.jpg": {
+  "size": 544412,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "ac75509331bb24dde85c32ccce6837a110c1b5a8e67ad61cd7343e56c35a15c3"
+ },
+ "images/film45-1110.jpg": {
+  "size": 727049,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "def602ec9fdecdbf5f70db684007e19e1f426e141fb9d7d8882ee4f5af3b868d"
+ },
+ "images/film45-1195.jpg": {
+  "size": 641258,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "81270df2d2582e52feccea1844c83ceed6a3efe8612f5bfe737c7861c8132e93"
+ },
+ "images/film45-1330.jpg": {
+  "size": 570782,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "c7168dbce705c7e21e157484f75bce34b680aa23f57b8a8d9cbb5315f2f4049f"
+ },
+ "images/roll45-handoff.png": {
+  "size": 2058715,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "35cc391c7da3e1c0703341e264f8930d327091cc2a01af5d87243ee01ea00903"
+ },
+ "images/eyes-origin.png": {
+  "size": 2382045,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "f00cf40f3279262f573c514467623e9c7a5415c14bc06310c2dfa69a924d6702"
+ },
+ "images/eyes-h03.png": {
+  "size": 2297644,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "d8422f96cfdf9f086ca9095ddd5d7240cd43cfbe0cf88e79baf8cae2efb4ae16"
+ },
+ "images/eyes-h06.png": {
+  "size": 2211974,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "cfee88f1e5a3490f45079f02423dde82c18f8c2d90684aad8236c3dd4e23a7f3"
+ },
+ "images/eyes-f03.png": {
+  "size": 2287187,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "28418666b875677752c560a79a568a5fe6f57626c4e8e3264732ef750668dd64"
+ },
+ "images/eyes-f06.png": {
+  "size": 2266600,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "ee09d471e996dbe996949a32abf208eb93619ff6fe5b1048c442cd9759876a7a"
+ },
+ "images/eyes-f08.png": {
+  "size": 2283171,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "16e47f6e157e8cfafdbad66575333385f7e3bf54d5b544ba12863e327c860247"
+ },
+ "images/eyes-p12.png": {
+  "size": 2216949,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "2e0bcb95dec8add3154898c97e2f2aacc274b1e2efe026a57ac79006d7cd2940"
+ },
+ "images/eyes-a75.png": {
+  "size": 2369743,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "487f3b07e71830d816e23ad3023d69ca0dd76a6ba75a177b1ac03f05c574f304"
+ },
+ "images/eyes-a85.png": {
+  "size": 2324161,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "7f26aa05cc991c568f9dd2b5a6a9a6a31cb2c868ee461c12784ebff104fda017"
+ },
+ "images/eyes-a95.png": {
+  "size": 2261944,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "be0a36803447c1126b172a60766effc43db629bf7b2eb77d2695306cca27be7f"
+ },
+ "images/eyes-hi95.png": {
+  "size": 2230456,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "320734596a3a0d61233f0d274642ef5586fdfd11df63f64dc34cd09da5f4d050"
+ },
+ "images/eyes-lo95.png": {
+  "size": 2446371,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "c818f68b17ba352bd2fc32946d9312fad58df1abaf0968a11a79869a086a7e36"
+ },
+ "images/idle17-1920.png": {
+  "size": 1200720,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "d74f552da41b160406ce210b38c08d9a024ec74be99dc90cca0121f8047b8cbc"
+ },
+ "images/idle17-1440.png": {
+  "size": 814856,
+  "dimensions": [
+   1440,
+   900
+  ],
+  "sha256": "68a93ab581ac215bc56d669859ea8461902d83f5f00a6c3f59e703ba9e3c3639"
+ },
+ "images/idle17-1366.png": {
+  "size": 657277,
+  "dimensions": [
+   1366,
+   768
+  ],
+  "sha256": "9cf24b99a9c4df5b0cfad7ac11f4dbc0313cfd4d1527142bfaaa793d770b52ba"
+ },
+ "images/idle17-1024.png": {
+  "size": 509185,
+  "dimensions": [
+   1024,
+   768
+  ],
+  "sha256": "5d7a9b0f391d260d10a6c434e2764ab4adb9c49b4bb87604c4116c49c5a66783"
+ },
+ "images/idle17-800.png": {
+  "size": 329244,
+  "dimensions": [
+   800,
+   600
+  ],
+  "sha256": "be3af4e293f1e3862a67f629683756c79d7c2a849dfe2dab502b2bd14c5d1dc1"
+ },
+ "images/idle17-390.png": {
+  "size": 187536,
+  "dimensions": [
+   390,
+   844
+  ],
+  "sha256": "4b775fa9429437f3349ac79c24006bf2ef77dbf471c30ee2acd810198cdee361"
+ },
+ "images/idle17-selected.png": {
+  "size": 1552016,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "526c86b1b721c2c1b819e9be4449ea9688caf182dd601d404b12289985248c0d"
+ },
+ "images/idle17-highRoad.png": {
+  "size": 2510827,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "6f488b1a087e9816ac208edb487e59f9464adcc60da3e95087502f93ba281b0c"
+ },
+ "images/idle17-mediumRoad.png": {
+  "size": 2350176,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "217fc800e6b692d4248cbec6d957f0224074d337e34c9930f7ffc9f9edaec6e6"
+ },
+ "images/idle17-lowRoad.png": {
+  "size": 2088196,
+  "dimensions": [
+   1920,
+   1080
+  ],
+  "sha256": "ffbaacda86ca486929ed1006bb65ab22bcf56d0a599f0296b9f52889e4a6835b"
+ }
+}

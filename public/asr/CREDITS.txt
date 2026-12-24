@@ -1,0 +1,12 @@
+Vosk Chinese small model 0.22, Alpha Cephei, Apache License 2.0.
+https://alphacephei.com/vosk/models/vosk-model-small-cn-0.22.zip
+Original ZIP SHA-256: 3af8b0e7e0f835ae9d414ce5df580237a3cfb08d586c9fbbb0f7ff29ad5b14ba
+Files repacked under model/ for vosk-browser, weights unchanged.
+vosk-browser 0.0.8 by Ciaran O'Reilly, npm package Apache-2.0.
+https://github.com/ccoreilly/vosk-browser
+Includes Vosk API, Kaldi and uuid. See included licenses and notices in vosk.js.
+AURORA modified vosk.js on 2026-12-15 to use session memory instead of persistent IDBFS.
+Silero VAD v5 ONNX from @ricky0123/vad-web 0.0.31 (https://github.com/ricky0123/vad).
+https://github.com/snakers4/silero-vad
+onnxruntime-web 1.22.0 WASM CPU backend. https://github.com/microsoft/onnxruntime
+See LICENSE-silero.txt, LICENSE-vad.txt and LICENSE-ort.txt.

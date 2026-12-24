@@ -1,0 +1,254 @@
+[
+ [
+  "acoustics/starter.wav",
+  "Ears68",
+  "https://freesound.org/people/Ears68/sounds/146832/",
+  "CC0 1.0",
+  "否",
+  "座舱 / 展厅 / 展示",
+  "实录截取、滤波、响度修整"
+ ],
+ [
+  "acoustics/flare.wav",
+  "biholao",
+  "https://freesound.org/people/biholao/sounds/370278/",
+  "CC0 1.0",
+  "否",
+  "座舱 / 展厅 / 展示",
+  "实录截取、滤波、响度修整"
+ ],
+ [
+  "acoustics/lift.wav",
+  "biholao",
+  "https://freesound.org/people/biholao/sounds/370278/",
+  "CC0 1.0",
+  "否",
+  "座舱 / 展厅 / 展示",
+  "实录截取、滤波、响度修整"
+ ],
+ [
+  "acoustics/highRelease.wav",
+  "biholao",
+  "https://freesound.org/people/biholao/sounds/370278/",
+  "CC0 1.0",
+  "否",
+  "座舱 / 展厅 / 展示",
+  "实录截取、滤波、响度修整、无缝交叉"
+ ],
+ [
+  "acoustics/lowRelease.wav",
+  "biholao",
+  "https://freesound.org/people/biholao/sounds/370278/",
+  "CC0 1.0",
+  "否",
+  "座舱 / 展厅 / 展示",
+  "实录截取、滤波、响度修整、无缝交叉"
+ ],
+ [
+  "acoustics/shiftUp.wav",
+  "biholao",
+  "https://freesound.org/people/biholao/sounds/370278/",
+  "CC0 1.0",
+  "否",
+  "座舱 / 展厅 / 展示",
+  "实录截取、滤波、响度修整"
+ ],
+ [
+  "acoustics/shiftDown.wav",
+  "biholao",
+  "https://freesound.org/people/biholao/sounds/370278/",
+  "CC0 1.0",
+  "否",
+  "座舱 / 展厅 / 展示",
+  "实录截取、滤波、响度修整"
+ ],
+ [
+  "acoustics/cutout.wav",
+  "biholao",
+  "https://freesound.org/people/biholao/sounds/370278/",
+  "CC0 1.0",
+  "否",
+  "座舱 / 展厅 / 展示",
+  "实录截取、滤波、响度修整"
+ ],
+ [
+  "acoustics/exhaust.wav",
+  "biholao",
+  "https://freesound.org/people/biholao/sounds/370278/",
+  "CC0 1.0",
+  "否",
+  "座舱 / 展厅 / 展示",
+  "实录截取、滤波、响度修整、无缝交叉"
+ ],
+ [
+  "acoustics/latch.wav",
+  "nmscher",
+  "https://freesound.org/people/nmscher/sounds/86232/",
+  "CC0 1.0",
+  "否",
+  "座舱 / 展厅 / 展示",
+  "实录截取、滤波、响度修整"
+ ],
+ [
+  "acoustics/unseal.wav",
+  "nmscher",
+  "https://freesound.org/people/nmscher/sounds/86232/",
+  "CC0 1.0",
+  "否",
+  "座舱 / 展厅 / 展示",
+  "实录截取、滤波、响度修整"
+ ],
+ [
+  "acoustics/thunk.wav",
+  "nmscher",
+  "https://freesound.org/people/nmscher/sounds/86232/",
+  "CC0 1.0",
+  "否",
+  "座舱 / 展厅 / 展示",
+  "实录截取、滤波、响度修整"
+ ],
+ [
+  "acoustics/insideClose.wav",
+  "zoombackcamera",
+  "https://freesound.org/people/zoombackcamera/sounds/689226/",
+  "CC0 1.0",
+  "否",
+  "座舱 / 展厅 / 展示",
+  "实录截取、滤波、响度修整"
+ ],
+ [
+  "acoustics/unlock.wav",
+  "nmscher",
+  "https://freesound.org/people/nmscher/sounds/86232/",
+  "CC0 1.0",
+  "否",
+  "座舱 / 展厅 / 展示",
+  "实录截取、滤波、响度修整"
+ ],
+ [
+  "acoustics/liftStart.wav",
+  "devy32",
+  "https://freesound.org/people/devy32/sounds/439247/",
+  "CC0 1.0",
+  "否",
+  "座舱 / 展厅 / 展示",
+  "实录截取、滤波、响度修整"
+ ],
+ [
+  "acoustics/liftRun.wav",
+  "devy32",
+  "https://freesound.org/people/devy32/sounds/439247/",
+  "CC0 1.0",
+  "否",
+  "座舱 / 展厅 / 展示",
+  "实录截取、滤波、响度修整、无缝交叉"
+ ],
+ [
+  "acoustics/liftEnd.wav",
+  "wesleywestmusic",
+  "https://freesound.org/people/wesleywestmusic/sounds/644426/",
+  "CC0 1.0",
+  "否",
+  "座舱 / 展厅 / 展示",
+  "实录截取、滤波、响度修整"
+ ],
+ [
+  "acoustics/forest.wav",
+  "RabMusicLab",
+  "https://freesound.org/people/RabMusicLab/sounds/830370/",
+  "CC0 1.0",
+  "否",
+  "座舱 / 展厅 / 展示",
+  "实录截取、滤波、响度修整、无缝交叉"
+ ],
+ [
+  "acoustics/lake.wav",
+  "Dsw4",
+  "https://commons.wikimedia.org/wiki/File:Water_on_Rocks.ogg",
+  "[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)",
+  "是",
+  "座舱 / 展厅 / 展示",
+  "实录截取、滤波、响度修整、无缝交叉"
+ ],
+ [
+  "acoustics/tires.wav",
+  "OpenAI Sound",
+  "../public/assets/CREDITS.txt",
+  "AURORA 项目生成音频",
+  "保留来源",
+  "座舱 / 展厅 / 展示",
+  "原创拟音剪辑、滤波、淡化"
+ ],
+ [
+  "acoustics/wind.wav",
+  "OpenAI Sound",
+  "../public/assets/CREDITS.txt",
+  "AURORA 项目生成音频",
+  "保留来源",
+  "座舱 / 展厅 / 展示",
+  "原创拟音剪辑、滤波、淡化"
+ ],
+ [
+  "acoustics/room.wav",
+  "OpenAI Sound",
+  "../public/assets/CREDITS.txt",
+  "AURORA 项目生成音频",
+  "保留来源",
+  "座舱 / 展厅 / 展示",
+  "原创拟音剪辑、滤波、淡化"
+ ],
+ [
+  "acoustics/tick.wav",
+  "OpenAI Sound",
+  "../public/assets/CREDITS.txt",
+  "AURORA 项目生成音频",
+  "保留来源",
+  "座舱 / 展厅 / 展示",
+  "原创拟音剪辑、滤波、淡化"
+ ],
+ [
+  "acoustics/tock.wav",
+  "OpenAI Sound",
+  "../public/assets/CREDITS.txt",
+  "AURORA 项目生成音频",
+  "保留来源",
+  "座舱 / 展厅 / 展示",
+  "原创拟音剪辑、滤波、淡化"
+ ],
+ [
+  "acoustics/buckle.wav",
+  "OpenAI Sound",
+  "../public/assets/CREDITS.txt",
+  "AURORA 项目生成音频",
+  "保留来源",
+  "座舱 / 展厅 / 展示",
+  "原创拟音剪辑、滤波、淡化"
+ ],
+ [
+  "acoustics/paddle.wav",
+  "OpenAI Sound",
+  "../public/assets/CREDITS.txt",
+  "AURORA 项目生成音频",
+  "保留来源",
+  "座舱 / 展厅 / 展示",
+  "原创拟音剪辑、滤波、淡化"
+ ],
+ [
+  "acoustics/Score90.mp3",
+  "OpenAI Sound",
+  "../public/assets/CREDITS.txt",
+  "AURORA 项目生成音频",
+  "保留来源",
+  "座舱 / 展厅 / 展示",
+  "项目原创配乐，独立剪辑与响度处理"
+ ],
+ [
+  "acoustics/Score45.mp3",
+  "OpenAI Sound",
+  "../public/assets/CREDITS.txt",
+  "AURORA 项目生成音频",
+  "保留来源",
+  "座舱 / 展厅 / 展示",
+  "项目原创配乐，独立剪辑与响度处理"
+ ]
+]

@@ -1,0 +1,222 @@
+{
+  "source": "Edge, synthetic Huihui audio via test microphone",
+  "errors": [],
+  "edge-dark": {
+    "drive": {
+      "active": false,
+      "paused": false,
+      "speed": 0,
+      "travel": 0,
+      "offset": 0,
+      "heading": 0,
+      "gear": 1,
+      "rpm": 900,
+      "peak": 0
+    },
+    "spread": 0,
+    "islands": 7796,
+    "parts": {
+      "doorL": 0,
+      "doorR": 0,
+      "windowL": 1,
+      "windowR": 0,
+      "front": 0,
+      "engine": 0,
+      "lights": 0
+    },
+    "view": "front",
+    "selected": {
+      "wheelDesign": 0,
+      "seatDesign": 0,
+      "paint": 0
+    },
+    "openness": 1
+  },
+  "edge-start": {
+    "drive": {
+      "active": true,
+      "paused": false,
+      "speed": 0,
+      "travel": 0,
+      "offset": 0,
+      "heading": 0,
+      "gear": 1,
+      "rpm": 919.5329260704463,
+      "peak": 0.017084071412682533
+    },
+    "spread": 0,
+    "islands": 7796,
+    "parts": {
+      "doorL": 0,
+      "doorR": 0,
+      "windowL": 1,
+      "windowR": 0,
+      "front": 0,
+      "engine": 0,
+      "lights": 0
+    },
+    "view": "inside",
+    "selected": {
+      "wheelDesign": 0,
+      "seatDesign": 0,
+      "paint": 0
+    },
+    "openness": 1
+  },
+  "edge-go": {
+    "drive": {
+      "active": true,
+      "paused": false,
+      "speed": 12.82831441148935,
+      "travel": 11.777968032925134,
+      "offset": -0.8863024450032869,
+      "heading": -0.049828527167701725,
+      "gear": 1,
+      "rpm": 5659.308187548083,
+      "peak": 0.12577491998672485
+    },
+    "spread": 0,
+    "islands": 7796,
+    "parts": {
+      "doorL": 0,
+      "doorR": 0,
+      "windowL": 1,
+      "windowR": 0,
+      "front": 0,
+      "engine": 0,
+      "lights": 0
+    },
+    "view": "inside",
+    "selected": {
+      "wheelDesign": 0,
+      "seatDesign": 0,
+      "paint": 0
+    },
+    "openness": 1
+  },
+  "voice": "听到「把主驾车窗关上。」",
+  "edge-spoken": {
+    "drive": {
+      "active": true,
+      "paused": false,
+      "speed": 36.60401938112285,
+      "travel": 170.8949289971393,
+      "offset": -1.038742106667821,
+      "heading": -2.5534051912771666e-14,
+      "gear": 4,
+      "rpm": 6900.836828565337,
+      "peak": 0.057395581156015396
+    },
+    "spread": 0,
+    "islands": 7796,
+    "parts": {
+      "doorL": 0,
+      "doorR": 0,
+      "windowL": 0,
+      "windowR": 0,
+      "front": 0,
+      "engine": 0,
+      "lights": 0
+    },
+    "view": "inside",
+    "selected": {
+      "wheelDesign": 0,
+      "seatDesign": 0,
+      "paint": 0
+    },
+    "openness": 0
+  },
+  "edge-stopped": {
+    "drive": {
+      "active": true,
+      "paused": true,
+      "speed": 0,
+      "travel": 210.66538574162388,
+      "offset": -1.0387421066679854,
+      "heading": -3.455117456560078e-19,
+      "gear": 1,
+      "rpm": 1094.7558386403289,
+      "peak": 0
+    },
+    "spread": 0,
+    "islands": 7796,
+    "parts": {
+      "doorL": 0,
+      "doorR": 0,
+      "windowL": 0,
+      "windowR": 0,
+      "front": 0,
+      "engine": 0,
+      "lights": 0
+    },
+    "view": "inside",
+    "selected": {
+      "wheelDesign": 0,
+      "seatDesign": 0,
+      "paint": 0
+    },
+    "openness": 0
+  },
+  "edge-again": {
+    "drive": {
+      "active": true,
+      "paused": false,
+      "speed": 0,
+      "travel": 0,
+      "offset": 0,
+      "heading": 0,
+      "gear": 1,
+      "rpm": 919.8231171670695,
+      "peak": 0.046388354152441025
+    },
+    "spread": 0,
+    "islands": 7796,
+    "parts": {
+      "doorL": 0,
+      "doorR": 0,
+      "windowL": 0,
+      "windowR": 0,
+      "front": 0,
+      "engine": 0,
+      "lights": 0
+    },
+    "view": "inside",
+    "selected": {
+      "wheelDesign": 0,
+      "seatDesign": 0,
+      "paint": 0
+    },
+    "openness": 0
+  },
+  "edge-exit": {
+    "drive": {
+      "active": false,
+      "paused": false,
+      "speed": 0,
+      "travel": 0,
+      "offset": 0,
+      "heading": 0,
+      "gear": 1,
+      "rpm": 900,
+      "peak": 0
+    },
+    "spread": 0,
+    "islands": 7796,
+    "parts": {
+      "doorL": 0,
+      "doorR": 0,
+      "windowL": 0,
+      "windowR": 0,
+      "front": 0,
+      "engine": 0,
+      "lights": 0
+    },
+    "view": "front",
+    "selected": {
+      "wheelDesign": 0,
+      "seatDesign": 0,
+      "paint": 0
+    },
+    "openness": 0
+  }
+}

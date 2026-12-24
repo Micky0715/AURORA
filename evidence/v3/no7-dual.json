@@ -1,0 +1,1 @@
+{"provider": "dual", "spread": 1, "fixture": "no7", "source": "Synthetic audio via browser test microphone", "browser": "159.0.4402.55", "raw": "SenseVoice「不要打开车窗。」 · Paraformer「不要打开车窗」", "message": "未得到一致的有效指令，未执行，请重试", "openness": 0}

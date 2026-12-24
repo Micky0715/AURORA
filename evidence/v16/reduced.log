@@ -1,0 +1,9 @@
+load 159.0.4402.78
+home 14.8 front
+engines ['dual', 'sensevoice', 'paraformer', 'local']
+asr 200
+elapsed 27.835697900000014 frames 2723 shots 13 total 27.75
+chapters ['orbit', 'color', 'wheel', 'body', 'engine', 'voice', 'interior', 'assembly', 'renders', 'lake', 'drive', 'mirrors', 'finish'] longest frames [(593.9, 'renders', 0.14), (187.9, 'renders', 1.33), (91.0, 'lake', 0.16), (84.8, 'renders', 0.01), (66.6, 'orbit', 0.03), (60.6, 'renders', 1.26)]
+parts [1, 1, 1, 1, 1, 1, 1] selections [('color', [0, 1, 2, 3]), ('wheel', [0, 1, 2, 3]), ('interior', [0, 1, 2])]
+maxSpeed 133.85 shutter 0 sound 2625
+clock and playback PASS

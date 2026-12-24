@@ -1,0 +1,266 @@
+[
+ [
+  "standby",
+  true,
+  ""
+ ],
+ [
+  "rotate",
+  true,
+  [
+   -1.3990904351625608,
+   0.8000710181417775,
+   7.637465173575994,
+   7.6111187745298645,
+   -0.15216207012740754
+  ]
+ ],
+ [
+  "zoom",
+  true,
+  7.011424595925242
+ ],
+ [
+  "orbit",
+  true,
+  ""
+ ],
+ [
+  "present",
+  true,
+  ""
+ ],
+ [
+  "view-side",
+  true,
+  ""
+ ],
+ [
+  "view-wheel",
+  true,
+  ""
+ ],
+ [
+  "view-rear",
+  true,
+  ""
+ ],
+ [
+  "view-inside",
+  true,
+  ""
+ ],
+ [
+  "view-cabin",
+  true,
+  ""
+ ],
+ [
+  "view-seats",
+  true,
+  ""
+ ],
+ [
+  "view-front",
+  true,
+  ""
+ ],
+ [
+  "face",
+  true,
+  ""
+ ],
+ [
+  "back",
+  true,
+  ""
+ ],
+ [
+  "photo-Studio",
+  true,
+  ""
+ ],
+ [
+  "photo-Forged",
+  true,
+  ""
+ ],
+ [
+  "photo-Cockpit",
+  true,
+  ""
+ ],
+ [
+  "download",
+  true,
+  "Cockpit.png"
+ ],
+ [
+  "paint",
+  true,
+  6
+ ],
+ [
+  "wheelDesign",
+  true,
+  4
+ ],
+ [
+  "brakes",
+  true,
+  4
+ ],
+ [
+  "rim",
+  true,
+  4
+ ],
+ [
+  "accent",
+  true,
+  4
+ ],
+ [
+  "seatDesign",
+  true,
+  3
+ ],
+ [
+  "seat",
+  true,
+  4
+ ],
+ [
+  "detail",
+  true,
+  4
+ ],
+ [
+  "factory",
+  true,
+  {
+   "wheelDesign": 3,
+   "seatDesign": 0,
+   "rim": 2,
+   "brakes": 1,
+   "accent": 2,
+   "paint": 0,
+   "seat": 0,
+   "detail": 0
+  }
+ ],
+ [
+  "mesh-open",
+  true,
+  {
+   "doorL": 0.37177512990235195,
+   "doorR": 0,
+   "windowL": 0,
+   "windowR": 0,
+   "front": 0,
+   "engine": 0,
+   "lights": 0,
+   "day": 0,
+   "tail": 0,
+   "signalL": 0,
+   "signalR": 0
+  }
+ ],
+ [
+  "doors",
+  true,
+  ""
+ ],
+ [
+  "windowL50",
+  true,
+  ""
+ ],
+ [
+  "windowR50",
+  true,
+  ""
+ ],
+ [
+  "windowL100",
+  true,
+  ""
+ ],
+ [
+  "windowR100",
+  true,
+  ""
+ ],
+ [
+  "windowL0",
+  true,
+  ""
+ ],
+ [
+  "windowR0",
+  true,
+  ""
+ ],
+ [
+  "indicator-exclusive",
+  true,
+  ""
+ ],
+ [
+  "all",
+  true,
+  {
+   "doorL": 1,
+   "doorR": 1,
+   "windowL": 1,
+   "windowR": 1,
+   "front": 1,
+   "engine": 1,
+   "lights": 1,
+   "day": 1,
+   "tail": 1,
+   "signalL": 1,
+   "signalR": 1
+  }
+ ],
+ [
+  "tail",
+  true,
+  ""
+ ],
+ [
+  "rev",
+  true,
+  3617.821698456557
+ ],
+ [
+  "power",
+  true,
+  ""
+ ],
+ [
+  "parts50",
+  true,
+  ""
+ ],
+ [
+  "parts100",
+  true,
+  ""
+ ],
+ [
+  "parts0",
+  true,
+  ""
+ ],
+ [
+  "restore",
+  true,
+  ""
+ ],
+ [
+  "gl",
+  true,
+  ""
+ ]
+]

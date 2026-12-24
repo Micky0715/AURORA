@@ -1,0 +1,50 @@
+[
+ {
+  "version": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/162.0.0.0 Safari/537.36",
+  "rate": 0,
+  "device": 48000,
+  "constructorMs": 736.5,
+  "resumeMs": 0.4,
+  "state": "running"
+ },
+ {
+  "version": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/162.0.0.0 Safari/537.36",
+  "rate": 48000,
+  "device": 48000,
+  "constructorMs": 440.2,
+  "resumeMs": 0.6,
+  "state": "running"
+ },
+ {
+  "version": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/162.0.0.0 Safari/537.36",
+  "rate": 48000,
+  "device": 48000,
+  "constructorMs": 592.8,
+  "resumeMs": 0.4,
+  "state": "running"
+ },
+ {
+  "version": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/162.0.0.0 Safari/537.36",
+  "rate": 0,
+  "device": 48000,
+  "constructorMs": 439.3,
+  "resumeMs": 0.2,
+  "state": "running"
+ },
+ {
+  "version": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/162.0.0.0 Safari/537.36",
+  "rate": 0,
+  "device": 48000,
+  "constructorMs": 433.4,
+  "resumeMs": 0.4,
+  "state": "running"
+ },
+ {
+  "version": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/162.0.0.0 Safari/537.36",
+  "rate": 48000,
+  "device": 48000,
+  "constructorMs": 433,
+  "resumeMs": 0.2,
+  "state": "running"
+ }
+]

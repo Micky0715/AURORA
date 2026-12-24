@@ -1,0 +1,8 @@
+Test images written to a temporary directory
+load 162.0.8222.0
+home 10.2 front
+recognizers Vosk · 浏览器
+voice 合成样音识别「打开 车窗」　 /　 主驾开窗 1
+window 18.5 side
+frame max interval ms {'orbit': 1212.0999999999985, 'engine': 72.60000000000036, 'doors': 24.100000000000364, 'voice': 30.399999999999636, 'color': 18.200000000000728, 'wheel': 18.299999999999272, 'body': 18.19999999999709, 'interior': 18.099999999998545, 'cockpit': 6.200000000000728, 'assembly': 12.200000000000728, 'renders': 6, 'drive': 1224.2999999999993, 'mirrors': 48.39999999999782}
+ASR, mirror entry, no microphone check passed

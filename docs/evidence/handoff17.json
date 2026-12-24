@@ -1,0 +1,90 @@
+[
+ {
+  "test": "no mic on handoff",
+  "outcome": "ok",
+  "detail": 0
+ },
+ {
+  "test": "replay quick",
+  "outcome": "ok",
+  "detail": 2
+ },
+ {
+  "test": "return via home",
+  "outcome": "ok",
+  "detail": null
+ },
+ {
+  "test": "把车窗全部关上",
+  "outcome": "ok",
+  "detail": [
+   true,
+   "两侧车窗已关闭",
+   0,
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "test": "让我看看车外",
+  "outcome": "ok",
+  "detail": [
+   true,
+   "已切换至车外",
+   0.5,
+   true,
+   false,
+   true
+  ]
+ },
+ {
+  "test": "带我回到展厅",
+  "outcome": "ok",
+  "detail": [
+   true,
+   "已熄火",
+   0.5,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "test": "prerecorded device activation",
+  "outcome": "ok",
+  "detail": [
+   1,
+   "SUCCESS",
+   {
+    "ok": true,
+    "message": "已处于目标状态",
+    "unchanged": true,
+    "plan": {
+     "normalized": "把主驾车窗打开一半",
+     "groups": [
+      [
+       {
+        "tool": "set_window",
+        "arguments": {
+         "side": "driver",
+         "openRatio": 0.5
+        }
+       }
+      ]
+     ],
+     "message": ""
+    },
+    "finished": [
+     {
+      "tool": "set_window",
+      "arguments": {
+       "side": "driver",
+       "openRatio": 0.5
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

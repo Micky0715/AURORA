@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>语音复测 · AURORA</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101113;color:#f5f5f5;font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;color-scheme:dark}main{max-width:1960px;margin:auto;padding:0 clamp(16px,3vw,62px) 30px}header,footer,.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{min-height:72px;border-bottom:1px solid #39393b;margin-bottom:24px}header strong{font:900 italic 20px Arial;letter-spacing:1px}i{color:#f53b35}a{color:#ddd;text-decoration:none;margin-left:auto}a:hover{text-decoration:underline}h1,h2,p{margin:0}h1,h2{font-size:17px}h1{color:#d7d7d7;font-weight:500;border-left:1px solid #414144;padding-left:15px}h2{margin-right:auto}p,#tip,small,label{font-size:13px;color:#b4b5bb}b{font-weight:600}section{display:grid;grid-template-columns:minmax(0,1fr) clamp(305px,26%,412px);align-items:center;gap:clamp(22px,3vw,58px)}iframe{width:100%;border:0;background:#060608;aspect-ratio:16/9;display:block;border-radius:5px;min-height:390px}aside{display:grid;gap:13px}select,button{border-radius:7px;border:1px solid #424246;padding:10px 12px;background:#191a1c;color:#ededed;font:inherit;cursor:pointer}button:hover,select:hover{background:#252628}button:disabled,select:disabled{opacity:.5;cursor:default}select{width:100%;margin-top:5px}#phrase{font-size:clamp(17px,1.3vw,23px);font-weight:600}#arm{background:#eee;color:#141517;font-weight:600;width:100%}#arm[aria-pressed=true]{background:#ff554a;color:#0d0e10}#tip{color:white;min-height:42px}kbd{border:1px solid #616166;border-radius:4px;padding:1px 5px;color:white}footer{margin:26px 0 12px;padding-top:19px;border-top:1px solid #373739}footer button{font-size:14px;padding:7px 14px}.table{overflow-x:auto;color:#e9e9ea}table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}th,td{padding:12px 16px 12px 0;border-bottom:1px solid #2e2f31;vertical-align:top;overflow-wrap:anywhere;min-width:95px}th{color:#a6a7aa;font-size:12px;font-weight:500}td:first-child,td:nth-child(3){min-width:180px;max-width:320px}td small{display:block;margin-top:4px}td[data-kind=miss]{color:#ff938a}td[data-kind=hit]{color:#a3dac1}.table+p{margin-top:14px}#empty{text-align:center;padding:18px}#step{color:#ddd}#hint{font-size:13px}#empty[hidden]{display:none}
+@media(max-width:950px){section{grid-template-columns:1fr}aside{grid-template-columns:1fr 1fr}aside p,#tip,#step{grid-column:1/-1}iframe{min-height:360px}header{margin-bottom:15px}#phrase{font-size:16px}}
+@media(max-width:640px){aside{grid-template-columns:1fr}header strong{font-size:16px}main{padding:0 12px}header{gap:9px;font-size:13px}footer{gap:8px}h1,h2{font-size:15px}h1{padding-left:9px}}
+</style>
+<main>
+<header><strong>AURORA <i>///</i></strong><h1>语音复测</h1><a href="./">返回独立展厅 ↗</a></header>
+<section>
+<iframe id="car" title="AURORA 实时展厅"></iframe>
+<aside>
+<label>想试哪一句<select id="phrase"></select></label>
+<p id="step"></p>
+<label>这次怎么说<select id="pace"><option>自然语速</option><option>快速连读</option><option>中间停顿</option><option>预录输入</option></select></label>
+<button id="arm" aria-pressed="false" disabled>记录下一句</button>
+<div id="tip" role="status">正在准备展厅…</div>
+<p>点击记录，再按 <kbd>V</kbd> 或点展厅麦克风。等「正在聆听」出现再说。右键麦克风可换引擎，也可按住说话。</p>
+<p>此页只读取本次识别文字和车况，不保存声音。记录留在本页内存，刷新即清空。导出前请检查是否包含私人信息。</p>
+</aside>
+</section>
+<footer><h2>本次记录 <span id="total">0</span></h2><button id="clear" disabled>清空</button><button id="save" disabled>导出 JSON</button></footer>
+<div class="table">
+<table><thead><tr><th>目标与语速</th><th>引擎</th><th>实际识别</th><th>执行反馈</th><th>主驾 / 副驾</th><th>对照</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="empty">尚未记录。可以用自然语速和快速连读分别试一次。</p>
+</div>
+<p>主驾在左。开度 0% 为全关，100% 为全开。对照检查工具、方向、目标开度和两侧实际结果。语速由你标注，此页无法确认声源身份。「提交后」从网页切换到识别状态计至进入理解状态，包含本机调度。拒绝授权、取消或设备故障单独记录。</p>
+</main>
+<script type="module">
+const $=id=>document.getElementById(id)
+const prompts=[
+ ['有点闷，把左边车窗打开一半','driver',.5,'主驾调至 50%，副驾不变。'],
+ ['打开主驾车窗','driver',1,'主驾全开，副驾不变。'],
+ ['把主驾车窗关上','driver',0,'主驾全关，副驾不变。'],
+ ['把副驾驶位的车窗打开一半','passenger',.5,'副驾调至 50%，主驾不变。'],
+ ['把两边车窗都关上','both',0,'左右两边都关至 0%。'],
+ ['再开大一点','driver',.7,'先把主驾开到一半，等成功后 60 秒内继续。仅主驾调至 70%。'],
+ ['另一边也一样','passenger',.7,'接上句。先确认主驾 70%，再让副驾跟随到 70%。']
+]
+const frame=$('car'),phrase=$('phrase'),pace=$('pace'),arm=$('arm')
+const tip=text=>{$('tip').textContent=text}
+const guide=()=>{$('step').textContent=prompts[+phrase.value][3]}
+prompts.forEach(([line],i)=>phrase.add(new Option(line,i)))
+phrase.onchange=guide
+guide()
+let trial=null, armed=false, observer=null, waiting=0
+let current=null, app=null, rows=[]
+const toWindows=m=>[m.parts.windowL,m.parts.windowR]
+const percent=v=>Math.round(v*100)+'%'
+const windows=v=>v.map(percent).join(' / ')
+const fmt=t=>Math.round(t)
+function toggle(on){
+  armed=on
+  arm.setAttribute('aria-pressed',String(on))
+  arm.textContent=on?'取消记录':'记录下一句'
+  phrase.disabled=pace.disabled=on
+}
+function render(){
+  $('rows').replaceChildren()
+  $('save').disabled=$('clear').disabled=!rows.length
+  $('empty').hidden=!!rows.length
+  $('total').textContent=rows.length
+  for(const r of rows.slice().reverse()){
+    const tr=$('rows').insertRow()
+    function cell(text,note=''){
+      const td=tr.insertCell()
+      td.textContent=text
+      if(note){
+        const extra=document.createElement('small')
+        extra.textContent=note
+        td.append(extra)
+      }
+      return td
+    }
+    cell(r.prompt,r.pace+' · '+new Date(r.time).toLocaleTimeString('zh-CN',{hour12:false}))
+    cell(r.engine,r.hold?'按住说话':'自动断句')
+    cell(r.heard||'未获得转写',r.toTranscriptMs==null?'':'聆听到理解 '+r.toTranscriptMs+' ms'+(r.endToTranscriptMs==null?'':' · 提交后 '+r.endToTranscriptMs+' ms'))
+    cell(r.feedback||'已取消',r.actions.map(a=>a.tool==='set_window'?({driver:'主驾',passenger:'副驾',both:'双侧'})[a.arguments.side]+' '+percent(a.arguments.openRatio):a.tool).join(' · '))
+    cell(windows(r.after),'原为 '+windows(r.before))
+    const kind=r.matched==null?'skip':r.matched?'hit':'miss'
+    cell(r.verdict,r.matched==null?'':'预期 '+windows(r.target)).dataset.kind=kind
+  }
+}
+function complete(m,state,why){
+  const r=trial
+  const result=m.assistant.last
+  r.heard=app('heard').textContent.trim()
+  r.after=toWindows(m)
+  r.feedback=why||app('vTop').textContent.trim()
+  r.state=state
+  const pending=result?.plan?.pending
+  r.proposal=current!==result&&pending?.windowStep?pending:null
+  r.actions=r.toTranscriptMs!=null&&current!==result?(result?.finished||[]):[]
+  r.totalMs=fmt(performance.now()-r.attempt)
+  delete r.attempt
+  const action=r.actions[0]
+  const valid=r.actions.length===1&&action?.tool==='set_window'&&action.arguments.side===r.side&&Math.abs(action.arguments.openRatio-r.ratio)<.00001
+  const ok=valid&&state==='SUCCESS'&&r.after.every((v,i)=>Math.abs(v-r.target[i])<.00001)
+  const skip=!r.listened||state==='CANCELLED'||!r.precondition
+  r.matched=skip?null:ok
+  r.verdict=r.proposal?'待确认':!r.listened?'未开始聆听':state==='CANCELLED'?'已取消':!r.precondition?'需先完成上句':ok?(r.before.every((v,i)=>v===r.after[i])?'符合 · 已在目标':'符合'):!r.heard?'未获转写':valid?'开度不符':'动作不符'
+  rows.push(r)
+  trial=null
+  current=null
+  toggle(false)
+  render()
+  tip(r.verdict+'　'+r.feedback+'　主驾 / 副驾 '+windows(r.after))
+}
+function observe(){
+  if(!armed)return
+  const m=frame.contentWindow.auroraMeasurement
+  const state=m.speech
+  if(!trial){
+    if(!frame.contentDocument.body.classList.contains('micLive')||!['RECOGNIZING','LISTENING'].includes(state))return
+    const idx=+phrase.value,[prompt,side,ratio]=prompts[idx]
+    const before=toWindows(m)
+    const target=[side==='passenger'?before[0]:ratio,side==='driver'?before[1]:ratio]
+    const precondition=idx<5||Math.abs(before[0]-(idx===5 ? .5 : .7))<.00001
+    current=m.assistant.last
+    trial={time:new Date().toISOString(),prompt,side,ratio,pace:pace.value,engine:app('engine').value,
+      before,target,precondition,hold:false,listenDelayMs:null,endNoticeMs:null,toTranscriptMs:null,endToTranscriptMs:null,
+      attempt:performance.now(),listened:false,mode:m.drive.active?'driving':'showroom'}
+    tip('正在准备语音输入，请等展厅显示「正在聆听」。')
+  }
+  if(state==='LISTENING'&&!trial.listened){
+    trial.listened=true
+    trial.hold=app('hold').textContent.includes('松开')
+    trial.listenDelayMs=fmt(performance.now()-trial.attempt)
+    tip('正在聆听　'+trial.prompt)
+  }
+  if(state==='RECOGNIZING'&&trial.listened&&trial.endNoticeMs==null){
+    trial.endNoticeMs=fmt(performance.now()-trial.attempt)
+  }
+  if(state==='UNDERSTANDING'&&trial.listened&&trial.toTranscriptMs==null){
+    trial.toTranscriptMs=fmt(performance.now()-trial.attempt)-trial.listenDelayMs
+    if(trial.endNoticeMs!=null)trial.endToTranscriptMs=Math.max(0,trial.toTranscriptMs+trial.listenDelayMs-trial.endNoticeMs)
+    tip('已收到转写，正在核对车窗。')
+  }
+  if(['SUCCESS','ERROR','CANCELLED','IDLE'].includes(state))complete(m,state==='IDLE'?'CANCELLED':state)
+}
+arm.onclick=()=>{
+  if(armed){
+    toggle(false)
+    trial=current=null
+    tip('已停止记录。如仍在聆听，请在展厅取消。')
+    return
+  }
+  const m=frame.contentWindow.auroraMeasurement
+  if(!m||m.tour.running||m.assistant.busy||frame.contentDocument.body.classList.contains('micLive')){
+    tip('请先结束展示或正在执行的操作，再记录下一句。')
+    return
+  }
+  toggle(true)
+  frame.contentWindow.focus()
+  tip('已就绪。按 V 或点展厅麦克风，等「正在聆听」出现再说。')
+}
+$('clear').onclick=()=>{
+  if(!rows.length||!confirm('清空本次记录？未导出的内容将丢失。'))return
+  rows=[]
+  render()
+  if(!armed)tip('已清空，可以继续复测。')
+}
+$('save').onclick=()=>{
+  const data={version:'AURORA Studio V17',source:'browser audio input, identity not verified',pace:'self-reported',audioStored:false,windows:['driver','passenger'],rows}
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
+  const a=document.createElement('a')
+  a.href=url
+  a.download='aurora-voice-check-'+Date.now()+'.json'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(url),3000)
+}
+if(location.protocol==='file:'){
+  tip('请先运行 Start-AURORA.cmd，再从启动网址打开 /voice-check.html。')
+}else{
+  frame.onload=()=>{
+    clearInterval(waiting)
+    observer?.disconnect()
+    toggle(false)
+    trial=current=null
+    arm.disabled=true
+    const page=frame.contentWindow
+    app=id=>page.document.getElementById(id)
+    const start=performance.now()
+    waiting=setInterval(()=>{
+      if(performance.now()-start>145000){
+        clearInterval(waiting)
+        tip('展厅没有就绪。请检查 WebGL 和本机服务后重载。')
+        return
+      }
+      if(!page.auroraMeasurement||!app('talk')||app('talk').disabled||!app('loading')?.hidden)return
+      clearInterval(waiting)
+      observer=new MutationObserver(observe)
+      observer.observe(app('speech'),{attributes:true,attributeFilter:['data-state']})
+      arm.disabled=false
+      tip('从第一句开始。请先点「记录下一句」，再在展厅开启语音。')
+    },300)
+  }
+  frame.src='./'
+}
+</script>
+</html>

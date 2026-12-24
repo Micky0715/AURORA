@@ -1,0 +1,44 @@
+#speech{position:fixed;z-index:35;left:50%;bottom:clamp(24px,4.65vh,80px);width:min(555px,95vw);min-width:0;transform:translateX(-50%);color:#f5f5f6;font-size:14px;letter-spacing:.01em;text-align:left;isolation:isolate}
+#speech[hidden],#speech [hidden],.touring #speech,#speech :is(#cancel,#voiceState,#stop,#volume){display:none!important}
+#speech .utterance,#speechOptions{background:linear-gradient(123deg,#191a1ded,#0b0c0ee8);border:1px solid #ffffff30;box-shadow:0 12px 38px #0007,inset 0 1px #ffffff09;backdrop-filter:blur(24px)}
+#speech .utterance{display:flex;align-items:center;border-radius:34px;min-height:69px;padding:8px 11px 8px 17px;gap:3px;animation:extendMic .24s cubic-bezier(.2,.84,.3,1) both}
+@keyframes extendMic{from{opacity:0;transform:translateY(6px) scaleX(.88)}}
+#speech button{flex:none;height:36px;font-size:13px;color:#f5f5f6;border:0;background:none;padding:0 9px;display:grid;place-items:center;border-radius:20px;cursor:pointer;white-space:nowrap}
+#speech button:is(:hover,:focus-visible,[aria-expanded=true]){background:#ffffff14}
+#speech :is(#vStart,#vCommit,#sayForm button){background:#ffffff17;padding:0 13px;margin-right:3px}
+#speech button svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;fill:none}
+#speech .vGlyph{position:relative;width:44px;height:34px;flex-shrink:0;display:grid;place-items:center;margin-right:10px;color:#ff5656}
+#speech .vGlyph svg,#speech #bands{display:none}
+#speech .vGlyph svg{width:26px;color:#fff}
+#speech[data-state=SUCCESS] .vGlyph svg{display:block}
+#speech:not(:is([data-state=SUCCESS],[data-state=LISTENING])) .vGlyph:before{content:"";width:16px;height:16px;border:2px solid #ffffff38;border-top-color:#ff4545;border-radius:50%;animation:listenSpin 1s linear infinite}
+#speech:is(.write,[data-state=ERROR],[data-state=CANCELLED]) .vGlyph:before{width:9px!important;height:9px!important;background:#f53b41;border:0!important;animation:none!important}
+@keyframes listenSpin{to{rotate:360deg}}
+#speech[data-state=LISTENING] #bands{display:flex;align-items:center;gap:1px;height:32px}
+#speech #bands i{display:block;height:31px;width:2px;background:#fff;border-radius:3px;transition:transform .08s linear;transform:scaleY(.065)}
+#speech #bands i:nth-last-child(-n+4){background:#ff4545}
+#speech #vProgress{position:absolute;bottom:1px;left:32px;right:32px;height:2px;background:#e52b34;transform-origin:left;border-radius:3px}
+#speech .vCaption,#sayForm{flex:1;min-width:0;padding:0 6px}
+#speech .vCaption>span{display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;line-height:1.55;font-variant-numeric:tabular-nums}
+#speech #vDetail{font-size:12px;color:#a7a8ae}
+#speech #vDetail span:nth-child(even){color:#fff;font-weight:600}
+#speech #vDetail:empty{display:none}
+#speech #sayForm{display:flex;align-items:center;padding-left:0}
+#speech #sayText{font:inherit;flex:1;min-width:0;background:none;border:0;color:inherit;outline:none;padding:10px 4px}
+#speechOptions{position:absolute;bottom:calc(100% + 12px);padding:18px 22px;right:0;max-width:100%;width:375px;border-radius:22px}
+#speech .voice{display:block;width:100%;border:none;padding:0;margin:0}
+#speech .voiceActions{display:flex;gap:8px;margin-top:8px}
+#speech .voiceActions button{display:flex;align-items:center;justify-content:center;gap:5px;flex:1;background:#ffffff12;touch-action:none}
+#speech .voiceActions button:disabled{opacity:.48}
+#speech #playback{width:100%;height:32px;margin-top:9px}
+#speech #heard:not(:empty){color:#caccce;line-height:1.5;font-size:12px;margin-top:7px}
+#dock{transition:opacity .18s}
+body.inSpeech :is(#dock,#liveBar,#roadRail){opacity:0!important;pointer-events:none!important;visibility:hidden}
+@media(max-width:890px){body.inSpeech .assembly{visibility:hidden}}
+@media(max-width:570px){#speech .vGlyph{margin:0;width:28px}#speech button{padding:0 6px}#speech .utterance{font-size:12px;padding:6px 9px;gap:0}#speech #bands i{width:1px}#speech #vTop{white-space:normal}#speech #vPrefs{display:none}}
+@media(prefers-reduced-motion:reduce){#speech *,#speech *:before{animation:none!important;transition:none!important}}
+
+#speech #vApprove{background:#f1f1f2;color:#141519;font-weight:600;padding:0 13px}
+#speech #vApprove:focus-visible{outline:2px solid #ff5555;outline-offset:2px}
+#speech .utterance:has(#vApprove:not([hidden])) #vTop{white-space:normal}
+@media(max-width:420px){#speech #vApprove{padding:0 9px}#speech .utterance:has(#vApprove:not([hidden])) .vGlyph{display:none}}

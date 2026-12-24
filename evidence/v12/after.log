@@ -1,0 +1,5 @@
+loaded
+ready
+sky {'scenic': False, 'woodland': {'count': 188, 'trees': 96, 'near': [142, 189, 86], 'far': 9603, 'passes': 9}, 'sky': 1, 'pinned': 0, 'load': 0, 'shifts': 0, 'coasting': False, 'samples': 6, 'lookX': 0, 'lookY': 0, 'autoYaw': 0, 'preview': False, 'active': True, 'paused': False, 'speed': 0, 'travel': 0, 'offset': -1.53, 'heading': 0, 'gear': 1, 'rpm': 919.8974359427115, 'peak': 0.13404518365859985}
+{'start': 30092.5, 'avgFps': 163.24753768297322, 'p95': 6.200000000004366, 'max': 12.200000000000728, 'over33': 0, 'over100': 0, 'travel': 165.5698888039519, 'tasks': []}
+both cameras {'count': 188, 'trees': 96, 'near': [142, 189, 86], 'far': 9603, 'passes': 3833}

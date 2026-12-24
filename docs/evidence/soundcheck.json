@@ -1,0 +1,86 @@
+{
+  "playback": {
+    "duration": 20.52,
+    "peakDb": -4.0,
+    "rmsDb": -20.6,
+    "clipped": 0,
+    "channels": 2
+  },
+  "loops": {
+    "motor-coast": {
+      "edge": 0.00247,
+      "edgePercentile": 25.47,
+      "rmsDb": -13.9
+    },
+    "motor-high": {
+      "edge": 0.00369,
+      "edgePercentile": 12.57,
+      "rmsDb": -14.0
+    },
+    "motor-idle": {
+      "edge": 0.00754,
+      "edgePercentile": 58.4,
+      "rmsDb": -13.8
+    },
+    "motor-low": {
+      "edge": 0.00201,
+      "edgePercentile": 22.47,
+      "rmsDb": -14.6
+    },
+    "motor-mid": {
+      "edge": 0.0101,
+      "edgePercentile": 59.84,
+      "rmsDb": -13.8
+    },
+    "motor-pull": {
+      "edge": 0.02963,
+      "edgePercentile": 96.09,
+      "rmsDb": -14.1
+    },
+    "exhaust": {
+      "edge": 0.00461,
+      "edgePercentile": 30.98,
+      "rmsDb": -16.8
+    },
+    "forest": {
+      "edge": 0.27982,
+      "edgePercentile": 95.38,
+      "rmsDb": -20.3
+    },
+    "highRelease": {
+      "edge": 0.02115,
+      "edgePercentile": 73.2,
+      "rmsDb": -16.8
+    },
+    "lake": {
+      "edge": 0.08066,
+      "edgePercentile": 99.68,
+      "rmsDb": -28.2
+    },
+    "liftRun": {
+      "edge": 0.09436,
+      "edgePercentile": 84.72,
+      "rmsDb": -16.8
+    },
+    "lowRelease": {
+      "edge": 0.00906,
+      "edgePercentile": 68.49,
+      "rmsDb": -16.8
+    },
+    "room": {
+      "edge": 0.00488,
+      "edgePercentile": 83.71,
+      "rmsDb": -16.8
+    },
+    "tires": {
+      "edge": 0.017,
+      "edgePercentile": 59.42,
+      "rmsDb": -16.8
+    },
+    "wind": {
+      "edge": 0.01562,
+      "edgePercentile": 50.21,
+      "rmsDb": -16.8
+    }
+  }
+}

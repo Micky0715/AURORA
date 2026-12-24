@@ -1,0 +1,236 @@
+{
+  "browser": "162.0.8222.0",
+  "firstStill": 14131.300000000745,
+  "initial": {
+    "tour": {
+      "active": false,
+      "index": -1,
+      "id": null,
+      "paused": false,
+      "loop": false,
+      "t": 0,
+      "total": 27.75,
+      "musicEnabled": true,
+      "scorePlaying": false
+    },
+    "surfaces": 9,
+    "extraVertices": 35177,
+    "atlas": 1,
+    "refractions": 9,
+    "polished": 5,
+    "probes": 2,
+    "hdr": true,
+    "samples": 8,
+    "show": false,
+    "orbiting": false,
+    "gliding": false,
+    "azimuth": 0.6107044047660742,
+    "baked": true,
+    "softboxes": 8,
+    "drive": {
+      "lens": {
+        "hdr": true,
+        "width": 1485,
+        "height": 1008,
+        "shutterDistance": 0
+      },
+      "grips": 0,
+      "wheel": -0.0,
+      "scenic": false,
+      "mirrors": [
+        1,
+        1,
+        0
+      ],
+      "woodland": {
+        "count": 188,
+        "grass": [
+          997,
+          1014,
+          1013
+        ],
+        "trees": 99,
+        "near": [
+          142,
+          189,
+          86
+        ],
+        "far": 13655,
+        "passes": 1
+      },
+      "sky": 1,
+      "pinned": 0,
+      "samples": 0,
+      "lookX": 0,
+      "lookY": 0,
+      "autoYaw": 0,
+      "preview": false,
+      "active": false,
+      "paused": false,
+      "speed": 0,
+      "travel": 0,
+      "offset": -1.53,
+      "heading": 0,
+      "gear": 1,
+      "rpm": 900,
+      "peak": 0
+    },
+    "spread": 0,
+    "islands": 8277,
+    "parts": {
+      "doorL": 0,
+      "doorR": 0,
+      "windowL": 0,
+      "windowR": 0,
+      "front": 0,
+      "engine": 0,
+      "lights": 0
+    },
+    "view": "front",
+    "selected": {
+      "wheelDesign": 3,
+      "seatDesign": 0,
+      "rim": 2,
+      "brakes": 1,
+      "accent": 2,
+      "paint": 0,
+      "seat": 0,
+      "detail": 0
+    },
+    "openness": 0
+  },
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "orbit": {
+    "n": 726,
+    "fps": 157.01,
+    "ms": {
+      "50": 6.1,
+      "95": 6.3,
+      "99": 12.1
+    },
+    "frame": [
+      245.0,
+      626202.0,
+      129.0,
+      71.0,
+      214.0
+    ]
+  },
+  "road": {
+    "n": 448,
+    "fps": 96.64,
+    "ms": {
+      "50": 12.1,
+      "95": 12.3,
+      "99": 18.2
+    },
+    "frame": [
+      307.0,
+      9567865.0,
+      129.0,
+      71.0,
+      215.0
+    ]
+  },
+  "driver": {
+    "tour": {
+      "active": false,
+      "index": -1,
+      "id": null,
+      "paused": false,
+      "loop": false,
+      "t": 0,
+      "total": 27.75,
+      "musicEnabled": true,
+      "scorePlaying": false
+    },
+    "surfaces": 9,
+    "extraVertices": 35177,
+    "atlas": 1,
+    "refractions": 1081,
+    "polished": 5,
+    "probes": 2,
+    "hdr": true,
+    "samples": 0,
+    "show": false,
+    "orbiting": false,
+    "gliding": false,
+    "azimuth": 3.136561249506054,
+    "baked": true,
+    "softboxes": 0,
+    "drive": {
+      "lens": {
+        "hdr": true,
+        "width": 1485,
+        "height": 1008,
+        "shutterDistance": 0.4624651848016991
+      },
+      "grips": 28,
+      "wheel": 0.40165454090622726,
+      "scenic": false,
+      "mirrors": [
+        190,
+        190,
+        0
+      ],
+      "woodland": {
+        "count": 187,
+        "grass": [
+          1008,
+          993,
+          1023
+        ],
+        "trees": 99,
+        "near": [
+          154,
+          195,
+          83
+        ],
+        "far": 13655,
+        "passes": 664
+      },
+      "sky": 1,
+      "pinned": 0,
+      "load": 0.9182061646627766,
+      "shifts": 2,
+      "coasting": false,
+      "samples": 6,
+      "lookX": 0,
+      "lookY": 0,
+      "autoYaw": 0,
+      "preview": false,
+      "active": true,
+      "paused": false,
+      "speed": 28.904074050106196,
+      "travel": 74.26032817467456,
+      "offset": -1.53,
+      "heading": 0,
+      "gear": 3,
+      "rpm": 6766.125647810037,
+      "peak": 0.2998429238796234
+    },
+    "spread": 0,
+    "islands": 8277,
+    "parts": {
+      "doorL": 0,
+      "doorR": 0,
+      "windowL": 0,
+      "windowR": 0,
+      "front": 0,
+      "engine": 0,
+      "lights": 0
+    },
+    "view": "inside",
+    "selected": {
+      "wheelDesign": 3,
+      "seatDesign": 0,
+      "rim": 2,
+      "brakes": 1,
+      "accent": 2,
+      "paint": 0,
+      "seat": 0,
+      "detail": 0
+    },
+    "openness": 0
+  }
+}

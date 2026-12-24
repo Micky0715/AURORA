@@ -1,0 +1,168 @@
+{
+ "name": "AURORA-Studio-V17-90s.mp4",
+ "bytes": 187640681,
+ "sha256": "b3a13583cc9028346ca0f83cb0057501ea0fdbfc1ce9adb4e4a2e0d6ff6b6bbc",
+ "duration": "00:01:30.00",
+ "capture": "WebGL + DOM stepped in Chrome at 30 fps after rear lake update, aligned to unchanged real Web Audio master (run 3)",
+ "FPS": 30,
+ "frames": 2700,
+ "display": "1920x1080 H.264 High @4.1 4:2:0 BT.709",
+ "audio": "AAC LC stereo 48000 Hz",
+ "audioGainDb": 3.0,
+ "integratedLUFS": -16.7,
+ "truePeakDb": -2.1,
+ "decode": "all frames, ffmpeg -xerror",
+ "ch": [
+  "wake",
+  "design",
+  "interaction",
+  "assembly",
+  "enter",
+  "ignition",
+  "drive",
+  "intelligence",
+  "turn"
+ ],
+ "maxSpread": 1,
+ "maxParts": {
+  "doorL": 1,
+  "doorR": 1,
+  "windowL": 1,
+  "windowR": 1,
+  "front": 1,
+  "engine": 1,
+  "lights": 1,
+  "day": 1,
+  "tail": 1,
+  "signalL": 1,
+  "signalR": 1
+ },
+ "conflicts": 0,
+ "stalls": 0,
+ "lastSpeed": 0,
+ "endWindowL": 0.7,
+ "endWindowR": 0.7,
+ "cues": [
+  {
+   "line": "欢迎来到 AURORA。",
+   "time": 4.033,
+   "id": "speech/welcome",
+   "cue": 4.024,
+   "deltaMs": -8.1
+  },
+  {
+   "line": "把它换成曜石黑。",
+   "time": 7.267,
+   "id": "speech/black",
+   "cue": 7.255,
+   "deltaMs": -16.9
+  },
+  {
+   "line": "已切换至曜石黑。",
+   "time": 9.367,
+   "id": "speech/painted",
+   "cue": 9.351,
+   "deltaMs": -20.7
+  },
+  {
+   "line": "打开两边的车门。",
+   "time": 17.2,
+   "id": "speech/doors",
+   "cue": 17.182,
+   "deltaMs": -24.8
+  },
+  {
+   "line": "把两边车窗降下来。",
+   "time": 21.033,
+   "id": "speech/panes",
+   "cue": 21.024,
+   "deltaMs": -17.0
+  },
+  {
+   "line": "我想看看它的内部。",
+   "time": 32.133,
+   "id": "speech/engineering",
+   "cue": 32.133,
+   "deltaMs": -3.2
+  },
+  {
+   "line": "好的。",
+   "time": 35.9,
+   "id": "speech/ok",
+   "cue": 35.891,
+   "deltaMs": -12.3
+  },
+  {
+   "line": "帮我打开车门，我想坐进去。",
+   "time": 44.133,
+   "id": "speech/enter",
+   "cue": 44.133,
+   "deltaMs": -7.2
+  },
+  {
+   "line": "启动发动机。",
+   "time": 55.1,
+   "id": "speech/start",
+   "cue": 55.073,
+   "deltaMs": -23.6
+  },
+  {
+   "line": "让我听听它的声音。",
+   "time": 58.333,
+   "id": "speech/rev",
+   "cue": 58.321,
+   "deltaMs": -9.4
+  },
+  {
+   "line": "AURORA，带我出去兜兜风。",
+   "time": 63.067,
+   "id": "speech/drive",
+   "cue": 63.06,
+   "deltaMs": -8.3
+  },
+  {
+   "line": "准备出发。",
+   "time": 65.8,
+   "id": "speech/depart",
+   "cue": 65.781,
+   "deltaMs": -25.7
+  },
+  {
+   "line": "有点闷，把左边车窗打开一半。",
+   "time": 75.033,
+   "id": "speech/half",
+   "cue": 75.03,
+   "deltaMs": -1.9
+  },
+  {
+   "line": "已打开一半。",
+   "time": 78.667,
+   "id": "speech/opened",
+   "cue": 78.642,
+   "deltaMs": -32.9
+  },
+  {
+   "line": "再开大一点。",
+   "time": 80.167,
+   "id": "speech/more",
+   "cue": 80.151,
+   "deltaMs": -31.7
+  },
+  {
+   "line": "另一边也一样。",
+   "time": 82.067,
+   "id": "speech/match",
+   "cue": 82.048,
+   "deltaMs": -32.9
+  },
+  {
+   "line": "车辆已停稳。",
+   "time": 86.767,
+   "id": "speech/stop",
+   "cue": 86.751,
+   "deltaMs": -20.0
+  }
+ ],
+ "maxDeltaMS": 32.9,
+ "pcmSha256": "769ceca9174485ae734017316f7fcc48a73ebcf87b55134f71d53f25e84cdbbe"
+}

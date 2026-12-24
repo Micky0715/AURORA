@@ -1,0 +1,222 @@
+{
+  "source": "Chrome, synthetic Huihui audio via test microphone",
+  "errors": [],
+  "dark": {
+    "drive": {
+      "active": false,
+      "paused": false,
+      "speed": 0,
+      "travel": 0,
+      "offset": 0,
+      "heading": 0,
+      "gear": 1,
+      "rpm": 900,
+      "peak": 0
+    },
+    "spread": 0,
+    "islands": 7796,
+    "parts": {
+      "doorL": 0,
+      "doorR": 0,
+      "windowL": 0,
+      "windowR": 0,
+      "front": 0,
+      "engine": 0,
+      "lights": 0
+    },
+    "view": "front",
+    "selected": {
+      "wheelDesign": 0,
+      "seatDesign": 0,
+      "paint": 0
+    },
+    "openness": 0
+  },
+  "start": {
+    "drive": {
+      "active": true,
+      "paused": false,
+      "speed": 0,
+      "travel": 0,
+      "offset": 0,
+      "heading": 0,
+      "gear": 1,
+      "rpm": 919.5610052067459,
+      "peak": 0.031204480677843094
+    },
+    "spread": 0,
+    "islands": 7796,
+    "parts": {
+      "doorL": 0,
+      "doorR": 0,
+      "windowL": 0,
+      "windowR": 0,
+      "front": 0,
+      "engine": 0,
+      "lights": 0
+    },
+    "view": "inside",
+    "selected": {
+      "wheelDesign": 0,
+      "seatDesign": 0,
+      "paint": 0
+    },
+    "openness": 0
+  },
+  "go": {
+    "drive": {
+      "active": true,
+      "paused": false,
+      "speed": 12.869132374142051,
+      "travel": 11.859233802191946,
+      "offset": 0.8764665560074529,
+      "heading": 0.047082766350005946,
+      "gear": 1,
+      "rpm": 5677.373046434587,
+      "peak": 0.13165222108364105
+    },
+    "spread": 0,
+    "islands": 7796,
+    "parts": {
+      "doorL": 0,
+      "doorR": 0,
+      "windowL": 0,
+      "windowR": 0,
+      "front": 0,
+      "engine": 0,
+      "lights": 0
+    },
+    "view": "inside",
+    "selected": {
+      "wheelDesign": 0,
+      "seatDesign": 0,
+      "paint": 0
+    },
+    "openness": 0
+  },
+  "voice": "听到「打开车窗。」",
+  "spoken": {
+    "drive": {
+      "active": true,
+      "paused": false,
+      "speed": 35.778923030887384,
+      "travel": 160.38704338368535,
+      "offset": 1.0187248921993688,
+      "heading": 9.467276188206575e-14,
+      "gear": 4,
+      "rpm": 6730.9247312766665,
+      "peak": 0.05587809905409813
+    },
+    "spread": 0,
+    "islands": 7796,
+    "parts": {
+      "doorL": 0,
+      "doorR": 0,
+      "windowL": 1,
+      "windowR": 0,
+      "front": 0,
+      "engine": 0,
+      "lights": 0
+    },
+    "view": "inside",
+    "selected": {
+      "wheelDesign": 0,
+      "seatDesign": 0,
+      "paint": 0
+    },
+    "openness": 1
+  },
+  "stopped": {
+    "drive": {
+      "active": true,
+      "paused": true,
+      "speed": 0,
+      "travel": 198.46873733647143,
+      "offset": 1.0187248921999708,
+      "heading": 1.582786601212359e-18,
+      "gear": 1,
+      "rpm": 1079.8248692298475,
+      "peak": 0
+    },
+    "spread": 0,
+    "islands": 7796,
+    "parts": {
+      "doorL": 0,
+      "doorR": 0,
+      "windowL": 1,
+      "windowR": 0,
+      "front": 0,
+      "engine": 0,
+      "lights": 0
+    },
+    "view": "inside",
+    "selected": {
+      "wheelDesign": 0,
+      "seatDesign": 0,
+      "paint": 0
+    },
+    "openness": 1
+  },
+  "again": {
+    "drive": {
+      "active": true,
+      "paused": false,
+      "speed": 0,
+      "travel": 0,
+      "offset": 0,
+      "heading": 0,
+      "gear": 1,
+      "rpm": 919.7999659599059,
+      "peak": 0.013746748678386211
+    },
+    "spread": 0,
+    "islands": 7796,
+    "parts": {
+      "doorL": 0,
+      "doorR": 0,
+      "windowL": 1,
+      "windowR": 0,
+      "front": 0,
+      "engine": 0,
+      "lights": 0
+    },
+    "view": "inside",
+    "selected": {
+      "wheelDesign": 0,
+      "seatDesign": 0,
+      "paint": 0
+    },
+    "openness": 1
+  },
+  "exit": {
+    "drive": {
+      "active": false,
+      "paused": false,
+      "speed": 0,
+      "travel": 0,
+      "offset": 0,
+      "heading": 0,
+      "gear": 1,
+      "rpm": 900,
+      "peak": 0
+    },
+    "spread": 0,
+    "islands": 7796,
+    "parts": {
+      "doorL": 0,
+      "doorR": 0,
+      "windowL": 1,
+      "windowR": 0,
+      "front": 0,
+      "engine": 0,
+      "lights": 0
+    },
+    "view": "front",
+    "selected": {
+      "wheelDesign": 0,
+      "seatDesign": 0,
+      "paint": 0
+    },
+    "openness": 1
+  }
+}

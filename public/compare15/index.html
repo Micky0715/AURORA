@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>AURORA · V15 画面对比</title>
+<style>
+:root{color-scheme:dark;font:14px/1.5 system-ui,'Microsoft YaHei',sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#0c0c0e;color:#f2f2f4}main{margin:auto;width:min(94%,max(720px,calc(160svh - 352px)),1520px);padding:15px 0}
+header,nav,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header strong{font:italic 900 21px Arial;letter-spacing:1px;margin-right:12px}i{color:#f51d30}header a{margin-left:auto}a{color:#f8f8fb;text-decoration:none}button{border:1px solid #ffffff25;border-radius:28px;font:inherit;padding:7px 15px;color:inherit;background:#171719;cursor:pointer}button:hover{border-color:#fff8}button[aria-pressed=true]{color:#111;background:#fafafa}nav{margin:18px 0 14px}
+figure{position:relative;overflow:hidden;border-radius:12px;aspect-ratio:1.6;margin:0;background:black;--cut:50%;box-shadow:0 6px 22px #0004}
+img,figure input{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;margin:0}#before{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+figure b{position:absolute;top:0;bottom:0;left:var(--cut);width:2px;background:#ffffffd9;box-shadow:0 0 9px #111}
+figure b:after{content:'‹  ›';white-space:pre;display:grid;place-items:center;position:absolute;left:1px;top:50%;transform:translate(-50%,-50%);background:#fafafa;color:black;font:700 20px Arial;border-radius:50%;height:40px;width:40px}
+figure input{opacity:0;cursor:ew-resize;touch-action:none}figure:focus-within{outline:1px solid #fff}
+footer{margin-top:13px;justify-content:space-between}footer button{font-size:13px}
+span,p{color:#aaaab2}p{margin:12px 0 0;min-height:1.5em}
+main.pair{width:min(95%,1840px)}.pair figure{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:7px;background:none}.pair figure img{position:static;aspect-ratio:1.6;object-fit:contain;border-radius:10px}.pair figure #before{clip-path:none;order:-1}.pair figure input,.pair figure b{display:none}
+@media(max-width:1100px){nav{gap:5px}nav button{font-size:13px;padding:6px 10px}}
+@media(max-width:680px){header span{display:none}button{font-size:12px;padding:5px 9px}footer button{font-size:12px}figure b:after{height:28px;width:28px}.pair figure{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main><header><strong>AURORA <i>///</i></strong><span>SF90 XX　 /　 V15 画面对比</span><button id="pair" aria-pressed="false">并排看全图</button><a id="back" href="../">返回展厅 ↗</a></header>
+<nav aria-label="对比场景"></nav>
+<figure><img id="after" alt="新版实机画面"><img id="before" alt="对照画面"><b></b>
+<input type="range" min="0" max="100" value="50" aria-label="左侧画面占比"></figure>
+<footer><button id="left"></button><button id="mid">左右对照</button><button id="right"></button></footer><p id="note"></p>
+</main>
+<script>
+const scenes=[
+ ['展厅光影','../compare14/home.png','home.png','V14 展厅','V15 展厅','已调整机位、默认选配和布光。拖动分界线查看两侧，点击下方按钮可查看完整画面。'],
+ ['概念与实机','../compare14/studio.png','home.png','参考图','实时展厅','左侧是原设计概念图，右侧是可旋转、可选配的实时车模。'],
+ ['驾驶手套','../compare14/full.png','hands.png','V14 驾驶席','V15 驾驶席','同一起点。对照缝线、手背护垫、腕带、方向盘和座舱反射。'],
+ ['湖畔光影','../compare14/road.png','lake.png','V14 湖岸','V15 湖岸','同一起点的观景模式。远山树冠、天空和水面倒影随视角变化。'],
+ ['左右转向','a.png','d.png','向左转向','向右转向','两张均为 V15 试驾截图。手腕和方向盘共用转角，袖口向前臂过渡。'],
+ ['镜中视野','driver-left.png','driver-right.png','主驾外镜','副驾外镜','两张均为 V15。拖动驾驶视线可查看左右外镜，后视镜按可见性更新。'],
+ ['车辆拆解','home.png','split.png','整车','完全拆解','两张均为 V15。展厅左下角可拖动拆解，手机上滑杆位于底栏上方。'],
+ ['部件联动','home.png','opened.png','关闭','展开','左右车门、双侧车窗、前备箱、发动机盖和灯光由同一套状态控制。']
+];
+const $=id=>document.getElementById(id),slider=document.querySelector('input');
+if(location.protocol==='file:')$('back').hidden=true;
+function slide(v){
+ document.querySelector('main').classList.remove('pair');
+ $('pair').setAttribute('aria-pressed','false');$('pair').textContent='并排看全图';
+ slider.value=v;document.querySelector('figure').style.setProperty('--cut',v+'%');
+ document.querySelector('figure b').hidden=v==0||v==100;
+}
+function openScene(row,active){
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b===active));
+ const [n,a,b,l,r,d]=row;
+ $('before').src=a;$('after').src=b;$('left').textContent=l;$('right').textContent=r;$('note').textContent=d;
+ slide(50);
+}
+scenes.forEach(row=>{
+ const b=document.createElement('button');b.textContent=row[0];b.onclick=()=>openScene(row,b);document.querySelector('nav').append(b);
+});
+$('pair').onclick=()=>{
+ if($('pair').getAttribute('aria-pressed')==='true')return slide(50);
+ document.querySelector('main').classList.add('pair');
+ $('pair').setAttribute('aria-pressed','true');$('pair').textContent='返回滑动对比';
+};
+$('left').onclick=()=>slide(100);$('right').onclick=()=>slide(0);$('mid').onclick=()=>slide(50);
+slider.oninput=()=>slide(slider.value);document.querySelector('nav button').click();
+</script></body></html>

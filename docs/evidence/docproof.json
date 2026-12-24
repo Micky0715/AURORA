@@ -1,0 +1,28 @@
+{
+ "docs": [
+  "SCRIPT_45.md",
+  "SCRIPT_90.md",
+  "TIMELINE.json",
+  "TOOL_REGISTRY.json",
+  "TOOL_REGISTRY.md"
+ ],
+ "images": 115,
+ "tools": 22,
+ "text": 233,
+ "clean": 72,
+ "noise": 90,
+ "movies": [
+  {
+   "seconds": 45,
+   "frames": 1350,
+   "chapters": 8,
+   "spoken": 4
+  },
+  {
+   "seconds": 90,
+   "frames": 2700,
+   "chapters": 9,
+   "spoken": 17
+  }
+ ]
+}

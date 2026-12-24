@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AURORA · 中文语音实验</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="./lab.css"><main class="speech">
+<a href="./">进入 3D 语音控车</a><h1>中文识别诊断</h1><p>此页仅记录转写。要用语音开关窗，请<a href="./">进入车模页并点击「语音控车」</a>。</p>
+<p>默认在本机识别中文，首次需加载随包模型。看到“请说”后说一句，停顿或点击“说完了”查看转写。导出的记录不含音频。</p>
+<label>识别方式 <select id="provider"><option value="local">Vosk · 浏览器</option><option value="native">浏览器原生识别（可能联网）</option></select></label>
+<label><input type="checkbox" checked id="patient">允许句中长停顿 · 2.2 秒</label><p id="support"></p><label>现场网络 <input id="network" placeholder="例如：家庭 Wi-Fi"></label>
+<div class="actions"><button id="start">开始聆听</button><button id="done" disabled>说完了</button><button id="cancel" disabled>取消</button><button id="save" disabled>导出实测记录</button></div>
+<label>麦克风电平 <meter id="level" min="0" max="1" value="0"></meter></label>
+<p id="status" role="status"></p><p id="interim"></p><audio id="playback" controls hidden aria-label="回听上次录音"></audio><ol id="log"></ol>
+</main><script src="./asr/vosk.js"></script><script type="module" src="./speech.js?v=3"></script></html>
+

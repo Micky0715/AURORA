@@ -1,0 +1,85 @@
+2023 Ferrari SF90 XX Stradale · Ddiaz Design
+https://sketchfab.com/3d-models/2023-ferrari-sf90-xx-stradale-2c80c667232544649328cf3589921bcd
+Author profile https://sketchfab.com/ddiaz-design
+GLB source https://github.com/k41ts/hypercar-garage/blob/HEAD/public/models/ferrari-sf90xx.glb
+The uploader and GLB metadata specify Creative Commons Attribution 4.0.
+https://creativecommons.org/licenses/by/4.0/
+The author credits a CSR2 model and GM25. Upstream rights remain unverified.
+AURORA changes: decoded Draco, normalized transforms, merged and separated mesh groups,
+removed inner glazing, added moving pivots, material variants and lighting.
+The illustrated finishes and movements are independent approximations.
+Ferrari marks belong to their owners. This project is unaffiliated with Ferrari.
+Three.js and addons: MIT. See THREE-LICENSE.txt.
+Local speech: see ../asr/CREDITS.txt and accompanying licenses.
+
+
+AURORA Atelier. Original body imported into Blender 4.5.9 LTS and re-exported as Berlinetta.glb.
+New custom wheels, rotors, seat options, studio and driving environment are AURORA designs.
+Wheel centres and finishes are concept designs, not Ferrari specifications.
+
+Engine recordings (CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/):
+Ferrari_motor_idle by jtvdb https://freesound.org/people/jtvdb/sounds/857147/
+Acceleration 1.wav by biholao https://freesound.org/people/biholao/sounds/370278/
+Edited from the public HQ MP3 previews. Mono excerpts, high-pass, level adjustment, loop crossfade, dynamic pitch.
+The authors identify Ferrari engines. Exact cars and RPM are unverified. No claim of SF90 XX provenance.
+
+Kloppenheim 03 (Pure Sky) · Greg Zaal (original), Jarod Guest (sky edits), Poly Haven · CC0 · https://polyhaven.com/a/kloppenheim_03_puresky · kloppenheim_03_puresky_2k.hdr
+Forest0.png, Forest1.png, Forest2.png generated for AURORA by blender/forest.py.
+
+Lario · Poly Haven CC0 https://polyhaven.com/license
+Tree Small 02 · Rico Cilliers · branch reduction, resampled crown and autumn tint https://polyhaven.com/a/tree_small_02
+Fern 02 · Rob Tuytel (scanning), Rico Cilliers (modeling) https://polyhaven.com/a/fern_02
+Forest Leaves 04 · Rob Tuytel https://polyhaven.com/a/forest_leaves_04
+Asphalt 02 · Rob Tuytel https://polyhaven.com/a/asphalt_02
+
+
+AURORA V15
+The glove mesh, stitching and sleeve are generated with blender/grip.py.
+guide-window.pcm is a Mandarin speech synthesis sample made with Microsoft Huihui.
+It is a demo input for the local recognizer. No microphone is used by the guided tour.
+The gallery includes the design concept, previous screenshots and in-app captures.
+
+AURORA V16
+The local soundtrack Promo.mp3 was generated for the demonstration using OpenAI Sound.
+The first downbeat was trimmed to the cut, and the final chord reprises over the closing logo.
+The score plays through Web Audio and can be switched off independently.
+The meadow meshes and seed heads were rebuilt in Blender 4.5.9 with blender/meadow.py.
+The V15/V16 comparison uses screenshots from the actual running WebGL application.
+
+
+AURORA V17 • Project and demonstration films
+The original vehicle, trademark notes and the redistribution caveat above still apply.
+Model changes in V17 include material, glass, lamp, steering and wheel rendering.
+No new game or game audio assets were extracted.
+
+Water on Rocks by Dsw4 (lake.wav)
+https://commons.wikimedia.org/wiki/File:Water_on_Rocks.ogg
+CC BY 3.0 • https://creativecommons.org/licenses/by/3.0/
+Trimmed, frequency filtered, level matched, looped with a crossfade,
+and mixed into the lakeside ambience of the interactive app and its films.
+
+Freesound source recordings used under CC0 1.0
+https://creativecommons.org/publicdomain/zero/1.0/
+biholao • Ferrari rev, sampled, edited and mixed for the engine and transitions
+https://freesound.org/people/biholao/sounds/370278/
+jtvdb • idle, edited for loop playback
+https://freesound.org/people/jtvdb/sounds/857147/
+Ears68 • engine start, trimmed
+https://freesound.org/people/Ears68/sounds/146832/
+nmscher • latch and door recordings, edited
+https://freesound.org/people/nmscher/sounds/86232/
+zoombackcamera • door, cabin perspective
+https://freesound.org/people/zoombackcamera/sounds/689226/
+devy32 and wesleywestmusic • power window, motor and stop
+https://freesound.org/people/devy32/sounds/439247/
+https://freesound.org/people/wesleywestmusic/sounds/644426/
+RabMusicLab • forest ambience
+https://freesound.org/people/RabMusicLab/sounds/830370/
+The combined soundtrack does not represent measured or authenticated SF90 XX acoustics.
+
+OpenAI Sound • commissioned AI-generated score (edited in two lengths),
+two generated Mandarin voices, wind/road/room beds, buckle and short mechanical cues.
+The scripted cut does not use a microphone. Prompts, casting references, intermediate
+recordings and account-specific artifacts are excluded from this distribution.
+Club.glb • AURORA original racing glove geometry and cuff, produced in Blender.
+Additional source links and use notes are in the repository's docs/ASSET_MANIFEST.md.

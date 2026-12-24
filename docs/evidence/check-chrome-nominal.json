@@ -1,0 +1,109 @@
+{
+  "kind": "nominal",
+  "browser": "chrome",
+  "input": "generated driver half.wav, Chromium file input",
+  "audioRate": 1,
+  "version": "162.0.8222.0",
+  "typedIgnored": true,
+  "noMicOnLoadOrArm": true,
+  "typedCancelBlocksTrue": true,
+  "typedClickApprove": true,
+  "trials": [
+    {
+      "time": "2026-12-23T23:55:06.778Z",
+      "prompt": "有点闷，把左边车窗打开一半",
+      "side": "driver",
+      "ratio": 0.5,
+      "pace": "预录输入",
+      "engine": "sensevoice",
+      "before": [
+        0,
+        0
+      ],
+      "target": [
+        0.5,
+        0
+      ],
+      "precondition": true,
+      "hold": false,
+      "listenDelayMs": 1033,
+      "endNoticeMs": 6023,
+      "toTranscriptMs": 5369,
+      "endToTranscriptMs": 379,
+      "listened": true,
+      "mode": "showroom",
+      "heard": "听到「有点闷，把左边车窗打开一半。」",
+      "after": [
+        0.5,
+        0
+      ],
+      "feedback": "主驾车窗开度 50%",
+      "state": "SUCCESS",
+      "proposal": null,
+      "actions": [
+        {
+          "tool": "set_window",
+          "arguments": {
+            "side": "driver",
+            "openRatio": 0.5
+          }
+        }
+      ],
+      "totalMs": 7468,
+      "matched": true,
+      "verdict": "符合"
+    },
+    {
+      "time": "2026-12-23T23:55:14.563Z",
+      "prompt": "打开主驾车窗",
+      "side": "driver",
+      "ratio": 1,
+      "pace": "预录输入",
+      "engine": "sensevoice",
+      "before": [
+        0.5,
+        0
+      ],
+      "target": [
+        1,
+        0
+      ],
+      "precondition": true,
+      "hold": false,
+      "listenDelayMs": 379,
+      "endNoticeMs": 5371,
+      "toTranscriptMs": 5424,
+      "endToTranscriptMs": 432,
+      "listened": true,
+      "mode": "showroom",
+      "heard": "听到「有点闷，把左边车窗打开一半。」",
+      "after": [
+        0.5,
+        0
+      ],
+      "feedback": "已处于目标状态",
+      "state": "SUCCESS",
+      "proposal": null,
+      "actions": [
+        {
+          "tool": "set_window",
+          "arguments": {
+            "side": "driver",
+            "openRatio": 0.5
+          }
+        }
+      ],
+      "totalMs": 6045,
+      "matched": false,
+      "verdict": "动作不符"
+    }
+  ],
+  "micCalls": 2,
+  "tracks": [
+    "ended",
+    "ended"
+  ],
+  "confirmedClear": true,
+  "layout390": true,
+  "errors": []
+}

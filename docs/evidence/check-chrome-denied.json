@@ -1,0 +1,52 @@
+{
+  "kind": "denied",
+  "browser": "chrome",
+  "input": "permissions rejected",
+  "audioRate": null,
+  "version": "162.0.8222.0",
+  "typedIgnored": true,
+  "noMicOnLoadOrArm": true,
+  "trials": [
+    {
+      "time": "2026-12-23T23:57:46.956Z",
+      "prompt": "有点闷，把左边车窗打开一半",
+      "side": "driver",
+      "ratio": 0.5,
+      "pace": "自然语速",
+      "engine": "sensevoice",
+      "before": [
+        0,
+        0
+      ],
+      "target": [
+        0.5,
+        0
+      ],
+      "precondition": true,
+      "hold": false,
+      "listenDelayMs": null,
+      "endNoticeMs": null,
+      "toTranscriptMs": null,
+      "endToTranscriptMs": null,
+      "listened": false,
+      "mode": "showroom",
+      "heard": "",
+      "after": [
+        0,
+        0
+      ],
+      "feedback": "请在站点设置允许麦克风，或改用文字",
+      "state": "ERROR",
+      "proposal": null,
+      "actions": [],
+      "totalMs": 536,
+      "matched": null,
+      "verdict": "未开始聆听"
+    }
+  ],
+  "micCalls": 1,
+  "tracks": [],
+  "confirmedClear": true,
+  "layout390": true,
+  "errors": []
+}

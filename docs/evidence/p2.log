@@ -1,0 +1,14 @@
+load 162.0.8222.0
+home 16.1 front
+audioReady {'peak': 0, 'loops': 0, 'samples': 6, 'live': 0, 'clips': 34, 'missing': [], 'contexts': 0, 'state': 'locked', 'levels': {'master': 0.84, 'engine': 0.68, 'ambient': 0.68, 'assistant': 0.96, 'music': 0.54}, 'muted': False, 'events': {}, 'ducking': False, 'load': 0, 'coasting': False, 'windows': [0, 0], 'shifts': 0, 'score': '', 'scorePosition': 0}
+controls 17.2 front
+1.06 door 0.007931485772132874
+2.8 half 0.05319727957248688
+5.28 power 0.16324874758720398
+8.36 rev 0.051158275455236435
+12.22 w 0.3192388415336609
+14.89 offload 0.34042370319366455
+18.75 off 0.012790124863386154
+{'peak': 0.004870998673141003, 'loops': 17, 'samples': 6, 'live': 0, 'clips': 34, 'missing': [], 'contexts': 1, 'state': 'running', 'levels': {'master': 0.84, 'engine': 0.68, 'ambient': 0.68, 'assistant': 0.96, 'music': 0.54}, 'muted': False, 'events': {'latch': 1, 'unseal': 1, 'insideClose': 1, 'liftStart': 3, 'liftEnd': 3, 'tick': 3, 'starter': 1, 'tock': 2, 'flare': 1, 'buckle': 1, 'shiftUp': 3, 'paddle': 6, 'lift': 1, 'shiftDown': 3, 'cutout': 1}, 'ducking': False, 'load': 1.9737722922723665e-17, 'coasting': False, 'windows': [0.76, 0], 'shifts': 6, 'score': '', 'scorePosition': 0}
+repeat contexts/loops/oneshots 1 17 0
+PASS

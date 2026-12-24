@@ -1,0 +1,80 @@
+{
+ "orbit": {
+  "firstMs": 0,
+  "count": 222,
+  "maxKmh": 0,
+  "maxShutterM": 0
+ },
+ "color": {
+  "firstMs": 2400,
+  "count": 170,
+  "maxKmh": 0,
+  "maxShutterM": 0
+ },
+ "wheel": {
+  "firstMs": 4006,
+  "count": 177,
+  "maxKmh": 0,
+  "maxShutterM": 0
+ },
+ "body": {
+  "firstMs": 5605,
+  "count": 151,
+  "maxKmh": 0,
+  "maxShutterM": 0
+ },
+ "engine": {
+  "firstMs": 7211,
+  "count": 159,
+  "maxKmh": 0,
+  "maxShutterM": 0
+ },
+ "voice": {
+  "firstMs": 8805,
+  "count": 342,
+  "maxKmh": 0,
+  "maxShutterM": 0
+ },
+ "interior": {
+  "firstMs": 11205,
+  "count": 264,
+  "maxKmh": 0,
+  "maxShutterM": 0
+ },
+ "assembly": {
+  "firstMs": 12805,
+  "count": 247,
+  "maxKmh": 0,
+  "maxShutterM": 0
+ },
+ "renders": {
+  "firstMs": 16004,
+  "count": 72,
+  "maxKmh": 0,
+  "maxShutterM": 0
+ },
+ "lake": {
+  "firstMs": 17520,
+  "count": 451,
+  "maxKmh": 76.73,
+  "maxShutterM": 0
+ },
+ "drive": {
+  "firstMs": 20604,
+  "count": 200,
+  "maxKmh": 131.0,
+  "maxShutterM": 0
+ },
+ "mirrors": {
+  "firstMs": 24010,
+  "count": 86,
+  "maxKmh": 133.85,
+  "maxShutterM": 0
+ },
+ "finish": {
+  "firstMs": 26010,
+  "count": 182,
+  "maxKmh": 0,
+  "maxShutterM": 0
+ }
+}

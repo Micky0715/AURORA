@@ -1,0 +1,232 @@
+{
+  "schema": {
+    "set_window": [
+      "调节侧窗开度",
+      {
+        "side": [
+          "driver",
+          "passenger",
+          "both"
+        ],
+        "openRatio": "0..1"
+      },
+      "车身已复原"
+    ],
+    "set_door": [
+      "开关车门",
+      {
+        "side": [
+          "driver",
+          "passenger",
+          "both"
+        ],
+        "open": "boolean"
+      },
+      "停车，车身已复原"
+    ],
+    "set_cover": [
+      "开关舱盖",
+      {
+        "cover": [
+          "front",
+          "engine"
+        ],
+        "open": "boolean"
+      },
+      "停车，车身已复原"
+    ],
+    "set_headlights": [
+      "开关前照灯与尾灯",
+      {
+        "enabled": "boolean"
+      },
+      "车身已复原"
+    ],
+    "set_drl": [
+      "开关日间行车灯",
+      {
+        "enabled": "boolean"
+      },
+      "车身已复原"
+    ],
+    "set_tail": [
+      "开关尾灯",
+      {
+        "enabled": "boolean"
+      },
+      "车身已复原"
+    ],
+    "set_indicator": [
+      "操作转向灯",
+      {
+        "side": [
+          "driver",
+          "passenger",
+          "both"
+        ],
+        "enabled": "boolean"
+      },
+      "车身已复原"
+    ],
+    "set_car_color": [
+      "切换车漆",
+      {
+        "color": [
+          "red",
+          "yellow",
+          "white",
+          "blue",
+          "graphite",
+          "black"
+        ]
+      },
+      "已加载"
+    ],
+    "configure": [
+      "调整选配",
+      {
+        "key": [
+          "wheelDesign",
+          "seatDesign",
+          "rim",
+          "brakes",
+          "accent",
+          "paint",
+          "seat",
+          "detail"
+        ],
+        "index": "integer"
+      },
+      "索引在对应选项内"
+    ],
+    "set_camera": [
+      "切换观察角度",
+      {
+        "view": [
+          "front",
+          "face",
+          "side",
+          "rear",
+          "back",
+          "wheel",
+          "seats",
+          "inside",
+          "cabin",
+          "scenic",
+          "chase"
+        ]
+      },
+      "视角属于当前场景"
+    ],
+    "enter_cockpit": [
+      "进入驾驶位",
+      {},
+      "车身已复原"
+    ],
+    "exit_cockpit": [
+      "从外部观察",
+      {},
+      "车身已复原"
+    ],
+    "set_exploded_view": [
+      "移动拆解进度",
+      {
+        "amount": "0..1"
+      },
+      "展厅，发动机关闭"
+    ],
+    "restore_vehicle": [
+      "复原车体",
+      {},
+      "展厅"
+    ],
+    "focus_component": [
+      "查看部件",
+      {
+        "part": [
+          "doorL",
+          "doorR",
+          "windowL",
+          "windowR",
+          "front",
+          "engine",
+          "wheel",
+          "seat",
+          "lights",
+          "body",
+          "rim",
+          "brakes",
+          "glass"
+        ]
+      },
+      "已拆解"
+    ],
+    "start_engine": [
+      "启动发动机",
+      {},
+      "车身已复原"
+    ],
+    "stop_engine": [
+      "熄火",
+      {},
+      "停车"
+    ],
+    "rev_engine": [
+      "原地升转速",
+      {},
+      "停车，已点火"
+    ],
+    "start_test_drive": [
+      "进入试驾",
+      {},
+      "复原且门盖关闭"
+    ],
+    "stop_vehicle": [
+      "平稳制动至静止",
+      {},
+      "已进入驾驶或已停车"
+    ],
+    "return_showroom": [
+      "退出试驾并返回展厅",
+      {},
+      "停车"
+    ],
+    "set_volume": [
+      "调整音量",
+      {
+        "channel": [
+          "master",
+          "engine",
+          "ambient",
+          "assistant",
+          "music"
+        ],
+        "value": "0..1"
+      },
+      "已载入"
+    ]
+  },
+  "configDefaults": {
+    "wheelDesign": 3,
+    "seatDesign": 0,
+    "rim": 2,
+    "brakes": 1,
+    "accent": 2,
+    "paint": 0,
+    "seat": 0,
+    "detail": 0
+  },
+  "partNames": {
+    "doorL": "主驾车门",
+    "doorR": "副驾车门",
+    "windowL": "主驾车窗",
+    "windowR": "副驾车窗",
+    "front": "前备箱",
+    "engine": "发动机盖",
+    "lights": "前大灯",
+    "day": "日行灯",
+    "tail": "尾灯",
+    "signalL": "左转向灯",
+    "signalR": "右转向灯"
+  }
+}

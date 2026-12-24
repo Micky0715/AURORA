@@ -1,0 +1,54 @@
+[
+ {
+  "test": "invalid dialogue reported",
+  "outcome": "ok",
+  "detail": [
+   [
+    "speech/black",
+    "speech/doors",
+    "speech/panes",
+    "speech/engineering",
+    "speech/enter",
+    "speech/start",
+    "speech/rev",
+    "speech/drive",
+    "speech/quick",
+    "speech/half",
+    "speech/more",
+    "speech/match",
+    "speech/painted",
+    "speech/depart",
+    "speech/welcome",
+    "speech/ok",
+    "speech/stop",
+    "speech/light",
+    "speech/home",
+    "speech/opened"
+   ],
+   "预设语音演示 · 字幕模式"
+  ]
+ },
+ {
+  "test": "subtitle fallback completed",
+  "outcome": "ok",
+  "detail": [
+   [
+    "wake",
+    "design",
+    "interaction",
+    "assembly",
+    "enter",
+    "ignition",
+    "drive",
+    "turn"
+   ],
+   [
+    "welcome",
+    "quick",
+    "opened",
+    "stop"
+   ],
+   0
+  ]
+ }
+]

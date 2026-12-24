@@ -1,0 +1,27 @@
+load 162.0.8222.0
+home 8.3 front
+first 1
+orbit 0.01 1
+color 15.11 391
+wheel 21.63 571
+body 29.18 782
+engine 34.49 949
+doors 40.27 1139
+voice 48.77 1419
+ASR request http://127.0.0.1:63271/api/voice/sensevoice 1797966575.167435
+ASR response http://127.0.0.1:63271/api/voice/sensevoice 200 1797966578.3686852
+ASR 合成样音识别「打开车窗。」　 /　 主驾开窗 1
+interior 57.21 1643
+cockpit 63.73 1880
+assembly 69.42 2096
+renders 78.16 2350
+drive 86.44 2624
+mirrors 95.41 2901
+lake 104.56 3180
+brake 114.07 3366
+finish 119.1 3516
+audio 0 51.88 29779
+audio 1 87.61 870655
+captured 3647 124.787 16
+function coverage 1 {'doorL': 1, 'doorR': 1, 'windowL': 1, 'windowR': 1, 'front': 1, 'engine': 1, 'lights': 1} wheels {0, 1, 2, 3} paints {0, 1, 2, 3} interior {0, 1, 2} speed 127.47 mirrors [622, 575, 89] windows {0, 1, -1}
+verified all 16 chapters and exit

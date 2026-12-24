@@ -1,0 +1,30 @@
+# Local build and interpreter state
+node_modules/
+__pycache__/
+*.py[co]
+.vite/
+.cache/
+.aurora-ui-*/
+*.blend[0-9]*
+*.bak
+*.tmp
+Thumbs.db
+.DS_Store
+.idea/
+.vscode/
+npm-debug.log*
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.pfx
+*.p12
+# Old comparison logs contain machine-specific file:// paths.
+/evidence/v[89]/compare.log
+/evidence/v1[0-4]/compare.log
+# Standalone desktop exports stay outside the repository.
+/AURORA*.zip
+/AURORA*.mp4

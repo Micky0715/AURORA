@@ -1,0 +1,22 @@
+{
+  mode: 'text · real planner and actuator scheduler · isolated scene port',
+  count: 233,
+  categories: {
+    '基础': 33,
+    '同义': 40,
+    '比例': 18,
+    '上下文': 34,
+    '复合': 13,
+    '模糊': 7,
+    '约束': 10,
+    '异常': 78
+  },
+  intent: 233,
+  tool: 233,
+  arguments: 233,
+  allowed: 145,
+  achieved: 145,
+  blocked: 6,
+  blockedExpected: 6,
+  passed: 233
+}

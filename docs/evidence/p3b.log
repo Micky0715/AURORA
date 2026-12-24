@@ -1,0 +1,20 @@
+load 162.0.8222.0
+home 14.1 front
+hint 17.8 inside
+settings {'position': [0.342, 0.9759476991226494, -0.096], 'vfov': 63.08828455525376, 'height': 0.012, 'forward': 0.052, 'pitch': -0.163, 'horizontal': 95, 'driver': 'compact', 'feedback': True} True
+compact 23.4 inside
+pick trim [['doorL_21_46', [0.729, 0.688, 0.318]], ['doorL_21_46', [0.725, 0.678, 0.313]], ['glass_23_53', [0.577, 1.011, 0.428]], ['fixed_0_0', [0.352, 0.724, 0.337]], ['fixed_16_37', [0.349, 1.072, 0.222]]]
+turn 25.4 inside
+panel 27.9 inside
+fullfit 30.5 inside
+full 32
+nonefit 33.2 inside
+none 0
+compactfit 35.8 inside
+compact 32
+moving 40.3 inside
+chase 43.2 inside
+scenic 45.6 inside
+sun 47.5 inside
+restored 52.5 front
+PASS

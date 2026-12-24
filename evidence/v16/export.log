@@ -1,0 +1,33 @@
+load 162.0.8222.0
+home 26.8 front
+0 orbit 0.12 seconds
+ASR http://127.0.0.1:56792/api/voice/paraformer 200
+progress 30 / 833 5.3
+72 color 9.74 seconds
+progress 90 / 833 11.7
+121 wheel 15.17 seconds
+progress 150 / 833 18.3
+169 body 20.28 seconds
+progress 210 / 833 24.4
+217 engine 25.05 seconds
+265 voice 30.47 seconds
+progress 270 / 833 31.1
+sample decoded 合成样音 · 打开车窗 1
+progress 330 / 833 36.9
+337 interior 37.55 seconds
+385 assembly 42.52 seconds
+progress 390 / 833 43.2
+progress 450 / 833 49.7
+481 renders 53.44 seconds
+progress 510 / 833 58.7
+523 lake 60.08 seconds
+progress 570 / 833 66.2
+619 drive 72.58 seconds
+progress 630 / 833 74.1
+progress 690 / 833 81.3
+721 mirrors 85.2 seconds
+progress 750 / 833 88.9
+781 finish 94.59 seconds
+progress 810 / 833 97.9
+chapters ['orbit', 'color', 'wheel', 'body', 'engine', 'voice', 'interior', 'assembly', 'renders', 'lake', 'drive', 'mirrors', 'finish']
+Frame export OK 100.0630000000001

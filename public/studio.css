@@ -1,0 +1,344 @@
+*{box-sizing:border-box}body{background:#101114;color:#fafafa;margin:0;font:15px/1.5 "Segoe UI","Microsoft YaHei",sans-serif}button,a{font:inherit;background:none;color:inherit;cursor:pointer;border:0;transition:background .18s,color .18s}button:disabled{opacity:.55;cursor:wait}button:focus-visible{outline:2px solid white}button:hover,a:hover{color:white;background:#ffffff10}header,footer,nav,.row,.camera{display:flex;align-items:center}header,footer{padding:0 3vw;gap:24px}header{height:72px;border-bottom:1px solid #ffffff18}header strong{font:italic 900 20px Arial;letter-spacing:4px;display:flex;gap:14px;align-items:center}i{width:24px;height:18px;transform:skewX(-27deg);background:linear-gradient(90deg,#f83134 27%,transparent 27% 37%,#f83134 37% 64%,transparent 64% 74%,#f83134 74%)}header span{border-left:1px solid #ffffff38;padding-left:24px;color:#b4b5bd}#reset{margin-left:auto;color:#ccc;font-size:14px}main{display:grid;grid-template-columns:1fr clamp(330px,26vw,435px);min-height:calc(100dvh - 114px)}#viewer{position:relative;overflow:hidden;background:#222429;min-height:550px}canvas{width:100%;height:100%;position:absolute;touch-action:none}aside{display:flex;flex-direction:column;padding:0 28px 23px;background:#191a1e;border-left:1px solid #fff1}nav{gap:28px;border-bottom:1px solid #fff2}nav button{padding:23px 0 18px;border-bottom:2px solid transparent;font-weight:600;color:#9a9ba4;font-size:16px}nav .active{border-color:#fb3944;color:white}.title{position:absolute;top:6%;left:5%;pointer-events:none;text-shadow:0 2px 17px #0007}.title small{font-weight:600;font-size:12px;letter-spacing:5px;color:#d8d8dd}h1{font:italic 800 clamp(30px,3.4vw,58px)/1.15 Arial;margin:7px 0;letter-spacing:-1.6px}em{font-weight:400;font-size:.72em}.camera{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);border:1px solid #ffffff26;background:#141518d9;backdrop-filter:blur(14px);border-radius:40px;padding:5px;white-space:nowrap}.camera button{border-radius:28px;padding:8px 19px;color:#c2c3c9;font-size:14px}.camera .active{background:#fcfcfd;color:#121417}#loading{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);background:#14151a;padding:12px 22px;border-radius:8px}.row{justify-content:space-between;margin-bottom:13px;font-weight:600}.row span,#parts p,#voiceState,#heard{color:#b1b3bb;font-size:13px;font-weight:400}.option{padding:clamp(13px,2.5vh,28px) 0;border-bottom:1px solid #ffffff14}.palette{display:flex;gap:13px;flex-wrap:wrap}.chip{border-radius:50%;width:33px;height:33px;background:linear-gradient(154deg,#fffa 0%,#fff1 32%,#0001 49%,#0006 51%,#fff3 90%),var(--color);box-shadow:inset 0 0 0 1px #fff3}.chip:hover{transform:scale(1.08)}.chip.active{outline:2px solid white;outline-offset:3px}.voice{margin-top:auto;padding-top:20px}.voice button,#shut{border-radius:8px;padding:11px;background:#303238}.voice #talk{width:100%;font-weight:600;background:#db202c;color:white}#talk:hover{background:#f23340}#talk svg{height:21px;vertical-align:middle;margin-right:9px}#voiceState,#heard{margin-top:8px}#heard{color:white}meter{width:100%}#switches button{width:100%;display:flex;justify-content:space-between;padding:13px 2px;border-bottom:1px solid #fff2}#switches span{color:#a4a6ad}#switches .active span{color:#ff797d}#shut{margin-top:18px;width:100%}footer{height:42px;color:#a9abb3;font-size:12px}footer span{margin-right:auto}a{text-decoration:none}
+@media(max-width:850px){main{display:block}#viewer{height:56dvh;min-height:335px}header{height:56px}header span,footer span{display:none}.camera button{padding:7px 11px}.title{top:5%}aside{padding:0 20px 22px}.option{padding:14px 0}.chip{width:29px;height:29px}footer{justify-content:center}#reset{font-size:12px}}
+
+#switches input{accent-color:#ec3944;width:100%;margin:8px 0 0;cursor:pointer}#parts p{margin:12px 0 4px}
+@media(min-width:851px) and (max-height:820px){.option{padding:13px 0}.row{margin-bottom:9px}header{height:57px}main{min-height:calc(100dvh - 99px)}.voice{padding-top:12px}#switches button{padding:10px 0}}
+
+.styles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.styles button{border:1px solid #ffffff26;border-radius:6px;font-size:13px;padding:10px 2px;color:#c4c6cc}.styles button.active{background:#f1f2f5;color:#141519;border-color:#fff;font-weight:600}
+nav{justify-content:space-between;gap:5px}nav button{font-size:15px}.camera button{padding:8px 14px}
+@media(max-width:1150px){.camera button{padding:7px 9px;font-size:13px}aside{padding-inline:18px}}
+@media(max-width:520px){.camera{max-width:98%;overflow:auto}.camera button{font-size:12px;padding:6px 6px}}
+@media(min-width:851px) and (max-height:830px){.option{padding:10px 0}.row{margin-bottom:7px}.chip{width:29px;height:29px}.voice{padding-top:10px}aside{padding-bottom:12px}}
+.engine,.assembly{display:flex;align-items:center;gap:12px;font-size:13px;color:#e5e6e9}
+.engine{justify-content:space-between;margin:0 0 9px;color:#b1b3bb}
+.engine select{background:#222328;color:#eee;border:1px solid #ffffff26;border-radius:6px;padding:5px 8px;font:inherit}
+.assembly{position:absolute;bottom:calc(4% + 56px);left:50%;transform:translateX(-50%);width:min(434px,95%);padding:7px 14px;background:#141518df;border:1px solid #ffffff26;border-radius:24px;white-space:nowrap}
+.assembly output{width:36px;font-variant-numeric:tabular-nums;text-align:right}
+.assembly input{flex:1;min-width:30px;cursor:ew-resize;accent-color:#f23c48}
+.assembly button{border-left:1px solid #ffffff38;padding:0 0 0 12px}
+.assembly button:disabled{opacity:.48}
+.camera{bottom:4%}
+@media(max-width:850px){.camera{bottom:8px}.assembly{bottom:54px;gap:8px;padding:4px 12px}}
+@media(min-width:851px){
+  .option{padding:clamp(9px,calc(8vh - 56px),23px) 0}
+  .row{margin-bottom:clamp(7px,1.15vh,12px)}
+  .voice{padding-top:12px}
+  #heard:empty{display:none}
+  .engine select{max-width:75%}
+}
+@media(min-width:851px) and (max-height:780px){
+  nav button{padding:14px 0}
+  .option{padding:8px 0}
+  .styles button{padding:7px 2px}
+  .voice button{padding:8px}
+  #switches button{padding:8px 0}
+}
+.voiceActions{display:grid;grid-template-columns:1fr auto;gap:7px}
+#hold{touch-action:none;user-select:none;padding-inline:16px}
+#hold:disabled{opacity:.5}
+#hold:active{background:#84303a}
+#playback{width:100%;height:32px;margin-top:8px}
+.voice:has(#cancel:not([hidden])) .voiceActions{margin-bottom:7px}
+#drive{background:#da2230;color:white;border-radius:7px;padding:8px 18px;margin-left:auto;font-weight:600}
+#reset{margin-left:0}
+#cockpit,.driving #reset,.driving .camera,.driving .assembly,.driving aside>nav,.driving #spec,.driving #parts,.driving #interior,.driving footer span{display:none}
+.driving #cockpit{display:block;padding-top:24px}
+.driving #drive{background:#34373d}
+.telemetry,.speedRow,.pedals{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.telemetry,#cockpit p,#carStatus{font-size:13px;color:#bec2cc;margin:12px 0}
+.telemetry b{color:#fafafa;font-size:15px}
+#driveState{color:#96dfb9}
+.speedRow{justify-content:flex-start;font-variant-numeric:tabular-nums}
+#speed{font:italic 700 74px/1.2 Arial}
+#gear{font:italic 700 28px Arial;color:#ff4955;margin-left:auto}
+.tachBar{height:6px;background:#41444b;overflow:hidden;border-radius:3px}
+#tach{height:100%;transform-origin:left;background:linear-gradient(90deg,#ffb043,#fa2237)}
+.pedals{margin:10px 0}
+.pedals button{flex:1;border-radius:6px;background:#303238;padding:11px 0;font-size:13px;touch-action:none;user-select:none}
+.pedals button:active{background:#da2230}
+#engineVolume{accent-color:#e63141;flex:1;margin-left:12px}
+@media(max-width:600px){header{gap:10px}#drive{font-size:12px;padding:8px}header strong{font-size:15px;letter-spacing:2px}}
+@media(max-height:800px),(max-width:850px){.driving #cockpit{padding-top:4px}#speed{font-size:50px}.telemetry,#cockpit p,#carStatus{margin:7px 0}.pedals button{padding:8px 0}}
+#wheelDesign .styles{grid-template-columns:repeat(2,1fr)}
+#wheelDesign .styles button{padding:6px 1px}
+#windowView{position:absolute;top:15px;pointer-events:none;box-shadow:0 4px 24px #0007;border:1px solid #ffffff69;background:linear-gradient(#080b10c9,transparent 29%);padding:8px 11px;font-size:13px;font-weight:600;text-shadow:0 1px 5px #000}
+.driving canvas{cursor:grab!important}.driving canvas:active{cursor:grabbing!important}
+.patience{display:flex;align-items:center;gap:6px;font-size:12px;color:#b9bdc6;margin:0 0 9px}.patience input{accent-color:#ec3440;margin:0}
+#photos{margin-left:auto;font-size:14px;color:#eee}
+#drive{margin-left:0}
+.driving #photos{display:none}
+.driving #drive{margin-left:auto}
+#photosPanel{width:min(94vw,148vh);padding:0;background:#101116;border:1px solid #ffffff28;color:#fff;border-radius:12px}
+#photosPanel::backdrop{background:#000c;backdrop-filter:blur(12px)}
+#still{width:100%;aspect-ratio:16/9;display:block;object-fit:contain}
+.photoStrip{display:flex;gap:16px;padding:10px 20px;align-items:center;font-size:14px}
+.photoStrip strong,.photoStrip span{margin-right:auto;color:#adb1be;font-size:12px;letter-spacing:1px}
+.photoStrip button{color:#b4b9c1}
+.photoStrip button[aria-pressed=true]{color:#fff;box-shadow:0 2px #ec3440}
+#closePhoto{font-size:24px;line-height:1}
+@media(max-width:650px){.photoStrip strong{display:none}.photoStrip{gap:4px;padding:10px}#photos{font-size:12px;padding:0}#reset{font-size:11px}header{gap:7px;padding:0 8px}}
+#present{margin-left:auto;color:#e3e4e9;font-size:14px}
+#photos,.driving #drive{margin-left:0}
+#orbitBox,#liveBar,#liveMessage{position:absolute;display:flex;align-items:center;gap:6px;z-index:2}
+#orbitBox{right:4%;top:5%}
+#orbitBox button,#liveBar button,#liveMessage{background:#15171ce6;border:1px solid #ffffff29;backdrop-filter:blur(16px);font-size:13px;padding:9px 15px;border-radius:30px}
+#orbitBox button:hover,#liveBar button:hover,#orbitBox [aria-pressed=true]{background:#363942}
+#pinRow{display:flex;align-items:center;gap:5px;font-size:13px;color:#bdc3cd;margin:9px 0}
+#pinRow span{margin-right:auto}
+#pinRow button{padding:5px 12px;border-radius:6px;background:#292b31}
+#pinRow button[aria-pressed=true]{color:#121317;background:#eee}
+#liveBar{right:3%;bottom:4%}
+#liveBar #liveDrive{background:#cb1626}
+#liveMessage{bottom:17%;left:50%;transform:translateX(-50%);text-align:center}
+#readout{font-weight:600;font-variant-numeric:tabular-nums;background:#101114dc;padding:8px 14px;border-radius:22px}
+#reset span{border:0;padding:0;color:inherit}
+body:not(.presenting) .onlyShow,#liveMessage[hidden],.driving #orbit,body:not(.driving) #livePin,body:not(.driving) #livePause,body:not(.driving) #readout{display:none!important}
+.presenting header,.presenting footer,.presenting aside{display:none}
+.presenting main,.presenting #viewer{display:block;width:100%;height:100dvh;min-height:0}
+.presenting .camera{left:3%;transform:none}
+.presenting .assembly{bottom:4%;left:50%;width:min(28vw,396px)}
+.presenting:not(.driving) #liveBar{top:5%;bottom:auto;left:50%;right:auto;transform:translateX(-50%)}
+.presenting:not(.driving) .assembly{left:auto;right:3%;transform:none;width:min(38vw,430px)}
+.presenting.driving #orbitBox{top:auto;bottom:4%;left:3%;right:auto}
+@media(max-width:1050px){
+ .presenting:not(.driving) .assembly{left:50%;right:auto;bottom:70px;width:min(92%,420px);transform:translateX(-50%)}
+ .presenting .camera{left:50%;transform:translateX(-50%);bottom:12px}
+ .presenting:not(.driving) #liveBar{top:12px;left:12px;transform:none}
+ .presenting:not(.driving) #orbitBox{top:12px}
+ .presenting .title{top:13%}
+}
+@media(max-width:650px){
+ #present{font-size:12px;padding:0}#reset{font-size:17px;padding:0}
+ #orbitBox button,#liveBar button{padding:6px 9px;font-size:12px}
+ .presenting:not(.driving) #liveBar{top:52px;left:auto;right:4%}
+ .presenting:not(.driving) .title{display:none}
+ #liveBar{max-width:74%;flex-wrap:wrap;justify-content:end}
+ #liveMessage{width:90%;bottom:26%}
+ #orbitBox{top:4%;right:3%}
+ .title h1{font-size:23px}
+}
+
+body:not(.driving) #liveScenic{display:none!important}
+#cockpit #scenic[aria-pressed=true],#liveBar #liveScenic[aria-pressed=true]{color:#ffd499;background:#49372a}
+/* Full-bleed gallery. The live car stays mounted when a tool opens. */
+#dock,#toolHeading,#info,#actions{display:none}
+#present svg,#dock svg{width:24px;height:24px;display:block}
+#backHome{cursor:pointer;flex-direction:row-reverse;letter-spacing:2px;font:italic 900 21px Arial;transform:scaleX(1.2);transform-origin:left}
+#backHome i{height:16px}
+#present{padding:10px;border-radius:50%}
+.title,footer{display:none!important}
+body:not(.driving) header{height:86px;background:transparent;position:absolute;inset:0 0 auto;z-index:4;border:0;pointer-events:none}
+body:not(.driving) header>*{pointer-events:auto}
+body:not(.driving) header span,body:not(.driving) #drive,body:not(.driving):not(.presenting) #orbitBox,body:not([data-tool=views]) .camera{display:none!important}
+body:not(.driving) main,body:not(.driving) #viewer{display:block;width:100%;min-height:0;height:100dvh}
+body:not(.driving) aside{display:none}
+body:not(.driving):not(.presenting) #dock{position:absolute;bottom:4.7%;left:50%;transform:translateX(-50%);z-index:3;display:flex;gap:6px;align-items:center;background:#09090bee;border:1px solid #ffffff1f;box-shadow:0 8px 36px #0007;padding:9px 11px 9px 18px;border-radius:50px;backdrop-filter:blur(14px)}
+#dock button{display:flex;align-items:center;justify-content:center;border-radius:50px;height:48px;min-width:62px;position:relative}
+#dock [aria-expanded=true]{background:#ffffff20}
+#dock [data-menu]+[data-menu]:before{content:'';position:absolute;left:-4px;top:14px;width:1px;height:20px;background:#ffffff29}
+#dock #goDrive{background:#e31321;padding:0 27px;gap:10px;font-size:16px;white-space:nowrap;font-weight:600;margin-left:6px}
+#dock #goDrive:hover{background:#fc2430}
+body[data-tool=views] .camera{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px;bottom:calc(4.7% + 81px);width:max-content;max-width:94%;border:1px solid #ffffff21;background:#141417ef;backdrop-filter:blur(18px);border-radius:22px;padding:8px}
+.camera button,.camera #photos{font-size:13px;white-space:nowrap;border-radius:20px;margin:0;padding:7px 12px}
+body:is([data-tool=tools],[data-tool=voice]):not(.driving):not(.presenting) aside{display:block;position:absolute;right:0;top:0;width:350px;height:100dvh;padding:20px 24px;background:#161619;z-index:6;overflow:auto}
+body:is([data-tool=tools],[data-tool=voice]):not(.driving) #viewer{width:calc(100% - 350px)}
+body:is([data-tool=tools],[data-tool=voice]) #present{visibility:hidden}
+body:not(.driving) #toolHeading,body:not(.driving) #info,body[data-tool=tools] #actions{display:flex;align-items:center;justify-content:space-between}
+#toolHeading b{font-size:18px}
+#closeTools{font-size:26px;line-height:1.2;padding:2px 9px;border-radius:50%}
+body[data-tool=voice] #toolHeading b{font-size:0}
+body[data-tool=voice] #toolHeading b:after{content:'语音控车';font-size:18px}
+#info{font-size:12px;color:#999;margin-top:20px}
+body[data-tool=tools] .voice,body[data-tool=voice] aside>:is(nav,#spec,#interior,#parts){display:none!important}
+#parts .assembly,.presenting #parts .assembly{position:static;width:100%;transform:none;margin:16px 0 4px;gap:6px;padding:8px}
+body.driving main{height:calc(100dvh - 72px)}
+body.driving.presenting main{height:100dvh}
+body.driving:not(.presenting) aside{overflow:auto}
+body[data-tool=tools] #reset{margin:12px 0}
+@media(max-width:900px){
+ body:is([data-tool=tools],[data-tool=voice]):not(.driving):not(.presenting) aside{top:auto;bottom:0;height:49dvh;width:100%;border-radius:20px 20px 0 0}
+ body:is([data-tool=tools],[data-tool=voice]):not(.driving) #viewer{width:100%;height:51dvh}
+ body:is([data-tool=tools],[data-tool=voice]):not(.driving):not(.presenting) #dock{display:none}
+ body:not(.driving) header{height:60px;padding:0 5%}
+ #backHome{font-size:16px}
+ #dock button{min-width:43px;height:40px}
+ #dock #goDrive{padding:0 19px}
+ #dock svg{width:21px;height:21px}
+ .camera button,.camera #photos{padding:5px 8px}
+}
+@media(max-width:850px){body.driving:not(.presenting) main{height:auto}}
+@media(max-height:550px){body:not(.driving):not(.presenting) #dock{padding:4px 8px;bottom:2%}#dock button{height:34px}body[data-tool=views] .camera{bottom:58px}}
+
+body.driving #backHome{pointer-events:none}
+body.driving:not(.presenting) #viewer{min-height:0}
+body.driving:not(.presenting) main{min-height:0}
+@media(max-height:820px) and (min-width:851px){body.driving:not(.presenting) main{height:calc(100dvh - 57px)}}
+body[data-tool="views"] .camera #orbit{width:auto}
+
+/* Showroom controls remain within the live viewport, including with a side panel. */
+#viewer{container-type:inline-size}
+#startTour{display:flex;align-items:center;gap:8px;margin-left:auto;border:1px solid #ffffff40;border-radius:24px;padding:9px 17px;font-size:14px;font-weight:500;background:#1515189c;backdrop-filter:blur(12px)}
+#startTour:hover{background:#38383ce6}
+#startTour svg{width:16px;height:16px}
+body:not(.driving) #present{margin-left:-14px}
+.driving #startTour,body:is([data-tool=tools],[data-tool=voice]) #startTour{display:none}
+#viewer .assembly{
+  z-index:3;left:3.2%;right:auto;bottom:calc(4.7% + 13px);transform:none;
+  padding:4px 14px;gap:10px;width:clamp(254px,22cqw,328px);height:42px;
+  color:#eee;background:#0b0b0ed9;backdrop-filter:blur(12px);border-color:#ffffff23;
+  line-height:1.4;font-size:13px;box-shadow:0 3px 16px #0003
+}
+.assembly label{cursor:pointer}
+.assembly output{width:37px;color:#c8c9cc}
+.assembly #assemble{cursor:pointer}
+.assembly #assemble:disabled{cursor:default}
+#explode{appearance:none;-webkit-appearance:none;height:30px;margin:0;background:none;touch-action:none;flex:1;width:0}
+#explode::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(to right,#fa2534 var(--spread,0%),#ffffff55 var(--spread,0%))}
+#explode::-webkit-slider-thumb{appearance:none;width:13px;height:13px;background:white;border-radius:100%;margin-top:-5px;box-shadow:0 0 4px #000}
+#explode:active::-webkit-slider-thumb{background:#ff3341;outline:4px solid #ff445546}
+#explode:focus-visible{outline:1px solid #fff;border-radius:6px}
+#explode::-moz-range-track{height:3px;background:#ffffff55}
+#explode::-moz-range-progress{background:#fa2534}
+body.presenting:not(.driving) #viewer .assembly{left:50%;bottom:4%;transform:translateX(-50%)}
+@container(max-width:980px){
+ body:not(.presenting) #viewer .assembly{left:50%;transform:translateX(-50%);width:min(83%,334px);bottom:calc(4.7% + 78px);height:37px}
+ body[data-tool=views] #viewer .assembly{display:none}
+}
+@media(max-width:900px){
+ #startTour{font-size:12px;padding:8px 11px;gap:5px}
+ body:not(.driving) header{gap:12px}
+ body:not(.driving) #present{margin-left:-6px}
+ body:not(.presenting) #viewer .assembly{bottom:calc(4.7% + 68px)}
+ body:is([data-tool=tools],[data-tool=voice]) #viewer .assembly{bottom:8px}
+}
+@media(max-height:580px){
+ body:not(.driving):not(.presenting) #viewer .assembly{bottom:2%;left:2%;width:240px;transform:none;height:41px}
+ body:not(.driving):not(.presenting) #viewer #dock{left:auto;right:2%;transform:none}
+ body:is([data-tool=tools],[data-tool=voice]):not(.driving):not(.presenting) #viewer .assembly{display:none}
+}
+@media(max-height:580px) and (max-width:590px){
+ body:not(.driving):not(.presenting) #viewer .assembly{left:50%;width:235px;bottom:calc(2% + 50px);transform:translateX(-50%)}
+ body:not(.driving):not(.presenting) #viewer #dock{left:50%;right:auto;transform:translateX(-50%)}
+}
+#tour[hidden],#tourGallery[hidden]{display:none}
+body.touring{overflow:hidden}
+body.touring :is(header,#dock,#liveBar,#orbitBox,#liveMessage,.camera,aside,footer){display:none!important}
+body.touring main,body.touring #viewer{width:100%!important;height:100dvh!important;min-height:0!important;display:block}
+body.touring:not([data-chapter=assembly]) #viewer .assembly{display:none}
+body.touring[data-chapter=assembly] #viewer .assembly{left:50%;transform:translateX(-50%);bottom:max(104px,12vh);pointer-events:none;width:min(86%,380px)}
+body.touring .assembly #assemble{display:none}
+#tour{position:fixed;inset:0;z-index:10;touch-action:none;background:linear-gradient(#05060777,transparent 15%,transparent 84%,#05060885)}
+#tourHeading{position:absolute;top:4%;left:3.5%;text-shadow:0 2px 9px #000;z-index:1}
+#tourHeading>div{display:flex;align-items:center;gap:14px}
+#tourCount{color:#ffffffbb;font:italic 700 13px Arial;letter-spacing:1.8px;border-right:2px solid #ef2534;padding-right:14px}
+#tourTitle{font-weight:600;letter-spacing:1px;font-size:clamp(17px,1.65vw,27px)}
+#tourSub{font-size:clamp(12px,1.1vw,16px);color:#f0f1f3;margin:6px 0;line-height:1.6;max-width:min(87vw,630px)}
+#tourBar{position:absolute;bottom:max(3.6%,18px);left:50%;transform:translateX(-50%);display:flex;align-items:center;white-space:nowrap;background:#0b0b0de8;border:1px solid #ffffff28;box-shadow:0 6px 22px #0004;backdrop-filter:blur(14px);padding:6px 10px;border-radius:32px;gap:4px}
+#tourBar button{height:40px;min-width:40px;display:grid;place-items:center;border-radius:22px;padding:0 10px;font-size:13px}
+#tourBar svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+#tourPlay{background:#d80f1f}
+#tourMusic[aria-pressed=true],#tourLoop[aria-pressed=true]{background:#61141a;color:#fff}
+#tourExit{color:#d3d3d7}
+#tourProgress{position:absolute;left:0;bottom:0;width:100%;height:3px;background:#ffffff29}
+#tourProgress div{height:100%;transform-origin:left;background:#ff2937}
+#tourGallery{position:absolute;inset:0;background:#0a0a0c;display:grid;place-items:center}
+#tourPhoto{height:100%;width:100%;object-fit:cover;position:absolute}
+body.touring #windowView{background:linear-gradient(#080b10c9,transparent 29%);z-index:2}
+@media(max-height:580px){
+ body.touring[data-chapter=assembly] #viewer .assembly{bottom:16px;left:2%;width:230px;transform:none}
+ #tourBar{bottom:12px;left:auto;right:2%;transform:none;padding:4px 6px}
+ #tourBar button{height:34px;min-width:34px}
+}
+@media(max-width:480px){
+ #tourHeading{top:4%;left:6%}
+ #tourBar{left:50%;right:auto;transform:translateX(-50%)}
+ body.touring[data-chapter=assembly] #viewer .assembly{left:50%;bottom:92px;transform:translateX(-50%)}
+}
+
+
+#prepare{border:1px solid #ffffff30;border-radius:20px;padding:26px 32px;text-align:center;background:#141417ed;color:#fff;min-width:270px;overflow:hidden}
+#prepare::backdrop{background:rgba(9,9,11,.53);backdrop-filter:blur(5px)}
+#prepare strong{font-size:18px}
+#prepare p{margin:6px 0 20px;color:#c4c4c8;font-size:13px}
+#prepare button{background:#ffffff13;padding:6px 20px;border-radius:30px;font-size:14px}
+.laneLoader,#loading:after{content:'';height:2px;position:absolute;inset:auto 0 0;background:linear-gradient(90deg,transparent,#ff2738,transparent);animation:approach 1.3s ease-in-out infinite}
+@keyframes approach{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+#loading{overflow:hidden}
+
+#curtain{position:absolute;inset:0;pointer-events:none;background:#09090a;opacity:0}
+#tourHeading{filter:drop-shadow(0 1px 3px #000b)}
+#tourBar>button:focus:not(:focus-visible){outline:0}
+body.touring #viewer .assembly{z-index:3}
+@media(max-width:980px) and (min-height:581px){
+ body[data-tool=views] #viewer .assembly{display:none}
+ body:not(.driving):not(.presenting)[data-tool=tools] #viewer .assembly,
+ body:not(.driving):not(.presenting)[data-tool=voice] #viewer .assembly{bottom:5px;}
+}
+
+/* Short film. Keep playback controls available on pointer, touch and keys. */
+#tourBar{transition:opacity .23s ease,transform .23s ease}
+body.touring:not(.filmControls) #tourBar{opacity:0}
+body.touring:not(.filmControls) #tour{cursor:none}
+body.touring:not(.filmControls) #tourBar:hover{opacity:1;cursor:pointer}
+#tourHeading>div{align-items:flex-start;flex-direction:column;gap:7px}
+#tourCount{font:italic 900 14px Arial;letter-spacing:2px;border:0;color:white}
+#tourCount:after{content:"///";color:#ff2432;margin-left:7px;font-weight:900}
+#tourTitle{font-weight:650;font-size:clamp(18px,2.1vw,38px)}
+#tourSub{font-size:clamp(12px,1vw,17px);letter-spacing:1px}
+body[data-chapter=finish] #tourCount,#tourSub:empty,#tourTitle:empty{display:none}
+body[data-chapter=finish] #tourHeading{left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;text-align:center;pointer-events:none}
+body[data-chapter=finish] #tourTitle{font:italic 950 clamp(32px,5.8vw,103px)/1 Arial;letter-spacing:.02em}
+body[data-chapter=finish] #tourHeading>div{align-items:center}
+body[data-chapter=finish] #tourSub{font:600 clamp(10px,.92vw,16px) Arial;letter-spacing:.38em;margin-top:1.2em}
+body[data-chapter=finish] #tourTitle:after{content:" ///";color:#ff2432}
+#tourPhoto{animation:none}
+body[data-chapter=renders] #tourPhoto{animation:insert 1.42s linear both}
+@keyframes insert{from{transform:scale(1.02)}to{transform:scale(1.11)}}
+#tourGallery{overflow:hidden}
+body.touring:not(.filmControls) #tourProgress{height:2px;opacity:.52}
+
+#tourMusic[aria-pressed=false]{color:#bdbec0;text-decoration:line-through}
+@media (max-width:390px){#tourBar button{padding:0 7px;min-width:33px}}
+@media (prefers-reduced-motion:reduce){body[data-chapter=renders] #tourPhoto{animation:none}}
+
+body[data-chapter=renders] #windowView{display:none}
+
+#notice{position:fixed;bottom:126px;left:50%;transform:translateX(-50%);z-index:45;background:#0b0b0dda;border:1px solid #ffffff21;border-radius:24px;color:white;padding:10px 18px;font-size:13px;pointer-events:none;margin:0}
+
+#mixSettings{margin:18px 0 10px;color:#ccc;font-size:13px;border-top:1px solid #ffffff16;padding-top:15px}
+#mixSettings summary{cursor:pointer;letter-spacing:.06em}
+#mixSettings label{display:flex;align-items:center;justify-content:space-between;margin:12px 0}
+#mixSettings input{width:58%;accent-color:#f32537}
+#mixSettings button,#powerRow button{font:inherit;color:#eee;border:1px solid #ffffff21;background:#ffffff09;border-radius:8px;padding:9px;cursor:pointer}
+#powerRow{display:flex;gap:8px;margin:0 0 14px}#powerRow button{flex:1;white-space:nowrap;font-size:13px}
+#powerRow button:hover,#mixSettings button:hover{background:#ffffff1c}
+#power[data-state=on]{color:#ff6971}
+
+/* The view stays full width even while the temporary settings drawer is open. */
+#roadOverlay{display:none}
+body.driving header,body.driving footer,body.driving #liveBar,body.driving #orbitBox,body.driving #dock,body.driving .assembly{display:none!important}
+body.driving main,body.driving #viewer{height:100dvh!important;display:block!important;width:100%!important;min-height:0!important;margin:0!important}
+body.driving:not(.roadPanel) aside{display:none!important}
+body.driving.roadPanel aside{display:block!important;position:fixed;right:0;top:0;z-index:39;background:#101114f7;color:#fff;padding:20px;width:min(355px,96vw);height:100dvh;overflow-y:auto;border-left:1px solid #ffffff17}
+body.driving:not(.touring):not(.handoff) #roadOverlay{display:block;position:absolute;inset:0;pointer-events:none;z-index:5}
+#roadRail,#roadHome,#pilotTip{position:absolute;color:white;background:#0a0a0cda;border:1px solid #ffffff26;border-radius:28px;opacity:0;transition:opacity .32s;white-space:nowrap;pointer-events:none;font:500 13px/1.4 system-ui}
+#roadRail,#pilotTip{left:50%;transform:translateX(-50%);bottom:4.5%;padding:4px 7px}
+#pilotTip{bottom:auto;top:4.5%;padding:11px 23px;letter-spacing:.035em}
+#roadHome{left:3%;top:4.5%;padding:11px 17px}
+#roadRail button,.roadHead button,#seatSettings button{background:none;color:#fff;cursor:pointer;min-width:32px;border:0;border-radius:22px;padding:10px 17px;text-align:center;font:500 13px/1.35 system-ui}
+#roadRail button:hover,#roadHome:hover,#seatSettings button:hover{background:#27282c}
+body:is(.awake,.roadPaused,.roadPanel) :is(#roadRail,#roadHome),#roadOverlay:has(:focus-visible) :is(#roadRail,#roadHome){opacity:1;pointer-events:auto}
+.roadHint:not(.roadPanel) #pilotTip{opacity:1}
+body.driving:not(.awake):not(.roadPaused):not(.roadPanel):not(.touring):not(.handoff) canvas{cursor:none!important}
+.roadHead,#seatSettings label{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.roadHead{font-size:16px;margin-bottom:10px}
+.roadHead button{font-size:22px;padding:4px}
+#seatSettings{padding-bottom:13px;border-bottom:1px solid #ffffff17;margin-bottom:15px}
+#seatSettings label{color:#d6d6da;font-size:13px;padding:8px 0}
+#seatSettings input[type=range]{width:44%;accent-color:#ed2232;margin-left:auto}
+#seatSettings output{width:55px;text-align:right;font-variant-numeric:tabular-nums}
+#seatSettings select{border:1px solid #ffffff25;border-radius:6px;color:white;background:#232427;padding:6px 9px}
+#seatSettings button{padding:6px 0}
+#seatSettings input[type=checkbox]{accent-color:#ec2432}
+body.driving .voice{display:none}
+@media(max-width:750px){#pilotTip{top:18%;font-size:11px;padding:7px 10px}#roadRail button{padding:8px 11px}}

@@ -1,0 +1,16 @@
+load 162.0.8222.0
+home 14.1 front
+orbit {'n': 726, 'fps': 157.01, 'ms': {'50': 6.1, '95': 6.3, '99': 12.1}, 'frame': [245.0, 626202.0, 129.0, 71.0, 214.0]}
+front 20.0 front
+back 21.0 front
+side 22.1 front
+door 23.9 front
+half 25.8 front
+explode 27.8 front
+voice 28.9 front
+cabin 30.5 inside
+drive 32.8 inside
+road {'n': 448, 'fps': 96.64, 'ms': {'50': 12.1, '95': 12.3, '99': 18.2}, 'frame': [307.0, 9567865.0, 129.0, 71.0, 215.0]}
+road 38.9 inside
+False
+tour 43.5 front

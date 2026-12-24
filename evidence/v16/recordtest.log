@@ -1,0 +1,15 @@
+load 162.0.8222.0
+home 15.4 front
+engines ['dual', 'sensevoice', 'paraformer', 'local']
+asr 200
+Audio 0 0.003000020980834961 715235
+Source nodes [[0.01, 0, 27.75, [0, 0]], [1.131, 0.032, 27.75, [0.032, 1.1272000000001865]], [8.814, 7.712, 1.195375, []], [16.922, 15.821333333333333, 6.096041666666666, []], [16.922, 15.821333333333333, 0.7020416666666667, []], [16.922, 15.821333333333333, 0.9674166666666667, []], [16.923, 15.821333333333333, 1.99475, []], [16.923, 15.821333333333333, 1.0307291666666667, []], [16.923, 15.821333333333333, 1.447625, []]]
+Contexts [[0.003, nan, None]]
+one mixed context, actual clip and engine sources
+Mic not requested. Actual audio playback 27.769
+elapsed 27.839127400000507 frames 2993 shots 13 total 27.75
+chapters ['orbit', 'color', 'wheel', 'body', 'engine', 'voice', 'interior', 'assembly', 'renders', 'lake', 'drive', 'mirrors', 'finish'] longest frames [(775.7, 'renders', 0.15), (121.1, 'lake', 0.07), (97.0, 'renders', 1.31), (84.9, 'renders', 0.01), (72.6, 'orbit', 0.03), (54.4, 'interior', 0.82)]
+parts [1, 1, 1, 1, 1, 1, 1] selections [('color', [0, 1, 2, 3]), ('wheel', [0, 1, 2, 3]), ('interior', [0, 1, 2])]
+maxSpeed 134.58 shutter 0.5981403246701085 sound 2888
+engine peak 0.42880934476852417 sources 6
+clock and playback PASS

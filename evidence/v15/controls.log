@@ -1,0 +1,16 @@
+load 159.0.4402.72
+home 7.9 front
+cancel cold drive ok
+split 10.1 front
+pause/exit restore spread, selection 0.6 {'wheelDesign': 3, 'seatDesign': 0, 'rim': 2, 'brakes': 1, 'accent': 2, 'paint': 3, 'seat': 0, 'detail': 0}
+sidewindow 20.1 inside
+drive exit restored view, door, selection
+loop ok
+'Failed to load resource: the server responded with a status of 503 (Service Unavailable)'
+ASR failure 本机识别暂不可用，未执行开窗 0
+verified expected 503 from the deliberate failure case Failed to load resource: the server responded with a status of 503 (Service Unavailable)
+mobileAssembly 34.1 front
+mobileSplit 34.4 front
+mobile 35.6 front
+laptop 36.7 front
+checks passed
