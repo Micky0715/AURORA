@@ -72,7 +72,9 @@ export function explosion(car:T.Group,meshes:T.Mesh[]){
     extras.push({obj,base:obj.position.clone(),delta,slot:phase(obj.userData.assembly,delta)});
   });
   const wheelUpdates:((angle:number)=>void)[]=[];
-  let lastAngle=0,rolling=0;
+  let lastAngle=0,rolling=0,selector=0;
+  const paddleUpdates:((amount:number)=>void)[]=[],strokes=[0,0];
+  let dialUpdate:(angle:number,value:number)=>void=()=>{};
   const spinners:((distance:number)=>void)[]=[];
   const xAxis=new T.Vector3(1,0,0);
   for(const {obj,base} of extras){
@@ -102,7 +104,7 @@ export function explosion(car:T.Group,meshes:T.Mesh[]){
       bounds.get(id)!.expandByPoint(v.fromBufferAttribute(p,i));
     }
     const [piece,material]=mesh.name.split('_');
-    const part=mesh.name==='front_0_1'?'fixed':piece;
+    const part=mesh.userData.owner==='body'&&piece==='front'?'fixed':piece;
     // The OEM sun visors and hinges are independent connected components.
     // Stow the full assembly under the headliner without cutting the A-pillar.
     if(mesh.name==='fixed_16_37'){
@@ -140,25 +142,61 @@ export function explosion(car:T.Group,meshes:T.Mesh[]){
       });
     }
     if(part==='fixed'){
+      // Islands measured on Berlinetta's indexed stock column. The paddles
+      // bolt to the stalk while the red selector rotates with the wheel.
+      const blades=mesh.name==='fixed_2_7',dial=mesh.name==='fixed_16_37';
+      if(blades&&p.count!==12105||dial&&p.count!==17531)throw Error('Unexpected steering topology');
+      const sides=blades?[[11983,11984],[11610,11611]]:dial?[[16960,17511]]:[];
+      const special=sides.map(index=>new Set(index.map(root)));
       const ids=new Set<number>();
       bounds.forEach(({min,max},id)=>{
-        if(min.x>.142&&max.x<.544&&min.y>.535&&max.y<.904&&min.z>.26&&max.z<.43)ids.add(id);
+        if(min.x>.142&&max.x<.544&&min.y>.535&&max.y<.904&&min.z>.26&&max.z<.43&&!special.some(group=>group.has(id)))ids.add(id);
       });
-      const verts=Array.from(parent.keys()).filter(i=>ids.has(root(i)));
-      if(verts.length){
+      const verts:number[]=[],moving=special.map(()=>[] as number[]);
+      for(let i=0;i<p.count;i++){
+        const id=root(i);
+        if(ids.has(id))verts.push(i);
+        else for(let k=0;k<special.length;k++)if(special[k].has(id))moving[k].push(i);
+      }
+      if(verts.length||special.length){
         const normal=g.getAttribute('normal') as T.BufferAttribute;
         const normals=normal.array.slice(),axis=new T.Vector3(0,-.27,1).normalize();
+        const up=new T.Vector3(0,1,.27).normalize();
         const center=new T.Vector3(.343,.723,.354);
-        wheelUpdates.push(angle=>{
-          const q=new T.Quaternion().setFromAxisAngle(axis,angle);
-          for(const i of verts){
-            v.fromArray(base,i*3).sub(center).applyQuaternion(q).add(center);
+        const rotor=new T.Quaternion(),local=new T.Quaternion();
+        // Every frame uses the untouched rest coordinates, including normals.
+        function rotate(group:number[],pivot:T.Vector3,turn:T.Quaternion,wheel?:T.Quaternion){
+          for(const i of group){
+            v.fromArray(base,i*3).sub(pivot).applyQuaternion(turn).add(pivot);
+            if(wheel)v.sub(center).applyQuaternion(wheel).add(center);
             p.setXYZ(i,v.x,v.y,v.z);
-            v.fromArray(normals,i*3).applyQuaternion(q);
+            v.fromArray(normals,i*3).applyQuaternion(turn);
+            if(wheel)v.applyQuaternion(wheel);
             normal.setXYZ(i,v.x,v.y,v.z);
           }
-          p.needsUpdate=normal.needsUpdate=true;
-        });
+          if(group.length){
+            const first=group[0],num=group[group.length-1]-first+1;
+            p.addUpdateRange(3*first,3*num);normal.addUpdateRange(3*first,3*num);
+            p.needsUpdate=normal.needsUpdate=true;
+          }
+        }
+        if(verts.length)wheelUpdates.push(angle=>rotate(verts,center,rotor.setFromAxisAngle(axis,angle)));
+        if(blades){
+          const surface=new Float32Array(p.count);
+          moving.forEach((group,k)=>group.forEach(i=>surface[i]=k?-1:1));
+          g.setAttribute('bladeSide',new T.BufferAttribute(surface,1));
+        }
+        if(blades)for(let k=0;k<2;k++){
+          const side=k===0?1:-1;
+          if(moving[k].length!==122+k)throw Error('Unexpected lever island');
+          const hinge=center.clone().add(new T.Vector3(side*.068,0,0)).addScaledVector(axis,.107);
+          paddleUpdates[k]=amount=>rotate(moving[k],hinge,local.setFromAxisAngle(up,side*amount*.117));
+        }
+        if(dial){
+          if(moving[0].length!==22)throw Error('Unexpected selector island');
+          const pivot=center.clone().add(new T.Vector3(-.070,0,0)).addScaledVector(up,-.067).addScaledVector(axis,.006);
+          dialUpdate=(angle,value)=>rotate(moving[0],pivot,local.setFromAxisAngle(axis,value),rotor.setFromAxisAngle(axis,angle));
+        }
       }
     }
     islands+=bounds.size;
@@ -173,11 +211,22 @@ export function explosion(car:T.Group,meshes:T.Mesh[]){
     if(distance===rolling)return;
     rolling=distance;
     for(const apply of spinners)apply(distance);
+  },controls(side:number,pull:number,dial:number){
+    for(let i=0;i<2;i++){
+      const amount=side===(i?-1:1)?pull:0;
+      if(amount===strokes[i])continue;
+      paddleUpdates[i](amount);strokes[i]=amount;
+    }
+    if(Math.abs(selector-dial)>.0001||dial===0&&selector!==0)dialUpdate(lastAngle,selector=dial);
   },steer(angle:number){
     if(Math.abs(lastAngle-angle)<.0001&&angle!==0||angle===lastAngle)return;
-    lastAngle=angle;wheelUpdates.forEach(update=>update(angle));
+    lastAngle=angle;wheelUpdates.forEach(update=>update(angle));dialUpdate(angle,selector);
   },apply(amount:number){
     weights(amount);
+    if(lastAngle||selector||strokes[0]||strokes[1]){
+      lastAngle=selector=strokes[0]=strokes[1]=0;
+      wheelUpdates.forEach(update=>update(0));dialUpdate(0,0);paddleUpdates.forEach(fn=>fn(0));
+    }
     for(const {obj,base,delta,slot} of extras)obj.position.copy(base).addScaledVector(delta,advance[slot]);
     for(const {p,base,delta,g,slots} of batches){
       if(!amount)p.array.set(base);
@@ -187,7 +236,7 @@ export function explosion(car:T.Group,meshes:T.Mesh[]){
         p.array[i+1]=base[i+1]+d*delta[i+1];
         p.array[i+2]=base[i+2]+d*delta[i+2];
       }
-      p.needsUpdate=true;
+      p.clearUpdateRanges();p.needsUpdate=true;
       g.computeBoundingBox();
       if(!g.boundingSphere)g.boundingSphere=new T.Sphere();
       g.boundingBox!.getBoundingSphere(g.boundingSphere);

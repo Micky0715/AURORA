@@ -1,0 +1,6903 @@
+{
+ "source": "typed commands → controller with a test scene port",
+ "tickMs": 20,
+ "stats": {
+  "count": 194,
+  "intent": 194,
+  "tool": 194,
+  "args": 194,
+  "pass": 194,
+  "controllerMedianMs": 0.0497
+ },
+ "split": {},
+ "results": [
+  {
+   "text": "换成曜石黑。",
+   "start": {},
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "black"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "black"
+     }
+    }
+   ],
+   "feedback": [
+    "painted"
+   ],
+   "answer": "已切换至曜石黑",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 9.6963,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "打开两边的车门。",
+   "start": {},
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "两侧车门已打开",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 7.0434,
+   "scheduledTicks": 53
+  },
+  {
+   "text": "车窗也打开一半。",
+   "start": {
+    "doorL": 1,
+    "doorR": 1
+   },
+   "context": {
+    "last": {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "feedback": [
+    "halfway"
+   ],
+   "answer": "两侧车窗开度 50%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 2.3189,
+   "scheduledTicks": 42
+  },
+  {
+   "text": "让我看看里面的结构。",
+   "start": {},
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "feedback": [
+    "look"
+   ],
+   "answer": "拆解至 100%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 1.1198,
+   "scheduledTicks": 93
+  },
+  {
+   "text": "我想坐进去。",
+   "start": {},
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "driver",
+      "open": true
+     }
+    },
+    {
+     "tool": "enter_cockpit",
+     "arguments": {}
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "driver",
+      "open": true
+     }
+    },
+    {
+     "tool": "enter_cockpit",
+     "arguments": {}
+    }
+   ],
+   "feedback": [],
+   "answer": "已进入驾驶席",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.7671,
+   "scheduledTicks": 55
+  },
+  {
+   "text": "启动发动机。",
+   "start": {},
+   "context": {},
+   "expect": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    }
+   ],
+   "feedback": [],
+   "answer": "发动机已启动",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.614,
+   "scheduledTicks": 75
+  },
+  {
+   "text": "听听它的声音。",
+   "start": {
+    "power": "on"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "rev_engine",
+     "arguments": {}
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "rev_engine",
+     "arguments": {}
+    }
+   ],
+   "feedback": [
+    "listen"
+   ],
+   "answer": "已回到怠速",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.6394,
+   "scheduledTicks": 118
+  },
+  {
+   "text": "AURORA，带我出去兜兜风。",
+   "start": {
+    "power": "on"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "feedback": [
+    "depart"
+   ],
+   "answer": "已进入试驾",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.6315,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "有点闷，左边车窗开一半。",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "feedback": [
+    "halfway"
+   ],
+   "answer": "主驾车窗开度 50%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.9339,
+   "scheduledTicks": 42
+  },
+  {
+   "text": "再开大一点。",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "windowL": 0.5
+   },
+   "context": {
+    "last": {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.5
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "主驾车窗开度 70%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.8009,
+   "scheduledTicks": 22
+  },
+  {
+   "text": "右边也一样。",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "windowL": 0.7
+   },
+   "context": {
+    "last": {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.7
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "passenger",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "passenger",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "副驾车窗开度 70%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.5867,
+   "scheduledTicks": 55
+  },
+  {
+   "text": "把车窗关上，切换运动模式。",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "windowL": 0.7,
+    "windowR": 0.7
+   },
+   "context": {
+    "last": {
+     "tool": "set_window",
+     "arguments": {
+      "side": "passenger",
+      "openRatio": 0.7
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 0
+     }
+    },
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "sport"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 0
+     }
+    },
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "sport"
+     }
+    }
+   ],
+   "feedback": [
+    "sportMode"
+   ],
+   "answer": "已完成 2 项操作",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 1.7064,
+   "scheduledTicks": 56
+  },
+  {
+   "text": "看看夜晚的样子。",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "夜间",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.2114,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "来点雨。",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "雨量 40%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.1768,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "再大一点。",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "rain": 0.4
+   },
+   "context": {
+    "last": {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.72
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.72
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "雨量 72%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.2634,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "切换舒适模式",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "comfort"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "comfort"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "已处于目标状态",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.1299,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "切换到舒适模式",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "comfort"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "comfort"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "已处于目标状态",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0603,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "换成舒适模式",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "comfort"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "comfort"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "已处于目标状态",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0418,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "打开舒适模式",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "comfort"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "comfort"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "已处于目标状态",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0353,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "选择舒适模式",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "comfort"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "comfort"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "已处于目标状态",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0323,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "改为舒适模式",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "comfort"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "comfort"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "已处于目标状态",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0307,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "进入舒适模式",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "comfort"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "comfort"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "已处于目标状态",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0299,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "切换运动模式",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "sport"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "sport"
+     }
+    }
+   ],
+   "feedback": [
+    "sportMode"
+   ],
+   "answer": "运动模式",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.1131,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "切换到运动模式",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "sport"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "sport"
+     }
+    }
+   ],
+   "feedback": [
+    "sportMode"
+   ],
+   "answer": "运动模式",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0873,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "换成运动模式",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "sport"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "sport"
+     }
+    }
+   ],
+   "feedback": [
+    "sportMode"
+   ],
+   "answer": "运动模式",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.065,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "打开运动模式",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "sport"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "sport"
+     }
+    }
+   ],
+   "feedback": [
+    "sportMode"
+   ],
+   "answer": "运动模式",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0421,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "选择运动模式",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "sport"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "sport"
+     }
+    }
+   ],
+   "feedback": [
+    "sportMode"
+   ],
+   "answer": "运动模式",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0318,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "改为运动模式",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "sport"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "sport"
+     }
+    }
+   ],
+   "feedback": [
+    "sportMode"
+   ],
+   "answer": "运动模式",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0769,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "进入运动模式",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "sport"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "sport"
+     }
+    }
+   ],
+   "feedback": [
+    "sportMode"
+   ],
+   "answer": "运动模式",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.1416,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "切换赛道模式",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "race"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "race"
+     }
+    }
+   ],
+   "feedback": [
+    "race"
+   ],
+   "answer": "赛道模式",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0588,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "切换到赛道模式",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "race"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "race"
+     }
+    }
+   ],
+   "feedback": [
+    "race"
+   ],
+   "answer": "赛道模式",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.043,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "换成赛道模式",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "race"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "race"
+     }
+    }
+   ],
+   "feedback": [
+    "race"
+   ],
+   "answer": "赛道模式",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0336,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "打开赛道模式",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "race"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "race"
+     }
+    }
+   ],
+   "feedback": [
+    "race"
+   ],
+   "answer": "赛道模式",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0299,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "选择赛道模式",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "race"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "race"
+     }
+    }
+   ],
+   "feedback": [
+    "race"
+   ],
+   "answer": "赛道模式",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.1079,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "改为赛道模式",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "race"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "race"
+     }
+    }
+   ],
+   "feedback": [
+    "race"
+   ],
+   "answer": "赛道模式",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0512,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "进入赛道模式",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "race"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "race"
+     }
+    }
+   ],
+   "feedback": [
+    "race"
+   ],
+   "answer": "赛道模式",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0432,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "切换湿地模式",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "wet"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "wet"
+     }
+    }
+   ],
+   "feedback": [
+    "wet"
+   ],
+   "answer": "湿地模式",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0526,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "切换到湿地模式",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "wet"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "wet"
+     }
+    }
+   ],
+   "feedback": [
+    "wet"
+   ],
+   "answer": "湿地模式",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0352,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "换成湿地模式",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "wet"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "wet"
+     }
+    }
+   ],
+   "feedback": [
+    "wet"
+   ],
+   "answer": "湿地模式",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0299,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "打开湿地模式",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "wet"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "wet"
+     }
+    }
+   ],
+   "feedback": [
+    "wet"
+   ],
+   "answer": "湿地模式",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0476,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "选择湿地模式",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "wet"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "wet"
+     }
+    }
+   ],
+   "feedback": [
+    "wet"
+   ],
+   "answer": "湿地模式",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0313,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "改为湿地模式",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "wet"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "wet"
+     }
+    }
+   ],
+   "feedback": [
+    "wet"
+   ],
+   "answer": "湿地模式",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0459,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "进入湿地模式",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "wet"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "wet"
+     }
+    }
+   ],
+   "feedback": [
+    "wet"
+   ],
+   "answer": "湿地模式",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0422,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "现在是什么模式",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "get_drive_mode",
+     "arguments": {}
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "get_drive_mode",
+     "arguments": {}
+    }
+   ],
+   "feedback": [
+    "comfort"
+   ],
+   "answer": "舒适模式",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0567,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "当前是什么模式",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "get_drive_mode",
+     "arguments": {}
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "get_drive_mode",
+     "arguments": {}
+    }
+   ],
+   "feedback": [
+    "comfort"
+   ],
+   "answer": "舒适模式",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0387,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "现在用的什么模式",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "get_drive_mode",
+     "arguments": {}
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "get_drive_mode",
+     "arguments": {}
+    }
+   ],
+   "feedback": [
+    "comfort"
+   ],
+   "answer": "舒适模式",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0305,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "哪个动力模式",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "get_drive_mode",
+     "arguments": {}
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "get_drive_mode",
+     "arguments": {}
+    }
+   ],
+   "feedback": [
+    "comfort"
+   ],
+   "answer": "舒适模式",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0301,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "切换到黄昏",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 0.5
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 0.5
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "黄昏",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.1277,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "恢复黄昏",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 0.5
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 0.5
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "黄昏",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.053,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "看看黄昏",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 0.5
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 0.5
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "黄昏",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0433,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "切换到傍晚",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 0.5
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 0.5
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "黄昏",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0415,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "恢复傍晚",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 0.5
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 0.5
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "黄昏",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0494,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "看看傍晚",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 0.5
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 0.5
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "黄昏",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.042,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "切换到白天",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 0
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 0
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "已处于目标状态",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0343,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "恢复白天",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 0
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 0
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "已处于目标状态",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0503,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "看看白天",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 0
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 0
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "已处于目标状态",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0383,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "切换到日间",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 0
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 0
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "已处于目标状态",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0336,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "恢复日间",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 0
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 0
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "已处于目标状态",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.037,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "看看日间",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 0
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 0
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "已处于目标状态",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0486,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "切换到夜间",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "夜间",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0346,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "恢复夜间",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "夜间",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0362,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "看看夜间",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "夜间",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0304,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "切换到夜晚",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "夜间",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0346,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "恢复夜晚",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "夜间",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0535,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "看看夜晚",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "夜间",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.4563,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "切换到晚上",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "夜间",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0824,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "恢复晚上",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "夜间",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0422,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "看看晚上",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "夜间",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0326,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "天黑一点",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 0.25
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 0.25
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "白天",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0427,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "天再暗一点",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "time": 0.5
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 0.75
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 0.75
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "夜间",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0389,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "天亮一点",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "time": 1
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 0.75
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 0.75
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "夜间",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0327,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "来点雨",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "rain": 0.4
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "已处于目标状态",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0497,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "来一点雨",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "rain": 0.4
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "已处于目标状态",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0348,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "来点儿雨",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "rain": 0.4
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "已处于目标状态",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0321,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "开始下雨",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "rain": 0.4
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "已处于目标状态",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.031,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "开始降雨",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "rain": 0.4
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "已处于目标状态",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0293,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "下大雨",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "rain": 0.4
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.85
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.85
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "雨量 85%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.1395,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "下暴雨",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "rain": 0.4
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 1
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 1
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "雨量 100%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.1111,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "下小雨",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "rain": 0.4
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.21
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.21
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "雨量 21%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0488,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "下中雨",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "rain": 0.4
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.5
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.5
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "雨量 50%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0623,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "大雨",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "rain": 0.4
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.85
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.85
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "雨量 85%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0432,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "雨量调到65%",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "rain": 0.4
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.65
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.65
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "雨量 65%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.3037,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "雨再大一点",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "rain": 0.4
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.72
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.72
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "雨量 72%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0721,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "雨小一点",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "rain": 0.4
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.15
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.15
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "雨量 15%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.1157,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "雨再小一点",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "rain": 0.4
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.15
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.15
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "雨量 15%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0412,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "停止下雨",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "rain": 0.4
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "雨停了，路面会慢慢变干",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0653,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "停止降雨",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "rain": 0.4
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "雨停了，路面会慢慢变干",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0421,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "雨停了",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "rain": 0.4
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "雨停了，路面会慢慢变干",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0332,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "恢复晴天",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "rain": 0.4
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "雨停了，路面会慢慢变干",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0322,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "再大一点",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "rain": 0.4
+   },
+   "context": {
+    "last": {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.72
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.72
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "雨量 72%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0419,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "小一点",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "rain": 0.4
+   },
+   "context": {
+    "last": {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.15
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.15
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "雨量 15%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0328,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "停吧",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "rain": 0.4
+   },
+   "context": {
+    "last": {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "雨停了，路面会慢慢变干",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0332,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "再小一些",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "rain": 0.4
+   },
+   "context": {
+    "last": {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.15
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.15
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "雨量 15%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0337,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "再强一点",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "rain": 0.4
+   },
+   "context": {
+    "last": {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.72
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.72
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "雨量 72%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0425,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "打开雨刮器",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "wiper": "low"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "low"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "low"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "已处于目标状态",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.293,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "雨刮器慢一点",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "wiper": "low"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "intermittent"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "intermittent"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "雨刮 · 间歇",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.5774,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "雨刮器快一点",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "wiper": "low"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "high"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "high"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "雨刮 · 高速",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.1009,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "切换自动雨刮",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "wiper": "low"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "auto"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "auto"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "雨刮 · 自动",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0448,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "关闭雨刮器",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "wiper": "low"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "off"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "off"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "雨刮 · 关闭",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0354,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "高速雨刷",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "wiper": "low"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "high"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "high"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "雨刮 · 高速",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0336,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "雨刮切到低速",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "wiper": "low"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "low"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "low"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "已处于目标状态",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0329,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "间歇雨刮",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "wiper": "low"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "intermittent"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "intermittent"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "雨刮 · 间歇",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0323,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "雨刮器自动",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "wiper": "low"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "auto"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "auto"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "雨刮 · 自动",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.053,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "关掉雨刷",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "wiper": "low"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "off"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "off"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "雨刮 · 关闭",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.044,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "切换到自动雨刷",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "wiper": "low"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "auto"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "auto"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "雨刮 · 自动",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0349,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "启动雨刮",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "wiper": "low"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "low"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "low"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "已处于目标状态",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0309,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "快一点",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "wiper": "low"
+   },
+   "context": {
+    "last": {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "low"
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "high"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "high"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "雨刮 · 高速",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0628,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "再慢一点",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "wiper": "low"
+   },
+   "context": {
+    "last": {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "low"
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "intermittent"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "intermittent"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "雨刮 · 间歇",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.1287,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "停吧",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "wiper": "low"
+   },
+   "context": {
+    "last": {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "low"
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "off"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "off"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "雨刮 · 关闭",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0378,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "雨有点大了",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [],
+   "fail": true,
+   "actual": [],
+   "feedback": [
+    "wetAsk"
+   ],
+   "answer": "帮你切到湿地模式？",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.1791,
+   "scheduledTicks": 1
+  },
+  {
+   "text": "雨太大了",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [],
+   "fail": true,
+   "actual": [],
+   "feedback": [
+    "wetAsk"
+   ],
+   "answer": "帮你切到湿地模式？",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.055,
+   "scheduledTicks": 1
+  },
+  {
+   "text": "外面的雨下得太大了",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [],
+   "fail": true,
+   "actual": [],
+   "feedback": [
+    "wetAsk"
+   ],
+   "answer": "帮你切到湿地模式？",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.051,
+   "scheduledTicks": 1
+  },
+  {
+   "text": "好",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {
+    "pending": "wet"
+   },
+   "expect": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "wet"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "wet"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "湿地模式",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.142,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "可以",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {
+    "pending": "wet"
+   },
+   "expect": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "wet"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "wet"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "湿地模式",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0963,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "行",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {
+    "pending": "wet"
+   },
+   "expect": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "wet"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "wet"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "湿地模式",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0352,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "嗯",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {
+    "pending": "wet"
+   },
+   "expect": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "wet"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "wet"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "湿地模式",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0601,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "确认",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {
+    "pending": "wet"
+   },
+   "expect": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "wet"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "wet"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "湿地模式",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0339,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "升挡",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "shift_gear",
+     "arguments": {
+      "direction": "up"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "shift_gear",
+     "arguments": {
+      "direction": "up"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "5 挡",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.2502,
+   "scheduledTicks": 13
+  },
+  {
+   "text": "升一挡",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "shift_gear",
+     "arguments": {
+      "direction": "up"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "shift_gear",
+     "arguments": {
+      "direction": "up"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "5 挡",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.1239,
+   "scheduledTicks": 13
+  },
+  {
+   "text": "右手拨片升挡",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "shift_gear",
+     "arguments": {
+      "direction": "up"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "shift_gear",
+     "arguments": {
+      "direction": "up"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "5 挡",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0874,
+   "scheduledTicks": 13
+  },
+  {
+   "text": "升一档",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "shift_gear",
+     "arguments": {
+      "direction": "up"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "shift_gear",
+     "arguments": {
+      "direction": "up"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "5 挡",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0776,
+   "scheduledTicks": 13
+  },
+  {
+   "text": "加一挡",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "shift_gear",
+     "arguments": {
+      "direction": "up"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "shift_gear",
+     "arguments": {
+      "direction": "up"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "5 挡",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.375,
+   "scheduledTicks": 13
+  },
+  {
+   "text": "降挡",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "shift_gear",
+     "arguments": {
+      "direction": "down"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "shift_gear",
+     "arguments": {
+      "direction": "down"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "3 挡",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.109,
+   "scheduledTicks": 13
+  },
+  {
+   "text": "降一档",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "shift_gear",
+     "arguments": {
+      "direction": "down"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "shift_gear",
+     "arguments": {
+      "direction": "down"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "3 挡",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0984,
+   "scheduledTicks": 13
+  },
+  {
+   "text": "左手拨片降挡",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "shift_gear",
+     "arguments": {
+      "direction": "down"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "shift_gear",
+     "arguments": {
+      "direction": "down"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "3 挡",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.1106,
+   "scheduledTicks": 13
+  },
+  {
+   "text": "退一挡",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "shift_gear",
+     "arguments": {
+      "direction": "down"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "shift_gear",
+     "arguments": {
+      "direction": "down"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "3 挡",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0644,
+   "scheduledTicks": 13
+  },
+  {
+   "text": "降一个挡",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "shift_gear",
+     "arguments": {
+      "direction": "down"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "shift_gear",
+     "arguments": {
+      "direction": "down"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "3 挡",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0539,
+   "scheduledTicks": 13
+  },
+  {
+   "text": "切换手动挡",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_transmission",
+     "arguments": {
+      "mode": "manual"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_transmission",
+     "arguments": {
+      "mode": "manual"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "手动挡",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0533,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "切换手动档",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_transmission",
+     "arguments": {
+      "mode": "manual"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_transmission",
+     "arguments": {
+      "mode": "manual"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "手动挡",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0419,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "切换手动换挡",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_transmission",
+     "arguments": {
+      "mode": "manual"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_transmission",
+     "arguments": {
+      "mode": "manual"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "手动挡",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0309,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "切换手动换档",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_transmission",
+     "arguments": {
+      "mode": "manual"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_transmission",
+     "arguments": {
+      "mode": "manual"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "手动挡",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0431,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "切换手动模式",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_transmission",
+     "arguments": {
+      "mode": "manual"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_transmission",
+     "arguments": {
+      "mode": "manual"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "手动挡",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0304,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "切换自动挡",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_transmission",
+     "arguments": {
+      "mode": "auto"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_transmission",
+     "arguments": {
+      "mode": "auto"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "已处于目标状态",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.033,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "切换自动档",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_transmission",
+     "arguments": {
+      "mode": "auto"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_transmission",
+     "arguments": {
+      "mode": "auto"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "已处于目标状态",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0356,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "切换自动换挡",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_transmission",
+     "arguments": {
+      "mode": "auto"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_transmission",
+     "arguments": {
+      "mode": "auto"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "已处于目标状态",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0367,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "切换自动换档",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_transmission",
+     "arguments": {
+      "mode": "auto"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_transmission",
+     "arguments": {
+      "mode": "auto"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "已处于目标状态",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0335,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "切换自动模式",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_transmission",
+     "arguments": {
+      "mode": "auto"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_transmission",
+     "arguments": {
+      "mode": "auto"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "已处于目标状态",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0284,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "切换近光灯",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_beam",
+     "arguments": {
+      "beam": "low"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_beam",
+     "arguments": {
+      "beam": "low"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "近光灯",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.386,
+   "scheduledTicks": 19
+  },
+  {
+   "text": "切到近光",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_beam",
+     "arguments": {
+      "beam": "low"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_beam",
+     "arguments": {
+      "beam": "low"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "近光灯",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.2567,
+   "scheduledTicks": 19
+  },
+  {
+   "text": "换成近光",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_beam",
+     "arguments": {
+      "beam": "low"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_beam",
+     "arguments": {
+      "beam": "low"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "近光灯",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.2995,
+   "scheduledTicks": 19
+  },
+  {
+   "text": "关闭远光灯",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_beam",
+     "arguments": {
+      "beam": "low"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_beam",
+     "arguments": {
+      "beam": "low"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "近光灯",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.254,
+   "scheduledTicks": 19
+  },
+  {
+   "text": "打开近光灯",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_beam",
+     "arguments": {
+      "beam": "low"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_beam",
+     "arguments": {
+      "beam": "low"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "近光灯",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.202,
+   "scheduledTicks": 19
+  },
+  {
+   "text": "打开远光灯",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_beam",
+     "arguments": {
+      "beam": "high"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_beam",
+     "arguments": {
+      "beam": "high"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "远光灯",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.273,
+   "scheduledTicks": 19
+  },
+  {
+   "text": "远光灯",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_beam",
+     "arguments": {
+      "beam": "high"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_beam",
+     "arguments": {
+      "beam": "high"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "远光灯",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.1348,
+   "scheduledTicks": 19
+  },
+  {
+   "text": "切到远光",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_beam",
+     "arguments": {
+      "beam": "high"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_beam",
+     "arguments": {
+      "beam": "high"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "远光灯",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.1473,
+   "scheduledTicks": 19
+  },
+  {
+   "text": "换成远光",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_beam",
+     "arguments": {
+      "beam": "high"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_beam",
+     "arguments": {
+      "beam": "high"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "远光灯",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.1025,
+   "scheduledTicks": 19
+  },
+  {
+   "text": "打开车灯",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_headlights",
+     "arguments": {
+      "enabled": true
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_headlights",
+     "arguments": {
+      "enabled": true
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "前大灯已打开",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.5896,
+   "scheduledTicks": 19
+  },
+  {
+   "text": "把车窗关上切换运动模式",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "windowL": 0.5,
+    "windowR": 0.5
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 0
+     }
+    },
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "sport"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 0
+     }
+    },
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "sport"
+     }
+    }
+   ],
+   "feedback": [
+    "sportMode"
+   ],
+   "answer": "已完成 2 项操作",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.4398,
+   "scheduledTicks": 43
+  },
+  {
+   "text": "我想做进去",
+   "start": {},
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "driver",
+      "open": true
+     }
+    },
+    {
+     "tool": "enter_cockpit",
+     "arguments": {}
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "driver",
+      "open": true
+     }
+    },
+    {
+     "tool": "enter_cockpit",
+     "arguments": {}
+    }
+   ],
+   "feedback": [],
+   "answer": "已进入驾驶席",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.2858,
+   "scheduledTicks": 55
+  },
+  {
+   "text": "不是我想做进去",
+   "start": {},
+   "context": {},
+   "expect": [],
+   "fail": true,
+   "actual": [],
+   "feedback": [
+    "cancel"
+   ],
+   "answer": "已取消，不改变车辆状态",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0349,
+   "scheduledTicks": 1
+  },
+  {
+   "text": "我想回去了",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "stop_vehicle",
+     "arguments": {}
+    },
+    {
+     "tool": "return_showroom",
+     "arguments": {}
+    },
+    {
+     "tool": "stop_engine",
+     "arguments": {}
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "stop_vehicle",
+     "arguments": {}
+    },
+    {
+     "tool": "return_showroom",
+     "arguments": {}
+    },
+    {
+     "tool": "stop_engine",
+     "arguments": {}
+    }
+   ],
+   "feedback": [],
+   "answer": "已熄火",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.6012,
+   "scheduledTicks": 131
+  },
+  {
+   "text": "风太大了",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "windowL": 0.7,
+    "windowR": 0.5
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.45
+     }
+    },
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "passenger",
+      "openRatio": 0.25
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.45
+     }
+    },
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "passenger",
+      "openRatio": 0.25
+     }
+    }
+   ],
+   "feedback": [
+    "wind"
+   ],
+   "answer": "已更新两侧车窗",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.4733,
+   "scheduledTicks": 25
+  },
+  {
+   "text": "不对，是右边",
+   "start": {
+    "windowL": 0.5
+   },
+   "context": {
+    "priorWindows": [
+     0,
+     0
+    ],
+    "last": {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.5
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0
+     }
+    },
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "passenger",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0
+     }
+    },
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "passenger",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "已更新两侧车窗",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.3476,
+   "scheduledTicks": 42
+  },
+  {
+   "text": "右边也一样",
+   "start": {
+    "windowL": 0.7
+   },
+   "context": {
+    "last": {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.7
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "passenger",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "passenger",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "副驾车窗开度 70%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.4127,
+   "scheduledTicks": 55
+  },
+  {
+   "text": "全部关上",
+   "start": {
+    "windowL": 0.7,
+    "windowR": 0.7
+   },
+   "context": {
+    "last": {
+     "tool": "set_window",
+     "arguments": {
+      "side": "passenger",
+      "openRatio": 0.7
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 0
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 0
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "两侧车窗已关闭",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.5663,
+   "scheduledTicks": 55
+  },
+  {
+   "text": "还是刚才那个颜色吧",
+   "start": {
+    "paint": 5
+   },
+   "context": {
+    "last": {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "black"
+     }
+    },
+    "previousPaint": "red"
+   },
+   "expect": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "red"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "red"
+     }
+    }
+   ],
+   "feedback": [
+    "old"
+   ],
+   "answer": "已切换至赛车红",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.2112,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "来点雨，然后再大一点",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    },
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.72
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    },
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.72
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "已完成 2 项操作",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.16,
+   "scheduledTicks": 3
+  },
+  {
+   "text": "切换运动模式，同时打开雨刮器",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "sport"
+     }
+    },
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "low"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "sport"
+     }
+    },
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "low"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "已完成 2 项操作",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.2598,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "关闭两边车窗，切换到湿地模式，再切换到黄昏",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 0
+     }
+    },
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "wet"
+     }
+    },
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 0.5
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 0
+     }
+    },
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "wet"
+     }
+    },
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 0.5
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "已完成 3 项操作",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.2002,
+   "scheduledTicks": 5
+  },
+  {
+   "text": "打开车门",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "driver",
+      "open": true
+     }
+    }
+   ],
+   "fail": true,
+   "actual": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "driver",
+      "open": true
+     }
+    }
+   ],
+   "feedback": [
+    "safe"
+   ],
+   "answer": "车辆正在行驶，请先停车",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.144,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "降挡",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 1,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "shift_gear",
+     "arguments": {
+      "direction": "down"
+     }
+    }
+   ],
+   "fail": true,
+   "actual": [
+    {
+     "tool": "shift_gear",
+     "arguments": {
+      "direction": "down"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "已到挡位边界",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.1126,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "升挡",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 8,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "shift_gear",
+     "arguments": {
+      "direction": "up"
+     }
+    }
+   ],
+   "fail": true,
+   "actual": [
+    {
+     "tool": "shift_gear",
+     "arguments": {
+      "direction": "up"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "已到挡位边界",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0458,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "升一挡",
+   "start": {},
+   "context": {},
+   "expect": [
+    {
+     "tool": "shift_gear",
+     "arguments": {
+      "direction": "up"
+     }
+    }
+   ],
+   "fail": true,
+   "actual": [
+    {
+     "tool": "shift_gear",
+     "arguments": {
+      "direction": "up"
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "请在试驾时换挡",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0319,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "不要打开雨刮器",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [],
+   "fail": true,
+   "actual": [],
+   "feedback": [
+    "cancel"
+   ],
+   "answer": "已取消，不改变车辆状态",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0253,
+   "scheduledTicks": 1
+  },
+  {
+   "text": "不用开灯",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [],
+   "fail": true,
+   "actual": [],
+   "feedback": [
+    "cancel"
+   ],
+   "answer": "已取消，不改变车辆状态",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0186,
+   "scheduledTicks": 1
+  },
+  {
+   "text": "不用切换赛道模式",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [],
+   "fail": true,
+   "actual": [],
+   "feedback": [
+    "cancel"
+   ],
+   "answer": "已取消，不改变车辆状态",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0181,
+   "scheduledTicks": 1
+  },
+  {
+   "text": "他刚才说下大雨",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [],
+   "fail": true,
+   "actual": [],
+   "feedback": [],
+   "answer": "这是转述或询问，请直接说出要执行的操作",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0152,
+   "scheduledTicks": 1
+  },
+  {
+   "text": "为什么开车窗",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [],
+   "fail": true,
+   "actual": [],
+   "feedback": [],
+   "answer": "这是在询问状态，请明确说出要执行的操作",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0146,
+   "scheduledTicks": 1
+  },
+  {
+   "text": "来大鱼",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [],
+   "fail": true,
+   "actual": [],
+   "feedback": [],
+   "answer": "没听清，请试试“主驾车窗开一半”",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.1626,
+   "scheduledTicks": 1
+  },
+  {
+   "text": "雨量调到110%",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [],
+   "fail": true,
+   "actual": [],
+   "feedback": [],
+   "answer": "请明确说出一项驾驶设置",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0818,
+   "scheduledTicks": 1
+  },
+  {
+   "text": "雨刮器",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [],
+   "fail": true,
+   "actual": [],
+   "feedback": [],
+   "answer": "雨刮用自动、间歇、低速还是高速？",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.1173,
+   "scheduledTicks": 1
+  },
+  {
+   "text": "升四挡",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [],
+   "fail": true,
+   "actual": [],
+   "feedback": [],
+   "answer": "没听清，请试试“主驾车窗开一半”",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0591,
+   "scheduledTicks": 1
+  },
+  {
+   "text": "降十档",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [],
+   "fail": true,
+   "actual": [],
+   "feedback": [],
+   "answer": "没听清，请试试“主驾车窗开一半”",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0265,
+   "scheduledTicks": 1
+  },
+  {
+   "text": "不要降挡",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [],
+   "fail": true,
+   "actual": [],
+   "feedback": [
+    "cancel"
+   ],
+   "answer": "已取消，不改变车辆状态",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0137,
+   "scheduledTicks": 1
+  },
+  {
+   "text": "不要切换到夜间",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [],
+   "fail": true,
+   "actual": [],
+   "feedback": [
+    "cancel"
+   ],
+   "answer": "已取消，不改变车辆状态",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0124,
+   "scheduledTicks": 1
+  },
+  {
+   "text": "雨量调到-2%",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [],
+   "fail": true,
+   "actual": [],
+   "feedback": [],
+   "answer": "请给出 0 到 100 之间的整数百分比",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0137,
+   "scheduledTicks": 1
+  },
+  {
+   "text": "再开大一",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [],
+   "fail": true,
+   "actual": [],
+   "feedback": [
+    "which"
+   ],
+   "answer": "想操作车窗、车门，还是灯光？",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0903,
+   "scheduledTicks": 1
+  },
+  {
+   "text": "切换到飞行模式",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [],
+   "fail": true,
+   "actual": [],
+   "feedback": [],
+   "answer": "请明确说出一项驾驶设置",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0502,
+   "scheduledTicks": 1
+  },
+  {
+   "text": "把门锁上",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [],
+   "fail": true,
+   "actual": [],
+   "feedback": [],
+   "answer": "想打开还是关闭主驾车门？",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0428,
+   "scheduledTicks": 1
+  },
+  {
+   "text": "朋友说打开远光灯",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [],
+   "fail": true,
+   "actual": [],
+   "feedback": [],
+   "answer": "这是转述或询问，请直接说出要执行的操作",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0154,
+   "scheduledTicks": 1
+  },
+  {
+   "text": "我没说要打开车窗",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [],
+   "fail": true,
+   "actual": [],
+   "feedback": [
+    "cancel"
+   ],
+   "answer": "已取消，不改变车辆状态",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.013,
+   "scheduledTicks": 1
+  },
+  {
+   "text": "开一半",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [],
+   "fail": true,
+   "actual": [],
+   "feedback": [],
+   "answer": "没听清，请试试“主驾车窗开一半”",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.026,
+   "scheduledTicks": 1
+  },
+  {
+   "text": "今天会下雨吗",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [],
+   "fail": true,
+   "actual": [],
+   "feedback": [],
+   "answer": "请明确说出一项驾驶设置",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0208,
+   "scheduledTicks": 1
+  },
+  {
+   "text": "车窗",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [],
+   "fail": true,
+   "actual": [],
+   "feedback": [],
+   "answer": "要打开还是关闭主驾车窗？",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0449,
+   "scheduledTicks": 1
+  },
+  {
+   "text": "随便聊聊",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [],
+   "fail": true,
+   "actual": [],
+   "feedback": [],
+   "answer": "没听清，请试试“主驾车窗开一半”",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0247,
+   "scheduledTicks": 1
+  },
+  {
+   "text": "好",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [],
+   "fail": true,
+   "actual": [],
+   "feedback": [],
+   "answer": "没听清，请试试“主驾车窗开一半”",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0969,
+   "scheduledTicks": 1
+  },
+  {
+   "text": "带我到机场",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [],
+   "fail": true,
+   "actual": [],
+   "feedback": [],
+   "answer": "没听清，请试试“主驾车窗开一半”",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0556,
+   "scheduledTicks": 1
+  },
+  {
+   "text": "大雨或者中雨",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [],
+   "fail": true,
+   "actual": [],
+   "feedback": [],
+   "answer": "请只选择一种操作",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0171,
+   "scheduledTicks": 1
+  },
+  {
+   "text": "来点雨，再打开天窗",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [],
+   "fail": true,
+   "actual": [],
+   "feedback": [],
+   "answer": "当前车辆不支持这项操作",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0626,
+   "scheduledTicks": 1
+  },
+  {
+   "text": "打开一半车门",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [],
+   "fail": true,
+   "actual": [],
+   "feedback": [],
+   "answer": "车门支持完全打开或关闭",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0368,
+   "scheduledTicks": 1
+  },
+  {
+   "text": "一样",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [],
+   "fail": true,
+   "actual": [],
+   "feedback": [],
+   "answer": "没听清，请试试“主驾车窗开一半”",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0286,
+   "scheduledTicks": 1
+  },
+  {
+   "text": "打开后座车窗",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [],
+   "fail": true,
+   "actual": [],
+   "feedback": [],
+   "answer": "当前车辆不支持这项操作",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0384,
+   "scheduledTicks": 1
+  },
+  {
+   "text": "打开天窗",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [],
+   "fail": true,
+   "actual": [],
+   "feedback": [],
+   "answer": "当前车辆不支持这项操作",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0129,
+   "scheduledTicks": 1
+  },
+  {
+   "text": "车窗开200%",
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [],
+   "fail": true,
+   "actual": [],
+   "feedback": [],
+   "answer": "开度需在 0% 到 100% 之间",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.263,
+   "scheduledTicks": 1
+  }
+ ]
+}

@@ -52,7 +52,14 @@ export function lampRig(scene:T.Scene){
   light.target.position.set(side*.94,.04,14.65);
   scene.add(light,light.target);return light;
  });
- return (value:number,active:boolean,spread:number)=>{
-  pair[0].intensity=pair[1].intensity=value*(active?468:4.3)*(1-spread);
+ return (value:number,active:boolean,spread:number,high=false)=>{
+  for(const lamp of pair){
+    lamp.intensity=value*(active?(high?1290:510):4.3)*(1-spread);
+    lamp.distance=high&&active?112:58;
+    lamp.angle=high&&active?.235:.285;
+    lamp.color.setHex(active?0xe3edff:0xffefdb);
+    lamp.target.position.z=active&&high?37:14.65;
+    lamp.target.position.y=active&&high?.23:.04;
+  }
  };
 }

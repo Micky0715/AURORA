@@ -4,7 +4,7 @@ import {action,type Action,type Vehicle} from './vehicle';
 const el=(id:string)=>document.getElementById(id)!;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 type DriverMode='compact'|'full'|'none';
-const defaults={height:.012,forward:.052,pitch:-.163,horizontal:95,driver:'compact' as DriverMode,feedback:true};
+const defaults={height:-.004,forward:.034,pitch:-.15882,horizontal:95,driver:'compact' as DriverMode,feedback:true};
 export function seatCamera(vehicle:Vehicle){
  const preferences={...defaults};
  const onChange=(id:string,fn:(v:string)=>void)=>{
@@ -31,12 +31,13 @@ export function seatCamera(vehicle:Vehicle){
   feedback.checked=true;
  };
  const viewRay=new T.Vector3();
+ let exitLook=0;
  let clock=0,sway=0,pitchOffset=0,previous=0,gear=1,pulse=0,startPulse=0;
- function reset(){
-  clock=0;sway=pitchOffset=previous=pulse=0;gear=1;
+ function reset(velocity=0,stage=1){
+  clock=0;exitLook=sway=pitchOffset=pulse=0;previous=velocity;gear=stage;
   startPulse=vehicle.ready?1:0;
  }
- function apply(camera:T.PerspectiveCamera,dt:number,travel:number,speed:number,turn:number,stage:number,yaw:number,look:number,mode:'chase'|'scenic'|'inside'){
+ function apply(camera:T.PerspectiveCamera,dt:number,travel:number,speed:number,turn:number,stage:number,yaw:number,look:number,mode:'chase'|'scenic'|'inside',bend=0,zoom=0,down=0,angle=0,feedback=1){
   if(dt>0){
    clock+=dt;
    if(stage!==gear&&speed>1)pulse=1;
@@ -44,15 +45,16 @@ export function seatCamera(vehicle:Vehicle){
    pulse=Math.max(0,pulse-dt*4.7);startPulse=Math.max(0,startPulse-dt*1.47);
    const acceleration=T.MathUtils.clamp((speed-previous)/dt,-15,9);previous=speed;
    pitchOffset=T.MathUtils.damp(pitchOffset,acceleration*.00132,7,dt);
-   sway=T.MathUtils.damp(sway,-turn*Math.min(speed,36)*.00087,8,dt);
+   exitLook=T.MathUtils.damp(exitLook,bend*Math.min(.31,speed*.016),4.6,dt);
+   sway=T.MathUtils.damp(sway,-(turn+bend*.94)*Math.min(speed,37)*.00077*feedback,8,dt);
   }
   const response=preferences.feedback&&!reduced.matches;
   const impulse=Math.sin(pulse*Math.PI)*.009;
-  const bodyPitch=response?pitchOffset-impulse:0;
+  const bodyPitch=response?(pitchOffset-impulse)*feedback:0;
   const bump=response?Math.min(1,speed/34)*(.00082*Math.sin(travel*.86)+.00061*Math.sin(1.79*travel+.62)+.00018*Math.sin(travel*4.37)):0;
   const idle=response&&vehicle.ready?.00016*Math.sin(clock*54.8)+startPulse*.00094*Math.sin(clock*38):0;
   const aspect=camera.aspect,ext=mode!=='inside';
-  const hfov=preferences.horizontal;
+  const hfov=preferences.horizontal-zoom;
   // At 4:3 and narrower prevent an impractically tall image. Keep the calibrated field at 16:9.
   const vfov=mode==='chase'?42:mode==='scenic'?56:T.MathUtils.clamp(Math.atan(Math.tan(Math.PI*hfov/360)/aspect)*360/Math.PI,42,83);
   if(Math.abs(camera.fov-vfov)>.0001){camera.fov=vfov;camera.updateProjectionMatrix();}
@@ -65,12 +67,20 @@ export function seatCamera(vehicle:Vehicle){
   const slide=full?Math.min(preferences.forward,.005):preferences.forward;
   if(mode==='scenic')camera.position.set(0,1.25+bump,2.865);
   else camera.position.set(.342+(response?sway*.55:0),.964+preferences.height+idle+bump,-.148+slide-bodyPitch*.55);
-  const lookX=yaw-(ext?.16:0);
-  const pitch=look+(ext?.022:preferences.pitch-(full?.082:0))+bodyPitch;
+  const lookX=yaw-(ext?.16:0)+angle+(!ext?exitLook*(1-T.MathUtils.smoothstep(Math.abs(yaw),.22,.9)):0);
+  const pitch=look+down+(ext?.022:preferences.pitch-(full?.082:0))+bodyPitch;
   camera.lookAt(viewRay.set(Math.sin(lookX),Math.tan(pitch),Math.cos(lookX)).add(camera.position));
   if(response)camera.rotateZ(sway*(ext?.42:1));
  }
- return {apply,preferences,reset};
+ // Short reverse over the glove, with the camera entirely inside the door.
+ // A shoulder insert is a separate lens. The continuous tunnel view uses apply().
+ function insert(camera:T.PerspectiveCamera,side:number,pull:number){
+   const k=side>0?1:-1,shift=Math.abs(side)-1;
+   camera.position.set(.343+(.289+shift*.015)*k,.842+shift*.012,.219+shift*.029);
+   camera.lookAt(.343+.164*k,.765,.398-pull*.001);
+   camera.fov=37+shift*3;camera.updateProjectionMatrix();
+ }
+ return {apply,insert,preferences,reset};
 }
 
 export function immersion(dispatch:(a:Action)=>unknown){

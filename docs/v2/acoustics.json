@@ -1,0 +1,83 @@
+{
+  "roof": {
+    "seconds": 11.05,
+    "sampleRate": 32000,
+    "channels": 2,
+    "peak": -6.2,
+    "rms": -20.0,
+    "seam": 0.0045,
+    "sha256": "90a7c879a21fabc2205ebd85b9514cb430a1e5ab511c8d99b57d544e6ae8211b"
+  },
+  "drops": {
+    "seconds": 11.46,
+    "sampleRate": 32000,
+    "channels": 2,
+    "peak": -1.5,
+    "rms": -23.1,
+    "seam": 0.0171,
+    "sha256": "0237d2e51cd8f87c1e6ebc8d33f1c88e7f223d6bf8715f470cd2ddf91ae163a3"
+  },
+  "shower": {
+    "seconds": 9.69,
+    "sampleRate": 32000,
+    "channels": 2,
+    "peak": -1.5,
+    "rms": -21.1,
+    "seam": 0.0067,
+    "sha256": "6de5ff9a57648266965fca66772fa013257ff6cbb705df95487cc5ec668c7260"
+  },
+  "spray": {
+    "seconds": 6.19,
+    "sampleRate": 32000,
+    "channels": 2,
+    "peak": -7.5,
+    "rms": -20.0,
+    "seam": 0.001,
+    "sha256": "8bdb7c1570d36a744b444e0f2c2608fe0b7333ad78523108ed4537aa07317903"
+  },
+  "wipeUp": {
+    "seconds": 0.896,
+    "sampleRate": 32000,
+    "channels": 1,
+    "peak": -4.0,
+    "rms": -18.0,
+    "seam": 0.0,
+    "sha256": "270ef8252d1023d5e29ab3417db09ae7eb8b1a4ff162826017412de634ace8a8"
+  },
+  "wipeBack": {
+    "seconds": 0.881,
+    "sampleRate": 32000,
+    "channels": 1,
+    "peak": -2.3,
+    "rms": -18.0,
+    "seam": 0.0,
+    "sha256": "5002d9ba22480ea8c1f34d3423070add924938ea4d6963666f652003f10a3a18"
+  },
+  "vault": {
+    "seconds": 2.213,
+    "sampleRate": 48000,
+    "channels": 2,
+    "peak": -1.5,
+    "rms": -27.3,
+    "seam": 0.0,
+    "sha256": "c59b91bc905fe889f2c056df3962ecd2a8c1bbcf9dd3d1f3b049bcc943a5dad5"
+  },
+  "servo": {
+    "seconds": 0.506,
+    "sampleRate": 32000,
+    "channels": 1,
+    "peak": -10.4,
+    "rms": -20.0,
+    "seam": 0.0,
+    "sha256": "4aa831caf2e342ce447b69c183fc7b16cc084ac8c91a07bdb8f88a79eff67b3d"
+  },
+  "splash": {
+    "seconds": 1.172,
+    "sampleRate": 32000,
+    "channels": 2,
+    "peak": -1.5,
+    "rms": -21.5,
+    "seam": 0.0,
+    "sha256": "e362de899b960e1fa2ef7af46444977d283fe50bdd8c859bbf8f735d877c67b0"
+  }
+}

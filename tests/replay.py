@@ -12,7 +12,7 @@ ff = sys.argv[1] if len(sys.argv) > 1 else 'ffmpeg'
 models = recognition.available()
 if not models:
     raise SystemExit('No local ASR model, recording evaluation skipped.')
-lines = re.findall(r"(\w+):\['driver','([^']+)'", (root/'dialogue.ts').read_text('utf-8'))
+lines = re.findall(r"(\w+):\['driver','([^']+)'", (root/'tests/dialogue-v17.txt').read_text('utf-8'))
 def simple(t):
     return re.sub(r'[\s。！？、，,.!?]', '', t.lower().replace('aurora','奥罗拉'))
 def distance(src, tgt):

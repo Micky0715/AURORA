@@ -1,0 +1,24 @@
+{
+ "length": 1737.8918787955727,
+ "survey": {
+  "sites": {
+   "trees": 300,
+   "minimumCentreToAsphaltEdge": 1.8382361526882516
+  },
+  "upper": {
+   "trees": 3926,
+   "minimumCentreToAsphaltEdge": 3.5737800285547774
+  },
+  "near": {
+   "trees": 1781,
+   "minimumCentreToAsphaltEdge": 3.5737800285547774
+  }
+ },
+ "road": {
+  "curvature": 0.02052077574401222,
+  "maxGrade": 0.08190036083844499,
+  "maxChord": 0.25083708226123563,
+  "maxJoin": 0.00006751492096453778,
+  "startToEnd": 0
+ }
+}

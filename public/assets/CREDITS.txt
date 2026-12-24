@@ -83,3 +83,19 @@ The scripted cut does not use a microphone. Prompts, casting references, interme
 recordings and account-specific artifacts are excluded from this distribution.
 Club.glb • AURORA original racing glove geometry and cuff, produced in Blender.
 Additional source links and use notes are in the repository's docs/ASSET_MANIFEST.md.
+
+AURORA Experience 2.0
+Road structures by the project. Poly Haven texture maps bundled locally, 1K JPG diffuse / tangent-space OpenGL normal / roughness.
+Concrete Wall 007 by Charlotte Baglioni, Dario Barresi and Rico Cilliers — https://polyhaven.com/a/concrete_wall_007
+Rock Face 03 by Dario Barresi and Rico Cilliers — https://polyhaven.com/a/rock_face_03
+CC0 1.0 — https://polyhaven.com/license
+Corsa gloves by the project, articulated with Blender shape keys.
+Voice2 demonstration voices and nine driving ambience / reverb samples created with Sound and edited for this experience.
+
+
+AURORA 2.0 | additional engine layers
+cruise.wav, thrust.wav, redline.wav in acoustics/road
+Edited from Acceleration 1.wav by biholao · CC0 1.0
+https://freesound.org/people/biholao/sounds/370278/
+Resampled to a steady firing rate, band envelopes adjusted, phase-matched overlaps.
+These recordings were not verified as the vehicle displayed.

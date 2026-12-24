@@ -1,8 +1,10 @@
+import {roadIntent} from './road-language.ts';
+import {factoryRoad,type DriveMode} from './road-state.ts';
 import {action,paintIds,partAction,shutParts,validate,type Action,type Part,type Vehicle} from './vehicle.ts';
 
 type Snapshot=Vehicle['data'];
 export type Context={
- last?:Action; previousPaint?:string; pending?:'vent'|'side'|'object'|'colour'|'indicator'|
+ last?:Action; previousPaint?:string; lastRain?:number; lastMode?:DriveMode; priorWindows?:[number,number]; pending?:'wet'|'vent'|'side'|'object'|'colour'|'indicator'|
   {part:'door'|'window';side:Side}|{verb:'打开'|'关闭'}|
   {windowStep:'driver'|'passenger';from:number;to:number};stamp?:number;
 };
@@ -25,13 +27,19 @@ export function normalizeText(text:string){
   .replace(/(?:车床|车创|车川|车闯|车穿)(?=打开|开|关|降|升|$|，)/g,'车窗')
   .replace(/((?:车窗|窗户|车玻璃)(?:打?开|降|开到|打开到|降到))一[板般伴](?=，|$)/g,'$1一半')
   .replace(/(主驾|副驾|车窗)开个?半(?=，|$)/g,'$1开一半')
+  .replace(/^(我想|想要|让我|我想要)做进去$/,'$1坐进去')
   .replace(/前背箱/g,'前备箱').replace(/后背箱/g,'后备箱').replace(/引擎改/g,'引擎盖')
   .replace(/((?:车)?窗户|侧窗|侧边玻璃|车玻璃)/g,'车窗')
   .replace(/打开一下/g,'打开').replace(/(主驾|副驾)的/g,'$1')
   .replace(/(主驾(?:和|跟|与|及)副驾|副驾(?:和|跟|与|及)主驾|主副驾|左和右|左右|两扇|两个|两侧|两边|全车|所有的?|全部的?)/g,'全部')
   .replace(/(关上|关掉|关好|关闭掉|合上|收起|升起来?|升上[去来]?|升回去|摇上[去来]?|抬起来?)/g,'关闭')
   .replace(/(开启|降下来?|降下去|降到底|摇下来?|摇下去|放下来?|放下去|拉下来?)/g,'打开')
-  .replace(/^(?:有点闷了?|太闷了?)(?:，|所以)*(?=把|打|开|降)/,'')
+  .replace(/^(?:有点闷了?|太闷了?)(?:，|所以)*(?=把|打|开|降|主驾|副驾|全部|车窗)/,'')
+  .replace(/^(?:嗯|对了|那个|好的?)，(?=.+)/,'')
+  .replace(/^(?:不是|不对|说错了)，?(?:我说的是|是|改成|换成)(主驾|副驾)(?:(?:那个|那边)?车窗)?$/, '改到$1')
+  .replace(/^(?:我想|想要|想)?回去(?:了)?$/,'返回展厅')
+  .replace(/^(?:停止|取消)降雨$/,'停止下雨')
+  .replace(/再开大一[些点儿]+$/,'再开大一点')
   .replace(/(先|再)(?=把|将)/g,'$1').replace(/，{2,}/g,'，').replace(/^，|，$/g,'');
 }
 export function numberCN(raw:string):number{
@@ -75,19 +83,23 @@ export function interpret(raw:string,snapshot:Snapshot,context:Context={}):Plan{
  if(negated||/(?:^|[^是])不是/.test(normalized))return rejected('已取消，不改变车辆状态');
  if(/(?:他|她|别人|有人|朋友|司机|乘客|同学|家人)(?:刚才|刚刚|刚|曾经)?(?:问|说|叫|让|提到)|听说|听见.*说/.test(normalized))
   return rejected('这是转述或询问，请直接说出要执行的操作');
- if(/后排|后座|左后|右后|天窗|雨刷|空调|充电|车锁|锁车|导航|换挡|油门|播放歌曲|关机|风挡|挡风|避震|车顶|后备箱|后行李箱/.test(normalized))return rejected(/后备箱|后行李箱/.test(normalized)?'这辆车提供前备箱和后部发动机盖。请选择其中一个':'当前车辆不支持这项操作');
+ if(/后排|后座|左后|右后|天窗|空调|充电|车锁|锁车|导航|油门|播放歌曲|关机|风挡|挡风|避震|车顶|后备箱|后行李箱/.test(normalized))return rejected(/后备箱|后行李箱/.test(normalized)?'这辆车提供前备箱和后部发动机盖。请选择其中一个':'当前车辆不支持这项操作');
  // A question about a previous action, a negated command and a torn-off
  // percentage are not a request to move a component.
  if(/(?:是(?:不是|否)|为什么|为啥|怎么(?:会|能|才能|样|打开|关闭|开|关)|什么时候|刚才.*吗|(?:昨天|今天).*(?:门|窗|灯|启动|熄火|开车)|已经|之前.*吗|有没有|[开关]了没|了[吗么]|多少[了呢吗]?$|[开关]着[吗么]|如何|开关在哪|教我|一样[吗么]|一样的[吗么])/.test(normalized))
   return rejected('这是在询问状态，请明确说出要执行的操作');
  if(/或者|还是.*(?:窗|门)|开还是关|关还是开|开关$/.test(normalized))return rejected('请只选择一种操作');
  if(/[负\-]\d|负[零一二三四五六七八九十]|[.点]\d|百分之[零一二三四五六七八九十百]+点/.test(normalized))return rejected('请给出 0 到 100 之间的整数百分比');
- const next:Snapshot={...snapshot,positions:{...snapshot.positions},targets:{...snapshot.targets},selected:{...snapshot.selected}};
+ const next:Snapshot={...snapshot,road:{...factoryRoad(),...snapshot.road},positions:{...snapshot.positions},targets:{...snapshot.targets},selected:{...snapshot.selected}};
  const ctx={...context};
  const groups:Action[][]=[];
  function predict(a:Action){
   const q=a.arguments;
   switch(a.tool){
+   case 'set_drive_mode':next.road.mode=q.mode;break;
+   case 'set_time':next.road.time=q.time;break;
+   case 'set_rain':next.road.rain=q.intensity;break;
+   case 'set_wiper':next.road.wiper=q.speed;break;
    case 'set_car_color':ctx.previousPaint=paintIds[next.selected.paint];next.selected.paint=paintIds.indexOf(q.color);break;
    case 'set_window':case 'set_door':{
     const window=a.tool==='set_window',k=window?'window':'door',n=window?q.openRatio:+q.open;
@@ -146,6 +158,20 @@ export function interpret(raw:string,snapshot:Snapshot,context:Context={}):Plan{
   if(/(?:主驾|左)/.test(s)&&/(?:副驾|右)/.test(s)&&!/全部|双侧|都/.test(s))return askSide();
   const last=ctx.last;
   const q=last?.arguments;
+  const drive=roadIntent(s,next.road,last,pending==='wet');
+  if(drive==='wet')return refuse('帮你切到湿地模式？','wet');
+  if(drive==='wiper')return refuse('雨刮用自动、间歇、低速还是高速？');
+  if(drive)return single(drive);
+  if(/^(?:改到|改成|换成|我说的是|我要的是)(主驾|副驾)(?:那边|车窗|的车窗)?$/.test(s)){
+   if(last?.tool!=='set_window'||!q||q.side==='both')return askObject();
+   const side=sideOf(s),i=q.side==='driver'?0:1;
+   if(q.side===side)return single(windowAction(side,q.openRatio));
+   const to=windowAction(side,q.openRatio);
+   if(!ctx.priorWindows||next.positions[i?'windowR':'windowL']!==q.openRatio)return single(to);
+   return {groups:[[windowAction(q.side,ctx.priorWindows[i]),to]],message:''};
+  }
+  if(/(?:雨刮|雨刷|雨量|雨天|下雨|降雨|模式|换档|换挡|升挡|降挡|升档|降档|黄昏|夜晚|远光)/.test(s)&&!/工程|拆解|退出驾驶模式|退出试驾|车灯|远光灯|关闭远光|再开大雨/.test(s))
+   return refuse('请明确说出一项驾驶设置');
   if(pending==='vent'&&/^(好|好的|是|是的|行|确认|可以|打开|开吧|通风)$/.test(s))return single(windowAction('driver',.18));
   if(/^(?:有点|有些|真的|车内有点|太)?(?:闷|热)(?:了|得慌)?$/.test(s))return refuse('需要把主驾车窗打开一点吗？','vent');
   if(/(?:风|噪音|声音)(?:有点|太|好|很)大/.test(s)&&!s.includes('音量')){
@@ -236,7 +262,7 @@ export function interpret(raw:string,snapshot:Snapshot,context:Context={}):Plan{
   if(/听.*(?:声音|引擎|发动机|排气|声浪)|轰(?:一下)?油|轰鸣|升转|踩一脚油门|给点油|声浪/.test(s))return order(...(next.power!=='on'?[engineOn()]:[]),action('rev_engine'));
   if(/启动(?:车辆|汽车|发动机|引擎|车子)|打火|点火|发动车子|打开发动机$|引擎启动|发动机启动/.test(s))return single(engineOn());
   if(/复原|还原|装回|重组|组装|退出拆解|退出工程|恢复原状/.test(s))return single(restore());
-  if(/拆解|拆开|分解|是怎么组成|内部结构|^(?:我想|想|让我)看看(?:[它他]|车子|这辆车|车辆)的?内部$|拆到|工程(?:探索)?模式|展开(?:汽车|整车)|分离零件/.test(s)){
+  if(/拆解|拆开|分解|是怎么组成|内部结构|里面的?结构|^(?:我想|想|让我)看看(?:[它他]|车子|这辆车|车辆)的?内部$|拆到|工程(?:探索)?模式|展开(?:汽车|整车)|分离零件/.test(s)){
    const amount=ratio(s)??1;
    if(!(amount>=0&&amount<=1))return refuse('拆解比例需在 0% 到 100% 之间');
    return order(...(next.power!=='off'&&!next.active?[action('stop_engine')]:[]),action('set_exploded_view',{amount}));
@@ -269,7 +295,10 @@ export function interpret(raw:string,snapshot:Snapshot,context:Context={}):Plan{
    if(amount!==undefined&&!(amount>=0&&amount<=1))return refuse('开度需在 0% 到 100% 之间');
    if(op===undefined&&amount===undefined)return refuse('要打开还是关闭'+sides[side]+'车窗？',{part:'window',side});
    if(op===false&&amount!==undefined&&amount!==0)return refuse('请说希望保留的车窗开度');
-   return single(windowAction(side,amount??(op?1:0)));
+   const generic=!/主驾|副驾|左|右|全部/.test(s);
+   const pair=generic&&((/也/.test(s)&&last?.tool==='set_door'&&q?.side==='both')||
+     (!op&&next.positions.windowL>0&&next.positions.windowR>0));
+   return single(windowAction(pair?'both':side,amount??(op?1:0)));
   }
   if(/(?:门帘|大门|后门|前门锁|车库|房门|冰箱|电梯|家门|门禁|尾门|卧室门|院门|防盗门|教室门|商店|办公室|门店)/.test(s))return refuse('只支持车辆左右车门');
   if(/车门|门|^(?:打开|关|关闭|开)(?:副驾|主驾)$/.test(s)){
@@ -296,7 +325,8 @@ export function interpret(raw:string,snapshot:Snapshot,context:Context={}):Plan{
  }
  // Validate the complete utterance before dispatching the first operation.
  const text=normalized.replace(/^(开|关)(?=车门和|车窗和)/,word=>word==='开'?'打开':'关闭').replace(/(打开|关闭)([^，]+?)(?:和|及)(?=(?:车门|车窗|车灯|尾灯|日行灯|前备箱|引擎盖))/g,'$1$2同时$1');
- const items=text.split(/(，?(?:然后|接着|之后|接下来|再帮我|再把|并且|同时|顺便|并|再(?=打开|关闭|坐|启动|切换|让|带|停|熄火|开门|关门))，?|，)/g).filter(Boolean);
+ const joined=text.replace(/(车窗|车门|雨刮器?|大灯|车灯)(打开|关闭|开到一半|开一半)?(?=切换到?(?:湿地|舒适|运动|赛道|自动|手动|黄昏|夜晚|夜间|白天))/g,'$1$2，');
+ const items=joined.split(/(，?(?:然后|接着|之后|接下来|再帮我|再把|并且|同时|顺便|并|再(?=打开|关闭|坐|启动|切换|让|带|停|熄火|开门|关门))，?|，)/g).filter(Boolean);
  let parallel=false;
  for(const piece of items){
   if(/^(?:，|然后|接着|之后|接下来|再帮我|再把|并且|同时|顺便|并|再)+$/.test(piece)){
@@ -310,7 +340,7 @@ export function interpret(raw:string,snapshot:Snapshot,context:Context={}):Plan{
     predict(a);
    }
    const prior=groups[groups.length-1];
-   if(prior&&parallel&&group.every(a=>['set_window','set_door','set_headlights','set_car_color','configure','set_cover','set_drl','set_tail'].includes(a.tool)&&
+   if(prior&&parallel&&group.every(a=>['set_window','set_door','set_headlights','set_car_color','configure','set_cover','set_drl','set_tail','set_drive_mode','set_time','set_rain','set_wiper'].includes(a.tool)&&
       prior.every(prev=>prev.tool!==a.tool&&!(['set_headlights','set_tail'].includes(prev.tool)&&['set_headlights','set_tail'].includes(a.tool))&&/^set_|^configure/.test(prev.tool)))){
      prior.push(...group);
    }else groups.push(group);

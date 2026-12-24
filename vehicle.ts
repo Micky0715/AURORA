@@ -1,3 +1,4 @@
+import {factoryRoad,gearboxes,modes,wipers,modeName} from './road-state.ts';
 // One command bus for picking, the configurator, speech, and the director.
 // Durations are advanced by the scene clock. No delayed "success" callbacks.
 export const paintIds=['red','yellow','white','blue','graphite','black'] as const;
@@ -31,6 +32,14 @@ export const schema={
  start_test_drive:['进入试驾',{},'复原且门盖关闭'],
  stop_vehicle:['平稳制动至静止',{},'已进入驾驶或已停车'],
  return_showroom:['退出试驾并返回展厅',{},'停车'],
+ set_drive_mode:['选择动力响应',{mode:modes},'试驾及预设'],
+ get_drive_mode:['当前动力模式',{},'已载入'],
+ set_transmission:['切换变速箱',{mode:gearboxes},'试驾及预设'],
+ shift_gear:['拨片换挡',{direction:['up','down']},'试驾且允许换挡'],
+ set_time:['时段过渡',{time:unit},'试驾及预设'],
+ set_rain:['调整降雨',{intensity:unit},'试驾及预设'],
+ set_wiper:['雨刮速度',{speed:wipers},'试驾及预设'],
+ set_beam:['切换远近光',{beam:['low','high']},'车身已复原'],
  set_volume:['调整音量',{channel:['master','engine','ambient','assistant','music'],value:unit},'已载入'],
 } as const;
 export type Tool=keyof typeof schema;
@@ -61,9 +70,10 @@ export const partAction=(k:Part,value:number):Action=>{
  if(k==='front'||k==='engine')return action('set_cover',{cover:k,open:enabled});
  return action(k==='day'?'set_drl':k==='tail'?'set_tail':'set_headlights',{enabled});
 };
-export type EventName='move'|'finish'|'interrupt'|'ignition'|'rev'|'shutdown'|'spread'|'select'|'tick'|'shift'|'ready'|'accept';
+export type EventName='move'|'finish'|'interrupt'|'ignition'|'rev'|'shutdown'|'spread'|'select'|'tick'|'shift'|'ready'|'accept'|'dial'|'paddle';
 type DriveInfo={active:boolean,speed:number,gear:number,rpm:number,scenic:boolean,external:boolean,paused:boolean,gas:number,brake:number};
 export type VehiclePort={
+ paddle?:(direction:1|-1)=>string; shifting?:()=>boolean;
  motion:()=>DriveInfo;
  view:()=>string;settled:()=>boolean;camera:(name:string,snap:boolean)=>void;stopCamera:()=>void;
  spread:()=>number;explode:(ratio:number)=>void;focus:(id:string)=>boolean;
@@ -84,6 +94,7 @@ export function shutParts():Action[]{
   action('set_indicator',{side:'both',enabled:false})];
 }
 export class Vehicle {
+ road=factoryRoad();
  positions=zeros();
  targets=zeros();
  selected:Record<string,number>={...configDefaults};
@@ -105,7 +116,7 @@ export class Vehicle {
  get revving(){return this.revClock>0;}
  get data(){
   const m=this.port.motion();
-  return {positions:{...this.positions},targets:{...this.targets},selected:{...this.selected},
+  return {road:{...this.road},positions:{...this.positions},targets:{...this.targets},selected:{...this.selected},
    spread:this.port.spread(),view:this.port.view(),active:m.active,paused:m.paused,external:m.external,scenic:m.scenic,throttle:m.gas,brake:m.brake,
    power:this.power,speed:m.speed,gear:m.gear,rpm:m.active&&m.speed>.1?m.rpm:this.idleRPM,
    revving:this.revving,blinking:this.signalOn,pending:this.pending.size};
@@ -190,7 +201,36 @@ export class Vehicle {
    case 'set_window':return both('window',q.openRatio);
    case 'set_door':return both('door',+q.open);
    case 'set_cover':return this.operate({[q.cover]:+q.open},o);
-   case 'set_headlights':return this.operate({lights:+q.enabled,tail:+q.enabled},o);
+   case 'get_drive_mode':return {ok:true,unchanged:true,message:modeName[this.road.mode]+'模式'};
+   case 'set_drive_mode':case 'set_transmission':case 'set_rain':case 'set_time':case 'set_wiper':{
+    const [key,value]=tool==='set_drive_mode'?['mode',q.mode]:tool==='set_transmission'?['transmission',q.mode]:
+     tool==='set_time'?['time',q.time]:tool==='set_rain'?['rain',q.intensity]:['wiper',q.speed];
+    if(this.road[key]===value)return pass(true);
+    if(tool==='set_transmission'&&b.shifting?.())return fail('换挡中，请稍候');
+    Object.assign(this.road,{[key]:value});this.changed=true;
+    if(!o.snap&&['mode','transmission','wiper'].includes(key))this.emit('dial',key);
+    return this.road[key]===value?pass():fail('未能应用预设');
+   }
+   case 'shift_gear':{
+    if(!m.active||!this.ready||!b.paddle)return fail('请在试驾时换挡');
+    if(m.paused)return fail('请先继续驾驶');
+    const dir=q.direction==='up'?1:-1;
+    const error=b.paddle(dir);
+    if(error)return fail(error);
+    this.road.transmission='manual';
+    const target=m.gear+dir;
+    return this.follow(['gear'],o,()=>b.motion().gear===target&&!b.shifting?.()?1:.5,()=>{},1800);
+   }
+   case 'set_beam':{
+    const old=this.road.beam;
+    this.road.beam=q.beam;this.changed=true;
+    const result=await this.operate({lights:1,tail:1},o);
+    if(!result.ok)return result;
+    return this.road.beam===q.beam?pass(old===q.beam&&!!result.unchanged):abortReply();
+   }
+   case 'set_headlights':
+    if(!q.enabled)this.road.beam='low';
+    return this.operate({lights:+q.enabled,tail:+q.enabled},o);
    case 'set_drl':return this.operate({day:+q.enabled},o);
    case 'set_tail':return this.operate({tail:+q.enabled},o);
    case 'set_indicator':return q.enabled?this.operate({signalL:+(q.side!=='passenger'),signalR:+(q.side!=='driver')},o):both('signal',0);

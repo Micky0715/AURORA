@@ -1,0 +1,4602 @@
+{
+ "source": "prerecorded → installed ASR → controller with a test scene port",
+ "tickMs": 20,
+ "stats": {
+  "count": 90,
+  "intent": 90,
+  "tool": 90,
+  "args": 90,
+  "pass": 90,
+  "controllerMedianMs": 0.2101,
+  "decodeMedianMs": 111,
+  "decodeP95Ms": 190
+ },
+ "split": {
+  "sensevoice1": {
+   "count": 15,
+   "intent": 15,
+   "tool": 15,
+   "args": 15,
+   "pass": 15,
+   "controllerMedianMs": 0.6282,
+   "decodeMedianMs": 152,
+   "decodeP95Ms": 215
+  },
+  "paraformer1": {
+   "count": 15,
+   "intent": 15,
+   "tool": 15,
+   "args": 15,
+   "pass": 15,
+   "controllerMedianMs": 0.4282,
+   "decodeMedianMs": 56,
+   "decodeP95Ms": 74
+  },
+  "sensevoice1.2": {
+   "count": 15,
+   "intent": 15,
+   "tool": 15,
+   "args": 15,
+   "pass": 15,
+   "controllerMedianMs": 0.1755,
+   "decodeMedianMs": 134,
+   "decodeP95Ms": 190
+  },
+  "paraformer1.2": {
+   "count": 15,
+   "intent": 15,
+   "tool": 15,
+   "args": 15,
+   "pass": 15,
+   "controllerMedianMs": 0.1793,
+   "decodeMedianMs": 48,
+   "decodeP95Ms": 73
+  },
+  "sensevoice1.4": {
+   "count": 15,
+   "intent": 15,
+   "tool": 15,
+   "args": 15,
+   "pass": 15,
+   "controllerMedianMs": 0.1419,
+   "decodeMedianMs": 132,
+   "decodeP95Ms": 217
+  },
+  "paraformer1.4": {
+   "count": 15,
+   "intent": 15,
+   "tool": 15,
+   "args": 15,
+   "pass": 15,
+   "controllerMedianMs": 0.1016,
+   "decodeMedianMs": 46,
+   "decodeP95Ms": 67
+  }
+ },
+ "results": [
+  {
+   "text": "换成曜匙黑。",
+   "record": {
+    "clip": "black",
+    "expected": "换成曜石黑。",
+    "rate": 1,
+    "provider": "sensevoice",
+    "text": "换成曜匙黑。",
+    "decodeMs": 167,
+    "chars": 5,
+    "errors": 1,
+    "exact": false
+   },
+   "start": {},
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "black"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "black"
+     }
+    }
+   ],
+   "feedback": [
+    "painted"
+   ],
+   "answer": "已切换至曜石黑",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 9.7783,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "换成钥匙黑",
+   "record": {
+    "clip": "black",
+    "expected": "换成曜石黑。",
+    "rate": 1,
+    "provider": "paraformer",
+    "text": "换成钥匙黑",
+    "decodeMs": 52,
+    "chars": 5,
+    "errors": 2,
+    "exact": false
+   },
+   "start": {},
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "black"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "black"
+     }
+    }
+   ],
+   "feedback": [
+    "painted"
+   ],
+   "answer": "已切换至曜石黑",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 2.7537,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "打开两边的车门。",
+   "record": {
+    "clip": "doors",
+    "expected": "打开两边的车门。",
+    "rate": 1,
+    "provider": "sensevoice",
+    "text": "打开两边的车门。",
+    "decodeMs": 173,
+    "chars": 7,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {},
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "两侧车门已打开",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 3.0746,
+   "scheduledTicks": 53
+  },
+  {
+   "text": "打开两边的车门",
+   "record": {
+    "clip": "doors",
+    "expected": "打开两边的车门。",
+    "rate": 1,
+    "provider": "paraformer",
+    "text": "打开两边的车门",
+    "decodeMs": 63,
+    "chars": 7,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {},
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "两侧车门已打开",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 1.0568,
+   "scheduledTicks": 53
+  },
+  {
+   "text": "车窗也打开一半。",
+   "record": {
+    "clip": "panes",
+    "expected": "车窗也打开一半。",
+    "rate": 1,
+    "provider": "sensevoice",
+    "text": "车窗也打开一半。",
+    "decodeMs": 160,
+    "chars": 7,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "doorL": 1,
+    "doorR": 1
+   },
+   "context": {
+    "last": {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "feedback": [
+    "halfway"
+   ],
+   "answer": "两侧车窗开度 50%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 1.22,
+   "scheduledTicks": 42
+  },
+  {
+   "text": "车窗也打开一半",
+   "record": {
+    "clip": "panes",
+    "expected": "车窗也打开一半。",
+    "rate": 1,
+    "provider": "paraformer",
+    "text": "车窗也打开一半",
+    "decodeMs": 59,
+    "chars": 7,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "doorL": 1,
+    "doorR": 1
+   },
+   "context": {
+    "last": {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "feedback": [
+    "halfway"
+   ],
+   "answer": "两侧车窗开度 50%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.809,
+   "scheduledTicks": 42
+  },
+  {
+   "text": "让我看看里面的结构。",
+   "record": {
+    "clip": "engineering",
+    "expected": "让我看看里面的结构。",
+    "rate": 1,
+    "provider": "sensevoice",
+    "text": "让我看看里面的结构。",
+    "decodeMs": 176,
+    "chars": 9,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {},
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "feedback": [
+    "look"
+   ],
+   "answer": "拆解至 100%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 1.0899,
+   "scheduledTicks": 93
+  },
+  {
+   "text": "让我看看里面的结构",
+   "record": {
+    "clip": "engineering",
+    "expected": "让我看看里面的结构。",
+    "rate": 1,
+    "provider": "paraformer",
+    "text": "让我看看里面的结构",
+    "decodeMs": 65,
+    "chars": 9,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {},
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "feedback": [
+    "look"
+   ],
+   "answer": "拆解至 100%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.7174,
+   "scheduledTicks": 93
+  },
+  {
+   "text": "我想坐进去。",
+   "record": {
+    "clip": "enter",
+    "expected": "我想坐进去。",
+    "rate": 1,
+    "provider": "sensevoice",
+    "text": "我想坐进去。",
+    "decodeMs": 145,
+    "chars": 5,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {},
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "driver",
+      "open": true
+     }
+    },
+    {
+     "tool": "enter_cockpit",
+     "arguments": {}
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "driver",
+      "open": true
+     }
+    },
+    {
+     "tool": "enter_cockpit",
+     "arguments": {}
+    }
+   ],
+   "feedback": [],
+   "answer": "已进入驾驶席",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.6282,
+   "scheduledTicks": 55
+  },
+  {
+   "text": "我想坐进去",
+   "record": {
+    "clip": "enter",
+    "expected": "我想坐进去。",
+    "rate": 1,
+    "provider": "paraformer",
+    "text": "我想坐进去",
+    "decodeMs": 49,
+    "chars": 5,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {},
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "driver",
+      "open": true
+     }
+    },
+    {
+     "tool": "enter_cockpit",
+     "arguments": {}
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "driver",
+      "open": true
+     }
+    },
+    {
+     "tool": "enter_cockpit",
+     "arguments": {}
+    }
+   ],
+   "feedback": [],
+   "answer": "已进入驾驶席",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.4843,
+   "scheduledTicks": 55
+  },
+  {
+   "text": "启动发动机。",
+   "record": {
+    "clip": "start",
+    "expected": "启动发动机。",
+    "rate": 1,
+    "provider": "sensevoice",
+    "text": "启动发动机。",
+    "decodeMs": 149,
+    "chars": 5,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {},
+   "context": {},
+   "expect": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    }
+   ],
+   "feedback": [],
+   "answer": "发动机已启动",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 1.3596,
+   "scheduledTicks": 75
+  },
+  {
+   "text": "启动发动机",
+   "record": {
+    "clip": "start",
+    "expected": "启动发动机。",
+    "rate": 1,
+    "provider": "paraformer",
+    "text": "启动发动机",
+    "decodeMs": 54,
+    "chars": 5,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {},
+   "context": {},
+   "expect": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    }
+   ],
+   "feedback": [],
+   "answer": "发动机已启动",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.4282,
+   "scheduledTicks": 75
+  },
+  {
+   "text": "听听他的声音。",
+   "record": {
+    "clip": "rev",
+    "expected": "听听它的声音。",
+    "rate": 1,
+    "provider": "sensevoice",
+    "text": "听听他的声音。",
+    "decodeMs": 152,
+    "chars": 6,
+    "errors": 1,
+    "exact": false
+   },
+   "start": {
+    "power": "on"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "rev_engine",
+     "arguments": {}
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "rev_engine",
+     "arguments": {}
+    }
+   ],
+   "feedback": [
+    "listen"
+   ],
+   "answer": "已回到怠速",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.5287,
+   "scheduledTicks": 118
+  },
+  {
+   "text": "听听他的声音",
+   "record": {
+    "clip": "rev",
+    "expected": "听听它的声音。",
+    "rate": 1,
+    "provider": "paraformer",
+    "text": "听听他的声音",
+    "decodeMs": 58,
+    "chars": 6,
+    "errors": 1,
+    "exact": false
+   },
+   "start": {
+    "power": "on"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "rev_engine",
+     "arguments": {}
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "rev_engine",
+     "arguments": {}
+    }
+   ],
+   "feedback": [
+    "listen"
+   ],
+   "answer": "已回到怠速",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.4062,
+   "scheduledTicks": 118
+  },
+  {
+   "text": "阿若a带我出去兜兜风。",
+   "record": {
+    "clip": "drive",
+    "expected": "AURORA，带我出去兜兜风。",
+    "rate": 1,
+    "provider": "sensevoice",
+    "text": "阿若a带我出去兜兜风。",
+    "decodeMs": 209,
+    "chars": 10,
+    "errors": 3,
+    "exact": false
+   },
+   "start": {
+    "power": "on"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "feedback": [
+    "depart"
+   ],
+   "answer": "已进入试驾",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.3429,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "ora 带我出去兜兜风",
+   "record": {
+    "clip": "drive",
+    "expected": "AURORA，带我出去兜兜风。",
+    "rate": 1,
+    "provider": "paraformer",
+    "text": "ora 带我出去兜兜风",
+    "decodeMs": 71,
+    "chars": 10,
+    "errors": 3,
+    "exact": false
+   },
+   "start": {
+    "power": "on"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "feedback": [
+    "depart"
+   ],
+   "answer": "已进入试驾",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.099,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "有点闷，左边车窗开一半。",
+   "record": {
+    "clip": "half",
+    "expected": "有点闷，左边车窗开一半。",
+    "rate": 1,
+    "provider": "sensevoice",
+    "text": "有点闷，左边车窗开一半。",
+    "decodeMs": 201,
+    "chars": 10,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "feedback": [
+    "halfway"
+   ],
+   "answer": "主驾车窗开度 50%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.4657,
+   "scheduledTicks": 42
+  },
+  {
+   "text": "有点闷左边车窗开一半",
+   "record": {
+    "clip": "half",
+    "expected": "有点闷，左边车窗开一半。",
+    "rate": 1,
+    "provider": "paraformer",
+    "text": "有点闷左边车窗开一半",
+    "decodeMs": 71,
+    "chars": 10,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "feedback": [
+    "halfway"
+   ],
+   "answer": "主驾车窗开度 50%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.3399,
+   "scheduledTicks": 42
+  },
+  {
+   "text": "再开大一点。",
+   "record": {
+    "clip": "more",
+    "expected": "再开大一点。",
+    "rate": 1,
+    "provider": "sensevoice",
+    "text": "再开大一点。",
+    "decodeMs": 137,
+    "chars": 5,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "windowL": 0.5
+   },
+   "context": {
+    "last": {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.5
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "主驾车窗开度 70%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.5811,
+   "scheduledTicks": 22
+  },
+  {
+   "text": "再开大一点",
+   "record": {
+    "clip": "more",
+    "expected": "再开大一点。",
+    "rate": 1,
+    "provider": "paraformer",
+    "text": "再开大一点",
+    "decodeMs": 49,
+    "chars": 5,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "windowL": 0.5
+   },
+   "context": {
+    "last": {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.5
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "主驾车窗开度 70%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.3641,
+   "scheduledTicks": 22
+  },
+  {
+   "text": "右边也一样。",
+   "record": {
+    "clip": "match",
+    "expected": "右边也一样。",
+    "rate": 1,
+    "provider": "sensevoice",
+    "text": "右边也一样。",
+    "decodeMs": 148,
+    "chars": 5,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "windowL": 0.7
+   },
+   "context": {
+    "last": {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.7
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "passenger",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "passenger",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "副驾车窗开度 70%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.668,
+   "scheduledTicks": 55
+  },
+  {
+   "text": "右边也一样",
+   "record": {
+    "clip": "match",
+    "expected": "右边也一样。",
+    "rate": 1,
+    "provider": "paraformer",
+    "text": "右边也一样",
+    "decodeMs": 48,
+    "chars": 5,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "windowL": 0.7
+   },
+   "context": {
+    "last": {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.7
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "passenger",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "passenger",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "副驾车窗开度 70%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.6537,
+   "scheduledTicks": 55
+  },
+  {
+   "text": "把车窗关上，切换运动模式。",
+   "record": {
+    "clip": "sport",
+    "expected": "把车窗关上，切换运动模式。",
+    "rate": 1,
+    "provider": "sensevoice",
+    "text": "把车窗关上，切换运动模式。",
+    "decodeMs": 215,
+    "chars": 11,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "windowL": 0.7,
+    "windowR": 0.7
+   },
+   "context": {
+    "last": {
+     "tool": "set_window",
+     "arguments": {
+      "side": "passenger",
+      "openRatio": 0.7
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 0
+     }
+    },
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "sport"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 0
+     }
+    },
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "sport"
+     }
+    }
+   ],
+   "feedback": [
+    "sportMode"
+   ],
+   "answer": "已完成 2 项操作",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.9257,
+   "scheduledTicks": 56
+  },
+  {
+   "text": "把车窗关上切换运动模式",
+   "record": {
+    "clip": "sport",
+    "expected": "把车窗关上，切换运动模式。",
+    "rate": 1,
+    "provider": "paraformer",
+    "text": "把车窗关上切换运动模式",
+    "decodeMs": 74,
+    "chars": 11,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "windowL": 0.7,
+    "windowR": 0.7
+   },
+   "context": {
+    "last": {
+     "tool": "set_window",
+     "arguments": {
+      "side": "passenger",
+      "openRatio": 0.7
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 0
+     }
+    },
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "sport"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 0
+     }
+    },
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "sport"
+     }
+    }
+   ],
+   "feedback": [
+    "sportMode"
+   ],
+   "answer": "已完成 2 项操作",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.4699,
+   "scheduledTicks": 56
+  },
+  {
+   "text": "看看夜晚的样子。",
+   "record": {
+    "clip": "night",
+    "expected": "看看夜晚的样子。",
+    "rate": 1,
+    "provider": "sensevoice",
+    "text": "看看夜晚的样子。",
+    "decodeMs": 145,
+    "chars": 7,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "夜间",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.2125,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "看看夜晚的样子",
+   "record": {
+    "clip": "night",
+    "expected": "看看夜晚的样子。",
+    "rate": 1,
+    "provider": "paraformer",
+    "text": "看看夜晚的样子",
+    "decodeMs": 56,
+    "chars": 7,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "夜间",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0628,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "来点雨。",
+   "record": {
+    "clip": "rain",
+    "expected": "来点雨。",
+    "rate": 1,
+    "provider": "sensevoice",
+    "text": "来点雨。",
+    "decodeMs": 119,
+    "chars": 3,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "雨量 40%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.1392,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "来点儿雨",
+   "record": {
+    "clip": "rain",
+    "expected": "来点雨。",
+    "rate": 1,
+    "provider": "paraformer",
+    "text": "来点儿雨",
+    "decodeMs": 42,
+    "chars": 3,
+    "errors": 1,
+    "exact": false
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "雨量 40%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0539,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "再大一点。",
+   "record": {
+    "clip": "heavier",
+    "expected": "再大一点。",
+    "rate": 1,
+    "provider": "sensevoice",
+    "text": "再大一点。",
+    "decodeMs": 124,
+    "chars": 4,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "rain": 0.4
+   },
+   "context": {
+    "last": {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.72
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.72
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "雨量 72%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.2154,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "再大一点",
+   "record": {
+    "clip": "heavier",
+    "expected": "再大一点。",
+    "rate": 1,
+    "provider": "paraformer",
+    "text": "再大一点",
+    "decodeMs": 45,
+    "chars": 4,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "rain": 0.4
+   },
+   "context": {
+    "last": {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.72
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.72
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "雨量 72%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.1558,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "换成曜匙黑。",
+   "record": {
+    "clip": "black",
+    "expected": "换成曜石黑。",
+    "rate": 1.2,
+    "provider": "sensevoice",
+    "text": "换成曜匙黑。",
+    "decodeMs": 133,
+    "chars": 5,
+    "errors": 1,
+    "exact": false
+   },
+   "start": {},
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "black"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "black"
+     }
+    }
+   ],
+   "feedback": [
+    "painted"
+   ],
+   "answer": "已切换至曜石黑",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.1012,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "换成钥匙黑",
+   "record": {
+    "clip": "black",
+    "expected": "换成曜石黑。",
+    "rate": 1.2,
+    "provider": "paraformer",
+    "text": "换成钥匙黑",
+    "decodeMs": 48,
+    "chars": 5,
+    "errors": 2,
+    "exact": false
+   },
+   "start": {},
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "black"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "black"
+     }
+    }
+   ],
+   "feedback": [
+    "painted"
+   ],
+   "answer": "已切换至曜石黑",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0489,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "打开两边的车门。",
+   "record": {
+    "clip": "doors",
+    "expected": "打开两边的车门。",
+    "rate": 1.2,
+    "provider": "sensevoice",
+    "text": "打开两边的车门。",
+    "decodeMs": 143,
+    "chars": 7,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {},
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "两侧车门已打开",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.3371,
+   "scheduledTicks": 53
+  },
+  {
+   "text": "打开两边的车门",
+   "record": {
+    "clip": "doors",
+    "expected": "打开两边的车门。",
+    "rate": 1.2,
+    "provider": "paraformer",
+    "text": "打开两边的车门",
+    "decodeMs": 51,
+    "chars": 7,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {},
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "两侧车门已打开",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.2445,
+   "scheduledTicks": 53
+  },
+  {
+   "text": "车窗也打开一半。",
+   "record": {
+    "clip": "panes",
+    "expected": "车窗也打开一半。",
+    "rate": 1.2,
+    "provider": "sensevoice",
+    "text": "车窗也打开一半。",
+    "decodeMs": 150,
+    "chars": 7,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "doorL": 1,
+    "doorR": 1
+   },
+   "context": {
+    "last": {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "feedback": [
+    "halfway"
+   ],
+   "answer": "两侧车窗开度 50%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.2101,
+   "scheduledTicks": 42
+  },
+  {
+   "text": "车窗也打开一半",
+   "record": {
+    "clip": "panes",
+    "expected": "车窗也打开一半。",
+    "rate": 1.2,
+    "provider": "paraformer",
+    "text": "车窗也打开一半",
+    "decodeMs": 50,
+    "chars": 7,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "doorL": 1,
+    "doorR": 1
+   },
+   "context": {
+    "last": {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "feedback": [
+    "halfway"
+   ],
+   "answer": "两侧车窗开度 50%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.1793,
+   "scheduledTicks": 42
+  },
+  {
+   "text": "让我看看里面的结构。",
+   "record": {
+    "clip": "engineering",
+    "expected": "让我看看里面的结构。",
+    "rate": 1.2,
+    "provider": "sensevoice",
+    "text": "让我看看里面的结构。",
+    "decodeMs": 152,
+    "chars": 9,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {},
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "feedback": [
+    "look"
+   ],
+   "answer": "拆解至 100%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.3505,
+   "scheduledTicks": 93
+  },
+  {
+   "text": "让我看看里面的结构",
+   "record": {
+    "clip": "engineering",
+    "expected": "让我看看里面的结构。",
+    "rate": 1.2,
+    "provider": "paraformer",
+    "text": "让我看看里面的结构",
+    "decodeMs": 57,
+    "chars": 9,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {},
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "feedback": [
+    "look"
+   ],
+   "answer": "拆解至 100%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.3332,
+   "scheduledTicks": 93
+  },
+  {
+   "text": "我想做进去。",
+   "record": {
+    "clip": "enter",
+    "expected": "我想坐进去。",
+    "rate": 1.2,
+    "provider": "sensevoice",
+    "text": "我想做进去。",
+    "decodeMs": 133,
+    "chars": 5,
+    "errors": 1,
+    "exact": false
+   },
+   "start": {},
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "driver",
+      "open": true
+     }
+    },
+    {
+     "tool": "enter_cockpit",
+     "arguments": {}
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "driver",
+      "open": true
+     }
+    },
+    {
+     "tool": "enter_cockpit",
+     "arguments": {}
+    }
+   ],
+   "feedback": [],
+   "answer": "已进入驾驶席",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.2362,
+   "scheduledTicks": 55
+  },
+  {
+   "text": "我想坐进去",
+   "record": {
+    "clip": "enter",
+    "expected": "我想坐进去。",
+    "rate": 1.2,
+    "provider": "paraformer",
+    "text": "我想坐进去",
+    "decodeMs": 45,
+    "chars": 5,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {},
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "driver",
+      "open": true
+     }
+    },
+    {
+     "tool": "enter_cockpit",
+     "arguments": {}
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "driver",
+      "open": true
+     }
+    },
+    {
+     "tool": "enter_cockpit",
+     "arguments": {}
+    }
+   ],
+   "feedback": [],
+   "answer": "已进入驾驶席",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.1884,
+   "scheduledTicks": 55
+  },
+  {
+   "text": "启动发动机。",
+   "record": {
+    "clip": "start",
+    "expected": "启动发动机。",
+    "rate": 1.2,
+    "provider": "sensevoice",
+    "text": "启动发动机。",
+    "decodeMs": 133,
+    "chars": 5,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {},
+   "context": {},
+   "expect": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    }
+   ],
+   "feedback": [],
+   "answer": "发动机已启动",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.4767,
+   "scheduledTicks": 75
+  },
+  {
+   "text": "启动发动机",
+   "record": {
+    "clip": "start",
+    "expected": "启动发动机。",
+    "rate": 1.2,
+    "provider": "paraformer",
+    "text": "启动发动机",
+    "decodeMs": 46,
+    "chars": 5,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {},
+   "context": {},
+   "expect": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    }
+   ],
+   "feedback": [],
+   "answer": "发动机已启动",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.8594,
+   "scheduledTicks": 75
+  },
+  {
+   "text": "听听他的声音。",
+   "record": {
+    "clip": "rev",
+    "expected": "听听它的声音。",
+    "rate": 1.2,
+    "provider": "sensevoice",
+    "text": "听听他的声音。",
+    "decodeMs": 136,
+    "chars": 6,
+    "errors": 1,
+    "exact": false
+   },
+   "start": {
+    "power": "on"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "rev_engine",
+     "arguments": {}
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "rev_engine",
+     "arguments": {}
+    }
+   ],
+   "feedback": [
+    "listen"
+   ],
+   "answer": "已回到怠速",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.6234,
+   "scheduledTicks": 118
+  },
+  {
+   "text": "听听他的声音",
+   "record": {
+    "clip": "rev",
+    "expected": "听听它的声音。",
+    "rate": 1.2,
+    "provider": "paraformer",
+    "text": "听听他的声音",
+    "decodeMs": 48,
+    "chars": 6,
+    "errors": 1,
+    "exact": false
+   },
+   "start": {
+    "power": "on"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "rev_engine",
+     "arguments": {}
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "rev_engine",
+     "arguments": {}
+    }
+   ],
+   "feedback": [
+    "listen"
+   ],
+   "answer": "已回到怠速",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.2215,
+   "scheduledTicks": 118
+  },
+  {
+   "text": "阿a带我出去兜兜风。",
+   "record": {
+    "clip": "drive",
+    "expected": "AURORA，带我出去兜兜风。",
+    "rate": 1.2,
+    "provider": "sensevoice",
+    "text": "阿a带我出去兜兜风。",
+    "decodeMs": 187,
+    "chars": 10,
+    "errors": 3,
+    "exact": false
+   },
+   "start": {
+    "power": "on"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "feedback": [
+    "depart"
+   ],
+   "answer": "已进入试驾",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0842,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "our 啊带我出去兜兜风",
+   "record": {
+    "clip": "drive",
+    "expected": "AURORA，带我出去兜兜风。",
+    "rate": 1.2,
+    "provider": "paraformer",
+    "text": "our 啊带我出去兜兜风",
+    "decodeMs": 67,
+    "chars": 10,
+    "errors": 4,
+    "exact": false
+   },
+   "start": {
+    "power": "on"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "feedback": [
+    "depart"
+   ],
+   "answer": "已进入试驾",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.055,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "有点闷，左边车窗开一半。",
+   "record": {
+    "clip": "half",
+    "expected": "有点闷，左边车窗开一半。",
+    "rate": 1.2,
+    "provider": "sensevoice",
+    "text": "有点闷，左边车窗开一半。",
+    "decodeMs": 181,
+    "chars": 10,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "feedback": [
+    "halfway"
+   ],
+   "answer": "主驾车窗开度 50%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.1755,
+   "scheduledTicks": 42
+  },
+  {
+   "text": "有点闷左边车窗开一半",
+   "record": {
+    "clip": "half",
+    "expected": "有点闷，左边车窗开一半。",
+    "rate": 1.2,
+    "provider": "paraformer",
+    "text": "有点闷左边车窗开一半",
+    "decodeMs": 73,
+    "chars": 10,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "feedback": [
+    "halfway"
+   ],
+   "answer": "主驾车窗开度 50%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.193,
+   "scheduledTicks": 42
+  },
+  {
+   "text": "再开大一点。",
+   "record": {
+    "clip": "more",
+    "expected": "再开大一点。",
+    "rate": 1.2,
+    "provider": "sensevoice",
+    "text": "再开大一点。",
+    "decodeMs": 122,
+    "chars": 5,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "windowL": 0.5
+   },
+   "context": {
+    "last": {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.5
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "主驾车窗开度 70%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.1294,
+   "scheduledTicks": 22
+  },
+  {
+   "text": "再开大一点",
+   "record": {
+    "clip": "more",
+    "expected": "再开大一点。",
+    "rate": 1.2,
+    "provider": "paraformer",
+    "text": "再开大一点",
+    "decodeMs": 43,
+    "chars": 5,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "windowL": 0.5
+   },
+   "context": {
+    "last": {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.5
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "主驾车窗开度 70%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0783,
+   "scheduledTicks": 22
+  },
+  {
+   "text": "右边也一样。",
+   "record": {
+    "clip": "match",
+    "expected": "右边也一样。",
+    "rate": 1.2,
+    "provider": "sensevoice",
+    "text": "右边也一样。",
+    "decodeMs": 134,
+    "chars": 5,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "windowL": 0.7
+   },
+   "context": {
+    "last": {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.7
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "passenger",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "passenger",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "副驾车窗开度 70%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.1395,
+   "scheduledTicks": 55
+  },
+  {
+   "text": "右边也一样",
+   "record": {
+    "clip": "match",
+    "expected": "右边也一样。",
+    "rate": 1.2,
+    "provider": "paraformer",
+    "text": "右边也一样",
+    "decodeMs": 46,
+    "chars": 5,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "windowL": 0.7
+   },
+   "context": {
+    "last": {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.7
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "passenger",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "passenger",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "副驾车窗开度 70%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.119,
+   "scheduledTicks": 55
+  },
+  {
+   "text": "把车窗关上，切换运动模式。",
+   "record": {
+    "clip": "sport",
+    "expected": "把车窗关上，切换运动模式。",
+    "rate": 1.2,
+    "provider": "sensevoice",
+    "text": "把车窗关上，切换运动模式。",
+    "decodeMs": 190,
+    "chars": 11,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "windowL": 0.7,
+    "windowR": 0.7
+   },
+   "context": {
+    "last": {
+     "tool": "set_window",
+     "arguments": {
+      "side": "passenger",
+      "openRatio": 0.7
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 0
+     }
+    },
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "sport"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 0
+     }
+    },
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "sport"
+     }
+    }
+   ],
+   "feedback": [
+    "sportMode"
+   ],
+   "answer": "已完成 2 项操作",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.3451,
+   "scheduledTicks": 56
+  },
+  {
+   "text": "把车窗关上切换运动模式",
+   "record": {
+    "clip": "sport",
+    "expected": "把车窗关上，切换运动模式。",
+    "rate": 1.2,
+    "provider": "paraformer",
+    "text": "把车窗关上切换运动模式",
+    "decodeMs": 66,
+    "chars": 11,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "windowL": 0.7,
+    "windowR": 0.7
+   },
+   "context": {
+    "last": {
+     "tool": "set_window",
+     "arguments": {
+      "side": "passenger",
+      "openRatio": 0.7
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 0
+     }
+    },
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "sport"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 0
+     }
+    },
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "sport"
+     }
+    }
+   ],
+   "feedback": [
+    "sportMode"
+   ],
+   "answer": "已完成 2 项操作",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.2622,
+   "scheduledTicks": 56
+  },
+  {
+   "text": "看看夜晚的样子。",
+   "record": {
+    "clip": "night",
+    "expected": "看看夜晚的样子。",
+    "rate": 1.2,
+    "provider": "sensevoice",
+    "text": "看看夜晚的样子。",
+    "decodeMs": 129,
+    "chars": 7,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "夜间",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0704,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "看看夜晚的样子",
+   "record": {
+    "clip": "night",
+    "expected": "看看夜晚的样子。",
+    "rate": 1.2,
+    "provider": "paraformer",
+    "text": "看看夜晚的样子",
+    "decodeMs": 49,
+    "chars": 7,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "夜间",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0397,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "来点雨。",
+   "record": {
+    "clip": "rain",
+    "expected": "来点雨。",
+    "rate": 1.2,
+    "provider": "sensevoice",
+    "text": "来点雨。",
+    "decodeMs": 111,
+    "chars": 3,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "雨量 40%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0543,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "来一点雨",
+   "record": {
+    "clip": "rain",
+    "expected": "来点雨。",
+    "rate": 1.2,
+    "provider": "paraformer",
+    "text": "来一点雨",
+    "decodeMs": 39,
+    "chars": 3,
+    "errors": 1,
+    "exact": false
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "雨量 40%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0371,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "再大一点。",
+   "record": {
+    "clip": "heavier",
+    "expected": "再大一点。",
+    "rate": 1.2,
+    "provider": "sensevoice",
+    "text": "再大一点。",
+    "decodeMs": 114,
+    "chars": 4,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "rain": 0.4
+   },
+   "context": {
+    "last": {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.72
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.72
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "雨量 72%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.039,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "再大一点",
+   "record": {
+    "clip": "heavier",
+    "expected": "再大一点。",
+    "rate": 1.2,
+    "provider": "paraformer",
+    "text": "再大一点",
+    "decodeMs": 41,
+    "chars": 4,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "rain": 0.4
+   },
+   "context": {
+    "last": {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.72
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.72
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "雨量 72%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0308,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "换成曜匙黑。",
+   "record": {
+    "clip": "black",
+    "expected": "换成曜石黑。",
+    "rate": 1.4,
+    "provider": "sensevoice",
+    "text": "换成曜匙黑。",
+    "decodeMs": 117,
+    "chars": 5,
+    "errors": 1,
+    "exact": false
+   },
+   "start": {},
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "black"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "black"
+     }
+    }
+   ],
+   "feedback": [
+    "painted"
+   ],
+   "answer": "已切换至曜石黑",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0422,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "换成钥匙黑",
+   "record": {
+    "clip": "black",
+    "expected": "换成曜石黑。",
+    "rate": 1.4,
+    "provider": "paraformer",
+    "text": "换成钥匙黑",
+    "decodeMs": 41,
+    "chars": 5,
+    "errors": 2,
+    "exact": false
+   },
+   "start": {},
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "black"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "black"
+     }
+    }
+   ],
+   "feedback": [
+    "painted"
+   ],
+   "answer": "已切换至曜石黑",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0287,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "打开两边的车门。",
+   "record": {
+    "clip": "doors",
+    "expected": "打开两边的车门。",
+    "rate": 1.4,
+    "provider": "sensevoice",
+    "text": "打开两边的车门。",
+    "decodeMs": 130,
+    "chars": 7,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {},
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "两侧车门已打开",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.662,
+   "scheduledTicks": 53
+  },
+  {
+   "text": "打开两边的车门",
+   "record": {
+    "clip": "doors",
+    "expected": "打开两边的车门。",
+    "rate": 1.4,
+    "provider": "paraformer",
+    "text": "打开两边的车门",
+    "decodeMs": 51,
+    "chars": 7,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {},
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "两侧车门已打开",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.2278,
+   "scheduledTicks": 53
+  },
+  {
+   "text": "车窗也打开一半。",
+   "record": {
+    "clip": "panes",
+    "expected": "车窗也打开一半。",
+    "rate": 1.4,
+    "provider": "sensevoice",
+    "text": "车窗也打开一半。",
+    "decodeMs": 136,
+    "chars": 7,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "doorL": 1,
+    "doorR": 1
+   },
+   "context": {
+    "last": {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "feedback": [
+    "halfway"
+   ],
+   "answer": "两侧车窗开度 50%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.551,
+   "scheduledTicks": 42
+  },
+  {
+   "text": "车窗也打开一半",
+   "record": {
+    "clip": "panes",
+    "expected": "车窗也打开一半。",
+    "rate": 1.4,
+    "provider": "paraformer",
+    "text": "车窗也打开一半",
+    "decodeMs": 47,
+    "chars": 7,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "doorL": 1,
+    "doorR": 1
+   },
+   "context": {
+    "last": {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "feedback": [
+    "halfway"
+   ],
+   "answer": "两侧车窗开度 50%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.2251,
+   "scheduledTicks": 42
+  },
+  {
+   "text": "让我看看里面的结构。",
+   "record": {
+    "clip": "engineering",
+    "expected": "让我看看里面的结构。",
+    "rate": 1.4,
+    "provider": "sensevoice",
+    "text": "让我看看里面的结构。",
+    "decodeMs": 144,
+    "chars": 9,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {},
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "feedback": [
+    "look"
+   ],
+   "answer": "拆解至 100%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.4346,
+   "scheduledTicks": 93
+  },
+  {
+   "text": "让我看看里面的结构",
+   "record": {
+    "clip": "engineering",
+    "expected": "让我看看里面的结构。",
+    "rate": 1.4,
+    "provider": "paraformer",
+    "text": "让我看看里面的结构",
+    "decodeMs": 50,
+    "chars": 9,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {},
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "feedback": [
+    "look"
+   ],
+   "answer": "拆解至 100%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.7766,
+   "scheduledTicks": 93
+  },
+  {
+   "text": "我想做进去。",
+   "record": {
+    "clip": "enter",
+    "expected": "我想坐进去。",
+    "rate": 1.4,
+    "provider": "sensevoice",
+    "text": "我想做进去。",
+    "decodeMs": 117,
+    "chars": 5,
+    "errors": 1,
+    "exact": false
+   },
+   "start": {},
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "driver",
+      "open": true
+     }
+    },
+    {
+     "tool": "enter_cockpit",
+     "arguments": {}
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "driver",
+      "open": true
+     }
+    },
+    {
+     "tool": "enter_cockpit",
+     "arguments": {}
+    }
+   ],
+   "feedback": [],
+   "answer": "已进入驾驶席",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.26,
+   "scheduledTicks": 55
+  },
+  {
+   "text": "我想坐进去",
+   "record": {
+    "clip": "enter",
+    "expected": "我想坐进去。",
+    "rate": 1.4,
+    "provider": "paraformer",
+    "text": "我想坐进去",
+    "decodeMs": 46,
+    "chars": 5,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {},
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "driver",
+      "open": true
+     }
+    },
+    {
+     "tool": "enter_cockpit",
+     "arguments": {}
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "driver",
+      "open": true
+     }
+    },
+    {
+     "tool": "enter_cockpit",
+     "arguments": {}
+    }
+   ],
+   "feedback": [],
+   "answer": "已进入驾驶席",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.1356,
+   "scheduledTicks": 55
+  },
+  {
+   "text": "启动发动机。",
+   "record": {
+    "clip": "start",
+    "expected": "启动发动机。",
+    "rate": 1.4,
+    "provider": "sensevoice",
+    "text": "启动发动机。",
+    "decodeMs": 217,
+    "chars": 5,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {},
+   "context": {},
+   "expect": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    }
+   ],
+   "feedback": [],
+   "answer": "发动机已启动",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0989,
+   "scheduledTicks": 75
+  },
+  {
+   "text": "启动发动机",
+   "record": {
+    "clip": "start",
+    "expected": "启动发动机。",
+    "rate": 1.4,
+    "provider": "paraformer",
+    "text": "启动发动机",
+    "decodeMs": 45,
+    "chars": 5,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {},
+   "context": {},
+   "expect": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    }
+   ],
+   "feedback": [],
+   "answer": "发动机已启动",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0839,
+   "scheduledTicks": 75
+  },
+  {
+   "text": "听听他的声音。",
+   "record": {
+    "clip": "rev",
+    "expected": "听听它的声音。",
+    "rate": 1.4,
+    "provider": "sensevoice",
+    "text": "听听他的声音。",
+    "decodeMs": 132,
+    "chars": 6,
+    "errors": 1,
+    "exact": false
+   },
+   "start": {
+    "power": "on"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "rev_engine",
+     "arguments": {}
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "rev_engine",
+     "arguments": {}
+    }
+   ],
+   "feedback": [
+    "listen"
+   ],
+   "answer": "已回到怠速",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.1562,
+   "scheduledTicks": 118
+  },
+  {
+   "text": "听听他的声音",
+   "record": {
+    "clip": "rev",
+    "expected": "听听它的声音。",
+    "rate": 1.4,
+    "provider": "paraformer",
+    "text": "听听他的声音",
+    "decodeMs": 47,
+    "chars": 6,
+    "errors": 1,
+    "exact": false
+   },
+   "start": {
+    "power": "on"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "rev_engine",
+     "arguments": {}
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "rev_engine",
+     "arguments": {}
+    }
+   ],
+   "feedback": [
+    "listen"
+   ],
+   "answer": "已回到怠速",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.1236,
+   "scheduledTicks": 118
+  },
+  {
+   "text": "阿若ra带我出去兜兜风。",
+   "record": {
+    "clip": "drive",
+    "expected": "AURORA，带我出去兜兜风。",
+    "rate": 1.4,
+    "provider": "sensevoice",
+    "text": "阿若ra带我出去兜兜风。",
+    "decodeMs": 163,
+    "chars": 10,
+    "errors": 4,
+    "exact": false
+   },
+   "start": {
+    "power": "on"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "feedback": [
+    "depart"
+   ],
+   "answer": "已进入试驾",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0785,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "our 啊带我出去兜兜风",
+   "record": {
+    "clip": "drive",
+    "expected": "AURORA，带我出去兜兜风。",
+    "rate": 1.4,
+    "provider": "paraformer",
+    "text": "our 啊带我出去兜兜风",
+    "decodeMs": 67,
+    "chars": 10,
+    "errors": 4,
+    "exact": false
+   },
+   "start": {
+    "power": "on"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "feedback": [
+    "depart"
+   ],
+   "answer": "已进入试驾",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0626,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "有点闷，左边车窗开一半。",
+   "record": {
+    "clip": "half",
+    "expected": "有点闷，左边车窗开一半。",
+    "rate": 1.4,
+    "provider": "sensevoice",
+    "text": "有点闷，左边车窗开一半。",
+    "decodeMs": 161,
+    "chars": 10,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "feedback": [
+    "halfway"
+   ],
+   "answer": "主驾车窗开度 50%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.5983,
+   "scheduledTicks": 42
+  },
+  {
+   "text": "有点闷左边车窗开一半",
+   "record": {
+    "clip": "half",
+    "expected": "有点闷，左边车窗开一半。",
+    "rate": 1.4,
+    "provider": "paraformer",
+    "text": "有点闷左边车窗开一半",
+    "decodeMs": 59,
+    "chars": 10,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.5
+     }
+    }
+   ],
+   "feedback": [
+    "halfway"
+   ],
+   "answer": "主驾车窗开度 50%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.1784,
+   "scheduledTicks": 42
+  },
+  {
+   "text": "再开大一点。",
+   "record": {
+    "clip": "more",
+    "expected": "再开大一点。",
+    "rate": 1.4,
+    "provider": "sensevoice",
+    "text": "再开大一点。",
+    "decodeMs": 117,
+    "chars": 5,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "windowL": 0.5
+   },
+   "context": {
+    "last": {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.5
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "主驾车窗开度 70%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.1094,
+   "scheduledTicks": 22
+  },
+  {
+   "text": "再开大一点",
+   "record": {
+    "clip": "more",
+    "expected": "再开大一点。",
+    "rate": 1.4,
+    "provider": "paraformer",
+    "text": "再开大一点",
+    "decodeMs": 40,
+    "chars": 5,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "windowL": 0.5
+   },
+   "context": {
+    "last": {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.5
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "主驾车窗开度 70%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0743,
+   "scheduledTicks": 22
+  },
+  {
+   "text": "右边也一样。",
+   "record": {
+    "clip": "match",
+    "expected": "右边也一样。",
+    "rate": 1.4,
+    "provider": "sensevoice",
+    "text": "右边也一样。",
+    "decodeMs": 111,
+    "chars": 5,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "windowL": 0.7
+   },
+   "context": {
+    "last": {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.7
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "passenger",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "passenger",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "副驾车窗开度 70%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.1419,
+   "scheduledTicks": 55
+  },
+  {
+   "text": "右边也一样",
+   "record": {
+    "clip": "match",
+    "expected": "右边也一样。",
+    "rate": 1.4,
+    "provider": "paraformer",
+    "text": "右边也一样",
+    "decodeMs": 39,
+    "chars": 5,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "windowL": 0.7
+   },
+   "context": {
+    "last": {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.7
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "passenger",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "passenger",
+      "openRatio": 0.7
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "副驾车窗开度 70%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.1016,
+   "scheduledTicks": 55
+  },
+  {
+   "text": "把车窗关上，切换运动模式。",
+   "record": {
+    "clip": "sport",
+    "expected": "把车窗关上，切换运动模式。",
+    "rate": 1.4,
+    "provider": "sensevoice",
+    "text": "把车窗关上，切换运动模式。",
+    "decodeMs": 174,
+    "chars": 11,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "windowL": 0.7,
+    "windowR": 0.7
+   },
+   "context": {
+    "last": {
+     "tool": "set_window",
+     "arguments": {
+      "side": "passenger",
+      "openRatio": 0.7
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 0
+     }
+    },
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "sport"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 0
+     }
+    },
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "sport"
+     }
+    }
+   ],
+   "feedback": [
+    "sportMode"
+   ],
+   "answer": "已完成 2 项操作",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.1764,
+   "scheduledTicks": 56
+  },
+  {
+   "text": "把车窗关上切换运动模式",
+   "record": {
+    "clip": "sport",
+    "expected": "把车窗关上，切换运动模式。",
+    "rate": 1.4,
+    "provider": "paraformer",
+    "text": "把车窗关上切换运动模式",
+    "decodeMs": 63,
+    "chars": 11,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "windowL": 0.7,
+    "windowR": 0.7
+   },
+   "context": {
+    "last": {
+     "tool": "set_window",
+     "arguments": {
+      "side": "passenger",
+      "openRatio": 0.7
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 0
+     }
+    },
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "sport"
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 0
+     }
+    },
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "sport"
+     }
+    }
+   ],
+   "feedback": [
+    "sportMode"
+   ],
+   "answer": "已完成 2 项操作",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.1463,
+   "scheduledTicks": 56
+  },
+  {
+   "text": "看看夜晚的样子。",
+   "record": {
+    "clip": "night",
+    "expected": "看看夜晚的样子。",
+    "rate": 1.4,
+    "provider": "sensevoice",
+    "text": "看看夜晚的样子。",
+    "decodeMs": 137,
+    "chars": 7,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "夜间",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0449,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "看看夜晚的样子",
+   "record": {
+    "clip": "night",
+    "expected": "看看夜晚的样子。",
+    "rate": 1.4,
+    "provider": "paraformer",
+    "text": "看看夜晚的样子",
+    "decodeMs": 44,
+    "chars": 7,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    }
+   ],
+   "feedback": [],
+   "answer": "夜间",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0937,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "来点雨。",
+   "record": {
+    "clip": "rain",
+    "expected": "来点雨。",
+    "rate": 1.4,
+    "provider": "sensevoice",
+    "text": "来点雨。",
+    "decodeMs": 115,
+    "chars": 3,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "雨量 40%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.1156,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "来点雨",
+   "record": {
+    "clip": "rain",
+    "expected": "来点雨。",
+    "rate": 1.4,
+    "provider": "paraformer",
+    "text": "来点雨",
+    "decodeMs": 40,
+    "chars": 3,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside"
+   },
+   "context": {},
+   "expect": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "雨量 40%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0893,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "再大一点。",
+   "record": {
+    "clip": "heavier",
+    "expected": "再大一点。",
+    "rate": 1.4,
+    "provider": "sensevoice",
+    "text": "再大一点。",
+    "decodeMs": 114,
+    "chars": 4,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "rain": 0.4
+   },
+   "context": {
+    "last": {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.72
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.72
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "雨量 72%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0504,
+   "scheduledTicks": 2
+  },
+  {
+   "text": "再大一点",
+   "record": {
+    "clip": "heavier",
+    "expected": "再大一点。",
+    "rate": 1.4,
+    "provider": "paraformer",
+    "text": "再大一点",
+    "decodeMs": 45,
+    "chars": 4,
+    "errors": 0,
+    "exact": true
+   },
+   "start": {
+    "power": "on",
+    "active": true,
+    "gear": 4,
+    "speed": 22,
+    "view": "inside",
+    "rain": 0.4
+   },
+   "context": {
+    "last": {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   },
+   "expect": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.72
+     }
+    }
+   ],
+   "fail": false,
+   "actual": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.72
+     }
+    }
+   ],
+   "feedback": [
+    "ok"
+   ],
+   "answer": "雨量 72%",
+   "intent": true,
+   "tool": true,
+   "args": true,
+   "pass": true,
+   "controllerWallMs": 0.0318,
+   "scheduledTicks": 2
+  }
+ ]
+}

@@ -41,15 +41,25 @@
 <aside><div id="toolHeading"><b>个性化选配</b><button id="closeTools" aria-label="收起">×</button></div>
 <section id="cockpit">
 <div class="roadHead"><b>驾驶设置</b><button id="roadClose" aria-label="收起驾驶设置">×</button></div>
-<div id="seatSettings"><label>画质<select data-quality aria-label="画质"><option value="high">高 · High</option><option value="medium">中 · Medium</option><option value="low">低 · Low</option></select></label>
+<div id="seatSettings">
+<label>驾驶模式<select id="roadMode"><option value="comfort">Comfort · 舒适</option><option value="sport">Sport · 运动</option><option value="race">Race · 赛道</option><option value="wet">Wet · 湿地</option></select></label>
+<label>变速箱<select id="roadShift"><option value="auto">自动 · D</option><option value="manual">手动 · M</option></select></label>
+<div class="shiftPair"><button id="gearDown">−　降挡　Q</button><button id="gearUp">＋　升挡　E</button></div>
+<details id="roadClimate" open><summary>沿途环境</summary>
+<label>时间<input id="roadTime" type="range" min="0" max="100" value="0"><output>白天</output></label>
+<label>雨量<input id="roadRain" type="range" min="0" max="100" value="0"><output>0%</output></label>
+<label>雨刮<select id="roadWiper"><option value="auto">自动</option><option value="off">关闭</option><option value="intermittent">间歇</option><option value="low">低速</option><option value="high">高速</option></select></label>
+<label>前照灯<select id="roadLamp"><option value="off">关闭</option><option value="low">近光</option><option value="high">远光</option></select></label>
+</details>
+<details id="personal"><summary>视角与画质</summary><label>画质<select data-quality aria-label="画质"><option value="high">高 · High</option><option value="medium">中 · Medium</option><option value="low">低 · Low</option></select></label>
 <label>驾驶员<select id="driverFit" data-home="compact"><option value="compact">精简手套</option><option value="full">完整驾驶员</option><option value="none">隐藏驾驶员</option></select></label>
-<label>眼点高度<input type="range" id="seatRise" min="-1" max="6" step=".1" value="1.2" data-home="1.2"><output>1.2 cm</output></label>
-<label>前移<input type="range" id="seatSlide" min="0" max="8" step=".1" value="5.2" data-home="5.2"><output>5.2 cm</output></label>
-<label>俯仰角<input type="range" id="seatPitch" min="-18" max="-4" step=".1" value="-9.3" data-home="-9.3"><output>−9.3°</output></label>
+<label>眼点高度<input type="range" id="seatRise" min="-1" max="6" step=".1" value="-0.4" data-home="-0.4"><output>−0.4 cm</output></label>
+<label>前移<input type="range" id="seatSlide" min="0" max="8" step=".1" value="3.4" data-home="3.4"><output>3.4 cm</output></label>
+<label>俯仰角<input type="range" id="seatPitch" min="-18" max="-4" step=".1" value="-9.1" data-home="-9.1"><output>−9.1°</output></label>
 <label>水平视角<input type="range" id="seatAngle" min="75" max="105" value="95" data-home="95"><output>95°</output></label>
-<label><span><input type="checkbox" id="feedback" checked> 惯性与震动</span><button id="seatDefault">恢复默认</button></label>
+<label><span><input type="checkbox" id="feedback" checked> 惯性与震动</span><button id="seatDefault">恢复默认</button></label></details>
 </div>
-<div class="telemetry"><b>秋日湖岸</b><span id="driveState"></span></div>
+<div class="telemetry"><b id="roadSection">秋日湖岸</b><span id="driveState"></span></div>
 <div class="speedRow"><strong id="speed">0</strong> km/h <b id="gear">D1</b></div>
 <div class="tachBar"><div id="tach"></div></div>
 <div class="telemetry"><span><span id="rev">900</span> RPM</span><span>LARIO　<b id="lap">01</b></span></div>
@@ -57,7 +67,7 @@
 <div class="pedals"><button data-pedal="left">← 左转</button><button data-pedal="gas">↑ 加速</button><button data-pedal="brake">↓ 制动</button><button data-pedal="right">右转 →</button></div>
 <div class="pedals"><button id="pause">暂停</button><button id="restart">回到起点</button><button id="centerView">回正</button><button id="scenic" title="切换观景与驾驶席 (H)">观景 · H</button></div>
 <label class="telemetry"><span id="soundLabel">引擎音量</span><input data-mix="engine" id="engineVolume" type="range" min="0" max="100" value="55"></label>
-<p>W A S D / 方向键驾驶 · V 语音 · P 暂停<br>拖动环顾 · 双击或 C 回正 · 弯道辅助循迹</p>
+<p>W A S D 驾驶 · V 语音 · P 暂停<br>1–4 模式 · M 自动 / 手动 · L 车灯 · R 雨刮<br>拖动环顾 · 双击或 C 回正 · 弯道辅助循迹</p>
 <div id="carStatus"></div><div id="pinRow"><span>侧窗近景</span><button data-pin="0" aria-pressed="true">自动</button><button data-pin="1">主驾</button><button data-pin="-1">副驾</button></div><div class="pedals"><button id="windowLQuick">主驾开窗</button><button id="windowRQuick">副驾开窗</button></div>
 </section><nav><button data-tab="spec" class="active">外观选配</button><button data-tab="interior">内饰选配</button><button data-tab="parts">车辆控制</button></nav>
 <div id="spec"></div><div id="interior" hidden></div><div id="parts" hidden><p>点击车身部件或下方按钮控制开合</p><div id="powerRow"><button id="power">启动发动机</button><button id="blip">试听声浪</button></div><div id="switches"></div><button id="shut">全部关闭</button></div>

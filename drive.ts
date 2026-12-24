@@ -1,9 +1,23 @@
+import {Conditions} from './conditions';
+import {dayCycle,finishBore,roadLight,duskSky,applyLandscape,embers,roadIllumination} from './night';
+import {cabinNight} from './trim';
+import {realign,noPlants,hardShoulder} from './road';
+import {infrastructure} from './infrastructure';
+import {wrap,zone,tunnel,bridge,bay,height,section,grade,bankAngle} from './road-layout';
 import {cluster} from './instruments';
 import {quality as renderQuality,shadowSize} from './quality';
 import {roadProbe} from './roadprobe';
 import {optics} from './glass';
 import {seatCamera} from './driver';
-import type {Vehicle} from './vehicle';
+import {action,type Action,type Vehicle} from './vehicle';
+import {Powertrain} from './powertrain';
+import {targetDrive} from './ride';
+import {modes,wipers,skyName} from './road-state';
+import {precipitation} from './precipitation';
+import {wetReflection,wetFinish,puddle} from './wetroad';
+import {Droplets} from './droplets';
+import {wetGlass,dropScale} from './wetglass';
+import {wiperRig} from './wipers';
 import {drivingLens} from './lens';
 import {hillsideStands} from './woodland';
 import {gloveRig} from './gauntlet';
@@ -17,18 +31,8 @@ const lightDir=new V(-.331,.19,.895).normalize();
 function circuit(track:T.Group,biome:T.Group){
  const mesh=(name:string)=>track.getObjectByName(name) as T.Mesh;
  const asphalt=track.children.find(o=>o.userData.line) as T.Mesh;
- const {line:points,grove:sites,bounce}=asphalt.userData;
- const route=new T.CatmullRomCurve3(Array.from({length:points.length/2},(_,i)=>new V(points[2*i],0,points[2*i+1])),true);
- route.arcLengthDivisions=4000;
- const length=route.getLength();
- function pose(s:number,x=0,h=0){
-   const u=((s%length)+length)%length/length;
-   const p=route.getPointAt(u),v=route.getTangentAt(u),yaw=Math.atan2(v.x,v.z);
-   p.x+=x*v.z;p.z-=x*v.x;p.y=h;
-   const t=route.getUtoTmapping(u,0)*points.length/2,k=Math.floor(t),f=t-k;
-   const sample=(i:number)=>T.MathUtils.lerp(bounce[(2*k+i)%bounce.length],bounce[(2*k+i+2)%bounce.length],f);
-   return {p,yaw,shade:sample(0),gold:sample(1)};
- }
+ const bank=mesh('Verge'),litter=mesh('Litter');
+ const {sites,pose,length,station,alignForest}=realign(asphalt,bank,litter);
  const loader=new T.TextureLoader();
  function tex(id:string,color=false,repeat=1){
    const a=loader.load('./assets/lake/'+id+'.jpg');
@@ -36,6 +40,8 @@ function circuit(track:T.Group,biome:T.Group){
    a.wrapS=a.wrapT=T.RepeatWrapping;a.anisotropy=6;
    a.repeat.setScalar(repeat);a.flipY=false;return a;
  }
+ const works=infrastructure(track,pose,length,tex);
+ finishBore(works.lining);
  const paint=new T.MeshStandardMaterial({map:tex('asphalt_02Diffuse',true),normalMap:tex('asphalt_02nor_gl'),roughnessMap:tex('asphalt_02Rough'),roughness:.856,normalScale:new T.Vector2(.65,.65),color:0xb9b8b6,side:T.DoubleSide});
  paint.onBeforeCompile=s=>{
   s.vertexShader='varying vec2 street;\n'+s.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\nstreet=uv;');
@@ -62,24 +68,42 @@ function circuit(track:T.Group,biome:T.Group){
    diffuseColor.rgb*=vec3(1.08,1.055,1.02)*(.96+.26*repairTone+.53*(grit2-.12)-.45*crack);
    float chips=smoothstep(.034,.15,fleck+grit*.14+.06*irregular);
    diffuseColor.rgb+=line*vec3(.51,.49,.418)*(.19+.81*chips)*(.83+.17*repairTone);
-   float gravel=smoothstep(3.85,4.35,d+grit*.67);
+   float bay=miles.y>1518.&&miles.y<1680.?smoothstep(1518.,1543.,miles.y)*(1.-smoothstep(1654.,1679.,miles.y)):0.;
+   float edge=d-4.3*bay*(1.-step(0.,miles.x));
+   float gravel=smoothstep(3.85,4.35,edge+grit*.67);
+   diffuseColor.rgb+=vec3(.39,.38,.34)*bay*(1.-smoothstep(.03,.08,abs(edge-3.94)))*(1.-step(0.,miles.x));
    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.14,.105,.075)*(.31+3.2*fleck+grit2*1.51),gravel*.74);
-   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.23,.118,.036),smoothstep(4.,4.47,d+grit));`);
+   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.23,.118,.036),smoothstep(4.,4.47,edge+grit));`);
+  roadLight(s);wetFinish(s);
  };
  asphalt.material=paint;asphalt.receiveShadow=true;
- const bank=mesh('Verge');
+
  bank.material=new T.MeshStandardMaterial({map:tex('forest_leaves_04Diffuse',true),normalMap:tex('forest_leaves_04nor_gl'),roughness:1,side:T.DoubleSide});
  bank.receiveShadow=true;
  // Preserve the distant wooded shoreline through the aerial perspective.
  bank.material.onBeforeCompile=s=>{
+  s.uniforms.bankRock={value:works.stone};s.uniforms.dayCycle=dayCycle;
+  s.vertexShader='varying vec3 bankAt;\n'+s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nbankAt=position;');
+  s.fragmentShader='varying vec3 bankAt;uniform vec4 dayCycle;uniform sampler2D bankRock;\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+    vec3 qBank=bankAt;
+    vec2 bankUV=qBank.xz+vec2(.33,.49)*qBank.y;
+    vec3 coarse=texture2D(map,bankUV*.063).rgb;
+    vec3 cliff=texture2D(bankRock,bankUV*vec2(.132,.169)).rgb;
+    vec3 seam=texture2D(bankRock,bankUV*vec2(.031,.074)).rgb;
+    float sap=smoothstep(.27,.78,abs(normalize(cross(dFdx(qBank),dFdy(qBank))).y));
+    vec3 foliage=mix(vec3(.058,.057,.033),vec3(.108,.07,.046),smoothstep(.06,.25,coarse.g+seam.g*.42));
+    diffuseColor.rgb=mix(diffuseColor.rgb,foliage,.61);
+    diffuseColor.rgb*=.67+min(1.,coarse.g*2.25);
+    diffuseColor.rgb=mix(diffuseColor.rgb,cliff*(.19+seam.r*1.28),max(1.-sap,.55*smoothstep(.05,.21,seam.g)));
+   `);
   s.fragmentShader=s.fragmentShader.replace('#include <fog_fragment>',`
     float haze=smoothstep(35.,610.,vFogDepth);
     vec3 bankFog=mix(vec3(.045,.058,.065),vec3(.25,.31,.39),haze);
-    gl_FragColor.rgb=mix(gl_FragColor.rgb,bankFog,.43*smoothstep(58.,195.,vFogDepth)+.47*haze);
+    gl_FragColor.rgb=mix(gl_FragColor.rgb,bankFog*(1.-dayCycle.y*.975),.43*smoothstep(58.,195.,vFogDepth)+.47*haze);
   `);
  };
 
- const litter=mesh('Litter');
+
  litter.material=new T.MeshStandardMaterial({side:T.DoubleSide,roughness:.91,vertexColors:true});
  const colors=[],uv=litter.geometry.attributes.uv,c=new T.Color();
  for(let i=0;i<uv.count;i++){const k=uv.getX(i);c.setHSL(.025+.09*k,.79,.31+.32*k,T.SRGBColorSpace);colors.push(c.r,c.g,c.b)}
@@ -107,9 +131,9 @@ function circuit(track:T.Group,biome:T.Group){
   for(let j=i;j<i+4;j++)leafPoints.setXYZ(j,x+(leafPoints.getX(j)-x)*1.42,leafPoints.getY(j)+((j%4===0)?.019:(j%4===3)?.009:0),z+(leafPoints.getZ(j)-z)*1.42);
  }
  // Ragged banks of fallen leaves. Keep the wheel tracks clear.
- const drifts=new T.InstancedMesh(litter.geometry,litter.material,7);
+ const drifts=new T.InstancedMesh(litter.geometry,litter.material,4);
  const shift=new T.Matrix4();
- for(let j=0;j<7;j++)drifts.setMatrixAt(j,shift.makeTranslation(.68*Math.cos(2.38*j),.002*j,1.07*Math.sin(2.38*j)));
+ for(let j=0;j<4;j++)drifts.setMatrixAt(j,shift.makeTranslation(.28*Math.cos(2.38*j),.002*j,.41*Math.sin(2.38*j)));
  drifts.receiveShadow=true;track.add(drifts);
  const time={value:0};
  const mirror=new T.WebGLRenderTarget(768,432,{type:T.HalfFloatType});
@@ -191,7 +215,7 @@ function circuit(track:T.Group,biome:T.Group){
  leaves.alphaMap=tex('tree_small_02_alpha');leaves.alphaTest=.31;leaves.alphaToCoverage=true;
  // Warm transmission on thin backlit leaves, without lifting dark trunks.
  leaves.onBeforeCompile=s=>{
-   s.uniforms.lightAxis={value:lightDir};
+   s.uniforms.lightAxis={value:lightDir};s.uniforms.dayCycle=dayCycle;
    s.uniforms.breeze=time;
    s.vertexShader='uniform float breeze;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
     #ifdef USE_INSTANCING
@@ -203,7 +227,7 @@ function circuit(track:T.Group,biome:T.Group){
      vec3 toward=normalize(mvPosition.xyz);
      vec3 beam=normalize(mat3(viewMatrix)*mat3(modelMatrix)*lightAxis);
      through=pow(max(dot(toward,beam),0.),4.5);`);
-   s.fragmentShader='varying float through;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`outgoingLight+=diffuseColor.rgb*vec3(1.25,.885,.36)*through;
+   s.fragmentShader='varying float through;uniform vec4 dayCycle;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`outgoingLight+=diffuseColor.rgb*vec3(1.25,.885,.36)*through*(1.-dayCycle.y);
      #include <opaque_fragment>`);
  };
  const fern=new T.MeshStandardMaterial({map:tex('fern_02_diff_1k',true),normalMap:tex('fern_02_nor_gl_1k'),
@@ -227,9 +251,10 @@ function circuit(track:T.Group,biome:T.Group){
    vec3 eye=normalize((modelMatrix*instanceMatrix*vec4(transformed,1.)).xyz-cameraPosition);
    float transmission=pow(max(0.,dot(eye,mat3(modelMatrix)*sunAxis)),5.);
    blade=vec2(smoothstep(-.04,.275,position.y),transmission);`);
-  s.fragmentShader='varying vec2 blade;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
+  s.uniforms.dayCycle=dayCycle;
+  s.fragmentShader='uniform vec4 dayCycle;varying vec2 blade;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
     outgoingLight*=.47+.57*blade.x;
-    outgoingLight+=diffuseColor.rgb*vec3(1.18,.765,.31)*blade.x*blade.y;
+    outgoingLight+=diffuseColor.rgb*vec3(1.18,.765,.31)*blade.x*blade.y*(1.-dayCycle.y);
     #include <opaque_fragment>`);
  };
  const grass=['Meadow','Oats','Sorrel'].map(id=>group(proto(id),herb,1450,false));
@@ -240,6 +265,7 @@ function circuit(track:T.Group,biome:T.Group){
   // Sample the exported cross sections, including elevation, rather than placing grass on a flat ring.
   const ground=bank.geometry.attributes.position;
   for(let i=0;i<ground.count-22;i+=22){
+   if(noPlants(station[i/22])||bay(station[i/22])>.01)continue;
    if((ground.getX(i+10)-p.x)**2+(ground.getZ(i+10)-p.z)**2>renderQuality.grass**2)continue;
    for(const k of [6,7,9,10,11,12,13,14]){
     seed=7919*(i+k)+113;
@@ -267,12 +293,14 @@ function circuit(track:T.Group,biome:T.Group){
  const caps=group(new T.BoxGeometry(.12,.23,.145),new T.MeshLambertMaterial({color:0x212324}),100,false);
  const marks=group(new T.BoxGeometry(.075,.118,.149),new T.MeshBasicMaterial({color:0xffac38}),100,false);
  // Divide distant stands into sectors so frustum culling also applies to the reflection.
- const seeds:number[]=ridges[0].userData.silva;
+ const forest:number[]=ridges[0].userData.silva;
+ const {seeds,nearSites}=alignForest(forest);
  const hillside=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide});
  hillside.onBeforeCompile=s=>{
-   s.fragmentShader=s.fragmentShader.replace('#include <fog_fragment>',`
+   s.uniforms.dayCycle=dayCycle;
+   s.fragmentShader='uniform vec4 dayCycle;\n'+s.fragmentShader.replace('#include <fog_fragment>',`
      float a=smoothstep(43.,650.,vFogDepth);
-     gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.29,.34,.42),.76*sqrt(a));`);
+     gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.29,.34,.42)*(1.-.969*dayCycle.y),.76*sqrt(a));`);
  };
  const species=['Abies','Fagus','Populus','Spire','Thicket'].map(id=>{
    const part=mesh(id);part.visible=false;return part.geometry;
@@ -303,7 +331,7 @@ function circuit(track:T.Group,biome:T.Group){
  }
  const distantBlend=new T.Vector2(86,148);
  const far=hillsideStands(track,[...seeds,...shore],lightDir,distantBlend);
- const nearSites=seeds.filter((_,i)=>seeds[i-i%6+1]<8.4);
+
  function thicken(p:T.Vector3){
   for(const m of near)m.count=0;
   for(let j=0;j<nearSites.length;j+=6){
@@ -344,9 +372,9 @@ function circuit(track:T.Group,biome:T.Group){
    flutter.position.copy(g.p);
    flutter.position.x+=Math.sin(i+time.value*1.9)*.62-t*2.7;
    flutter.position.z+=Math.cos(i+time.value*1.3)*.53;
-   flutter.position.y=.04+(1-t)*(4.7+i%4)+.13*Math.sin(32*t+i);
+   flutter.position.y=g.p.y+.04+(1-t)*(4.7+i%4)+.13*Math.sin(32*t+i);
    flutter.rotation.set(i+t*10,26*t+i,19*t+i);
-   const a=g.size*Math.min(1,t*7,(1-t)*12);
+   const a=(noPlants(wrap(g.station,length))||bay(wrap(g.station,length))>.01?0:g.size)*Math.min(1,t*7,(1-t)*12);
    flutter.scale.set(a,a*.69,a*.88);flutter.updateMatrix();blown.setMatrixAt(i,flutter.matrix);
   }
   blown.instanceMatrix.needsUpdate=true;
@@ -392,7 +420,8 @@ function circuit(track:T.Group,biome:T.Group){
    }
    // A pair of overhanging trees frames the first cove.
    for(const metre of [3,28,43,67,94,137,162,202,245,405,421,517,588,701,748,838,916,999,1078,1188,1270,1319,1402,1550,1594,1651]){
-    const q=pose(metre,-5.66,-.21);if(q.p.distanceToSquared(p)>renderQuality.trees**2)continue;
+    if(noPlants(metre)||bay(metre)>.0)continue;
+    const q=pose(metre,-5.92,-.45);if(q.p.distanceToSquared(p)>renderQuality.trees**2)continue;
     object.position.copy(q.p);object.scale.set(4.1,3.3+.45*Math.sin(metre),4.1);object.rotation.y=q.yaw+1.4+.23*Math.sin(metre);
     object.updateMatrix();wood.setMatrixAt(wood.count++,object.matrix);
     leaf.setColorAt(leaf.count,palette[metre%3]);leaf.setMatrixAt(leaf.count++,object.matrix);
@@ -400,7 +429,9 @@ function circuit(track:T.Group,biome:T.Group){
    object.scale.setScalar(1);
    const spacing=length/69;
    for(let i=Math.floor(travel/spacing)-6;i<Math.floor(travel/spacing)+7;i++){
-    const q=pose(i*spacing+7,-4.63,.39);object.rotation.y=q.yaw;
+    const place=wrap(i*spacing+7,length);
+    if(hardShoulder(place)||bay(place)>.01)continue;
+    const q=pose(place,-4.83,.39);object.rotation.y=q.yaw;
     for(const o of [posts,caps,marks]){
      object.position.copy(q.p);if(o!==posts)object.position.y+=.31;
      object.updateMatrix();o.setMatrixAt(o.count++,object.matrix);
@@ -432,6 +463,15 @@ function circuit(track:T.Group,biome:T.Group){
  }));
  aureole.position.copy(lightDir).multiplyScalar(180);aureole.lookAt(0,0,0);skyline.add(aureole);
  sky.name='Sky';sky.renderOrder=-10;skyline.add(sky);
+ duskSky(sky.material);
+ applyLandscape(water.material as T.ShaderMaterial,ridges,far);
+ const shorelinePins=embers(track,pose,length);
+ const wetView=wetReflection([sky,...ridges,...far,wood,leaf,posts,marks,shorelinePins,...works.strata]);
+ function trimLight(sun:number){
+  (litter.material as T.MeshStandardMaterial).emissive.setRGB(.081*sun,.023*sun,.002*sun);
+  leaves.emissive.setHex(0x200f03).multiplyScalar(sun);
+  marks.material.color.setRGB(.93+.79*dayCycle.value.y,.47+.21*dayCycle.value.y,.053+.087*dayCycle.value.y);
+ }
  // The reflection layer deliberately excludes the vehicle, water and undersides of the bank.
  const mirrorEye=new T.PerspectiveCamera(),ahead=new V(),up=new V();
  const shoreline=bank.clone();shoreline.geometry=bank.geometry.clone();
@@ -454,9 +494,11 @@ function circuit(track:T.Group,biome:T.Group){
   if(now<refreshAt)return;
   refreshAt=now+renderQuality.rate;
   const target=renderer.getRenderTarget(),refresh=renderer.shadowMap.autoUpdate,dirty=renderer.shadowMap.needsUpdate;
-  mirrorEye.position.copy(eye.position);mirrorEye.position.y=-3.04-eye.position.y;
-  eye.getWorldDirection(ahead);ahead.y*=-1;
-  up.set(0,1,0).applyQuaternion(eye.quaternion);up.y*=-1;
+  const plane=new V(0,1,0).applyQuaternion(track.quaternion);
+  mirrorEye.position.copy(eye.position);
+  mirrorEye.position.addScaledVector(plane,-2*(eye.position.dot(plane)-track.position.dot(plane)+1.5));
+  eye.getWorldDirection(ahead).reflect(plane);
+  up.set(0,1,0).applyQuaternion(eye.quaternion).reflect(plane);
   mirrorEye.up.copy(up);mirrorEye.lookAt(ahead.add(mirrorEye.position));
   mirrorEye.projectionMatrix.copy(eye.projectionMatrix);
   mirrorEye.projectionMatrixInverse.copy(eye.projectionMatrixInverse);mirrorEye.updateMatrixWorld();
@@ -516,6 +558,11 @@ function circuit(track:T.Group,biome:T.Group){
      if(v.last>=0&&travel===0&&now-v.last<50)continue;
      if(lastLake<0||lakeSky!==sky.material.uniforms.loaded.value||
         (now-lastLake>=Math.max(145,renderQuality.mirrors*5)&&Math.abs(lakeTravel-travel)>.85)){
+       const normal=new V(0,1,0).applyQuaternion(track.quaternion);
+       rearSky.position.set(0,1.08,-.19);rearSky.position.addScaledVector(normal,-2*(rearSky.position.dot(normal)-track.position.dot(normal)+1.5));
+       rearSky.up.set(0,1,0).reflect(normal);
+       rearSky.lookAt(new V(0,-.11,-1).reflect(normal).add(rearSky.position));rearSky.updateMatrixWorld();
+       rearVP.multiplyMatrices(rearSky.projectionMatrix,rearSky.matrixWorldInverse);
        gl.setRenderTarget(rearLake);gl.clear();gl.render(world,rearSky);
        lastLake=now;lakeTravel=travel;lakeSky=sky.material.uniforms.loaded.value;
      }
@@ -546,16 +593,30 @@ function circuit(track:T.Group,biome:T.Group){
    return renderer.compileAsync(subset,eye,world);
   }finally{renderer.setRenderTarget(target);}
  }
- return {track,skyline,pose,length,stands,reflect,rearViews,warmViews,skyMaterial:sky.material};
+ return {track,skyline,wetView,aureole,trimLight,pose,length,works,stands,survey:{sites,seeds,nearSites,station},reflect,rearViews,warmViews,skyMaterial:sky.material};
 }
 
-export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.WebGLRenderer,route:T.Group,biome:T.Group,instrument:T.BufferGeometry,carMeshes:T.Mesh[],grip:T.Group,vehicle:Vehicle,audio:Soundstage,enter:(active:boolean)=>void){
+export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.WebGLRenderer,route:T.Group,biome:T.Group,instrument:T.BufferGeometry,carMeshes:T.Mesh[],grip:T.Group,vehicle:Vehicle,audio:Soundstage,dispatch:(a:Action)=>unknown,enter:(active:boolean)=>void){
  const seating=seatCamera(vehicle);
  let course:ReturnType<typeof circuit>;
  let lastShade=0;
  let guided=0,braking=false,gasInput=0,brakeInput=0,external=false;
  let exitAction=()=>{};
- function motion(){return {active,speed,gear,rpm,scenic,external,paused,gas:gasInput,brake:brakeInput};}
+ const sim=new Powertrain((cue,s)=>audio.transmission(cue,s,sim.rpm,sim.exhaust));
+ const climate=new Conditions();
+ const water=new Droplets((up,seconds,wet)=>audio.sweep(up,seconds,wet));
+ let illumination:ReturnType<typeof roadIllumination>;
+ let lampState=0,autoLit=false,lastBeam=false,armAuto=false;
+ function atmosphere(wet?:number){
+  climate.reset(vehicle.road,wet,course?wrap(travel,course.length):0);
+  lampState=0;armAuto=true;
+  water.reset(climate.rain,speed,dropScale());
+ }
+ function motion(){return {active,speed,gear,rpm,scenic,external,paused,gas:gasInput,brake:brakeInput,
+   throttle:sim.throttle,load:sim.load,exhaust:sim.exhaust,cut:sim.cut,blip:sim.blip,
+   engineBrake:sim.engineBrake,mode:vehicle.road.mode,rain:climate.rain,wet:climate.wet,tunnel:climate.tunnel};}
+ function paddle(direction:1|-1){return sim.request(direction,vehicle.road.mode,true);}
+ function shifting(){return !!sim.shift;}
  function brake(on:boolean){braking=on;if(on){pressed.clear();guide=null;pause(false);}}
  function viewpoint(id:string){setScenic(id==='scenic');external=id==='chase';}
 
@@ -564,11 +625,12 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
  const roadGloss=roadProbe(renderer,scene);
  let directRoad:(()=>void)|undefined;
  function releasePilot(){guide=null;pressed.clear();braking=false;autoUntil=autoYaw=0;}
- function place(distance:number,velocity:number){
+ function place(distance:number,velocity:number,stage?:number,across=-1.53,waterFilm?:number){
    if(!active)return;
-   travel=distance;speed=velocity;offset=-1.53;heading=steer=guided=0;
-   gear=speed>32?4:speed>24?3:speed>16?2:1;
-   rpm=Math.max(920,[465,313,237,187,153,131][gear-1]*speed);
+   travel=distance;speed=velocity;offset=across;heading=steer=guided=0;
+   gear=stage??(speed>42?5:speed>31?4:speed>22?3:speed>15?2:1);
+   sim.reset(speed,gear,vehicle.road.mode);rpm=sim.rpm;
+   seating.reset(speed,gear);hands.finger(0,0,0);atmosphere(waterFilm);
    autoYaw=lookX=lookY=0;previewUntil=0;
    pause(false);
  }
@@ -576,13 +638,18 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
  function pilot(gas:number,brake:number,turn:number,yaw=0){
   guide={gas,brake,turn};lookX=yaw;autoUntil=autoYaw=0;
  }
+ function follow(time:number,yaw=0){
+  const {gas,brake,turn}=targetDrive(time,sim,vehicle.road,travel,climate.wet,offset,heading);
+  pilot(gas,brake,turn,yaw);
+ }
  let rear:ReturnType<ReturnType<typeof circuit>['rearViews']>|undefined;
  let active=false,paused=false,speed=0,travel=0,offset=0,heading=0,steer=0,rpm=900,gear=1;
  const pressed=new Set<string>();
- const lens=drivingLens(renderer);
+ const rainfall=wetGlass(renderer,water,carMeshes);
+ const lens=drivingLens(renderer,rainfall);
  let angularSpeed=0,roadAngle=0;
  function draw(){
-  lens.render(scene,camera,sunVector.subVectors(daylight.position,daylight.target.position).normalize(),paused?0:speed,paused?0:angularSpeed,external);
+  lens.render(scene,camera,sunVector.subVectors(daylight.position,daylight.target.position).normalize(),paused?0:speed,paused?0:angularSpeed,external,climate.exposure);
  }
  const surface=document.querySelector('canvas')!;
  let lookX=0,lookY=0,autoYaw=0,autoUntil=0,side=1,previewUntil=0;
@@ -665,6 +732,9 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
  const vertical=new V(0,1,0);
  daylight.target.position.set(0,0,28);
  const driveGroup=new T.Group();scene.add(driveGroup);driveGroup.visible=false;
+ const blades=wiperRig(driveGroup);
+ const airRain=precipitation(driveGroup);
+ let crossings=0;
  const skylight=new T.PointLight(0xd4e8ff,.58,1.48,2);
  skylight.position.set(.305,1.14,.002);
  // Local bounce from the sill, kept short so there is no additional light on the road.
@@ -673,7 +743,7 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
  driveGroup.add(sill);
  driveGroup.add(sun,daylight,daylight.target,skylight);
  // Integrate scattering at depth-tested slices. Shadow comparisons use the live sun map.
- for(const source of [sun,daylight]){source.layers.enable(6);source.layers.enable(7);}
+ for(const source of [sun,daylight]){source.layers.enable(6);source.layers.enable(7);source.layers.enable(9);}
  const invView=new T.Matrix4(),invP=new T.Matrix4(),sunVector=new V();
  const shafts=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,
   uniforms:{zMap:{value:null},sunVP:{value:daylight.shadow.matrix},invView:{value:invView},invP:{value:invP},source:{value:sunVector}},
@@ -700,7 +770,9 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
   invView.copy(eye.matrixWorld);invP.copy(eye.projectionMatrixInverse);
   sunVector.subVectors(daylight.position,daylight.target.position).normalize();
  };
- const hands=gloveRig(grip,driveGroup);
+ const hands=gloveRig(grip,scene);
+ let focus=0,down=0,azimuth=0,shoulder=0;
+ function detail(zoom=0,pitch=0,yaw=0,macro=0){focus=zoom;down=pitch;azimuth=yaw;shoulder=macro;}
  const calm=matchMedia('(prefers-reduced-motion: reduce)');
  const panel=cluster();
  optics.dashScreen.value=panel.map;
@@ -708,13 +780,15 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
  display.position.set(.343,.792,.465);display.rotation.y=Math.PI;display.rotation.x=.28;
  scene.add(display);display.visible=false;
  function instruments(lights:number){
-  return panel.draw(speed,gear,rpm,lights,active?0:selfCheck,vehicle,active);
+  return panel.draw(speed,gear,rpm,lights,active?0:selfCheck,vehicle,active,active?climate.dark:0);
  }
  let selfCheck=0,wasInside=false;
  let testPanel=false;
  function checkInstruments(){testPanel=true;}
- function dashboard(inside:boolean,dt:number,lights:number){
+ function dashboard(inside:boolean,dt:number,lights:number,atWheel=true,angle=0){
   if(active){display.visible=true;return false;}
+  hands.finger(0,0,0);
+  hands.pose(angle,!inside||!atWheel,seating.preferences.driver);
   display.visible=inside;
   if(!inside){wasInside=false;testPanel=false;selfCheck=0;return false;}
   if(testPanel||!wasInside&&!document.body.classList.contains('touring'))selfCheck=1.25;
@@ -725,6 +799,24 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
   return instruments(lights);
  }
  const fog=new T.Fog(0xa49e90,22,186);
+ const fields=['roadMode','roadShift','roadTime','roadRain','roadWiper','roadLamp'].map(k=>el(k) as HTMLInputElement);
+ const [modeField,shiftField,timeField,rainField,wiperField,lampField]=fields;
+ modeField.onchange=()=>dispatch(action('set_drive_mode',{mode:modeField.value}));
+ shiftField.onchange=()=>dispatch(action('set_transmission',{mode:shiftField.value}));
+ timeField.oninput=()=>dispatch(action('set_time',{time:+timeField.value/100}));
+ rainField.oninput=()=>dispatch(action('set_rain',{intensity:+rainField.value/100}));
+ wiperField.onchange=()=>dispatch(action('set_wiper',{speed:wiperField.value}));
+ lampField.onchange=()=>dispatch(lampField.value==='off'?action('set_headlights',{enabled:false}):action('set_beam',{beam:lampField.value}));
+ el('gearDown').onclick=()=>dispatch(action('shift_gear',{direction:'down'}));
+ el('gearUp').onclick=()=>dispatch(action('shift_gear',{direction:'up'}));
+ function readSelections(){
+  if(!document.body.classList.contains('roadPanel'))return;
+  const q=vehicle.road,values=[q.mode,q.transmission,String(Math.round(100*q.time)),String(Math.round(100*q.rain)),q.wiper,vehicle.targets.lights?q.beam:'off'];
+  for(const [i,input] of fields.entries())if(input.value!==values[i])input.value=values[i];
+  const time=skyName(q.time),rain=values[3]+'%';
+  if(timeField.nextElementSibling!.textContent!==time)timeField.nextElementSibling!.textContent=time;
+  if(rainField.nextElementSibling!.textContent!==rain)rainField.nextElementSibling!.textContent=rain;
+ }
  const actions:Record<string,string>={KeyW:'gas',ArrowUp:'gas',KeyS:'brake',ArrowDown:'brake',Space:'brake',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right'};
  function pause(value:boolean){
   paused=value;pressed.clear();
@@ -734,13 +826,16 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
  }
  function reset(){
    braking=false;gasInput=brakeInput=0;center();previewUntil=0;el('windowView').hidden=true;
-   speed=travel=heading=steer=guided=0;offset=-1.53;gear=1;rpm=900;pause(false);
+   sim.reset(0,1,vehicle.road.mode);seating.reset();hands.finger(0,0,0);
+   speed=travel=heading=steer=guided=0;offset=-1.53;gear=1;rpm=900;pause(false);atmosphere();
  }
  const indoor=scene.environment;
  let outdoor:T.Texture|null=null;
  function buildRoad(){
   if(!course){
-    course=circuit(route,biome);rear=course.rearViews(renderer,scene,carMeshes);driveGroup.add(course.track,course.skyline);
+    course=circuit(route,biome);
+    illumination=roadIllumination({sun,daylight,skylight,sill,scene,fog,air,lightDir},course.pose,course.works,course.aureole);
+    rear=course.rearViews(renderer,scene,carMeshes);driveGroup.add(course.track,course.skyline);
     // Use the actual sky dome as the reflection source. Keep the studio
     // environment intact, and turn the daylight probe with the fixed road.
     const probe=new T.Scene();
@@ -774,7 +869,7 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
    driveGroup.visible=true;
    scene.fog=fog;scene.environment=outdoor;
    lights.forEach(o=>o.castShadow=false);rear?.enable(true);
-   warming=Promise.all([course.warmViews(renderer,scene),lens.warm(scene,camera),renderer.compileAsync(scene,camera)]).catch(()=>undefined);
+   warming=Promise.all([course.warmViews(renderer,scene),course.wetView.warm(renderer,scene),lens.warm(scene,camera),renderer.compileAsync(scene,camera)]).catch(()=>undefined);
   }finally{
    driveGroup.visible=false;
    scene.fog=atmosphere;scene.environment=before;
@@ -813,7 +908,7 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
  }
  function toggle(value:boolean,destination?:GainNode){
   if(active===value)return;
-  seating.reset();
+  seating.reset();detail();
   if(value)buildRoad();
   if(value&&!priming&&!vehicle.ready)vehicle.restorePower(true);
   roadGloss.clear();guide=null;rear?.enable(value);active=value;setScenic(false);pin(0);reset();
@@ -822,6 +917,8 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
   document.body.classList.toggle('driving',active);
   driveGroup.visible=active;
   optics.lampBrake.value=0;optics.drivingGlass.value=0;
+  cabinNight.value=0;autoLit=false;
+  if(!active)dayCycle.value.set(0,0,0,0);
   scene.fog=active?fog:null;
   scene.environment=active?outdoor:indoor;
   scene.environmentRotation.y=0;
@@ -834,7 +931,17 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
  window.addEventListener('keydown',e=>{
   if(e.target instanceof HTMLInputElement&&e.target.type==='text'||e.target instanceof HTMLTextAreaElement)return;
   if(!active||e.ctrlKey||e.altKey||e.metaKey||document.body.classList.contains('handoff'))return;
+  if(e.isComposing||document.body.classList.contains('touring'))return;
   if(e.code==='Escape'){exitAction();return;}
+  const r=vehicle.road;
+  if(!e.repeat&&!(e.target instanceof HTMLSelectElement)){
+   const a=/^Digit[1-4]$/.test(e.code)?action('set_drive_mode',{mode:modes[Number(e.code.at(-1))-1]}):
+    e.code==='KeyM'?action('set_transmission',{mode:r.transmission==='auto'?'manual':'auto'}):
+    e.code==='KeyQ'||e.code==='KeyE'?action('shift_gear',{direction:e.code==='KeyE'?'up':'down'}):
+    e.code==='KeyR'?action('set_wiper',{speed:wipers[(wipers.indexOf(r.wiper)+1)%wipers.length]}):
+    e.code==='KeyL'?(vehicle.targets.lights<.5?action('set_beam',{beam:'low'}):r.beam==='low'?action('set_beam',{beam:'high'}):action('set_headlights',{enabled:false})):null;
+   if(a){e.preventDefault();dispatch(a);return;}
+  }
   if((e.target instanceof HTMLSelectElement||e.target instanceof HTMLInputElement)&&e.code.startsWith('Arrow'))return;
   if(e.code==='KeyH'&&!e.repeat){el('scenic').click();return;}
   if(e.code==='KeyB'&&!e.repeat){el('livePin').click();return;}
@@ -856,48 +963,69 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
   const brake=brakeInput=braking?1:guide?.brake??+pressed.has('brake');
   const dir=guide?.turn??(+pressed.has('left')- +pressed.has('right'));
   const {track,skyline,pose,length}=course;
+  const lastStation=wrap(travel,length);
+  climate.grade=grade(lastStation);
   if(!paused){
-   const acceleration=gas*(8.8-speed*.075)-brake*15-1.05-.00125*speed*speed;
-   speed=clamp(speed+acceleration*dt,0,57);
-   steer=T.MathUtils.damp(steer,dir,7,dt);
+   const distance=sim.step(dt,gas,brake,dir,vehicle.road,climate);
+   speed=sim.speed;gear=sim.gear;rpm=sim.rpm;steer=sim.steer;
    heading=T.MathUtils.damp(heading,steer*.27,5,dt);
-   offset+=Math.sin(heading)*speed*dt;
-   if(Math.abs(offset)>3.21){
-    offset=clamp(offset,-3.21,3.21);heading=0;speed*=Math.exp(-dt*1.75);
+   offset+=Math.sin(heading)*distance;
+   const rightEdge=-3.21-4.3*bay(wrap(travel,length));
+   if(offset>3.21||offset<rightEdge){
+    offset=clamp(offset,rightEdge,3.21);heading=0;sim.speed=speed*=Math.exp(-dt*1.75);
    }
-   travel+=speed*Math.cos(heading)*dt;
-   const ratios=[465,313,237,187,153,131];
-   if(speed*ratios[gear-1]>7600&&gear<6)gear++;
-   if(gear>1&&speed*ratios[gear-1]<4200)gear--;
-   rpm=T.MathUtils.damp(rpm,Math.max(920+gas*620,speed*ratios[gear-1])+Math.sin(travel*.9)*25,10,dt);
+   travel+=distance*Math.cos(heading);
   }
   if(speed<.22&&!gas)rpm=vehicle.idleRPM;
+  const station=wrap(travel,length),bore=zone(station);
   const {p,yaw,shade,gold}=pose(travel,offset);lastShade=shade;
+  const onRoad=section(station);
+  if(el('roadSection').textContent!==onRoad)el('roadSection').textContent=onRoad;
+  climate.advance(vehicle.road,station,paused?0:dt,document.body.classList.contains('touring'));
+  if(!paused&&!priming)water.advance(dt,vehicle.road.wiper,climate.rain,speed,climate.windStrength,dropScale());
+  climate.windshieldWetness=water.water;
+  blades(water.motor.position);
+  if(!priming&&!paused){
+   const need=climate.time>.582||bore.depth>-21;
+   if(need&&(!lampState||armAuto)&&!vehicle.targets.lights){
+    autoLit=true;lastBeam=vehicle.road.beam==='high';
+    void vehicle.execute(action('set_headlights',{enabled:true}),{source:'timeline'});
+   }else if(!need&&lampState&&autoLit&&vehicle.targets.lights){
+    void vehicle.execute(action('set_headlights',{enabled:false}),{source:'timeline'});autoLit=false;
+   }else if(need&&autoLit&&(!vehicle.targets.lights||lastBeam!==(vehicle.road.beam==='high')))autoLit=false;
+   if(armAuto&&!vehicle.targets.day)void vehicle.execute(action('set_drl',{enabled:true}),{source:'timeline'});
+   armAuto=false;lampState=+need;
+  }
+  airRain.update(paused?0:dt,climate,station,travel,speed,lights,vehicle.road.beam==='high');
+  if(!paused&&!priming&&climate.wet>.2&&speed>5){
+   const contact=puddle(station);
+   if(contact.s<=station&&contact.s>lastStation&&station-lastStation<12&&
+      Math.abs(Math.abs(offset-contact.x)-.836)<.573){
+    audio.splash(speed,climate.wet,Math.sign(offset-contact.x));crossings++;
+   }
+  }
   course.stands.update(p,paused?0:dt,travel);
-  // Sample the lake and foliage bounce along the route, including the cabin.
-  sun.intensity=1.57-.29*shade-.17*gold;
-  sun.groundColor.setRGB(.28+.34*gold,.19+.13*gold,.14+.18*(1-gold));
-  skylight.color.setRGB(.56+.44*gold,.68,.93-.55*gold);
-  skylight.intensity=1.09-.42*shade;
-  const warmth=Math.max(0,Math.cos(yaw+heading+.34));
-  sill.intensity=.12+.243*warmth*(1-.78*shade);
-  sill.color.setRGB(.73+.27*warmth,.72,.83-.41*warmth);
-  sill.position.x=.333+.14*Math.sin(yaw+heading+.34);
-  scene.environmentIntensity=(external?1.21:.73)-.22*shade-.085*gold;
-  daylight.intensity=7.62-.68*shade;
-  daylight.color.setRGB(1,.733+.042*shade,.485+.071*shade);
+  illumination.light(climate,station,offset,yaw,shade,gold,external,lights,vehicle.road.beam==='high',heading);
+  course.trimLight((1-climate.night)*(1-.57*climate.dawn));
+  solarDirection.copy(lightDir).multiplyScalar(106);
   const angle=-yaw-heading;
   const deltaAngle=Math.atan2(Math.sin(angle-roadAngle),Math.cos(angle-roadAngle));
   angularSpeed=dt>0&&speed>1?deltaAngle/dt:0;roadAngle=angle;
-  track.rotation.y=skyline.rotation.y=angle;
+  const roll=bankAngle(station),slope=climate.grade;
+  // Transform the world about the tyres. On a grade, points ahead and
+  // behind the player remain aligned with the surface below all four wheels.
+  track.rotation.set(Math.atan(slope*Math.cos(heading)+roll*Math.sin(heading)),angle,
+    -Math.atan(roll*Math.cos(heading)-slope*Math.sin(heading)),'ZXY');
+  skyline.rotation.copy(track.rotation);
   scene.environmentRotation.y=track.rotation.y;
-  daylight.position.copy(solarDirection).applyAxisAngle(vertical,track.rotation.y).add(daylight.target.position);
-  track.position.copy(p).applyAxisAngle(new V(0,1,0),-yaw-heading).negate();
+  daylight.position.copy(solarDirection).applyQuaternion(track.quaternion).add(daylight.target.position);
+  track.position.copy(p).applyQuaternion(track.quaternion).negate();
   // Derive the hands and steering wheel from one angle, including bend assistance.
   const curve=pose(travel+7).yaw-yaw;
   const assist=clamp(Math.atan2(Math.sin(curve),Math.cos(curve))*3.45,-.47,.47);
   if(!paused)guided=T.MathUtils.damp(guided,steer*.84+assist*Math.min(1,speed*.17)*(1-Math.abs(steer)),10,dt);
-  hands.pose(-guided*1.12,scenic,seating.preferences.driver);
+  hands.finger(sim.finger,sim.reach,sim.pull);
+  hands.pose(-guided*.926,scenic||external,seating.preferences.driver);
   previewUntil=Math.max(0,previewUntil-dt);autoUntil=Math.max(0,autoUntil-dt);if(speed>.15)autoUntil=0;
   autoYaw=T.MathUtils.damp(autoYaw,autoUntil>0?side*1.45-lookX:0,7,dt);
   const roadCamera=external?'chase':scenic?'scenic':'inside';
@@ -905,20 +1033,25 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
    document.body.dataset.roadCamera=roadCamera;
    el('roadAngle').textContent=external?'观景':scenic?'驾驶席':'车外';
   }
-  seating.apply(camera,paused?0:dt,travel,speed,steer,gear,lookX+autoYaw,lookY,roadCamera);
+  const path=pose(travel+Math.min(29,6+.48*speed)).yaw-yaw;
+  const aim=clamp(Math.atan2(Math.sin(path),Math.cos(path)),-.36,.36);
+  seating.apply(camera,paused?0:dt,travel,speed,steer,gear,lookX+autoYaw,lookY,roadCamera,aim,focus,down,azimuth,sim.feedback);
+  if(shoulder&&!external&&!scenic)seating.insert(camera,shoulder,sim.pull);
   if(directRoad)directRoad();
   roadGloss.update(external,travel,dt>0&&!paused);
+  course.wetView.render(renderer,scene,camera,climate.wet,paused?0:dt,priming);
   course.reflect(renderer,scene,camera);rear?.update(camera,scenic||external,travel);
-  optics.beam.value.copy(solarDirection).applyAxisAngle(vertical,track.rotation.y).normalize();
+  optics.beam.value.copy(solarDirection).applyQuaternion(track.quaternion).normalize().multiplyScalar(1-.41*climate.dark-.32*climate.rainIntensity);
   optics.drivingGlass.value=external||scenic?0:1;
   optics.lampBrake.value=T.MathUtils.damp(optics.lampBrake.value,brake,18,dt);
   const listening=document.body.classList.contains('micLive');
-  instruments(lights);
+  instruments(lights);readSelections();
   const speedText=String(Math.round(speed*3.6));if(el('speed').textContent!==speedText)el('speed').textContent=speedText;
-  const value=Math.round(speed*3.6)+' km/h   D'+gear;
+  const shiftLabel=(vehicle.road.transmission==='manual'?'M':'D')+gear;
+  const value=Math.round(speed*3.6)+' km/h   '+shiftLabel;
   if(el('readout').textContent!==value)el('readout').textContent=value;
   if(el('livePause').textContent!==(paused?'继续':'暂停'))el('livePause').textContent=paused?'继续':'暂停';
-  if(el('gear').textContent!=='D'+gear)el('gear').textContent='D'+gear;
+  if(el('gear').textContent!==shiftLabel)el('gear').textContent=shiftLabel;
   const rev=String(Math.round(rpm/10)*10);if(el('rev').textContent!==rev)el('rev').textContent=rev;
   const level=Math.round(rpm/85)+'%';if(el('tach').style.width!==level)el('tach').style.width=level;
   const distanceText=(travel/1000).toFixed(2)+' km';
@@ -930,9 +1063,8 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
   if(el('carStatus').textContent!==carStatusText)el('carStatus').textContent=carStatusText;
   return true;
  }
- return {quality:()=>shadowSize(daylight),motion,place,releasePilot,direct:(fn?:()=>void)=>directRoad=fn,brake,dashboard,checkInstruments,camera:viewpoint,exit:(f:()=>void)=>exitAction=f,get active(){return active;},get motionEnabled(){return seating.preferences.feedback&&!calm.matches;},get distance(){return travel;},get steering(){return guided;},toggle,update,draw,showWindow,inset,pilot,pin,setScenic,pause,reset,warm,prime,
-   stats:()=>({roadProbe:roadGloss.stats(),shade:lastShade,selfCheck,camera:{position:camera.position.toArray(),vfov:camera.fov,...seating.preferences},external,lens:lens.stats(),grips:active?hands.visible:0,wheel:hands.angle,scenic,mirrors:rear?.stats(),woodland:course?.stands.stats(),sky:course?.skyMaterial.uniforms.loaded.value,pinned,...audio.stats(),lookX,lookY,autoYaw,preview:!el('windowView').hidden,active,paused,speed,travel,offset,heading,gear,rpm})};
+ return {sim,climate,water,atmosphere,paddle,shifting,get course(){return course;},detail,quality:()=>shadowSize(daylight),motion,place,follow,releasePilot,direct:(fn?:()=>void)=>directRoad=fn,brake,dashboard,checkInstruments,camera:viewpoint,exit:(f:()=>void)=>exitAction=f,get active(){return active;},get motionEnabled(){return seating.preferences.feedback&&!calm.matches;},get distance(){return travel;},get steering(){return guided;},get wheelAngle(){return hands.angle;},toggle,update,draw,showWindow,inset,pilot,pin,setScenic,pause,reset,warm,prime,
+   stats:()=>({section:course?section(wrap(travel,course.length)):null,length:course?.length,climate:climate.snapshot(),rain:{...water.stats(),...rainfall.stats(),...airRain.stats(),crossings,reflection:course?.wetView.stats()},lightPass:illumination?.stroke,road:{...vehicle.road},powertrain:{load:sim.load,throttle:sim.throttle,acceleration:sim.acceleration,
+      pull:sim.pull,reach:sim.reach,side:sim.finger,dial:sim.dial,feedback:sim.feedback,exhaust:sim.exhaust,cut:sim.cut,blip:sim.blip,
+      engineBrake:sim.engineBrake,shift:sim.shift&&{...sim.shift}},roadProbe:roadGloss.stats(),shade:lastShade,selfCheck,camera:{position:camera.position.toArray(),vfov:camera.fov,...seating.preferences},external,lens:lens.stats(),grips:hands.visible,finger:hands.stats(),wheel:hands.angle,scenic,mirrors:rear?.stats(),woodland:course?.stands.stats(),sky:course?.skyMaterial.uniforms.loaded.value,pinned,...audio.stats(),lookX,lookY,autoYaw,preview:!el('windowView').hidden,active,paused,speed,travel,offset,heading,gear,rpm})};
 }
-
-
-

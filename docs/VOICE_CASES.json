@@ -24542,7 +24542,7 @@
     "windowL": 0.7
    },
    "expectedRefusal": "",
-   "normalized": "再开大一点儿",
+   "normalized": "再开大一点",
    "actualGroups": [
     [
      {
@@ -24800,7 +24800,7 @@
     "windowR": 0.7
    },
    "expectedRefusal": "",
-   "normalized": "再开大一点点",
+   "normalized": "再开大一点",
    "actualGroups": [
     [
      {

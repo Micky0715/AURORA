@@ -1,3 +1,4 @@
+import {bindComponent} from './ownership';
 import {startBrightness} from './instruments';
 import {level as qualityName,quality,setupQuality,shadowSize,resolution} from './quality';
 import {partLight} from './inspection';
@@ -40,7 +41,7 @@ const views = {
  seats:[[.016,.91,.487],[.07,.595,-.24],82],
  side:[[7.1,1.29,0],[0,.59,0],31],
  rear:[[4.8,1.85,-5.65],[0,.65,0],31],
- inside:[[.342,.999,-.185],[.338,.737,.61],82],
+ inside:[[.342,.967,-.13],[.34,.792,.72],68],
  cabin:[[-.39,1.012,-.21],[.22,.64,.43],83]
 } as const;
 const photos=$('photosPanel') as HTMLDialogElement;
@@ -94,7 +95,7 @@ async function setup(){
  studio.background=new T.Color(.105,.115,.14);
  const loader=new GLTFLoader();
  const [{scene:car},{scene:kit},{scene:gallery},{scene:route},{scene:finish},{scene:biome},{scene:meadow},{scene:grip}]=await Promise.all(
-   ['Berlinetta','Atelier','Gallery','Bosco','Silk','Grove','Meadow','Club'].map(name=>loader.loadAsync('./assets/'+name+'.glb')));
+   ['Berlinetta','Atelier','Gallery','Bosco','Silk','Grove','Meadow','Corsa'].map(name=>loader.loadAsync('./assets/'+name+'.glb')));
  biome.add(meadow);
  const geo=(name:string)=>(gallery.getObjectByName(name) as T.Mesh).geometry;
  const flat=(name:string)=>geo(name).clone().rotateX(Math.PI/2);
@@ -195,7 +196,7 @@ async function setup(){
   obj.userData.part=part;
   // The front badge belongs to the fixed nose (z=2.26 to 2.32 m), beyond
   // the 2.16 m lid edge. Keep it clickable without lifting it with the lid.
-  if(parts.has(part)&&obj.name!=='front_0_1')parts.get(part)!.attach(obj);
+
   if(id==='21'||id==='22'){
    const paint=new T.MeshPhysicalMaterial({metalness:.24,roughness:.265,clearcoat:.85,clearcoatRoughness:.106,side:T.DoubleSide});
    if(id==='21'){if(fair?.(obj))polished++;surfaceDetail(paint,'paint');}
@@ -286,7 +287,7 @@ async function setup(){
   }else if(id==='21')extraVertices+=refineHull(obj);
   if(id==='23')obj.geometry.setAttribute('lensRest',obj.geometry.getAttribute('position').clone());
   if(part.startsWith('door')&&id==='21')doorInsert(obj);
-  occluders.push(obj);
+  bindComponent(obj,parts,occluders);
  }
  const atlas=panelReflections(renderer,parts);
  rig.link(atlas.uniforms);
@@ -564,7 +565,7 @@ async function setup(){
  explode.oninput=()=>{void dispatch(action('set_exploded_view',{amount:Number(explode.value)/100}),true).then(r=>{if(!r.ok)explode.value=String(Math.round(spread*100));});};
  $('assemble').onclick=()=>dispatch(action('restore_vehicle'));
  const cabinUI=immersion(dispatch);
- const drive=testDrive(scene,camera,renderer,route,biome,flat('Instrument'),occluders,grip,vehicle,audio,active=>{
+ const drive=testDrive(scene,camera,renderer,route,biome,flat('Instrument'),occluders,grip,vehicle,audio,dispatch,active=>{
    if(spread)setSpread(0);
    if(active){
 
@@ -574,7 +575,7 @@ async function setup(){
    shadow.visible=true;shadow.material.opacity=active?.83:.99;
    cabinUI.toggle(active);
    controls.enabled=!active;
-   if(!active){assembly.steer(0);assembly.roll(0);}
+   if(!active){assembly.controls(0,0,0);assembly.steer(0);assembly.roll(0);}
    key.castShadow=!active;
    for(const mesh of occluders){
     mesh.receiveShadow=active&&mesh.material instanceof T.MeshStandardMaterial&&!mesh.material.transparent;
@@ -753,7 +754,7 @@ camera.fov=T.MathUtils.lerp(oldFov,fov,u);camera.updateProjectionMatrix();
  window.addEventListener('pointerdown',unlock,{capture:true,passive:true});
  window.addEventListener('keydown',unlock,true);
  window.addEventListener('keydown',e=>{
-  if(!e.repeat&&e.code==='KeyM'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!(e.target instanceof HTMLInputElement))audio.mute();
+  if(!drive.active&&!document.body.classList.contains('touring')&&!e.repeat&&e.code==='KeyM'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!(e.target instanceof HTMLInputElement))audio.mute();
  });
  document.querySelectorAll<HTMLInputElement>('[data-mix]').forEach(input=>{
   const channel=input.dataset.mix!;
@@ -767,7 +768,7 @@ camera.fov=T.MathUtils.lerp(oldFov,fov,u);camera.updateProjectionMatrix();
  drive.direct(()=>{if(director.cue)director.apply();});
  const currentView=()=>drive.active?drive.motion().scenic?'scenic':drive.motion().external?'chase':'inside':view;
  vehicle.connect({
-  motion:drive.motion,view:currentView,settled:()=>!flight,stopCamera:stopMotion,
+  motion:drive.motion,paddle:drive.paddle,shifting:drive.shifting,view:currentView,settled:()=>!flight,stopCamera:stopMotion,
   camera:(id,snap)=>{if(drive.active)drive.camera(id);else shot(id,!snap);},
   spread:()=>spread,explode:setSpread,focus:name=>inspect.mark(name,true),paint:choose,
   part:(k,to)=>{
@@ -935,7 +936,7 @@ camera.fov=T.MathUtils.lerp(oldFov,fov,u);camera.updateProjectionMatrix();
   logo.visible=wordmark&&!drive.active&&!inside&&view!=='wheel'&&spread<.02;
   logo.material.uniforms.top.value=Math.min(.474,.325*camera.aspect);
 
-  if(drive.dashboard(inside&&!spread,dt/1000,positions.lights))dirty=true;
+  if(drive.dashboard(inside&&!spread,dt/1000,positions.lights,view==='inside',column))dirty=true;
   const cranking=vehicle.power==='starting';
   const button=cranking?1:vehicle.ready?.46:vehicle.power==='stopping'?.22:0;
   if(button!==startBrightness.value){startBrightness.value=button;dirty=true;}
@@ -947,7 +948,16 @@ camera.fov=T.MathUtils.lerp(oldFov,fov,u);camera.updateProjectionMatrix();
    if(column!==tremor){column=tremor;assembly.steer(column);dirty=true;}
   }
   if(drive.update(dt/1000,positions.windowL,positions.lights,positions.windowR)){
-   assembly.steer(-drive.steering*1.12);
+   // The showroom bounce is a useful fill in open daylight, but it must not
+   // light a dark forest or shine through metres of rock above the tunnel.
+   const c=drive.climate;
+   const skyFill=(1-c.dark)*(1-.75*c.dawn)*(1-.64*c.rainIntensity);
+   key.intensity=.48*skyFill;
+   rim.intensity=.42*skyFill+.037*c.dark;
+   bounce.intensity=1.18*skyFill+.064*c.dark;
+   fill.intensity=0;
+   assembly.steer(drive.wheelAngle);
+   assembly.controls(drive.sim.finger,drive.sim.pull,drive.sim.dial);
    assembly.roll(drive.distance);
    dirty=true;
   }
@@ -972,7 +982,7 @@ camera.fov=T.MathUtils.lerp(oldFov,fov,u);camera.updateProjectionMatrix();
   renderer.shadowMap.autoUpdate=drive.active;
   if(moving)renderer.shadowMap.needsUpdate=true;
   if(moving)updateParts();
-  lamps(positions.lights,drive.active,spread);
+  lamps(positions.lights,drive.active,spread,vehicle.road.beam==='high');
   if(cavity)cavity.weight.value=(inside?.26:1)*(1-.92*spread)*(1-.34*Math.max(positions.doorL,positions.doorR,positions.front,positions.engine));
   windows.begin(!inside);
   const refreshShadow=renderer.shadowMap.needsUpdate;
@@ -998,6 +1008,3 @@ camera.fov=T.MathUtils.lerp(oldFov,fov,u);camera.updateProjectionMatrix();
  feedback=mic.feedback;voice=mic.toggle;
 }
 setup().catch(error=>{console.error(error);$('loading').hidden=false;$('loading').textContent='加载失败 · '+error.message;});
-
-
-

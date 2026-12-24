@@ -66,10 +66,9 @@ export const experience:Chapter[]=[
  chapter('ignition',55,63,[[55,'CAM_13','IGNI',2.2],[57.2,'IGNI','HANDS',4.1],[61.3,'HANDS','CAM_12']],[
   speak(55.07,'start',[56.37]),speak(58.32,'rev',[60.19],'start')
  ]),
- chapter('drive',63,75,[[63,'CAM_12','CAM_12',2.5],[69.12,'TRACK','CAM_14'],[71.45,'CAM_14','FOLLOW',2.14]],[
+ chapter('drive',63,75,[[63,'CAM_12','CAM_12',2.5]],[
   speak(63.06,'drive',[65.53]),speak(65.78,'depart',[],'drive'),
-  part(67.25,'daylight',tail(true),'drive'),part(69.12,'chase',shot('chase'),'drive'),
-  part(73.59,'eyes',shot('inside'),'chase')
+  part(67.25,'daylight',tail(true),'drive')
  ]),
  chapter('intelligence',75,85,[],[
   speak(75.02,'half',[77.66]),speak(78.64,'opened',[],'half'),
@@ -103,12 +102,12 @@ export const sprint:Chapter[]=[
  chapter('ignition',29,34,[[29,'CAM_13','CAM_13',1.7],[30.7,'CAM_13','CAM_12']],[
   part(29.1,'start',a('start_engine')),part(31.09,'rev',a('rev_engine'),'start')
  ]),
- chapter('drive',34,41,[[34,'CAM_12','CAM_12',.23],[35.68,'TRACK','CAM_14',1.57]],[
+ chapter('drive',34,41,[[34,'CAM_12','CAM_12',.23]],[
   part(34.21,'drive',a('start_test_drive')),part(34.46,'tail',tail(true),'drive'),
-  part(35.68,'chase',shot('chase'),'drive'),part(37.25,'eyes',shot('inside'),'chase'),
+  part(37.25,'eyes',shot('inside'),'drive'),
   speak(37.3,'quick',[39.07],'eyes'),speak(39.99,'opened',[],'quick')
  ]),
  chapter('turn',41,45,[],[part(41,'brake',stop),speak(42.58,'stop',[],'brake')])
 ];
-export const cuts90=[[13.38,.16],[15.26,.15],[17,.19],[21,.21],[25.13,.17],[27.13,.17],[28.98,.14],[30.47,.14],[32,.25],[44,.22],[49.86,.37],[65.53,.4],[69.12,.19],[73.59,.21]];
-export const cuts45=[[6.05,.12],[7.58,.12],[9,.13],[10.81,.12],[12.5,.12],[14.04,.12],[16,.16],[23,.15],[25.79,.29],[29,.19],[34.21,.31],[35.68,.16],[37.25,.17]];
+export const cuts90=[[13.38,.16],[15.26,.15],[17,.19],[21,.21],[25.13,.17],[27.13,.17],[28.98,.14],[30.47,.14],[32,.25],[44,.22],[49.86,.37],[65.53,.4]];
+export const cuts45=[[6.05,.12],[7.58,.12],[9,.13],[10.81,.12],[12.5,.12],[14.04,.12],[16,.16],[23,.15],[25.79,.29],[29,.19],[34.21,.31]];

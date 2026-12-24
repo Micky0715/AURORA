@@ -1,10 +1,11 @@
+import type {wetGlass} from './wetglass';
 import {quality} from './quality';
 import * as T from 'three';
 import {FullScreenQuad} from 'three/addons/postprocessing/Pass.js';
 
 // Both the colour and depth taps are from this exposure. No previous frame
 // texture is retained, so cuts between the cockpit and the bonnet cannot ghost.
-export function drivingLens(gl:T.WebGLRenderer){
+export function drivingLens(gl:T.WebGLRenderer,rain:ReturnType<typeof wetGlass>){
  const hdr=gl.extensions.has('EXT_color_buffer_float');
  const type=hdr?T.HalfFloatType:T.UnsignedByteType;
  const depth=new T.DepthTexture(1,1,T.UnsignedIntType);
@@ -12,15 +13,16 @@ export function drivingLens(gl:T.WebGLRenderer){
  const glow=new T.WebGLRenderTarget(1,1,{type,depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});
  const size=new T.Vector2();
  const uniforms={
-  chase:{value:0},cameraWorld:{value:new T.Matrix4()},sceneMap:{value:frame.texture},zMap:{value:depth},lightMap:{value:glow.texture},
+  exposure:{value:1},rainMap:{value:null as null|T.Texture},wet:{value:0},simple:{value:0},chase:{value:0},cameraWorld:{value:new T.Matrix4()},sceneMap:{value:frame.texture},zMap:{value:depth},lightMap:{value:glow.texture},
   px:{value:new T.Vector2()},lens:{value:new T.Vector4()},shift:{value:new T.Vector3()},
   sunPoint:{value:new T.Vector3()},yaw:{value:0},cut:{value:hdr?1.14:.74}
  };
  const screen=(body:string,display:boolean)=>new FullScreenQuad(new T.ShaderMaterial({
   uniforms,depthTest:false,depthWrite:false,toneMapped:display,
   vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
-  fragmentShader:`varying vec2 v;uniform sampler2D sceneMap,zMap,lightMap;
-   uniform vec2 px; uniform vec4 lens; uniform vec3 shift,sunPoint; uniform float yaw,cut,chase;uniform mat4 cameraWorld;
+  fragmentShader:`varying vec2 v;uniform sampler2D sceneMap,zMap,lightMap,rainMap;
+   uniform float wet,simple;
+   uniform vec2 px; uniform vec4 lens; uniform vec3 shift,sunPoint; uniform float yaw,cut,chase,exposure;uniform mat4 cameraWorld;
    `+body
  }));
  // Pack local contact attenuation into the unused alpha of the glow pass.
@@ -45,7 +47,7 @@ export function drivingLens(gl:T.WebGLRenderer){
   float z=distanceAt(v);
   float focus=smoothstep(1.8,3.,z)*(1.-smoothstep(14.,44.,z));
   float ao=0.;
-  if(focus>0.){
+  if(focus>0.&&simple<.5){
    float r=.19;
    vec2 p=clamp(lens.xy*r/z,px*2.5,px*18.);
    ao=occlusion(v,vec2(p.x,0.),z,r)+occlusion(v,vec2(0.,p.y),z,r);
@@ -80,7 +82,7 @@ export function drivingLens(gl:T.WebGLRenderer){
     travel*=smoothstep(.992,1.05,chassis);
   }
   float width=length(travel/px);
-  if(width>.55){
+  if(width>.55&&simple<.5){
     travel*=min(1.,11.5/width);
     vec3 accum=c;float total=1.;
     for(int i=1;i<=4;i++){
@@ -95,7 +97,8 @@ export function drivingLens(gl:T.WebGLRenderer){
     c=accum/total;
   }
   c*=1.-textureLod(lightMap,v,0.).a*smoothstep(1.9,3.5,z);
-  vec3 tight=scatter(v,.55),wide=scatter(v,2.45),veil=scatter(v,4.42);
+  vec3 tight=textureLod(lightMap,v,1.).rgb,wide=vec3(0.),veil=vec3(0.);
+  if(simple<.5){tight=scatter(v,.55);wide=scatter(v,2.45);veil=scatter(v,4.42);}
   vec3 glare=tight*.085+wide*.11+veil*.085;
   // The solar disk only contributes a lens ghost when it is actually
   // exposed in the scene. Trees and the window frame occlude the source.
@@ -108,11 +111,38 @@ export function drivingLens(gl:T.WebGLRenderer){
       vec3(.32,.15,.052)*exp(-length(d)*6.1)+vec3(.15,.086,.041)*exp(-abs(d.y)*170.-abs(d.x)*6.));
   }
   vec3 col=max(vec3(0.),c+glare*mix(.28,1.,smoothstep(.95,3.,z)));
+  // A drop refracts the HDR scene first. Broad glints borrow colour from
+  // in-frame light sources. The opaque depth comparison is on the glass pass.
+  if(wet>.5){
+    vec4 rain=texture2D(rainMap,v);
+    if(rain.a>.001||rain.b>.002){
+     vec2 n=(rain.rg-.5)*2.;
+     float h=rain.b;
+     float mist=rain.a;
+     float steep=clamp(length(n),0.,1.);
+     vec2 offset=n*vec2(px.x/px.y,1.);
+     vec2 refractUv=v-offset*(.008+.022*h);
+     vec3 refracted=texture2D(sceneMap,refractUv).rgb;
+     vec3 wash=textureLod(sceneMap,v+offset*.032,0.).rgb;
+     vec3 prism=min(vec3(3.),mix(refracted,wash,.296));
+     vec3 pin=textureLod(lightMap,v+offset*.106,1.376).rgb;
+     vec3 spot=textureLod(lightMap,v,3.87).rgb;
+     vec3 sky=texture2D(sceneMap,clamp(v+vec2(.012,.089),.0,1.)).rgb;
+     float cap=smoothstep(.095,.59,dot(n,vec2(-.47,.88)));
+     float scale=.139+min(1.,dot(sky+spot,vec3(.27,.56,.17)));
+     vec3 rim=vec3(.79,.895,1.)*scale*(.037+.481*cap*cap);
+     vec3 highlight=pin*1.27+spot*.39+rim;
+     float bend=clamp(h*1.31+.77*steep,0.,1.)*smoothstep(.003,.105,h);
+     float strength=.638+.172*steep;
+     col=mix(col,prism*(.893-.47*steep)+highlight,bend*strength);
+     col+=mist*(vec3(.0009,.00157,.00224)+spot*.047);
+    }
+  }
   float luma=dot(col,vec3(.2126,.7152,.0722));
   col=mix(vec3(luma),col,.909);
   col*=mix(vec3(.92,.974,1.053),vec3(1.032,1.003,.945),smoothstep(.035,.73,luma));
   col*=1.033-.35*dot(uv,uv);
-  gl_FragColor=vec4(col,1.);
+  gl_FragColor=vec4(col*exposure,1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
   // Sub-LSB dither on the display signal softens gradients in the sky.
@@ -135,11 +165,13 @@ export function drivingLens(gl:T.WebGLRenderer){
    gl.setRenderTarget(null);
    const display=gl.compileAsync(preview,camera);
    gl.setRenderTarget(frame);
-   return Promise.all([display,gl.compileAsync(scene,camera)]).finally(()=>plane.dispose());
+   return Promise.all([display,gl.compileAsync(scene,camera),rain.warm(camera)]).finally(()=>plane.dispose());
   }catch(error){plane.dispose();throw error;}
   finally{gl.setRenderTarget(old)}
  }
- function render(scene:T.Scene,camera:T.PerspectiveCamera,sun:T.Vector3,speed:number,turn:number,chase=false){
+ function render(scene:T.Scene,camera:T.PerspectiveCamera,sun:T.Vector3,speed:number,turn:number,chase=false,exposure=1){
+  uniforms.exposure.value=exposure;
+  uniforms.simple.value=+(quality.msaa===0);
   gl.getDrawingBufferSize(size);
   const scale=Math.min(1,Math.sqrt(quality.drive/(size.x*size.y)));
   const w=Math.max(2,Math.round(size.x*scale)),h=Math.max(2,Math.round(size.y*scale));
@@ -164,10 +196,11 @@ export function drivingLens(gl:T.WebGLRenderer){
   const old=gl.getRenderTarget();
   try{
    gl.setRenderTarget(frame);gl.render(scene,camera);
+   uniforms.wet.value=+rain.active;
+   if(rain.active)uniforms.rainMap.value=rain.draw(camera,depth,w,h);
    gl.setRenderTarget(glow);extract.render(gl);
   }finally{gl.setRenderTarget(old)}
   print.render(gl);
  }
  return {render,warm,stats:()=>({hdr,msaa:frame.samples,width:frame.width,height:frame.height,shutterDistance:uniforms.shift.value.length()})};
 }
-

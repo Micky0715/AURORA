@@ -1,22 +1,34 @@
-import {lines} from './dialogue';
+import {AcousticZone} from './acoustic-zone';
+import type {Shift,ShiftCue} from './powertrain';
+type Motion={
+ active:boolean;paused:boolean;speed:number;gear:number;rpm:number;gas:number;brake:number;
+ throttle:number;load:number;engineBrake:number;exhaust:number;cut:number;blip:number;
+ rain:number;wet:number;tunnel:number;
+};
+import {lines,speechFile} from './dialogue';
 import type {EventName,Vehicle} from './vehicle';
 
 const motor=['idle','low','mid','pull','high','coast'];
 const palette=['starter','flare','lift','lowRelease','highRelease','shiftUp','shiftDown','cutout','exhaust',
  'latch','unseal','thunk','insideClose','unlock','liftStart','liftRun','liftEnd','forest','lake','tires','wind','room','tick','tock','buckle','paddle'];
 const clips:Record<string,string>={};
+for(const k of ['roof','drops','shower','spray','wipeUp','wipeBack','splash','servo','vault'])clips[k]='acoustics/road/'+k+'.wav';
 for(const k of motor)clips[k]='motor-'+k+'.wav';
+// Two CC0 beds retain the same RPM anchors with the recorded sweep removed.
+clips.pull='acoustics/road/thrust.wav';
+clips.cruise='acoustics/road/cruise.wav';
+clips.high='acoustics/road/redline.wav';
 for(const k of palette)clips[k]='acoustics/'+k+'.wav';
 for(const k of ['Score90','Score45'])clips[k]='acoustics/'+k+'.mp3';
 
-for(const k of Object.keys(lines))clips['speech/'+k]='acoustics/voice/'+k+'.wav';
+for(const k of Object.keys(lines))clips['speech/'+k]=speechFile(k);
 
 type Bus='engine'|'ambient'|'assistant'|'music';
 type Destination=Bus|'external'|'effects';
 type NodePair={source:AudioBufferSourceNode,volume:GainNode,pan:StereoPannerNode};
 const clamp=(n:number,min=0,max=1)=>Math.min(max,Math.max(min,n));
 const ramp=(p:AudioParam,value:number,now:number,t=.04)=>p.setTargetAtTime(value,now,t);
-const tune=[980,1635,2730,4530,7230];
+const tune=[1050,1650,2730,4500,7170];
 // One decoder shared by the preload queue. This never opens an output device.
 const decoder=typeof OfflineAudioContext==='undefined'?null:new OfflineAudioContext(2,1,48000);
 export class Soundstage {
@@ -36,8 +48,9 @@ export class Soundstage {
  private lows!:BiquadFilterNode;
  private outsideEQ!:BiquadFilterNode;
  private enginePan!:StereoPannerNode;
- private lastTime=-1;private lastGear=1;
- private shiftAt=-10;private lastLift=-10;
+ private lastTime=-1;private lastLift=-10;
+ private space?:AcousticZone;
+ private blipAt=-10;
  private oldGas=0;private throttle=0;
  private shut=false;private pauseAudio=false;private silent=false;
  private inside=false;
@@ -94,6 +107,7 @@ export class Soundstage {
   this.lows=c.createBiquadFilter();this.lows.type='lowshelf';this.lows.frequency.value=205;
   this.enginePan=c.createStereoPanner();
   this.buses.effects.connect(this.motorEQ).connect(this.lows).connect(this.enginePan).connect(this.buses.engine);
+  this.space=new AcousticZone(c,this.enginePan,this.buses.engine);
   this.outsideEQ=c.createBiquadFilter();this.outsideEQ.type='lowpass';this.outsideEQ.Q.value=.23;
   this.buses.external.connect(this.outsideEQ).connect(this.buses.ambient);
   // Short studio wall returns. No feedback loop and no extra context on re-entry.
@@ -138,12 +152,15 @@ export class Soundstage {
  }
  private connectLoops(){
   if(!this.context||!this.buses.engine||this.shut)return;
-  for(const key of [...motor,'lowRelease','highRelease','exhaust','liftRunL','liftRunR','tires','windL','windR','room','forest','lake']){
+  const tail=this.buffers.get('vault');
+  if(tail)void this.space?.install(tail).catch(()=>this.unavailable.add('vault'));
+  for(const key of [...motor,'cruise','roof','drops','shower','spray','lowRelease','highRelease','exhaust','liftRunL','liftRunR','tires','windL','windR','room','forest','lake']){
    if(this.loops.has(key))continue;
    const id=key.replace(/(liftRun|wind)[LR]$/,'$1');
-   const bus=id==='liftRun'?'ambient':['tires','wind','room','forest','lake'].includes(id)?'external':'effects';
+   const bus=['liftRun','roof','drops'].includes(id)?'ambient':['shower','spray','tires','wind','room','forest','lake'].includes(id)?'external':'effects';
    const node=this.create(id,bus,0,key.endsWith('L')?-.78:key.endsWith('R')?.78:0,1);
    if(!node)continue;
+   if(id==='tires'||id==='spray')this.space?.tyre(node.pan);
    node.source.loop=true;
    node.source.start(0,key.endsWith('R')?.47:0);
    this.loops.set(key,node);
@@ -272,9 +289,29 @@ export class Soundstage {
   else if(ev==='shutdown'){this.stop('starter');this.stop('flare');this.sound('cutout',.71,0,.96,'effects');}
   else if(ev==='rev')this.sound('flare',1.02,0,1.066,'effects');
   else if(ev==='select')this.sound('unlock',.25,0,1.08);
+  else if(ev==='dial')this.sound('tick',.36,.17,k==='mode'?.84:1.16,'ambient','dial');
  };
+ transmission(cue:ShiftCue,s:Shift,rpm:number,exhaust:number){
+  const c=this.context;
+  if(!c||this.shut||this.pauseAudio)return;
+  const up=s.direction>0;
+  if(cue==='contact')this.sound('paddle',.48,up?.39:-.39,up?1.055:.98,'ambient','paddle');
+  if(cue==='blip'){
+   this.blipAt=c.currentTime;
+   this.sound('shiftDown',(.18+rpm/23900)*exhaust,0,clamp(.81+rpm/16800,.8,1.24),'effects','downstroke');
+  }
+  if(cue==='engage'&&up)this.sound('shiftUp',.22+.16*exhaust,0,clamp(.82+rpm/22600,.89,1.22),'effects','upstroke');
+ }
+ sweep(up:boolean,duration:number,water:number){
+  const k=up?'wipeUp':'wipeBack',time=Math.max(.26,duration);
+  this.sound(k,.138+.09*water,up?-.16:.08,clamp(.737/time,1,2.38),'ambient','rubber');
+  this.sound('servo',.061,.04,clamp(.502/time,.77,1.52),'ambient','motorArm');
+ }
+ splash(speed:number,wet:number,side:number){
+  if(speed>5&&wet>.2)this.sound('splash',(.12+.29*clamp(speed/36))*wet,side*.6,.85+speed/125,'external','water');
+ }
  // External panning is camera-relative. Independent side wind follows the glass.
- update(vehicle:Vehicle,m:{active:boolean,paused:boolean,speed:number,gear:number,rpm:number,gas:number,brake:number},inside:boolean,pan:number){
+ update(vehicle:Vehicle,m:Motion,inside:boolean,pan:number){
   this.inside=inside;
   const c=this.context;
   if(!c||this.pauseAudio||this.shut)return;
@@ -290,48 +327,58 @@ export class Soundstage {
   const gas=m.active?m.gas:0;
   const speed=m.active?m.speed:0;
   const running=vehicle.power!=='off';
-  const rpm=running?(speed>.24?m.rpm:vehicle.idleRPM):0;
-  this.throttle+=(gas-this.throttle)*(1-Math.exp(-dt*(gas?14:8)));
-  if(m.active&&m.gear!==this.lastGear&&speed>1&&quiet){
-   this.shiftAt=t;
-   this.sound(m.gear>this.lastGear?'shiftUp':'shiftDown',.32,0,1,'effects','shift');
-   this.sound('paddle',.41,.12,m.gear>this.lastGear?1:.86,'ambient','gear');
-  }
-  this.lastGear=m.gear;
+  const rpm=running?(m.active&&(speed>.24||m.throttle>.025)?m.rpm:vehicle.idleRPM):0;
+  this.throttle=m.active?m.throttle:0;
+  const outside=1-m.tunnel,weather=road*quiet;
+  this.space?.update(m.tunnel,m.load,rpm,aperture,!!weather);
   if(gas<this.oldGas-.34&&speed>9&&rpm>3500&&t>this.lastLift+.65){
    this.sound('lift',.27,0,clamp(rpm/6370,.8,1.1),'effects');this.lastLift=t;
   }
   this.oldGas=gas;
   if(!vehicle.revving&&this.live.has('flare'))this.stop('flare',.09);
   if(!running&&this.live.has('starter'))this.stop('starter');
-  const cut=1-.53*Math.sin(Math.PI*clamp((t-this.shiftAt)/.18));
-  const coasting=(1-this.throttle)*clamp((speed-1.1)/5);
+  const boost=m.active?Math.max(m.blip,.68*clamp(1-(t-this.blipAt)/.24)):0;
+  const cut=1-.51*m.cut*(1-boost);
+  const coasting=clamp((1-this.throttle)*clamp((speed-1.1)/5)*.76+m.engineBrake*.33)*(1-boost);
   this.isCoasting=coasting>.25;
   const envelope=clamp((rpm-130)/720)*quiet*cut*(vehicle.revving?.32:1);
-  const load=clamp(this.throttle*.81+speed/215-.2*m.brake);
-  const volume=envelope*(.57+.42*load+.08*aperture);
+  const load=m.active?clamp(m.load+.45*boost):0;
+  const volume=envelope*(.54+.406*load+.08*aperture+.14*boost)*(1-.035*m.tunnel);
   const pitch=clamp(rpm,tune[0],tune[4]);
   for(const [i,anchor] of tune.entries()){
    const edge=pitch<anchor?tune[i-1]:tune[i+1];
    const delta=pitch===anchor?0:clamp(Math.log(pitch/anchor)/Math.log(edge/anchor));
-   this.gain(motor[i],volume*Math.cos(delta*Math.PI*.5)*Math.sqrt(1-.77*coasting**2),rpm/anchor,.031);
+   const band=volume*Math.cos(delta*Math.PI*.5)*Math.sqrt(1-.77*coasting**2);
+   if(i===3){
+    // The steady-load recording and the faster pull share an RPM anchor.
+    // Crossfade them by torque, including the throttle blip on a downshift.
+    const attack=clamp((load-.21)/.491);
+    const mix=.241+1.229*attack*attack*(3-2*attack);
+    this.gain('cruise',band*Math.cos(mix),rpm/anchor,.044);
+    this.gain('pull',band*Math.sin(mix),rpm/anchor,.044);
+   }else this.gain(motor[i],band,rpm/anchor,.031);
   }
   const high=clamp((rpm-3820)/2030);
   this.gain('lowRelease',coasting*volume*clamp((4050-rpm)/1340)*.45,rpm/3130);
   this.gain('coast',coasting*volume*(1-high)*.59,rpm/2720);
   this.gain('highRelease',coasting*volume*high*.87,rpm/6375);
-  this.gain('exhaust',volume*clamp((rpm-3210)/2400)*(.12+load*.32+aperture*.11),rpm/6220);
-  ramp(this.motorEQ.frequency,inside?1180+load*1420+aperture*6800:8150+2700*load,t,.073);
-  ramp(this.lows.gain,inside?3.2-aperture*1.9:.6,t,.08);
+  this.gain('exhaust',volume*clamp((rpm-3210)/2400)*(.105+load*.31+aperture*.105+.19*boost)*(m.active?m.exhaust:1),rpm/6220);
+  ramp(this.motorEQ.frequency,inside?1280+load*(1190+2020*m.exhaust)+aperture*6380+boost*2100:8150+2700*load,t,.073);
+  ramp(this.lows.gain,inside?2.45-aperture*1.72-m.tunnel*.66:.6,t,.08);
   ramp(this.enginePan.pan,inside?(right-left)*.26:clamp(pan,-.69,.69),t,.07);
   ramp(this.room.gain,m.active?0:inside?.021:.087,t,.09);
   ramp(this.outsideEQ.frequency,inside?1050+aperture*9700:10500,t,.055);
   const opening=.23+.77*aperture;
   const roadGain=road*quiet*opening;
-  const rush=(speed/47)**1.58*quiet;
-  this.gain('forest',roadGain*.24);
-  this.gain('lake',roadGain*.36);
-  this.gain('tires',road*quiet*(.1+.14*opening)*clamp(speed/28)**.72,.81+speed/105);
+  const rush=(speed/47)**1.58*quiet*(1-.44*m.tunnel);
+  const wet=weather*m.wet,fall=weather*Math.pow(m.rain,.78);
+  this.gain('roof',fall*(inside?.3:.072),.981+m.rain*.082,.115);
+  this.gain('drops',fall*(inside?.248:.153)*(.81+speed/46),.925+speed/180,.116);
+  this.gain('shower',fall*(.198+.54*aperture),1,.187);
+  this.gain('spray',wet*(.38+.36*opening)*clamp(speed/29)**.72,.819+speed/115,.138);
+  this.gain('forest',roadGain*.204*outside*(1-.68*m.rain));
+  this.gain('lake',roadGain*.284*outside*(1-.68*m.rain));
+  this.gain('tires',road*quiet*(.12+.16*opening)*(1-.51*wet)*clamp(speed/28)**.72,.81+speed/105);
   this.gain('windL',rush*(inside?.076+.49*left:.34),.88+speed/159);
   this.gain('windR',rush*(inside?.076+.49*right:.34),.91+speed/168);
   this.gain('room',(1-road)*.046*opening);
@@ -344,7 +391,7 @@ export class Soundstage {
    this.analyser.getFloatTimeDomainData(this.scratch);
    for(const v of this.scratch)peak=Math.max(peak,Math.abs(v));
   }
-  return {peak,loops:this.loops.size,samples:motor.filter(id=>this.buffers.has(id)).length,
+  return {peak,zone:this.space?.stats(),loops:this.loops.size,samples:motor.filter(id=>this.buffers.has(id)).length,
    live:this.live.size,clips:this.buffers.size,missing:[...this.unavailable],contexts:this.started,
    state:this.context?.state||'locked',levels:{...this.settings},muted:this.silent,
    events:{...this.counters},ducking:this.duck,load:this.throttle,coasting:this.isCoasting,

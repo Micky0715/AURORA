@@ -1,45 +1,68 @@
-# V17 验收登记
+# Experience 2.0 验收登记
 
-交付入口为 [启动与体验](../README.md)。现场核查建议先看 [45 秒脚本](SCRIPT_45.md)，再按 [连续对话](VOICE_ARCHITECTURE.md) 和 [试驾说明](../README.md) 操作。完整片另见 [90 秒脚本](SCRIPT_90.md)。本表按功能列出已经具备的证据，不将实现、编译或页面加载当作体验验收。
+基线 RUNTIME_VERIFIED · VISUAL_VERIFIED · AUDIO_VERIFIED。[网页演示全程录屏，静音](v2/baseline/V17-live.webm) · [基线记录](v2/baseline/summary.json) · [逐镜记录](AURORA_V2_SDD.md) · [V17 原始登记](V17_ACCEPTANCE_CHECKLIST.md)。声音来自单独审听的同版成片。真人语音状态独立登记。
 
-|状态|本项目含义|
-|---|---|
-|IMPLEMENTED|已实现，有源码或本地素材|
-|UNIT_VERIFIED|执行隔离测试，断言满足期望|
-|RUNTIME_VERIFIED|在实际浏览器或本机运行时完成对应操作和结果检查|
-|VISUAL_VERIFIED|已查看实际渲染图、对照图或成片抽帧，未进行独立观众评分|
-|AUDIO_VERIFIED|实际采集和回听音频，并检查相应信号数据。未做会议室音响或多人听评|
-|LIVE_VOICE_VERIFIED|真人在实际输入设备上说话并成功控制车模。本轮未获得此状态|
-|BLOCKED|需要外部输入、权利证明或另一套设备|
-|NOT_IMPLEMENTED|此版本没有相应功能|
+## 01 · 车门 · RUNTIME_VERIFIED / VISUAL_VERIFIED
 
-## 各阶段
+左右单开、双开、半窗、20 轮双门开关、两次展开复原、18.88% 开度反向关闭、展示开关和驾驶舱内关门均执行。普通操作比对 76 个原车网格，固定件矩阵最大差值 0，复原顶点最大误差 0。原版导演编排下新门体从 0 播至 54 秒，采样 7,757 帧，其中 2,428 帧有门打开，41 个固定节点矩阵最大变化 0。 [逐项证据和复现方法](VEHICLE_COMPONENT_MAP.md)。
 
-|阶段与功能|验收状态|验收范围与证据|
-|---|---|---|
-|0 · 旧项目、依赖与基准|RUNTIME_VERIFIED · VISUAL_VERIFIED|[13 项原功能盘点](FEATURE_INVENTORY.md)、[模型结构](baseline/models.json)、[原始画面与性能](VISUAL_BASELINE.md)。保留用户场景，未新增常驻热点。|
-|1 · 统一车况、工具与执行|IMPLEMENTED · UNIT_VERIFIED · RUNTIME_VERIFIED|[状态管理](VEHICLE.md)、[22 个工具](TOOL_REGISTRY.md)、[执行器测试](evidence/tests-state.log)。检查并行、顺序、反转、重复、取消、非法参数和拆解端点。|
-|2 · 发动机及分层声场|IMPLEMENTED · RUNTIME_VERIFIED · AUDIO_VERIFIED|[声音系统](AUDIO_SYSTEM.md) 与 [实测](evidence/p2.log)。启动、空挡、升转、行驶、升挡、收油、熄火、门窗、环境、对白、音乐、内外滤波。特定车型原声认证见下表。|
-|3 · 手套、机位、仪表和日照|IMPLEMENTED · RUNTIME_VERIFIED · VISUAL_VERIFIED|[眼点试验](evidence/eyes.json) 与 [画廊](compare.html)。实际查看精简、完整和隐藏模式、双侧转向与阳光/树荫。|
-|4 · 门窗、舱盖、玻璃、灯光|IMPLEMENTED · UNIT_VERIFIED · RUNTIME_VERIFIED · VISUAL_VERIFIED · AUDIO_VERIFIED|[45 项展厅](evidence/studio17-cases.json) 与 [玻璃和灯](evidence/p4b.log)。检查窗沿和左右开度、父子联动、舱盖、实际光源、机械声。|
-|5 · 意图、参数、复合与约束|IMPLEMENTED · UNIT_VERIFIED · RUNTIME_VERIFIED|[语音专项](VOICE_REPORT.md) 与 [22 步页面文字交互](evidence/talk17.json)。分开统计状态约束拦截与执行成功。|
-|6 · 麦克风输入链及预设|IMPLEMENTED · RUNTIME_VERIFIED · VISUAL_VERIFIED · AUDIO_VERIFIED|[本地文件音源](evidence/allvoices.json)、[权限拒绝](evidence/micblocked-states.json)、[字幕降级](evidence/noaudio17.json)。五条采集路径和语音 UI 已核查。[数量残句](evidence/adjustments.log) 与 [车窗复测页](evidence/check-chrome-nominal.json) 另测。真人验证单列。|
-|7 · 镜头、驶入公路和镜面|IMPLEMENTED · RUNTIME_VERIFIED · VISUAL_VERIFIED|[相机代码](../cinema.ts)、[机位检查](evidence/cams17b.log)、[后向倒影](evidence/mirrorNew-cases.json)。含命名机位、驾驶员视角、车外、工程视角与动态后视镜。|
-|8 · 90 秒展示|IMPLEMENTED · RUNTIME_VERIFIED · VISUAL_VERIFIED · AUDIO_VERIFIED|[九章](evidence/controlb-controls.json)、[连续三轮](evidence/roll90.log)、[成片](evidence/final90-output.json)。|
-|9 · 45 秒剪辑、控制与交接|IMPLEMENTED · RUNTIME_VERIFIED · VISUAL_VERIFIED · AUDIO_VERIFIED|[八章](evidence/controlq-controls.json)、[连续三轮](evidence/roll45.log)、[七项接管](evidence/handoff17.json)、[成片](evidence/final45-output.json)。持续时间存在异常轮次，详见性能报告。|
-|10 · 全屏、待机、选配、工程、质量档|IMPLEMENTED · RUNTIME_VERIFIED · VISUAL_VERIFIED|[窗口尺寸与待机](evidence/idle17.log)、[功能报告](FUNCTIONAL_REPORT.md)、[性能报告](PERFORMANCE.md)。观察了不同屏幕比例和一套物理设备上的多档结果。|
-|11 · 回归、对照、试听与交付|RUNTIME_VERIFIED · VISUAL_VERIFIED · AUDIO_VERIFIED|[Chrome 驾驶](evidence/riding17-cases.json)、[Edge 驾驶](evidence/ridingEdge-cases.json)、[同机位对照及图集](VISUAL_COMPARISON.md)、[浏览器图集检查](evidence/gallery17.json)、[本地启动](../README.md)。ZIP 外另附发布校验，避免将压缩包自身摘要写回压缩包。|
+## 02 · 中文指令 · UNIT_VERIFIED / RUNTIME_VERIFIED / AUDIO_VERIFIED
 
-## 尚不能通过的项目
+[多轮、真实模型解码与文件输入证据](VOICE_INTERACTION.md)。文字旧版 233 例及新增 194 例通过，另 81 项断句与调整检查通过。真人麦克风为 BLOCKED，尚无现场发声样本。驾驶控制在本阶段只核对选项与工具，路面、实车动力和音画另分阶段登记。
 
-|项目|状态|原因|
-|---|---|---|
-|真人自然语速、快语速、噪声、口音|BLOCKED · 未达 LIVE_VOICE_VERIFIED|没有真人口述数据。不能用生成录音或文本回归代替。|
-|特定 SF90 XX 车型完整分挡实录|BLOCKED|缺少经认证且授权的完整录音。实际声场为真实多来源采样混合。|
-|任何电脑都保持 60 / 30 FPS|BLOCKED|实测有长帧，放电阶段部分试驾样本平均低于 30 FPS。未覆盖其他物理机器。|
-|面向公众的在线地址与外部分发|BLOCKED|车辆权利链和识别模型权重用途需复核。本地回环版本可运行。|
-|不存在的独立后备箱、后窗、电动折镜、完整人体 IK|NOT_IMPLEMENTED|提供前备箱与后动力舱盖。镜面有后景，手套和手腕随方向盘转动。|
-|外部大模型服务与额外地图|NOT_IMPLEMENTED|本地规则、离线识别和一条湖滨公路覆盖本轮场景。|
-|完整历史编程桌面录像|NOT_IMPLEMENTED|交付两条产品展示影片与可追溯的开发阶段证据。|
 
-[实际文件清单](CHANGES.md) · [模型与声音许可](ASSET_MANIFEST.md) · [问题及使用建议](KNOWN_ISSUES.md)
+## 03 · 驾驶位 · RUNTIME_VERIFIED / VISUAL_VERIFIED
+
+Chrome 162，高画质 1920 × 1080，实拍对比 [原驾驶位](v2/driver/baseDriver-compact.png)、[新版精简](v2/driver/corsa3-compact.png)、[完整](v2/driver/corsa3-full.png)、[隐藏](v2/driver/corsa3-none.png)、[驾驶舱](v2/driver/corsa3-ignition.png)、[方向盘](v2/driver/corsa3-grip.png)、[左](v2/driver/corsa3-steer-a.png)、[右](v2/driver/corsa3-steer-d.png)、[入弯](v2/driver/corsa3-curve.png)、[侧镜](v2/driver/corsa3-mirror.png)。同一方向盘角驱动轮缘和两手。静止驾驶位短采样 288 帧，帧时中位数 11.9 ms、P95 12.7 ms。此数值不涵盖后续天气与隧道。当前瓶颈仍有整车全精度几何、粗粒度材质批次、预热成本和多次反射渲染。
+
+## 04 · 动力与听感 · UNIT_VERIFIED / RUNTIME_VERIFIED / AUDIO_VERIFIED
+
+[逐半秒曲线](v2/powertrain.json)。在项目目录用 Node 24 执行 `node tests/powertrain.mjs`，附加 `--write` 重建曲线。平直干地，从静止持续 77% 油门。湿地、舒适、运动、赛道首次自动升挡前读数依次 4353、5284、6647、7499 rpm。6 秒分别为 66.70、84.23、107.73、117.16 km/h。所有模式共用 57 m/s 的模拟限速。30、60、120、144 Hz 测试中每种模式的换挡序列一致，12 秒距离与各自 120 Hz 的差均小于 2.5 米。静止升挡、最高挡升挡、一挡降挡、36 m/s 四降三与换挡重入均被拒绝。
+
+Chrome 实际按 W、松油、切运动和手动、Q 降挡、E 升挡，核对转速变化、升降挡事件、只有两次主动拨片，卷积节点 48 kHz，缺失素材 0。首轮监听总线峰值 0.475，RMS 0.0888，测试录音采集器报告一次帧间隙，未将该文件用于交付。回听发现松油后自动升挡时机不理想，改为同时检查实时踏板需求。复验数据另附。
+
+
+
+## 05 · 变速箱、拨片与模式 · UNIT_VERIFIED / RUNTIME_VERIFIED / VISUAL_VERIFIED / AUDIO_VERIFIED
+
+[完整升降挡记录](v2/shifts.json)，重跑 `node tests/gearbox.mjs --write`。120 Hz 下自动换挡从提出到复位约 0.300、0.183、0.125、0.350 秒（Comfort / Sport / Race / Wet），减速时首次降挡的起始转速为 2083、2853、3331、1762。全程 1→8→1 连续手动换挡共 14 个接触事件、7 次补油，2–8 挡逐挡检查降挡超转拒绝。四种模式减速均回到 1 挡静止，松油后没有额外升挡。
+
+[实机对照表](v2/driver/dynamic.json) · [加速与转速原始数据](v2/driver/motor2-rows.json) · [逐次声音事件](v2/driver/motor2-events.json) · [试听湿地、舒适、运动、赛道各 6 秒](v2/driver/four-modes.wav)。Chrome 162 同一出发点、1 挡静止、干地、77% 油门，到 6.02 秒后的第一帧车速依次为 66.92、84.60、108.13、117.51 km/h。加速段 0.25 至 5.92 秒的立体声总线 RMS 依次为 −20.61、−20.56、−19.99、−19.39 dBFS。峰值 0.429。采集器报告一次跨度为 384 采样点的间隙（8 ms），这是听感参考，不能用于样本级对齐。排气独立倍率依次为 0.51、0.64、1.08、1.29，总线还含发动机、风、路噪和换挡。
+
+- [驾驶设置](v2/driver/settings.jpg)。G 收起，驾驶时 M 切换变速箱，1–4 模式，Q/E 主动换挡，L 远近灯，R 雨刮，V 语音。动力选择和语音走同一工具校验。自动切换不拉动手指。主动拨片会切到手动。
+- [降挡前](v2/driver/blade-down-rest.jpg) · [左手施力](v2/driver/blade-down.jpg) · [升挡前](v2/driver/blade-up-rest.jpg) · [右手施力](v2/driver/blade-up.jpg)。对全部拨片顶点检查，主动侧最大位移 14.03 与 14.17 mm，另一侧为零，复位后两侧均为零。状态从 4 降到 3 再升到 4。
+- [Comfort](v2/driver/comfort.jpg) · [Sport](v2/driver/sport.jpg) · [Race](v2/driver/race.jpg) · [Wet](v2/driver/wet.jpg)。四主题共用物理仪表屏，模式、转速、挡位和变速箱状态来自同一状态。
+
+
+
+## 06 · 道路 · UNIT_VERIFIED / RUNTIME_VERIFIED / VISUAL_VERIFIED
+
+[几何净空](v2/clearance.json) · [实跑统计](v2/route/lap.json) · [逐帧](v2/route/run.csv) · [演示踏板模拟](v2/route.json)。新环线平面弧长 1737.89 m，采样坡度最大绝对值约 8.19%。测试按 0.25 m 采样路线，首尾位置重合。三个铺装横向采样点的最大误差小于 0.07 mm。按 1 m 搜索最近路段，近侧路树根中心至车道边界最小约 1.84 m，林带约 3.57 m。数据不代表逐叶碰撞精度。
+
+首次实跑后发现旧林带仍使用原始坐标，部分树干落入改线后的弯道，树冠穿入隧道。重算高程、坡面根部位置和禁种带，并将远景卡片按与相机的实际距离淡出。[弯道错误](v2/route/route1-311.jpg) → [弯道复查](v2/route/route2-311.jpg)，[隧道错误](v2/route/route1-1304.jpg) → [复查](v2/route/route2-1304.jpg)。桥侧出现重复裸土，再以真实坡面填补林地并增加多尺度岩石材质。[裸坡](v2/route/route2-l712.jpg) → [林带](v2/route/route3-698.jpg)。
+
+第三轮 Chrome 162，高画质 1080p，无传送，以正常动力闭环跑过 [秋林](v2/route/route3-265.jpg)、[上坡](v2/route/route3-389.jpg)、[入桥](v2/route/route3-533.jpg)、[湖景](v2/route/route3-648.jpg)、[入洞](v2/route/route3-1057.jpg)、[洞内](v2/route/route3-1308.jpg)、[出口](v2/route/route3-1490.jpg)、[泊位](v2/route/route3-1590.jpg) 后越过起点。69.926 s 内采得 8850 帧，约 126.56 FPS，帧时 P50 / P95 / P99 为 6.1 / 12.2 / 18.1 ms，含截图开销。隧道内 2168 帧，实际通行 15.69 s。此轮只测试晴天，不替代雨夜性能。命令 `node tests/surface.mjs` 与 `node tests/route.mjs` 可复核净空和动力计算。
+
+
+
+## 07 · 昼夜与灯光 · RUNTIME_VERIFIED / VISUAL_VERIFIED
+
+在 Chrome 162、1920 × 1080、High，从 539.67 米驶至 1648.64 米。经文本入口执行切换黄昏、夜晚、远光、近光、恢复白天，全部成功，采到 [4,681 帧](v2/lighting/transition.json)。时间参数相邻样本最大变化 0.01474，前灯、尾灯、隧道照明和反射镜随行程更新。含截图和等待的测量不充当性能基准。查看 [桥上](v2/lighting/cycle3-start.jpg)、[夜间公路](v2/lighting/cycle3-870.jpg)、[洞口](v2/lighting/cycle3-1048.jpg)、[灯下手套](v2/lighting/cycle3-1182.jpg)、[出洞](v2/lighting/cycle3-1511.jpg)、[返回白天](v2/lighting/cycle3-day.jpg)。同位置对比 [关闭](v2/lighting/cycle2-22.jpg)、[近光](v2/lighting/cycle2-23.jpg)、[远光](v2/lighting/cycle2-24.jpg)。
+
+首轮修正了展厅补光照亮夜间车门的问题。二次修正让暖色天空直接过渡到蓝调，桥上固定位置对比 15 个时刻，包括 [0.50](v2/lighting/evening-50.jpg)、[0.70](v2/lighting/evening-70.jpg)、[1.00](v2/lighting/evening-100.jpg)。室外光按时间与多云程度变化，隧道遮蔽按车辆里程独立计算。路灯采用三盏移动范围内点光源、路面局部光斑与发光灯具。隧道 12 米灯距决定墙面光带及两盏舱内补光的相位，限制作阴影的光源数量。
+
+
+
+## 08 · 天气、车窗水膜与雨刮 · UNIT_VERIFIED / RUNTIME_VERIFIED / VISUAL_VERIFIED
+
+- 执行 `node tests/weather.mjs --write` 在 [实际 Silk 网格和 30、60、120 Hz 环境](v2/weather.json) 验证。刮条中心线采样 18,291 点，全部有玻璃承托。相对三角表面的垂直间隙范围 0.27–2.18 mm。双臂中心线最小采样间距 37.44 mm。五种模式按 20 秒运行再断电归位，关、间歇、低、高、自动分别完成 0、6、17、28、25 周期。测试条件为恒定 92% 降雨、27 m/s。
+- 首次按原车 205 面读取失败。运行时替换成精修件后的前挡有 820 面，改为从 555 号顶点遍历相连面。初次拟合漏掉内后视镜底座凹口，已按真实孔边修订支点与刮片长度。用相同雨量、机位查看 [接入倒影前期](v2/rain/rain3-1008.jpg) 与 [修正粒子朝向、积水漫反射和雨刮支点后](v2/rain/rain4-1008.jpg)。[挡风近景](v2/rain/rain4-before.jpg) → [扫过](v2/rain/rain4-middle.jpg) → [返回前](v2/rain/rain4-after.jpg) 通过逐步推进水滴时钟拍摄。另有 [左窗半开](v2/rain/rain4-driverhalf.jpg)、[全开](v2/rain/rain4-driveropen.jpg)、[右窗半开](v2/rain/rain4-passengerhalf.jpg) 和 [全开](v2/rain/rain4-passengeropen.jpg)。
+- [Chrome 162 连续试驾与指令结果](v2/rain/run.json)，High、1080p。先测晴天、40% 雨、增雨、入夜、减至 47%、大雨 85% 与全部五档。暂停 1.124 秒前后的水滴、气候、车程快照完全相同。再从 822 米以 23 m/s 起步，按目标速度控制模拟油门和刹车，持续采样 31.23 秒共 2,981 帧，含截图，平均 95.4 FPS，P50 / P95 / P99 为 12.0 / 18.2 / 24.2 ms。
+- 完全遮雨的 1,678 帧里，前挡与侧窗新撞击累计一直为 13,916 与 4,640。残滴从 3,520 逐渐降到 0，剩余水膜从 .583 降至 .092。自动雨刮完成当前周期归位。出洞后至 1,648 米，累计数升到 20,793 与 6,997。沿途七次压过湿积水区。切停降雨，室外湿度 0.963，14.75 秒后仍有 0.575。
+- [晴天](v2/rain/rain5-clear.jpg)、[白天有雨](v2/rain/rain5-rain.jpg)、[大雨](v2/rain/rain5-heavy.jpg)、[间歇](v2/rain/rain5-intermittent.jpg)、[低速](v2/rain/rain5-low.jpg)、[高速](v2/rain/rain5-high.jpg)、[自动](v2/rain/rain5-auto.jpg)、[进洞瞬间](v2/rain/rain5-1056.jpg)、[洞内](v2/rain/rain5-1265.jpg)、[出口](v2/rain/rain5-1498.jpg)、[再次受雨](v2/rain/rain5-1528.jpg)、[停雨后](v2/rain/rain5-drying.jpg)。标作 light 的文件为从 72% 减至 47% 的中雨。小雨另行验证。
+
+
+
+## 09 · 雨夜隧道联动 · RUNTIME_VERIFIED / AUDIO_VERIFIED
+
+[回听与增益对照](AUDIO_SYSTEM.md) · [夜间 21% 小雨](v2/road-audio/light.jpg)。完成三次独立约 30 秒的动力与声音联调，另有两次恒速分段对照。这些运行在导演编排前进行，单独计数。最后一次从 942 米以 21.49 m/s、SPORT 手动四挡起步，图形和声音实时工作。时间标尺 121.957–137.513 秒车身进入至离开山洞，历时 15.556 秒。实际触发四降三、三升四、四升五时为 4,644、7,805、7,122 rpm。三次提交瞬间拨片行程均为 1。首次降挡进入三挡后首帧 5906 rpm、补油量 .63。停车 1631.74 米、横向 −5.84 米、速度 0、约 938 rpm。车顶、玻璃和外部雨声在隧道深处的平均通道增益均低于 .001，动力反射发送均值 .618，出口后雨声恢复。48 kHz PCM 峰值 .580，RMS .104。通过听审，无可辨削波。现场收音与音箱未测。

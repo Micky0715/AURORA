@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {pores,handPresence} from './trim';
 
 // Grain follows the leather as the steering column turns. A second, woven
 // response belongs to the sleeve. Filter fine detail in the small mirror view.
@@ -8,17 +9,27 @@ function textile(base:number,roughness:number,cloth=false){
    clearcoat:cloth?0:.086,clearcoatRoughness:.56});
  m.customProgramCacheKey=()=>cloth?'twill':'glove';
  m.onBeforeCompile=s=>{
+  s.uniforms.corsaGrain={value:pores};
   s.vertexShader='varying vec3 grain;\n'+s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\ngrain=position;');
-  s.fragmentShader='varying vec3 grain;\n'+s.fragmentShader.replace('#include <roughnessmap_fragment>',`
+  s.fragmentShader='uniform sampler2D corsaGrain; varying vec3 grain;\n'+s.fragmentShader.replace('#include <roughnessmap_fragment>',`
    #include <roughnessmap_fragment>
    vec2 at=grain.xy+grain.z*vec2(.39,.67);
-   vec2 tile=at*318.;
+   vec3 pebble=texture2D(corsaGrain,at*5.8).rgb-.5;
+   vec3 grainWide=texture2D(corsaGrain,at*.85).rgb-.5;
+   vec2 tile=at*302.+grainWide.xy*.104;
+   // Darken enclosed folds and the knuckle side nearest the rim.
+   float wheelGap=abs(length(grain.xy)-.162);
+   float gripShade=(1.-smoothstep(.018,.046,wheelGap))*(1.-smoothstep(.013,.049,abs(grain.z)));
+   diffuseColor.rgb*=1.+grainWide.g*.142+pebble.r*.16-.45*gripShade;
+   roughnessFactor+=.082*grainWide.b;
    float keep=1.-smoothstep(.22,1.5,max(fwidth(tile.x),fwidth(tile.y)));
    vec3 p3=fract(floor(grain*820.)*.1031);
    p3+=dot(p3,p3.yzx+33.33);
    float fleck=fract((p3.x+p3.y)*p3.z)-.5;
    ${cloth?`
     float thread=sin(4.1*(tile.x+tile.y))*sin(3.8*(tile.x-tile.y));
+    float pleat=sin(grain.z*520.+sin(grain.x*79.)+grain.y*71.);
+    diffuseColor.rgb*=.99+.066*pleat;
     diffuseColor.rgb*=.89+.18*thread*keep;
     roughnessFactor+=.094*thread*keep;`:`
     tile.x+=.5*mod(floor(tile.y),2.);
@@ -27,59 +38,73 @@ function textile(base:number,roughness:number,cloth=false){
     float crease=pow(abs(fold),9.)*smoothstep(.033,.083,-grain.z);
     roughnessFactor+=.095*fleck*keep+.14*pores*keep+.063*crease;
     diffuseColor.rgb*=1.-(.61*pores+.12*fleck)*keep-.17*crease;`}
-   `);
+   `).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+     vec3 tuft=vec3(.13*pebble.rg+.066*grainWide.gb,.01*pebble.b);
+     normal=normalize(normal+tuft-dot(normal,tuft)*normal);`);
  };
  return m;
 }
 
-export function gloveRig(model:T.Group,parent:T.Group){
+export function gloveRig(model:T.Group,parent:T.Object3D){
  const rig=new T.Group(),hub=new T.Group();
  rig.position.set(.343,.723,.354);rig.rotation.x=Math.atan(.27);
- parent.add(rig);rig.add(hub);
- const hide=textile(0x343338,.57),fabric=textile(0x1a1a1e,.84,true);
- const ruby=textile(0xcf0a1a,.46);
- const pearl=new T.MeshStandardMaterial({color:0xd6c9bd,metalness:.15,roughness:.53,side:T.DoubleSide});
+ parent.add(rig);rig.add(hub);rig.visible=false;rig.name='Corsa';
+ const hide=textile(0x302f30,.54),fabric=textile(0x202124,.81,true);
+ const ruby=textile(0xb51117,.49);
+ const pearl=new T.MeshStandardMaterial({color:0xb7b1a5,metalness:.15,roughness:.53,side:T.DoubleSide});
  const trim=textile(0x18171b,.48);
  const pads=textile(0x25252a,.49);
  const thread=textile(0x88807d,.76,true);
- const sleeves:T.Mesh[]=[];
+ const sleeves:T.Mesh[]=[],fingers:T.Mesh[]=[];
  for(const hand of [1,-1]){
   for(const part of model.children){
    if(!(part instanceof T.Mesh))continue;
    const id=part.name;
    const sleeve=id==='Sleeve';
-   const m=sleeve?fabric:id==='Palm'?hide:id.startsWith('Ruby')?ruby:
+   const m=sleeve?fabric:id==='Palm'||id==='Index'?hide:id.startsWith('Ruby')?ruby:
      id==='Stitch'||id.startsWith('Silver')?pearl:id==='Thread'?thread:id==='Armor'||id==='Knuckle'?pads:trim;
    const o=new T.Mesh(sleeve?part.geometry.clone():part.geometry,m);
-   o.scale.x=hand;o.receiveShadow=true;o.castShadow=id==='Palm';o.frustumCulled=false;
+   o.name=id+(hand===1?'L':'R');o.scale.x=hand;o.receiveShadow=true;o.castShadow=id==='Palm'||id==='Index';o.frustumCulled=false;
+   if(id==='Index'){
+    // GLTFLoader assigns Blender's target names to the source Mesh, not BufferGeometry.
+    o.morphTargetDictionary={...part.morphTargetDictionary};
+    if(o.morphTargetDictionary?.Pull==null)throw Error('Missing authored index pose');
+    fingers.push(o);
+   }
    if(sleeve){
     o.userData.bind=o.geometry.attributes.position.array.slice();
+    o.userData.norm=o.geometry.attributes.normal.array.slice();
     sleeves.push(o);rig.add(o);
    }else hub.add(o);
   }
  }
- const point=new T.Vector3(),rest=point.clone(),column=new T.Vector3(0,0,1);
+ let reach=0,load=0,active=0;
+ function finger(side:number,extension:number,pull:number){
+  reach=extension;load=pull;active=side;
+  for(const f of fingers){
+    const amount=f.scale.x===side?1:0;
+    const d=f.morphTargetDictionary!,w=f.morphTargetInfluences!;
+    w[d.Reach]=amount*Math.max(0,extension-pull);
+    w[d.Pull]=amount*pull;
+  }
+ }
  function pose(angle:number,scenic:boolean,fit:'compact'|'full'|'none'='compact'){
-   rig.visible=!scenic&&fit!=='none';
+   rig.visible=!scenic&&fit!=='none';handPresence.value=+rig.visible;
    if(!rig.visible||Math.abs(hub.rotation.z-angle)<.0001&&rig.userData.ready&&rig.userData.fit===fit)return;
    rig.userData.fit=fit;
    hub.rotation.z=angle;rig.userData.ready=true;
    for(const o of sleeves){
-    const g=o.geometry,p=g.attributes.position;
-    for(let i=0;i<p.count;i++){
-     rest.fromArray(o.userData.bind,i*3);
-     point.copy(rest).applyAxisAngle(column,angle*o.scale.x);
-     const mix=T.MathUtils.smoothstep(-rest.z,.132,.4);
-     // The wrist is fully attached. Only the distant sleeve bends down
-     // towards an elbow anchored below the camera and outside the frame.
-     point.lerp(rest,mix);
-     const bend=T.MathUtils.smoothstep(-rest.z,.119,.295);
-     point.y-=(fit==='full'?.049:.099)*bend;
-     point.x+=.013*bend;
-     p.setXYZ(i,point.x,point.y,point.z);
+    const g=o.geometry,p=g.attributes.position,n=g.attributes.normal;
+    const a=o.userData.bind,b=o.userData.norm,c=Math.cos(angle),s=Math.sin(angle)*o.scale.x;
+    for(let i=0,j=0;i<p.count;i++,j+=3){
+     const z=a[j+2],mix=1-T.MathUtils.smoothstep(-z,.134,.363);
+     const bend=T.MathUtils.smoothstep(-z,.128,fit==='full'?.308:.268),u=1+mix*(c-1),v=s*mix;
+     const drop=fit==='full'?.058:.132+.058*Math.max(0,s);
+     p.setXYZ(i,u*a[j]-v*a[j+1]+.014*bend,v*a[j]+u*a[j+1]-drop*bend,z);
+     n.setXYZ(i,u*b[j]-v*b[j+1],v*b[j]+u*b[j+1],b[j+2]);
     }
-    p.needsUpdate=true;g.computeVertexNormals();
+    p.needsUpdate=n.needsUpdate=true;
    }
  }
- return {pose,get visible(){return rig.visible?hub.children.length:0},get angle(){return hub.rotation.z}};
+ return {pose,finger,stats:()=>({active,reach,load,fit:rig.userData.fit}),get visible(){return rig.visible?hub.children.length:0},get angle(){return hub.rotation.z}};
 }

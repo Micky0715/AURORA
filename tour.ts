@@ -179,14 +179,15 @@ export function exhibition(h:Hooks){
      if(quick){
        gas=.98*pulse(t,34.25,34.78,37.63,38.91);
        brake=.128*ramp(t,38.65,40.26);
-       x=1.15*pulse(t,37.42,39.05,40.22,41.86)-.18*ramp(t,42.11,43.34);
+       x=.50*pulse(t,37.42,39.05,40.22,41.86)-.18*ramp(t,42.11,43.34);
      }else{
        gas=.92*pulse(t,66.2,67.32,72.46,75.41);
        brake=.069*ramp(t,74.7,79.82);
-       x=1.13*pulse(t,75.35,77.58,81.27,82.88)-1.02*pulse(t,81.88,83.36,84.21,85.94)-.18*ramp(t,86.12,87.68);
+       x=.54*pulse(t,75.35,77.58,81.27,82.88)-.43*pulse(t,81.88,83.36,84.21,85.94)-.18*ramp(t,86.12,87.68);
      }
      drive.pilot(gas,brake,0,x);
-     if(!drive.motion().external){camera.clear();return;}
+     const instrument=quick?0:pulse(t,68.1,69.9,71.2,73.65);
+     drive.detail(13*instrument,-.101*instrument);camera.clear();return;
    }
    for(let i=c.shots.length-1;i>=0;i--){
      const [start,from,to,d]=c.shots[i];

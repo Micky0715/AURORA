@@ -1,3 +1,5 @@
+> 以下为 V17 沿用部分，2.0 的新增项目与验证分开登记。
+
 # AURORA / 运行素材清单
 
 两个识别权重与具体转换版本的 SHA-256 比对完全一致，详见 [引擎、权重与许可边界](ASR_LICENSES.md)。依据本地文件统计大小，按原资源列出处。历史对照图、渲染输出、其余依赖库和 dist 构建副本不重复计入。见 [原始出处与改动](../public/assets/CREDITS.txt)、[识别依赖说明](../public/asr/CREDITS.txt)、[Three 许可](../public/assets/THREE-LICENSE.txt)、[模型明细](baseline/models.json)。
@@ -105,3 +107,29 @@
 |model.int8.onnx|[crazyant / Paraformer](https://www.modelscope.cn/models/crazyant/speech_paraformer_asr_nat-zh-cn-16k-common-vocab8358-onnx/summary)|权重再分发条件待核|待核|models/paraformer/model.int8.onnx|81,828,675|识别|既有 int8|
 |model.int8.onnx|[FunAudioLLM](https://github.com/FunAudioLLM/SenseVoice)|随附 LICENSE，另核权重许可|保留|models/sensevoice/model.int8.onnx|239,233,841|识别|既有 int8|
 |cn-0.22.tar.gz|[Alpha Cephei](https://alphacephei.com/vosk/models)|Apache 2.0|保留|public/asr/cn-0.22.tar.gz|44,541,984|识别|重打包|
+
+
+## Experience 2.0 新增
+
+- [Corsa 工程](../blender/Corsa.blend)、[生成脚本](../blender/corsa.py)、[运行时手部网格](../public/assets/Corsa.glb)。Blender 4.5.9，本项目既有手套基础上修改。20 个来源网格，运行时左右镜像，两侧 Index 各有 Reach、Pull 形态键。保留原 Club 工程。无外部真人手部数据，无骨架或独立 IK 求解器。
+- [预设示范对白](../public/assets/acoustics/voice2/) 38 条，Sound 生成普通话，15 条驾驶者、23 条助手。编排和实际语音入口见 [语音说明](VOICE_INTERACTION.md)。
+- [天气及空间](../public/assets/acoustics/road/) 共九条 Sound 非音乐音效，项目生成、裁切、均衡、归一化。屋顶、挡风玻璃、室外雨、胎噪各有独立交叉淡化循环。雨刮上行、回程、电机与涉水为瞬态。隧道卷积使用模拟声源尾音，非实测。原始下载地址、私有工作区凭据和工具状态文件不进入交付。见 [散列、声道与时长](v2/acoustics.json)。
+
+
+
+两组新增的 1K 贴图来自 Poly Haven，采用 [CC0](https://polyhaven.com/license)，使用原始 JPG 的漫反射、OpenGL 切线空间法线、粗糙度通道，已对照下载清单逐个核验，随本地包提供，无运行时外链。
+
+- [Concrete Wall 007](https://polyhaven.com/a/concrete_wall_007) 用于桥面与隧道。Charlotte Baglioni、Dario Barresi、Rico Cilliers。[下载与校验](v2/concrete_wall_007.json)。
+- [Rock Face 03](https://polyhaven.com/a/rock_face_03) 用于山崖和洞口。Dario Barresi、Rico Cilliers。[下载与校验](v2/rock_face_03.json)。
+
+
+
+### 动力稳态循环
+
+三条新增录音均来自项目本地已有的 [biholao / Acceleration 1.wav](https://freesound.org/people/biholao/sounds/370278/)，来源登记 CC0 1.0。对已有 HQ 预览使用相位对齐重采样、分频包络校正和相干交叠淡化，复现工具见 [motor-v2.py](../audio/motor-v2.py)。未引入车型专属认证，未覆盖旧引擎文件。
+
+| 相对 public/assets/acoustics/road | 源片起点 | 当前用途 | 文件格式 |
+| --- | --- | --- | --- |
+| cruise.wav | 157.33 s | 巡航低负载 | 单声道 48 kHz PCM16 |
+| thrust.wav | 169.28 s | 中段带负载 | 单声道 48 kHz PCM16 |
+| redline.wav | 145.58 s | 高转速 | 单声道 48 kHz PCM16 |

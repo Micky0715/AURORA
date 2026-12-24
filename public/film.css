@@ -98,3 +98,12 @@ body:has(#loading:not([hidden])) canvas{pointer-events:none}
 #loading:not([hidden]){width:max-content;max-width:min(80vw,380px);background:transparent;color:#dedee1;font-size:13px;font-weight:400;letter-spacing:1.9px;z-index:20;padding:19px 2px;border-radius:0;text-align:center}
 #loading:not([hidden]):not(.preview)::before{content:'AURORA';display:block;font:italic 900 clamp(27px,4vw,54px)/1 'Arial Black',Arial,sans-serif;color:#fff;letter-spacing:.08em;margin-bottom:24px}
 #loading.preview{top:auto;bottom:4vh;transform:translateX(-50%);background:#0a0b0db5;border-radius:6px;padding:12px 20px;letter-spacing:.1em}
+
+
+#seatSettings .shiftPair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:7px 0 15px}
+#seatSettings .shiftPair button{border:1px solid #ffffff28;border-radius:7px;padding:9px 6px;font-size:12px;color:#eee}
+#seatSettings .shiftPair button:active{background:#543235}
+#seatSettings details{border-top:1px solid #ffffff20;padding:10px 0}
+#seatSettings summary{font-size:13px;font-weight:550;cursor:pointer;padding:4px 0}
+#seatSettings details[open] summary{margin-bottom:6px}
+#seatSettings label output{font-size:12px}

@@ -29,7 +29,7 @@ export function hillsideStands(track:T.Group,seeds:number[],sun:T.Vector3,distan
      float dist=length(delta);
      // The foreground uses real branching meshes. Ease the low bank
      // cards out of the way before they can meet the camera.
-     if(instanceMatrix[3].y<3.25)offset*=smoothstep(distantBlend.x,distantBlend.y,dist);
+     offset*=smoothstep(distantBlend.x*.77,distantBlend.y,dist);
      vec4 p=base+vec4(offset,0.);
      scatter=pow(max(0.,dot(normalize(delta),sunAxis)),14.);
      haze=min(.85,.055+.61*smoothstep(32.,712.,dist)+.135*exp(-max(p.y,0.)*.045));
