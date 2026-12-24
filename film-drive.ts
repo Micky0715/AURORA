@@ -27,3 +27,24 @@ export function cockpitTake(d:Drive,t:number){
  d.follow(t);
  d.detail(zoom,lift,pan,insert);
 }
+
+/** A nine-second rain montage takes three real sections of the same road.
+ * Heading, cockpit vibration, steering and pedal demand still come from the drive. */
+export function quickTake(d:Drive,t:number){
+ if(t<33){
+   const tilt=pulse(t,28.75,29.91,30.5,31.15);
+   const glance=pulse(t,25.74,26.81,27.11,28.62);
+   d.follow(t<29?t+42.18:t+54.1);
+   d.detail(2.8*glance+16.7*tilt,.026+.032*glance-.143*tilt,-.18*glance,t>=30.98&&t<32.19?-1:0);
+ }else if(t<37.62){
+   const rain=1-rise(t,33.6,35.45),rev=pulse(t,35.15,36.02,36.53,37.44);
+   d.follow(t+87.95);
+   d.detail(13.6*rain+11.7*rev,.019+.075*rain-.105*rev,-.032*rain);
+ }else if(t<40.64){
+   d.follow(t+94.75);
+   d.detail(3.5,.024);
+ }else{
+   d.follow(t+101.69);
+   d.detail(2.08,.04,-.155);
+ }
+}

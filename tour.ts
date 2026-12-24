@@ -1,5 +1,5 @@
-import {cockpitTake} from './film-drive';
-import {experience,sprint,cuts45,cuts150,type Chapter,type Event as Cue} from './score';
+import {cockpitTake,quickTake} from './film-drive';
+import {experience,sprint,rainFeature,cuts45,cuts150,type Chapter,type Event as Cue} from './score';
 import {action,validate,type Action,type Vehicle,type Reply} from './vehicle';
 import {lines} from './dialogue';
 import {ease,type CameraDirector} from './cinema';
@@ -32,19 +32,18 @@ function verify(c:Chapter,v:Vehicle,quick:boolean,d:Hooks['drive']){
   case 'assembly':return s.spread===0;
   case 'enter':return v.closed&&s.view==='inside';
   case 'ignition':return v.ready&&!s.revving;
-  case 'drive':return s.active&&!s.external&&s.speed>0&&(quick?p.windowL===.5:p.windowL===p.windowR&&p.windowL>.5);
-  case 'performance':return !p.windowL&&!p.windowR&&s.road.mode==='sport'&&s.road.transmission==='manual'&&s.gear===4;
+  case 'drive':return s.active&&!s.external&&s.speed>0&&(quick?d.distance>10:p.windowL===p.windowR&&p.windowL>.5);
+  case 'performance':return !p.windowL&&!p.windowR&&s.road.mode==='sport'&&s.road.transmission==='manual'&&s.gear===(quick?3:4);
   case 'night':return d.climate.time>=.99&&p.lights===1;
   case 'rain':return d.climate.rain>.6&&d.water.motor.cycles>0;
   case 'tunnel':return s.active&&!s.external&&s.speed===0&&d.distance>1552&&d.distance<1678&&d.stats().offset<-4;
-  case 'intelligence':return p.windowL===p.windowR&&p.windowL>.5;
   case 'turn':return s.active&&s.speed===0;
  }
  return false;
 }
 export function exhibition(h:Hooks){
  const {drive,vehicle:v,assistant,camera,audio}=h;
- let sheet=experience,quick=false,length=150,cuts=cuts150;
+ let sheet=experience,quick=false,solo=false,clean=false,length=150,cuts=cuts150;
  let suspendedAt=0;
  const stage=$('tour'),cc=$('caption'),progress=$('tourProgress').firstElementChild as HTMLElement;
  const end=$('handoff'),options=$('cutList');
@@ -97,6 +96,7 @@ export function exhibition(h:Hooks){
  }
  function freeze(value:boolean){
    if(!active||paused===value||preparing)return;
+   if(!value&&now===sheet[index].start&&now>0){sceneLock=-1;}
    paused=value;
    if(value)suspendedAt=performance.now();
    else assistant.shiftClock(performance.now()-suspendedAt);
@@ -115,9 +115,9 @@ export function exhibition(h:Hooks){
  }
  function cleanStage(keepCabin=false){
    preparing=false;active=false;paused=false;sequence++;
-   audio.pause(false);clearJobs(keepCabin);
+   audio.pause(false);clearJobs(keepCabin);$('tourMusic').hidden=false;
    h.light(1,0,true,0);$('tour').hidden=true;
-   body.classList.remove('touring','filmControls','filmPaused');
+   body.classList.remove('touring','filmControls','filmPaused','cleanCapture');
    delete body.dataset.chapter;
    $('curtain').style.opacity='0';
    btn('startTour').disabled=false;btn('pickCut').disabled=false;
@@ -177,8 +177,15 @@ export function exhibition(h:Hooks){
       return {ok:true,message:text};
     }
     if(e.acts){
-      const result=await Promise.all(e.acts.map(a=>v.execute(a,{source:'timeline',signal,assemblyMs:quick?undefined:3260})));
-      return result.find(r=>!r.ok)??{ok:true,message:e.acts.map(a=>a.tool).join(' + ')};
+      const result=await Promise.all(e.acts.map(a=>v.execute(a,{source:'timeline',signal,snap:!!e.place,assemblyMs:quick?undefined:3260})));
+      const failure=result.find(r=>!r.ok);
+      if(failure)return failure;
+      if(e.place&&!signal.aborted){
+       if(!drive.active)return {ok:false,message:'试驾场景未激活'};
+       drive.place(...e.place);
+       return {ok:true,message:'道路剪接 '+e.place[0]+' m'};
+      }
+      return {ok:true,message:e.acts.map(a=>a.tool).join(' + ')};
     }
     if(e.fx==='chime')audio.sound('ignis',.73,0,1,'assistant');
     if(e.fx==='belt')audio.sound('buckle',.32,-.21);
@@ -205,14 +212,9 @@ export function exhibition(h:Hooks){
  function cameraTrack(c:Chapter){
    const t=now;
    if(drive.active){
-     if(!quick){
-      cockpitTake(drive,t);camera.clear();return;
-     }
-     let x=0,gas=0,brake=0;
-     gas=.98*pulse(t,34.25,34.78,37.63,38.91);
-     brake=.128*ramp(t,38.65,40.26);
-     x=.50*pulse(t,37.42,39.05,40.22,41.86)-.18*ramp(t,42.11,43.34);
-     drive.pilot(gas,brake,0,x);drive.detail();camera.clear();return;
+     if(quick)quickTake(drive,t);
+     else cockpitTake(drive,solo?t+117:t);
+     camera.clear();return;
    }
    for(let i=c.shots.length-1;i>=0;i--){
      const [start,from,to,d]=c.shots[i];
@@ -226,7 +228,7 @@ export function exhibition(h:Hooks){
  function compose(){
    const t=now,c=sheet[index];
    cameraTrack(c);
-   const wake=t/(quick?.55:1);
+   const wake=solo?t+117:t/(quick?.55:1);
    let fade=1-ramp(wake,.34,1.68);
    for(const [at,seconds] of cuts){
     const s=Math.abs(t-at)/seconds;
@@ -242,20 +244,20 @@ export function exhibition(h:Hooks){
    const headline=quick?1.7:2.5;
    titles.style.opacity=String((c.id==='wake'||c.id==='turn'||c.id==='tunnel')?0:pulse(start,.12,.57,headline,headline+.47));
    titles.style.transform='translate3d(0,'+((1-ramp(start,0,.58))*10)+'px,0)';
-   const p=quick?pulse(t,16.26,18.1,20.61,22.72):pulse(t,34.91,38.2,41.09,44.44);
+   const p=quick?pulse(t,14,15.85,18.05,19.91):pulse(t,34.91,38.2,41.09,44.44);
    const black=quick?pulse(t,4.1,4.43,4.87,5.05):pulse(t,8.47,8.99,11.06,11.42);
    h.light((.21+.79*ramp(wake,1.36,5.45))*(1-.068*p+.118*black),pulse(wake,1.16,4.91,4.91,5.74),
-     quick?t>2.78&&t<6||t>7.68&&t<10.76:t>4.39&&t<13.38||t>15.26&&t<21,
+     !solo&&(quick?t>2.78&&t<5.97||t>7.96&&t<9.42:t>4.39&&t<13.38||t>15.26&&t<21),
      wake<3.35?ramp(wake,1.36,3.12):0);
    const feature=!quick&&t>=38.73&&t<40.92;
    const introspection=c.id==='enter'||c.id==='ignition';
-   const drivingGain=quick?.61:.51*(1-ramp(t,78.3,87.36));
+   const drivingGain=solo?0:quick?.62*(1-ramp(t,26.82,32.26)):.51*(1-ramp(t,78.3,87.36));
    audio.stage(c.id==='ignition'?.17:introspection?.49:c.id==='turn'?0:drive.active?drivingGain:c.id==='assembly'?.916:.775);
    const mode=subtitleOnly?'预设语音演示 · 字幕模式':'预设语音演示';
    if($('labelMode').textContent!==mode)$('labelMode').textContent=mode;
    $('labelMode').hidden=c.id==='tunnel'||c.id==='turn';
    $('tourProgress').hidden=c.id==='tunnel'&&!body.classList.contains('filmControls');
-   const reveal=now>length-(quick?2.35:2.85)&&v.data.speed===0;
+   const reveal=!clean&&now>length-(quick?2.35:2.85)&&v.data.speed===0;
    $('filmEnd').style.opacity=String(reveal?ramp(t,length-(quick?2.35:2.85),length-(quick?1.58:1.99)):0);
    $('filmEnd').style.transform='translateY('+(12*(1-ramp(t,length-2.5,length-1.85)))+'px)';
    const total=v.data.spread;
@@ -269,7 +271,7 @@ export function exhibition(h:Hooks){
     const part=feature?'动力总成':'机械结构';
     if($('partName').textContent!==part)$('partName').textContent=part;
    }
-   if(t>hideCaption){if(!cc.hidden)cc.hidden=true;}
+   if(t>hideCaption||reveal){if(!cc.hidden)cc.hidden=true;}
    else if(!cc.hidden)cc.style.opacity=String(ramp(t,captionStart,captionStart+.135)*ramp(hideCaption-t,0,.17));
    progress.style.transform='scaleX('+Math.min(1,t/length)+')';
    const time=mm(t)+' / '+mm(length);
@@ -294,11 +296,11 @@ export function exhibition(h:Hooks){
     held=c.events.some(e=>jobs.get(e.id)!=='ok')||!verify(c,v,quick,drive);
     if(held)return;
     if(index+1<sheet.length)chapter(index+1);
-    else if(loop){round++;void jump(0);}
+    else if(loop){round++;void jump(0,false,true);}
     else {finish();return;}
    }
    if(!held&&audio.scorePosition>0){
-    if(!quick&&now>87.72)audio.endScore();
+    if(solo||now>(quick?32.65:87.72))audio.endScore();
     else if(Math.abs(audio.scorePosition-now)>.3)audio.score(quick?45:90,now);
    }
  }
@@ -308,13 +310,17 @@ export function exhibition(h:Hooks){
    cleanStage(true);
    transferred=true;
    end.hidden=false;assistant.reset();
-   if(v.positions.windowL>0)assistant.setContext({last:action('set_window',{side:quick?'driver':'passenger',openRatio:v.positions[quick?'windowL':'windowR']})});
+   if(v.positions.windowL>0)assistant.setContext({last:action('set_window',{side:'passenger',openRatio:v.positions.windowR})});
    if(v.road.rain>0)assistant.setContext({last:action('set_rain',{intensity:v.road.rain})});
    audio.stage(.28);
    h.refresh();
  }
  function hand(){
    if(!transferred)return;
+   // Leave the captured SPORT theme intact, but let an unprompted W input
+   // accelerate normally. The first explicit paddle returns to manual.
+   if(v.data.speed===0&&v.road.transmission==='manual')
+    void v.execute(action('set_transmission',{mode:'auto'}),{source:'timeline',snap:true});
    transferred=false;end.hidden=true;body.classList.remove('handoff');
    rollback=undefined;loop=false;
    audio.stage(1);h.hand(full);full=false;
@@ -323,9 +329,9 @@ export function exhibition(h:Hooks){
    h.reset();
    const id=sheet[i].id;
    const parked=id==='ignition'||id==='drive';
-   const road=['performance','night','rain','tunnel','turn','intelligence'].includes(id);
-   const sport=road&&!quick&&id!=='performance';
-   const night=!quick&&['rain','tunnel','turn'].includes(id);
+   const road=['performance','night','rain','tunnel','turn'].includes(id);
+   const sport=road&&id!=='performance';
+   const night=['rain','tunnel','turn'].includes(id);
    const wet=night&&id!=='rain';
    const list:Action[]=[
     action('set_drive_mode',{mode:sport?'sport':'comfort'}),
@@ -337,23 +343,21 @@ export function exhibition(h:Hooks){
    if(parked)list.push(action('enter_cockpit'));
    if(road||id==='drive')list.push(action('start_engine'));
    if(road)list.push(action('start_test_drive'));
-   if(id==='performance')list.push(action('set_window',{side:'both',openRatio:.7}));
-   if(id==='turn'&&quick)list.push(action('set_window',{side:'driver',openRatio:.5}));
+   if(!quick&&id==='performance')list.push(action('set_window',{side:'both',openRatio:.7}));
    if(night)list.push(action('set_beam',{beam:'low'}));
    const r=await v.sequence(list,{source:'timeline',signal,snap:true});
    if(!signal.aborted&&r.ok&&road){
     switch(id){
-     case 'performance':drive.place(192,15.71,2);break;
+     case 'performance':if(quick)drive.place(26,13.77,2);else drive.place(192.9,15.72,3);break;
      case 'night':drive.place(478,24.15,4);break;
      case 'rain':drive.place(745,19.16,4);break;
-     case 'tunnel':drive.place(942,21.49,4,-1.53,.665);break;
-     case 'turn':if(quick)drive.place(101,12);else drive.place(1631.6,0,1,-5.84,.974);break;
-     default:drive.place(159,33);
+     case 'tunnel':if(!quick)drive.place(942,21.49,4,-1.53,.734);break;
+     case 'turn':drive.place(1631.6,0,1,-5.84,.905);break;
     }
    }
    return r;
  }
- async function jump(i:number,first=false){
+ async function jump(i:number,first=false,repeat=false){
    if(!active||preparing&&!first)return;
    const wasPaused=paused;
    if(!first){
@@ -371,12 +375,15 @@ export function exhibition(h:Hooks){
     if(!init.ok){failure('初始化',init.message);return;}
     chapter(i);now=sheet[index].start;h.refresh();
     if(i===0){played=[];chapterMarks=[sheet[0].id];}
-    sceneLock=first?-1:now;
+    sceneLock=first||clean||wasPaused?-1:now;
     audio.silenceEffects();
-    if(quick||now<87.72)audio.score(quick?45:90,now);
+    if(!solo&&now<(quick?32.65:87.72))audio.score(quick?45:90,now);
     preparing=false;tick(0);
-    if(wasPaused)freeze(true);
-    if(!first)controls();
+    if(wasPaused){
+     // A paused seek shows the destination rather than a frozen cut to black.
+     freeze(true);$('curtain').style.opacity=i===0&&!solo?'1':'0';
+    }
+    if(!first&&!repeat)controls();
    }catch(e){if(!signal.aborted)failure('章节切换',String(e));}
  }
  function check(){
@@ -396,9 +403,11 @@ export function exhibition(h:Hooks){
     }
    }
  }
- async function start(short=false){
+ async function start(short=false,run=false){
    if(active||preparing||drive.active&&!transferred||document.querySelector('dialog[open]'))return;
-   closeOptions();failReason='';quick=short;length=quick?45:150;cuts=quick?cuts45:cuts150;sheet=quick?sprint:experience;
+   closeOptions();failReason='';quick=short;solo=run;
+   clean=solo&&($('cleanCapture') as HTMLInputElement).checked;
+   length=solo?30:quick?45:150;cuts=solo?[]:quick?cuts45:cuts150;sheet=solo?rainFeature(clean):quick?sprint:experience;
    const session=++sequence;
    if(!transferred){
      savedAudio={mute:audio.muted,music:audio.musicEnabled};
@@ -413,7 +422,8 @@ export function exhibition(h:Hooks){
    screenState();volume.value=String(Math.round(audio.settings.master*100));
    stage.hidden=false;end.hidden=true;$('filmEnd').style.opacity='0';
    body.classList.remove('handoff','filmControls');
-   body.classList.add('touring');
+   body.classList.add('touring');body.classList.toggle('cleanCapture',clean);
+   $('tourMusic').hidden=solo;
    document.querySelectorAll<HTMLElement>('main,header,footer').forEach(n=>n.inert=true);
    $('curtain').style.opacity='1';$('filmBrand').style.opacity='0';$('tourHeading').style.opacity='0';
    $('filmParts').hidden=true;cc.hidden=true;
@@ -439,6 +449,7 @@ export function exhibition(h:Hooks){
  };
  $('cutFull').onclick=()=>start(false);
  $('cutQuick').onclick=()=>start(true);
+ $('cutRain').onclick=()=>start(false,true);
  document.addEventListener('pointerdown',e=>{if(!(e.target as Element).closest('#experienceButton'))closeOptions();});
  $('tourPlay').onclick=()=>freeze(!paused);
  $('tourNext').onclick=()=>cut(1);$('tourPrev').onclick=()=>cut(-1);
@@ -449,7 +460,7 @@ export function exhibition(h:Hooks){
  $('takeWheel').onclick=()=>{hand();h.manual();};
  $('takeVoice').onclick=()=>{hand();h.voice();};
  $('takeHome').onclick=leave;
- $('replayFilm').onclick=()=>start(quick);
+ $('replayFilm').onclick=()=>start(quick,solo);
  end.querySelectorAll<HTMLButtonElement>('[data-suggest]').forEach(b=>b.onclick=()=>{
    hand();h.suggest(b.dataset.suggest!);
  });
@@ -466,7 +477,7 @@ export function exhibition(h:Hooks){
    if(transferred){
      if(e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();leave();return;}
      if(['KeyW','ArrowUp','KeyV','Slash','KeyX','KeyH','KeyG','KeyS','KeyA','KeyD'].includes(e.code))hand();
-     else if(e.code==='KeyT'){e.preventDefault();e.stopImmediatePropagation();void start(quick);return;}
+     else if(e.code==='KeyT'){e.preventDefault();e.stopImmediatePropagation();void start(quick,solo);return;}
      else if(!['Enter','Tab','Space','KeyM'].includes(e.code))e.stopImmediatePropagation();
      return;
    }
@@ -491,7 +502,7 @@ export function exhibition(h:Hooks){
    controls();
  },true);
  return {ready,get running(){return active;},get elapsed(){return now;},get paused(){return paused||preparing;},tick,
-  stats:()=>({running:active,paused,preparing,held,transferred,quick,round,chapter:sheet[index].id,index,now,length,
+  stats:()=>({running:active,paused,preparing,held,transferred,quick,solo,clean,round,chapter:sheet[index].id,index,now,length,
     lastSuccess,events:[...jobs],played:[...played],visited:[...chapterMarks],error:failReason,subtitleOnly,loop,
     trail:trail.slice(-8)})};
 }

@@ -2,8 +2,10 @@
 <body data-tool="">
 <header><strong id="backHome" tabindex="0" role="button" title="回到展厅全景"><i></i>AURORA</strong><span>私人展厅</span><div id="experienceButton">
 <button id="startTour" disabled title="自动展示 · 150 秒 (T)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8v16.4L20 12Z" fill="currentColor"/></svg>自动展示</button>
-<button id="pickCut" disabled title="选择影片长度" aria-label="选择影片长度" aria-controls="cutList" aria-expanded="false"><svg width="13" height="13" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
-<div id="cutList" hidden><button id="cutFull">完整体验 <small>150 秒</small></button><button id="cutQuick">快速展示 <small>45 秒</small></button></div>
+<button id="pickCut" disabled title="选择展示版本" aria-label="选择展示版本" aria-controls="cutList" aria-expanded="false"><svg width="13" height="13" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+<div id="cutList" hidden><button id="cutFull">完整体验 <small>150 秒</small></button><button id="cutQuick" title="快速展示 (Shift + T)">快速展示 <small>45 秒</small></button>
+<button id="cutRain" title="Rainy Night Tunnel Run">雨夜隧道 <small>30 秒</small></button>
+<label id="cleanOption" title="雨夜隧道录制时只保留真实仪表和驾驶声。按 Esc 退出"><input id="cleanCapture" type="checkbox"><b>雨夜纯净画面<small>Clean Capture</small></b></label></div>
 </div><button id="present"  title="沉浸视图 (F)" disabled aria-label="沉浸视图"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button><button id="photos">渲染图</button><button id="drive" disabled>进入试驾</button><button id="reset" aria-label="恢复初始配置">↺<span>　恢复初始配置</span></button></header>
 <dialog id="photosPanel" aria-label="Blender 渲染图">
 <div class="photoStrip"><strong>BLENDER / CYCLES</strong><button data-still="Studio">整车</button><button data-still="Forged">轮毂</button><button data-still="Cockpit">座舱</button><button id="closePhoto" aria-label="关闭">×</button></div>

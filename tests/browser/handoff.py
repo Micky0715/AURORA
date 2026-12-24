@@ -15,10 +15,10 @@ def go():
  click('#pickCut');click('#cutQuick');until('t.running&&!t.preparing&&t.quick&&t.now>.03')
 def handoff():
  cur=mic()
- for i in range(1,8):
+ for i in range(1,10):
   press('ArrowRight');until(f't.index==={i}&&!t.preparing')
  until('t.transferred&&!t.running')
- m=get();assert not m['tour']['error'] and m['drive']['active'] and not m['vehicle']['speed'] and m['parts']['windowL']==.5 and cur==mic(),m['tour']
+ m=get();assert not m['tour']['error'] and m['drive']['active'] and not m['vehicle']['speed'] and m['parts']['windowL']==0 and m['vehicle']['road']['rain']>.6 and cur==mic(),m['tour']
 def returnHome():
  for k in range(3):
   if not get()['drive']['active']:break
@@ -29,7 +29,7 @@ def begin():
 if 'missing' in flags:
  # Invalidate just dialogue decode for this test. A successful HTTP response
  # containing invalid audio exercises the same recovery as a corrupt WAV.
- p.route('**/acoustics/voice/*.wav',lambda route:route.fulfill(status=200,content_type='audio/wav',body=b'invalid'))
+ p.route('**/acoustics/voice2/*.wav',lambda route:route.fulfill(status=200,content_type='audio/wav',body=b'invalid'))
  p.reload(timeout=100000);ready()
  init();go();until('t.now>4.4')
  until('t.subtitleOnly')
@@ -49,8 +49,8 @@ else:
   query=a.inner_text();a.click()
   until('!t.transferred&&m.speech==="SUCCESS"')
   state=get()
-  if i==0:assert state['parts']['windowL']==state['parts']['windowR']==0
-  elif i==1:assert state['drive']['external'] or state['drive']['scenic']
+  if i==0:assert 0<state['vehicle']['road']['rain']<.72
+  elif i==1:assert state['vehicle']['road']['mode']=='wet'
   else:assert not state['drive']['active']
   case(query,[state['assistant']['last']['ok'],state['assistant']['last']['message'],state['parts']['windowL'],state['drive']['external'],state['drive']['scenic'],state['drive']['active']])
   snap('suggest'+str(i),160);returnHome()

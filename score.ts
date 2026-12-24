@@ -2,7 +2,7 @@ import {action as a,type Action} from './vehicle';
 import {marks} from './ride';
 import type {Shot} from './cinema';
 
-export type Event={at:number,id:string,after?:string[],acts?:Action[],voice?:string,dispatch?:number[],fx?:string};
+export type Event={at:number,id:string,after?:string[],acts?:Action[],voice?:string,dispatch?:number[],fx?:string,place?:Place};
 type Track=[number,Shot,Shot,number?]; // in point, camera, end camera, duration
 export type Chapter={id:string,cn:string,title:string,start:number,end:number,needs:string,goal:string,shots:Track[],events:Event[],limit:number};
 const part=(at:number,id:string,acts:Action|Action[],...after:string[]):Event=>({at,id,acts:Array.isArray(acts)?acts:[acts],after});
@@ -17,7 +17,6 @@ const openDoor=(open:boolean,side='both')=>a('set_door',{side,open});
 const pane=(openRatio:number,side='both')=>a('set_window',{side,openRatio});
 const config=(key:string,index:number)=>a('configure',{key,index});
 const paint=(color:string)=>a('set_car_color',{color});
-const shot=(view:string)=>a('set_camera',{view});
 const restore=a('restore_vehicle');
 const stop=a('stop_vehicle');
 const partsOff=[lamps(false),drl(false),indicator(false)];
@@ -33,7 +32,6 @@ const keys:Record<string,[string,string,string,string]>={
  night:['NIGHTFALL','暮色降临','运动模式，朝向大桥','夜间灯光，手动四挡'],
  rain:['RAIN','雨夜降临','夜晚，干燥路面','增加降雨，自动雨刮已启动'],
  tunnel:['RAINY NIGHT','雨夜隧道','入口前，湿路，运动四挡','完成降挡与两次升挡，进入停车带'],
- intelligence:['INTELLIGENCE','智能交互','稳定行驶','双侧车窗开度相同'],
  turn:['YOUR TURN','交给你了','道路试驾','停稳并归还控制权']
 };
 const chapter=(id:string,start:number,end:number,shots:Track[],events:Event[]):Chapter=>{
@@ -103,36 +101,60 @@ export const experience:Chapter[]=[
 ];
 export const cuts150=[[13.38,.16],[15.26,.15],[17,.19],[20.91,.21],[25.15,.17],[27.28,.17],[29.18,.14],[31.19,.14],[33,.25],[38.73,.166],[40.92,.177],[46,.22],[51.86,.37],[67.21,.37],[85.94,.115],[87.26,.108]];
 
+// A filmed cut is a new, explicit take of the same route. No clock scaling
+// or boost to the vehicle integrator. All shifts must still be requested.
+type Place=[metres:number,speed:number,gear:number,lane:number,film:number];
+const edit=(at:number,id:string,place:Place,acts:Action[]=[],...after:string[]):Event=>({at,id,place,acts,after});
+const storm=[a('set_time',{time:1}),a('set_rain',{intensity:.72}),a('set_wiper',{speed:'auto'}),a('set_beam',{beam:'low'})];
 export const sprint:Chapter[]=[
  chapter('wake',0,4,[[0,'DRL','CAM_01',1.22],[1.22,'CAM_01','CAM_02',2.52]],[
-  fx(.04,'chime'),part(.84,'drl',drl(true)),speak(1.53,'welcome')
+  fx(.08,'chime'),part(.84,'drl',drl(true)),speak(1.53,'welcome')
  ]),
- chapter('design',4,9,[[4,'CAM_02','SIDE',2.05],[6.05,'CAM_04','FORGED',1.53],[7.58,'CAM_05','CAM_05']],[
-  part(4.19,'black',paint('black')),part(4.89,'blue',paint('blue')),part(5.48,'yellow',paint('yellow')),
-  part(6.02,'rosso',paint('red')),part(6.54,'rim1',config('wheelDesign',1)),part(7.17,'rim3',config('wheelDesign',3)),
-  part(7.68,'rear',[tail(true),indicator(true)])
+ chapter('design',4,8,[[4,'CAM_02','SIDE',1.97],[5.97,'CAM_04','FORGED',1.37],[7.34,'SPOILER','CAM_05']],[
+  part(4.1,'black',paint('black')),part(4.96,'blue',paint('blue')),part(5.46,'yellow',paint('yellow')),
+  part(5.95,'rosso',paint('red')),part(6.32,'rim1',config('wheelDesign',1)),part(7,'rim3',config('wheelDesign',3)),
+  part(7.37,'rear',[tail(true),indicator(true)])
  ]),
- chapter('interaction',9,16,[[9,'BUTTERFLY','CAM_06',1.81],[10.81,'PANE','CAM_07',1.69],[12.5,'HINGE','CAM_08',1.54],[14.04,'SERVICE','SERVICE']],[
-  part(9.02,'doors',[openDoor(true),lamps(true)]),part(10.85,'panes',pane(1),'doors'),
-  part(12.6,'covers',[cover('front',true),cover('engine',true)]),
-  part(14.2,'seal',pane(0),'panes'),part(14.71,'close',[cover('front',false),cover('engine',false),openDoor(false)],'covers'),
-  part(15.49,'dark',partsOff)
+ chapter('interaction',8,14,[[8,'CAM_06','BUTTERFLY',1.42],[9.42,'PANE','CAM_07',1.26],[10.68,'HINGE','CAM_08',1.37],[12.05,'SERVICE','SERVICE']],[
+  part(8.02,'doors',[openDoor(true),lamps(true)]),part(9.28,'panes',pane(1),'doors'),
+  part(10.73,'covers',[cover('front',true),cover('engine',true)]),
+  part(11.88,'seal',pane(0),'panes'),part(12.45,'close',[cover('front',false),cover('engine',false),openDoor(false)],'covers'),
+  part(13.4,'dark',partsOff)
  ]),
- chapter('assembly',16,23,[[16,'ASSEMBLED','SECTION',2.28],[18.28,'SECTION','CAM_09',2.42],[20.7,'CAM_09','ASSEMBLED',2.3]],[
-  part(16.27,'engineering',a('set_exploded_view',{amount:1})),part(20.81,'restore',restore,'engineering')
+ chapter('assembly',14,20,[[14,'ASSEMBLED','SECTION',1.99],[15.99,'SECTION','CAM_09',1.96],[17.95,'CAM_09','ASSEMBLED',2.05]],[
+  part(14.04,'engineering',a('set_exploded_view',{amount:1})),part(17.97,'restore',restore,'engineering')
  ]),
- chapter('enter',23,29,[[23,'ENTRY','INGRESS',2.79],[25.79,'LATCH','LATCH',.92],[26.71,'LATCH','HANDS',2.29]],[
-  part(23.39,'door',openDoor(true,'driver')),part(25.77,'enter',a('enter_cockpit'),'door'),
-  part(26.12,'latch',openDoor(false,'driver'),'enter'),fx(27.67,'belt'),fx(27.69,'instrument'),part(28.38,'cockpitDRL',drl(true),'latch')
+ chapter('enter',20,23,[[20,'ENTRY','INGRESS',1.48],[21.48,'LATCH','LATCH',.86],[22.34,'LATCH','HANDS',.66]],[
+  part(20.07,'door',openDoor(true,'driver')),part(21.46,'enter',a('enter_cockpit'),'door'),
+  part(21.72,'latch',openDoor(false,'driver'),'enter'),fx(22.62,'belt'),fx(22.72,'instrument'),part(22.62,'cockpitDRL',drl(true),'latch')
  ]),
- chapter('ignition',29,34,[[29,'CAM_13','CAM_13',1.7],[30.7,'CAM_13','CAM_12']],[
-  part(29.1,'start',a('start_engine')),part(31.09,'rev',a('rev_engine'),'start')
+ chapter('ignition',23,25,[[23,'HANDS','CAM_13',1.06],[24.06,'CAM_13','CAM_12']],[
+  part(23.03,'start',a('start_engine'))
  ]),
- chapter('drive',34,41,[[34,'CAM_12','CAM_12',.23]],[
-  part(34.21,'drive',a('start_test_drive')),part(34.46,'tail',tail(true),'drive'),
-  part(37.25,'eyes',shot('inside'),'drive'),
-  speak(37.3,'quick',[39.07],'eyes'),speak(39.99,'opened',[],'quick')
+ chapter('drive',25,29,[[25,'CAM_12','CAM_12',.1]],[
+  part(25.03,'drive',a('start_test_drive')),part(25.24,'tail',tail(true),'drive')
  ]),
- chapter('turn',41,45,[],[part(41,'brake',stop),speak(42.58,'stop',[],'brake')])
+ chapter('performance',29,33,[],[
+  part(29.03,'sport',a('set_drive_mode',{mode:'sport'})),speak(29.22,'sportMode',[],'sport'),
+  part(29.86,'manual',a('set_transmission',{mode:'manual'}),'sport'),
+  part(31.33,'mountainShift',a('shift_gear',{direction:'up'}),'manual')
+ ]),
+ chapter('tunnel',33,42,[],[
+  edit(33,'approach',[1002,24.1,4,-1.53,.816],storm),
+  part(36.07,'downshift',a('shift_gear',{direction:'down'}),'approach'),
+  edit(37.62,'accelerate',[1451.7,31.3,3,-1.53,.846],[],'downshift'),
+  part(38.31,'acceleration',a('shift_gear',{direction:'up'}),'accelerate'),
+  edit(40.64,'pullIn',[1625.3,8.4,2,-5.71,.92],[],'acceleration')
+ ]),
+ chapter('turn',42,45,[],[part(42,'brake',stop),speak(42.18,'handover',[],'brake')])
 ];
-export const cuts45=[[6.05,.12],[7.58,.12],[9,.13],[10.81,.12],[12.5,.12],[14.04,.12],[16,.16],[23,.15],[25.79,.29],[29,.19],[34.21,.31]];
+export const cuts45=[[5.97,.106],[7.34,.092],[8,.115],[9.42,.12],[10.68,.12],[12.05,.12],[14,.15],[20,.146],[21.48,.227],[25.03,.24],[30.98,.103],[32.19,.108],[33,.19],[37.62,.135],[40.64,.187]];
+
+export function rainFeature(clean:boolean):Chapter[]{
+ const ending=[part(27.01,'brake',stop)];
+ if(!clean)ending.push(speak(27.23,'handover',[],'brake'));
+ return [
+  chapter('tunnel',0,27,[],tunnelShifts(117)),
+  chapter('turn',27,30,[],ending)
+ ];
+}

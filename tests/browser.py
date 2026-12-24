@@ -24,7 +24,10 @@ def arguments():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('suite', choices=['showroom','drive','controls','playback','handoff','voice','engines','conversation','benchmark'])
     parser.add_argument('--edge', action='store_true')
-    parser.add_argument('--quick', action='store_true', help='45-second film')
+    film = parser.add_mutually_exclusive_group()
+    film.add_argument('--quick', action='store_true', help='45-second film')
+    film.add_argument('--rain', action='store_true', help='30-second continuous wet tunnel run')
+    parser.add_argument('--clean', action='store_true', help='hide all UI in the rain run')
     parser.add_argument('--cycles', action='store_true', help='four further chapter sweeps after benchmark')
     parser.add_argument('--audit', action='store_true', help='temporary Vite renderer telemetry, needs npm ci')
     parser.add_argument('--quality', choices=['high','medium','low'], default='high')
@@ -36,7 +39,7 @@ def arguments():
 def stage_audit(stage):
     """Attach read-only test probes and private camera setup only in a fresh staged build."""
     if not (root/'node_modules'/'vite').is_dir():
-        raise RuntimeError('The temporary audit build needs npm ci from Studio first.')
+        raise RuntimeError('The temporary audit build needs npm ci in the project folder first.')
     for f in [*root.glob('*.ts'),root/'index.html',root/'package.json']:
         shutil.copy2(f,stage/f.name)
     file=stage/'scene.ts'
@@ -57,7 +60,7 @@ def stage_audit(stage):
 def input_device(scratch):
     """Pad the bundled generated driver utterance. No real input device is used."""
     path=scratch/'generated-replay.wav'
-    with wave.open(str(root/'public/assets/acoustics/voice/half.wav'),'rb') as src:
+    with wave.open(str(root/'public/assets/acoustics/voice2/half.wav'),'rb') as src:
         assert src.getnchannels()==1 and src.getsampwidth()==2
         rate=src.getframerate()
         with wave.open(str(path),'wb') as dst:
@@ -74,7 +77,7 @@ def execute(args, pw, scratch, report):
     if not (site/'index.html').is_file():
         raise RuntimeError('Missing dist/index.html. Run npm run build or use the full release.')
     flags={'hd','idle','audit' if audit else 'prod',args.quality}
-    for name in ['quick','edge','cycles','missing']:
+    for name in ['quick','rain','clean','edge','cycles','missing']:
         if getattr(args,name):flags.add(name)
     browser_flags=['--use-fake-device-for-media-stream']
     if not args.denied and label in ('voice','handoff','engines'):
@@ -119,7 +122,7 @@ requestAnimationFrame(check)""")
                 p.wait_for_timeout(t)
                 p.screenshot(path=str(report/(label+'-'+name+'.png')))
             ready()
-            if label!='benchmark':snap('home')
+            if label not in ('benchmark','playback'):snap('home')
             env=dict(p=p,b=b,d=report,label=label,wait=wait,get=get,ready=ready,click=click,view=view,snap=snap,
                      errors=errors,flags=flags,json=json,time=time,adapter=adapter,baseline=baseline,gpu=gpu,preset=args.quality)
             runpy.run_path(str(cases/(label+'.py')),init_globals=env)
@@ -133,7 +136,7 @@ if __name__=='__main__':
     args.output.mkdir(parents=True,exist_ok=True)
     report=Path(tempfile.mkdtemp(prefix=args.suite+'-',dir=args.output))
     print('Evidence',report,flush=True)
-    # Staging inside Studio makes the checked-in npm versions resolvable by Vite.
+    # Staging inside the project makes the checked-in npm versions resolvable by Vite.
     with tempfile.TemporaryDirectory(dir=root,prefix='.aurora-ui-') as tmp, sync_playwright() as pw:
         execute(args,pw,Path(tmp),report)
     print('PASS',args.suite,report)

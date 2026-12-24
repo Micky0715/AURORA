@@ -885,9 +885,13 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
   // The cluster uses different output and shadow settings in the showroom.
   // Compile that actual material while the indoor lights are still selected.
   const indoorPanel=renderer.compileAsync(display,camera,scene);
-  await Promise.all([indoorPanel,warm()]);
+  // Indoor light counts, fog and the shadowed key differ from the road.
+  // Include both morph variants. Warming only the gauge left a first-use stall.
+  const indoorHands=renderer.compileAsync(hands.rig,camera,scene);
+  await Promise.all([indoorPanel,indoorHands,warm()]);
   const old=renderer.getRenderTarget(),auto=renderer.shadowMap.autoUpdate;
   const scratch=new T.WebGLRenderTarget(32,32,{depthBuffer:true});
+  const settings={...vehicle.road};
   priming=true;
   try{
    // Warm gauge numerals and the self-test gradient in the same context as
@@ -898,7 +902,15 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
    renderer.shadowMap.autoUpdate=true;
    toggle(true);pause(true);pin(-1);
    update(0,0,0,0);draw();inset(renderer,0,0);
+   // A stationary dry camera never sees the first bend, the wet glass map
+   // or the highway at night. Exercise both real render paths offscreen.
+   pin(0);place(18,14,2);
+   update(0,0,0,0);draw();
+   Object.assign(vehicle.road,{time:1,rain:.72});
+   place(1004,24,4,-1.53,.81);
+   update(0,0,1,0);draw();
   }finally{
+   Object.assign(vehicle.road,settings);
    renderer.setRenderTarget(old);
    renderer.shadowMap.autoUpdate=auto;
    scratch.dispose();

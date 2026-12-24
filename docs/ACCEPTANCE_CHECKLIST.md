@@ -74,3 +74,11 @@ Chrome 实际按 W、松油、切运动和手动、Q 降挡、E 升挡，核对�
 - 镜头修订。首轮 [右手挡在轮圈后](v2/director/full1-8876.jpg)，实测转角 .433 rad。升挡移至转弯前，并依据转角修正近景垂直取景。[接近](v2/director/controls2-finger8614.jpg) → [按下](v2/director/controls2-finger8654.jpg) → [复位](v2/director/controls2-finger8689.jpg)。[拆解远景](v2/director/full1-4074.jpg) 停留过长，改为共用执行器、延长分解和归位行程、减少压暗及增加后舱近景。[全景](v2/director/controls2-mech3819.jpg) → [动力总成](v2/director/controls2-mech4053.jpg) → [归位](v2/director/controls2-mech4496.jpg)。
 - [控制回归](v2/director/controls.json) 在开场、开门后和隧道前暂停，音频上下文进入 suspended，时间、位移、车门位置在取样期间不变。前后跳章、恢复、音量 84% → 42%、静音与解除、退出全屏与重进、重播、回展厅、拆解和雨夜途中退出、恢复黑色车漆均有实际运行记录。首次接管自由试驾测试在刹车未结束时按 T，按键被行驶上下文拒绝。改为检查速度、退出驾驶及断电完成后再试，通过。
 - 在已停车界面未申请录音权限。点击「开始语音体验」后，Chromium 的文件输入设备回放一条中文录音，经 SenseVoice 识别「有点闷，左边车窗开一半」，实际位置 0.5 / 0，音轨 ended。[接管效果](v2/director/controls2-voice.jpg)。这是录音端到端测试，真人现场项仍为 BLOCKED。
+
+## 11 · 独立 45 秒与 30 秒 · RUNTIME_VERIFIED / VISUAL_VERIFIED / AUDIO_VERIFIED
+
+- [快览初剪](v2/director/quick1.json) 10 章、3 个语音回答、3 次手动拨片，停在 1629.14 米。最初 [入口过近](v2/director/close-cut.jpg)，起点移到 1002 米后 [有了完整的接近过程](v2/director/wider-cut.jpg)。修复了选择器中文字继承页眉隐藏样式的问题。最后一章将中央交接标题与底部字幕错开。
+- [首轮 30 秒录制版](v2/director/raincut1.json) 没有配乐及对白。窗上有水，外侧雨幕受洞口遮挡，停驶后仍有雨声与怠速。完成四降三、三升四、四升五。30.07 秒实录采样段（首末帧间），混音峰值 .617，RMS .100。实测隐藏状态下移鼠标和暂停均看不到网页控件，光标计算样式 none。
+- [Edge 159 接管记录](v2/director/edge.json) 覆盖快览暂停、反向跳转、雨夜暂停、重播、退出、普通交接及推荐按钮。原先暂停时跳转会停在黑幕，改为展示新章节入口。点推荐词后，Esc 优先关闭语音栏，等语音栏收起再退出驾驶。按 W 接管可自动升挡。[驾驶](v2/director/takewheel.jpg)。
+- 首次驾驶舱慢帧针对实际展厅光源与手套变形材质增加预编译。对比 [第二轮](v2/director/quick2.json) 与 [第三轮](v2/director/quick3.json)，增加弯道与夜雨离屏预热后，本次没有重现首次降雨处的 327 ms 慢帧。采集负载不同，不以此断言所有设备均能消除卡顿。正式性能在独立报告。
+- [完整版每章控制回归](v2/director/chapters.json) 包括 12 次暂停、回跳到第一幕、每一幕独立退出，以及恢复自定义蓝色、右窗 37% 与相机，退出后一个音频上下文、零临时音源。

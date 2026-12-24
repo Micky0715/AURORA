@@ -106,5 +106,5 @@ export function gloveRig(model:T.Group,parent:T.Object3D){
     p.needsUpdate=n.needsUpdate=true;
    }
  }
- return {pose,finger,stats:()=>({active,reach,load,fit:rig.userData.fit}),get visible(){return rig.visible?hub.children.length:0},get angle(){return hub.rotation.z}};
+ return {rig,pose,finger,stats:()=>({active,reach,load,fit:rig.userData.fit}),get visible(){return rig.visible?hub.children.length:0},get angle(){return hub.rotation.z}};
 }

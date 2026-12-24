@@ -117,3 +117,14 @@ body:has(#loading:not([hidden])) canvas{pointer-events:none}
 @media(max-width:900px){#tour #tourBar button{padding:0 6px}#tourVolume{width:56px;margin:0 4px}#tour #tourBar #tourMark{display:none}}
 @media(max-width:660px){#tourVolume{display:none}}
 @media(max-width:370px){#tour #tourBar #tourMusic{display:none}}
+
+#experienceButton #cutList{width:204px}
+#cleanOption{display:flex;align-items:center;gap:10px;padding:12px 11px 9px;border-top:1px solid #ffffff20;font-size:13px;cursor:pointer}
+#cleanOption input{width:15px;height:15px;accent-color:#e32131;cursor:pointer}
+#cleanOption b{display:block;color:#fff;font-weight:500;text-align:left;letter-spacing:.03em}
+#cleanOption small{display:block;margin-top:3px;font-size:10px;letter-spacing:.1em}
+body.cleanCapture.touring,body.cleanCapture.touring *{cursor:none!important}
+body.cleanCapture.touring #tour{background:none}
+body.cleanCapture.touring #tour>:not(#curtain){display:none!important}
+body.cleanCapture.touring :is(header,footer,#dock,#roadHud,#driveUI,#roadSettings,#windowView,#speech,#partInfo,#notice,#hint){display:none!important}
+body.cleanCapture.touring #tour::before,body.cleanCapture.touring #tour::after{display:none!important}

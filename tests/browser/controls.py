@@ -29,14 +29,14 @@ def restored():
 p.evaluate("""async()=>{lab.shot('side',false);lab.choose('paint',3);await lab.vehicle.execute({tool:'set_window',arguments:{side:'passenger',openRatio:.37}},{snap:true})}""")
 ready();eye=p.evaluate('lab.camera.position.toArray()')
 run()
-starts=[0,4,9,16,23,29,34,41] if quick else [0,7,17,32,44,55,63,75,85]
-points=[1.15,.6,.53,1.11,.94,.87,2.4,.36] if quick else [1.56,1.39,2.34,2.56,2.9,1.92,6.58,3.08,.26]
+starts=[0,4,8,14,20,23,25,29,33,42] if quick else [0,7,17,33,46,57,65,82,95,107,117,144]
+points=[1.15,.6,.53,1.11,.94,.87,2.4,1.64,2.41,.36] if quick else [1.56,1.39,2.34,2.56,2.9,1.92,6.58,3.08,4.56,4.14,10.55,.46]
 for i,st in enumerate(starts):
  if i:change(i)
  w(f't.now>{st+points[i]}||!t.running',15000)
  pause();check()
  print('paused',i,stats()['now'],get()['audio']['state'],flush=True)
- if i in [1,3,5,6]:snap('paused'+str(i),50)
+ if i in [1,3,5,6,len(starts)-2]:snap('paused'+str(i),50)
  if i==2:
   key('m');assert get()['audio']['muted'];key('m');assert not get()['audio']['muted']
   click('#tourMusic');click('#tourMusic');click('#tourLoop');assert stats()['loop'];click('#tourLoop')
@@ -56,6 +56,8 @@ for i in range(len(starts)):
  if i==6 and not quick:p.wait_for_timeout(3000)
  if i==1 and p.evaluate('!!document.fullscreenElement'):
   p.evaluate('()=>document.exitFullscreen()')
+  assert stats()['running']
+  key('Escape')
  else:key('Escape')
  restored()
  records[i]['exit']=True
