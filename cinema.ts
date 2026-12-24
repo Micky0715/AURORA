@@ -74,6 +74,8 @@ function catalog(m:ReturnType<typeof measure>){
   SERVICE:lens([6.26,3.04,-2.76],[0,.812,-.12],29.8,'body',true),
   NOSE:lens([1.99,2.19,3.98],[0,.774,1.55],39.3),
   STRUCTURE:lens([14.124,10.65,9.59],[0,.89,0],23.6,'body',true),
+  POWERTRAIN:lens([5.87,5.18,-6.74],[0,1.48,-1.17],25.2,'body',true),
+  MOTOR:lens([3.85,4.17,-4.77],[0,1.53,-1.31],21.6,'body',true),
   SECTION:lens([9.9,11.62,13.15],[0,.9,0],24.1,'body',true),
   ASSEMBLED:lens([5.29,2.82,5.4],[0,.66,0],23.9,'body',true),
   HANDS:lens([.349,.944,-.094],[.34,.718,.461],54,'cockpit',true),

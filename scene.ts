@@ -815,14 +815,14 @@ camera.fov=T.MathUtils.lerp(oldFov,fov,u);camera.updateProjectionMatrix();
   },
   save(){
    const origin=bookmark;
-   const saved={power:vehicle.ready,config:{...selected},targets:{...targets},view,spread,orbiting,show,
+   const saved={road:{...vehicle.road},power:vehicle.ready,config:{...selected},targets:{...targets},view,spread,orbiting,show,
     camera:camera.position.clone(),focus:controls.target.clone(),menu:studioBody.dataset.tool};
    drivingTask?.abort();cancelVoice();stopMotion();inspect.mark('',false);
    if(show)present(false);
    menu('');
    return ()=>{
     stopMotion();setSpread(0);change(saved.config);shot(saved.view,false);
-    vehicle.cancel();vehicle.resetParts(saved.targets);vehicle.restorePower(saved.power);
+    vehicle.cancel();Object.assign(vehicle.road,saved.road);vehicle.resetParts(saved.targets);vehicle.restorePower(saved.power);
     updateParts();setSpread(saved.spread);
     if(saved.spread&&origin)bookmark=origin;
     if(saved.show)present(true);

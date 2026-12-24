@@ -1,4 +1,5 @@
-import {experience,sprint,cuts45,cuts90,type Chapter,type Event as Cue} from './score';
+import {cockpitTake} from './film-drive';
+import {experience,sprint,cuts45,cuts150,type Chapter,type Event as Cue} from './score';
 import {action,validate,type Action,type Vehicle,type Reply} from './vehicle';
 import {lines} from './dialogue';
 import {ease,type CameraDirector} from './cinema';
@@ -22,7 +23,7 @@ const pulse=(t:number,a:number,b:number,c:number,d:number)=>ramp(t,a,b)*(1-ramp(
 const icon=(play:boolean)=>play?'<path d="M6 4v16l14-8z" fill="currentColor"/>':'<path d="M8 6v12M16 6v12" stroke-width="4"/>';
 const counter=(i:number)=>String(i+1).padStart(2,'0');
 
-function verify(c:Chapter,v:Vehicle,quick:boolean){
+function verify(c:Chapter,v:Vehicle,quick:boolean,d:Hooks['drive']){
  const s=v.data,p=v.positions;
  switch(c.id){
   case 'wake':return p.day===1;
@@ -31,7 +32,11 @@ function verify(c:Chapter,v:Vehicle,quick:boolean){
   case 'assembly':return s.spread===0;
   case 'enter':return v.closed&&s.view==='inside';
   case 'ignition':return v.ready&&!s.revving;
-  case 'drive':return s.active&&!s.external&&s.speed>0&&(!quick||p.windowL===.5);
+  case 'drive':return s.active&&!s.external&&s.speed>0&&(quick?p.windowL===.5:p.windowL===p.windowR&&p.windowL>.5);
+  case 'performance':return !p.windowL&&!p.windowR&&s.road.mode==='sport'&&s.road.transmission==='manual'&&s.gear===4;
+  case 'night':return d.climate.time>=.99&&p.lights===1;
+  case 'rain':return d.climate.rain>.6&&d.water.motor.cycles>0;
+  case 'tunnel':return s.active&&!s.external&&s.speed===0&&d.distance>1552&&d.distance<1678&&d.stats().offset<-4;
   case 'intelligence':return p.windowL===p.windowR&&p.windowL>.5;
   case 'turn':return s.active&&s.speed===0;
  }
@@ -39,9 +44,31 @@ function verify(c:Chapter,v:Vehicle,quick:boolean){
 }
 export function exhibition(h:Hooks){
  const {drive,vehicle:v,assistant,camera,audio}=h;
- let sheet=experience,quick=false,length=90,cuts=cuts90;
+ let sheet=experience,quick=false,length=150,cuts=cuts150;
+ let suspendedAt=0;
  const stage=$('tour'),cc=$('caption'),progress=$('tourProgress').firstElementChild as HTMLElement;
  const end=$('handoff'),options=$('cutList');
+ const volume=$('tourVolume') as HTMLInputElement;
+ const screenButton=btn('tourFullscreen');
+ function screenState(){
+  const enabled=!!document.fullscreenElement;
+  screenButton.hidden=!document.fullscreenEnabled&&!enabled;
+  screenButton.setAttribute('aria-pressed',String(enabled));
+  screenButton.setAttribute('aria-label',enabled?'退出全屏':'进入全屏');
+  screenButton.title=(enabled?'退出全屏':'进入全屏')+' (F)';
+ }
+ function screen(){
+  if(document.fullscreenElement){full=false;void document.exitFullscreen().catch(screenState);}
+  else if(document.fullscreenEnabled){
+   full=true;void document.documentElement.requestFullscreen().catch(()=>{full=false;screenState();});
+  }
+ }
+ volume.oninput=()=>{
+  void v.execute(action('set_volume',{channel:'master',value:volume.valueAsNumber*.01}),{source:'ui'});
+  if(audio.muted&&volume.valueAsNumber>0)audio.mute(false);
+  controls();
+ };
+ screenButton.onclick=()=>{screen();controls();};
  let now=0,localTime=0,index=0,active=false,preparing=false,paused=false,loop=false,transferred=false;
  let rollback:(()=>void)|undefined,full=false,round=0,sequence=0,failReason='',held=false;
  let idle=0,captionStart=0,captionEnd=0,hideCaption=0,subtitleOnly=false,sceneLock=-1;
@@ -66,26 +93,29 @@ export function exhibition(h:Hooks){
    $('tourPlay').querySelector('svg')!.innerHTML=icon(paused);
    press($('tourMute'),audio.muted);$('tourMute').textContent=audio.muted?'取消静音':'静音';
    press($('tourMusic'),audio.musicEnabled);press($('tourLoop'),loop);
+   volume.value=String(Math.round(audio.settings.master*100));screenState();
  }
  function freeze(value:boolean){
    if(!active||paused===value||preparing)return;
    paused=value;
+   if(value)suspendedAt=performance.now();
+   else assistant.shiftClock(performance.now()-suspendedAt);
    audio.pause(value);
    body.classList.toggle('filmPaused',value);
    log('pause',String(value));controls();
  }
- function clearJobs(){
+ function clearJobs(keepCabin=false){
    flow.abort();for(const w of waits)w.resolve();
    jobs=new Map();waits=[];
    flow=new AbortController();
    assistant.cancel();v.cancel();
-   audio.stopGuide();audio.silenceEffects();audio.stage(1);
-   camera.clear();drive.releasePilot();h.highlight('');
+   audio.stopGuide();if(!keepCabin)audio.silenceEffects();audio.stage(1);
+   camera.clear();drive.releasePilot();drive.detail();h.highlight('');
    cc.hidden=true;captionEnd=hideCaption=0;
  }
- function cleanStage(){
+ function cleanStage(keepCabin=false){
    preparing=false;active=false;paused=false;sequence++;
-   audio.pause(false);clearJobs();
+   audio.pause(false);clearJobs(keepCabin);
    h.light(1,0,true,0);$('tour').hidden=true;
    body.classList.remove('touring','filmControls','filmPaused');
    delete body.dataset.chapter;
@@ -142,16 +172,16 @@ export function exhibition(h:Hooks){
         // Parse the exact scripted text at cue-in. Only release the operator
         // once the listener has heard the subject. All groups share one signal.
         return assistant.executeText(text,{source:'demo',signal,
-          beforeGroup:i=>waitFor(e.dispatch?.[i]??e.at)});
+          assemblyMs:quick?undefined:3690,beforeGroup:i=>waitFor(e.dispatch?.[i]??e.at)});
       }
       return {ok:true,message:text};
     }
     if(e.acts){
-      const result=await Promise.all(e.acts.map(a=>v.execute(a,{source:'timeline',signal})));
+      const result=await Promise.all(e.acts.map(a=>v.execute(a,{source:'timeline',signal,assemblyMs:quick?undefined:3260})));
       return result.find(r=>!r.ok)??{ok:true,message:e.acts.map(a=>a.tool).join(' + ')};
     }
-    if(e.fx==='chime')audio.sound('unlock',.7,0,.79,'assistant');
-    if(e.fx==='belt')audio.sound('buckle',.44,-.21);
+    if(e.fx==='chime')audio.sound('ignis',.73,0,1,'assistant');
+    if(e.fx==='belt')audio.sound('buckle',.32,-.21);
     if(e.fx==='instrument')drive.checkInstruments();
     return {ok:true,message:e.id};
    }
@@ -175,19 +205,14 @@ export function exhibition(h:Hooks){
  function cameraTrack(c:Chapter){
    const t=now;
    if(drive.active){
-     let x=0,gas=0,brake=0;
-     if(quick){
-       gas=.98*pulse(t,34.25,34.78,37.63,38.91);
-       brake=.128*ramp(t,38.65,40.26);
-       x=.50*pulse(t,37.42,39.05,40.22,41.86)-.18*ramp(t,42.11,43.34);
-     }else{
-       gas=.92*pulse(t,66.2,67.32,72.46,75.41);
-       brake=.069*ramp(t,74.7,79.82);
-       x=.54*pulse(t,75.35,77.58,81.27,82.88)-.43*pulse(t,81.88,83.36,84.21,85.94)-.18*ramp(t,86.12,87.68);
+     if(!quick){
+      cockpitTake(drive,t);camera.clear();return;
      }
-     drive.pilot(gas,brake,0,x);
-     const instrument=quick?0:pulse(t,68.1,69.9,71.2,73.65);
-     drive.detail(13*instrument,-.101*instrument);camera.clear();return;
+     let x=0,gas=0,brake=0;
+     gas=.98*pulse(t,34.25,34.78,37.63,38.91);
+     brake=.128*ramp(t,38.65,40.26);
+     x=.50*pulse(t,37.42,39.05,40.22,41.86)-.18*ramp(t,42.11,43.34);
+     drive.pilot(gas,brake,0,x);drive.detail();camera.clear();return;
    }
    for(let i=c.shots.length-1;i>=0;i--){
      const [start,from,to,d]=c.shots[i];
@@ -215,19 +240,21 @@ export function exhibition(h:Hooks){
    const start=now-c.start;
    const titles=$('tourHeading');
    const headline=quick?1.7:2.5;
-   titles.style.opacity=String((c.id==='wake'||c.id==='turn')?0:pulse(start,.12,.57,headline,headline+.47));
+   titles.style.opacity=String((c.id==='wake'||c.id==='turn'||c.id==='tunnel')?0:pulse(start,.12,.57,headline,headline+.47));
    titles.style.transform='translate3d(0,'+((1-ramp(start,0,.58))*10)+'px,0)';
-   const p=quick?pulse(t,16.26,18.1,20.61,22.72):pulse(t,33.74,35.4,40.72,43.13);
-   const black=quick?pulse(t,4.1,4.43,4.87,5.05):pulse(t,8.86,9.37,11.41,11.67);
-   h.light((.21+.79*ramp(wake,1.36,5.45))*(1-.26*p+.118*black),pulse(wake,1.16,4.91,4.91,5.74),
+   const p=quick?pulse(t,16.26,18.1,20.61,22.72):pulse(t,34.91,38.2,41.09,44.44);
+   const black=quick?pulse(t,4.1,4.43,4.87,5.05):pulse(t,8.47,8.99,11.06,11.42);
+   h.light((.21+.79*ramp(wake,1.36,5.45))*(1-.068*p+.118*black),pulse(wake,1.16,4.91,4.91,5.74),
      quick?t>2.78&&t<6||t>7.68&&t<10.76:t>4.39&&t<13.38||t>15.26&&t<21,
      wake<3.35?ramp(wake,1.36,3.12):0);
-   const feature=quick?t>18.65&&t<20.21:t>36.85&&t<39.74;
-   h.highlight(feature?'engine':'');
+   const feature=!quick&&t>=38.73&&t<40.92;
    const introspection=c.id==='enter'||c.id==='ignition';
-   audio.stage(c.id==='ignition'?.22:introspection?.54:c.id==='turn'?.28:drive.active?.77:c.id==='assembly'?.97:.84);
+   const drivingGain=quick?.61:.51*(1-ramp(t,78.3,87.36));
+   audio.stage(c.id==='ignition'?.17:introspection?.49:c.id==='turn'?0:drive.active?drivingGain:c.id==='assembly'?.916:.775);
    const mode=subtitleOnly?'预设语音演示 · 字幕模式':'预设语音演示';
    if($('labelMode').textContent!==mode)$('labelMode').textContent=mode;
+   $('labelMode').hidden=c.id==='tunnel'||c.id==='turn';
+   $('tourProgress').hidden=c.id==='tunnel'&&!body.classList.contains('filmControls');
    const reveal=now>length-(quick?2.35:2.85)&&v.data.speed===0;
    $('filmEnd').style.opacity=String(reveal?ramp(t,length-(quick?2.35:2.85),length-(quick?1.58:1.99)):0);
    $('filmEnd').style.transform='translateY('+(12*(1-ramp(t,length-2.5,length-1.85)))+'px)';
@@ -239,7 +266,7 @@ export function exhibition(h:Hooks){
     const percent=Math.round(total*100)+'%';
     if($('partPercent').textContent!==percent)$('partPercent').textContent=percent;
     $('partBand').style.transform='scaleX('+total+')';
-    const part=feature?'动力舱盖':'机械结构';
+    const part=feature?'动力总成':'机械结构';
     if($('partName').textContent!==part)$('partName').textContent=part;
    }
    if(t>hideCaption){if(!cc.hidden)cc.hidden=true;}
@@ -264,21 +291,25 @@ export function exhibition(h:Hooks){
    compose();
    if(localTime>c.limit){failure(c.id,'等待车辆响应超时，已恢复展厅');return;}
    if(now>=c.end){
-    held=c.events.some(e=>jobs.get(e.id)!=='ok')||!verify(c,v,quick);
+    held=c.events.some(e=>jobs.get(e.id)!=='ok')||!verify(c,v,quick,drive);
     if(held)return;
     if(index+1<sheet.length)chapter(index+1);
     else if(loop){round++;void jump(0);}
     else {finish();return;}
    }
-   if(!held&&audio.scorePosition>0&&Math.abs(audio.scorePosition-now)>.3)audio.score(length,now);
+   if(!held&&audio.scorePosition>0){
+    if(!quick&&now>87.72)audio.endScore();
+    else if(Math.abs(audio.scorePosition-now)>.3)audio.score(quick?45:90,now);
+   }
  }
  function finish(){
    log('handoff','stopped');
    body.classList.add('handoff');
-   cleanStage();
+   cleanStage(true);
    transferred=true;
    end.hidden=false;assistant.reset();
    if(v.positions.windowL>0)assistant.setContext({last:action('set_window',{side:quick?'driver':'passenger',openRatio:v.positions[quick?'windowL':'windowR']})});
+   if(v.road.rain>0)assistant.setContext({last:action('set_rain',{intensity:v.road.rain})});
    audio.stage(.28);
    h.refresh();
  }
@@ -291,16 +322,35 @@ export function exhibition(h:Hooks){
  async function seed(i:number,signal:AbortSignal){
    h.reset();
    const id=sheet[i].id;
-   const parked=id==='ignition'||id==='drive',road=id==='intelligence'||id==='turn';
-   const list:Action[]=[];
-   if(['design','interaction','ignition','drive','intelligence','turn'].includes(id))list.push(action('set_drl',{enabled:true}));
-   if(['interaction','intelligence','turn'].includes(id))list.push(action('set_tail',{enabled:true}));
+   const parked=id==='ignition'||id==='drive';
+   const road=['performance','night','rain','tunnel','turn','intelligence'].includes(id);
+   const sport=road&&!quick&&id!=='performance';
+   const night=!quick&&['rain','tunnel','turn'].includes(id);
+   const wet=night&&id!=='rain';
+   const list:Action[]=[
+    action('set_drive_mode',{mode:sport?'sport':'comfort'}),
+    action('set_transmission',{mode:sport?'manual':'auto'}),
+    action('set_time',{time:+night}),action('set_rain',{intensity:wet?.72:0}),
+    action('set_wiper',{speed:'auto'}),action('set_headlights',{enabled:false})];
+   if(id==='design'||id==='interaction'||parked||road)list.push(action('set_drl',{enabled:true}));
+   if(id==='interaction'||road)list.push(action('set_tail',{enabled:true}));
    if(parked)list.push(action('enter_cockpit'));
    if(road||id==='drive')list.push(action('start_engine'));
    if(road)list.push(action('start_test_drive'));
-   if(id==='turn')list.push(action('set_window',{side:quick?'driver':'both',openRatio:quick?.5:.7}));
+   if(id==='performance')list.push(action('set_window',{side:'both',openRatio:.7}));
+   if(id==='turn'&&quick)list.push(action('set_window',{side:'driver',openRatio:.5}));
+   if(night)list.push(action('set_beam',{beam:'low'}));
    const r=await v.sequence(list,{source:'timeline',signal,snap:true});
-   if(!signal.aborted&&r.ok&&road)drive.place(id==='intelligence'?159:quick?101:407,id==='intelligence'?33:12);
+   if(!signal.aborted&&r.ok&&road){
+    switch(id){
+     case 'performance':drive.place(192,15.71,2);break;
+     case 'night':drive.place(478,24.15,4);break;
+     case 'rain':drive.place(745,19.16,4);break;
+     case 'tunnel':drive.place(942,21.49,4,-1.53,.665);break;
+     case 'turn':if(quick)drive.place(101,12);else drive.place(1631.6,0,1,-5.84,.974);break;
+     default:drive.place(159,33);
+    }
+   }
    return r;
  }
  async function jump(i:number,first=false){
@@ -323,7 +373,7 @@ export function exhibition(h:Hooks){
     if(i===0){played=[];chapterMarks=[sheet[0].id];}
     sceneLock=first?-1:now;
     audio.silenceEffects();
-    audio.score(length,now);
+    if(quick||now<87.72)audio.score(quick?45:90,now);
     preparing=false;tick(0);
     if(wasPaused)freeze(true);
     if(!first)controls();
@@ -348,7 +398,7 @@ export function exhibition(h:Hooks){
  }
  async function start(short=false){
    if(active||preparing||drive.active&&!transferred||document.querySelector('dialog[open]'))return;
-   closeOptions();failReason='';quick=short;length=quick?45:90;cuts=quick?cuts45:cuts90;sheet=quick?sprint:experience;
+   closeOptions();failReason='';quick=short;length=quick?45:150;cuts=quick?cuts45:cuts150;sheet=quick?sprint:experience;
    const session=++sequence;
    if(!transferred){
      savedAudio={mute:audio.muted,music:audio.musicEnabled};
@@ -360,6 +410,7 @@ export function exhibition(h:Hooks){
    }
    active=true;preparing=true;transferred=false;round++;trail=[];played=[];chapterMarks=[];
    now=0;lastSuccess='';index=0;subtitleOnly=false;
+   screenState();volume.value=String(Math.round(audio.settings.master*100));
    stage.hidden=false;end.hidden=true;$('filmEnd').style.opacity='0';
    body.classList.remove('handoff','filmControls');
    body.classList.add('touring');
@@ -407,9 +458,8 @@ export function exhibition(h:Hooks){
  stage.addEventListener('focusin',e=>{if(e.target!==stage)controls();});
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)freeze(true);});
  document.addEventListener('fullscreenchange',()=>{
-  if(!document.fullscreenElement&&full){
-   full=false;if(active)leave();
-  }
+  if(!document.fullscreenElement)full=false;
+  screenState();
  });
  window.addEventListener('keydown',e=>{
    if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
@@ -427,12 +477,14 @@ export function exhibition(h:Hooks){
      return;
    }
    e.stopImmediatePropagation();
+   if(e.target===volume&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(e.code))return;
    if(e.code==='Tab'||e.code==='Enter'&&stage.contains(e.target as Node)&&e.target!==stage)return;
    e.preventDefault();
    if(e.repeat)return;
    const key=e.code;
    if(key==='Space')freeze(!paused);
    if(key==='KeyM')toggleAudio();
+   if(key==='KeyF')screen();
    if(key==='ArrowLeft')cut(-1);
    if(key==='ArrowRight')cut(1);
    if(key==='Escape')leave();

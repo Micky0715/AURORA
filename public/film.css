@@ -35,7 +35,7 @@ body.filmControls #caption{bottom:max(15%,92px)}
 #filmParts em{width:8.2vw;height:2px;background:#ffffff42}
 #partPercent{text-align:right;min-width:38px}
 #partBand{display:block;background:#fc2b3f;height:100%;transform-origin:left}
-#filmEnd{position:absolute;top:31%;left:6.2%;text-shadow:0 4px 24px #0009;z-index:3}
+#filmEnd{position:absolute;top:31%;left:0;width:100%;text-align:center;text-shadow:0 4px 24px #000c;z-index:3}
 #filmEnd b,.turnContent h1{font:italic 900 clamp(45px,6.7vw,124px)/.98 'Arial Black',Arial,sans-serif;letter-spacing:-.065em;margin:0}
 #filmEnd span,.turnContent em{color:#ff2335}
 #filmEnd p,.turnContent p{font-size:clamp(16px,1.31vw,25px);letter-spacing:.1em;margin:18px 0 0}
@@ -107,3 +107,13 @@ body:has(#loading:not([hidden])) canvas{pointer-events:none}
 #seatSettings summary{font-size:13px;font-weight:550;cursor:pointer;padding:4px 0}
 #seatSettings details[open] summary{margin-bottom:6px}
 #seatSettings label output{font-size:12px}
+
+
+#tour #tourBar{width:max-content}
+#tourVolume{width:74px;margin:0 8px;accent-color:#e72635;cursor:pointer}
+#tourVolume:focus-visible{outline:1px solid #ff9e9e;outline-offset:4px}
+#tour #tourBar #tourFullscreen[aria-pressed=true] path{d:path("M9 3v6H3m12-6v6h6m0 6h-6v6M3 15h6v6")}
+#tourProgress[hidden],#labelMode[hidden]{display:none}
+@media(max-width:900px){#tour #tourBar button{padding:0 6px}#tourVolume{width:56px;margin:0 4px}#tour #tourBar #tourMark{display:none}}
+@media(max-width:660px){#tourVolume{display:none}}
+@media(max-width:370px){#tour #tourBar #tourMusic{display:none}}

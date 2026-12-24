@@ -10,7 +10,7 @@ import type {EventName,Vehicle} from './vehicle';
 
 const motor=['idle','low','mid','pull','high','coast'];
 const palette=['starter','flare','lift','lowRelease','highRelease','shiftUp','shiftDown','cutout','exhaust',
- 'latch','unseal','thunk','insideClose','unlock','liftStart','liftRun','liftEnd','forest','lake','tires','wind','room','tick','tock','buckle','paddle'];
+ 'latch','unseal','thunk','insideClose','unlock','liftStart','liftRun','liftEnd','forest','lake','tires','wind','room','tick','tock','buckle','paddle','ignis'];
 const clips:Record<string,string>={};
 for(const k of ['roof','drops','shower','spray','wipeUp','wipeBack','splash','servo','vault'])clips[k]='acoustics/road/'+k+'.wav';
 for(const k of motor)clips[k]='motor-'+k+'.wav';
@@ -242,8 +242,11 @@ export class Soundstage {
   this.scoreTime=offset;this.scoreStart=this.context?.currentTime??0;
   return this.sound(this.activeScore,.77,0,1,'music','music',offset);
  }
+ endScore(){
+  this.stop('music',.14);this.activeScore='';
+ }
  stopGuide(){
-  this.stop('dialogue');this.stop('music',.14);this.activeScore='';this.speak(false);
+  this.stop('dialogue');this.endScore();this.speak(false);
  }
  silenceEffects(){
   for(const k of this.live.keys())if(k!=='music')this.stop(k);

@@ -133,3 +133,7 @@
 | cruise.wav | 157.33 s | 巡航低负载 | 单声道 48 kHz PCM16 |
 | thrust.wav | 169.28 s | 中段带负载 | 单声道 48 kHz PCM16 |
 | redline.wav | 145.58 s | 高转速 | 单声道 48 kHz PCM16 |
+
+### 2.0 片头
+
+[ignis.wav](../public/assets/acoustics/ignis.wav) 由 Sound 生成的独立非音乐开机确认音。2.4 秒，48 kHz、双声道 PCM16，460844 字节。SHA-256 为 `b44b438624dddce02c21aeacd1874facea6eeeafb04df2ccc57155e462139bfb`。项目内使用，受生成服务条款约束。原片头机械解锁声仍供车辆使用。

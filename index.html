@@ -1,9 +1,9 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>AURORA · SF90 XX Stradale</title><link rel="stylesheet" href="./studio.css"><link rel="stylesheet" href="./speech.css"><link rel="stylesheet" href="./film.css"></head>
 <body data-tool="">
 <header><strong id="backHome" tabindex="0" role="button" title="回到展厅全景"><i></i>AURORA</strong><span>私人展厅</span><div id="experienceButton">
-<button id="startTour" disabled title="自动展示 · 90 秒 (T)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8v16.4L20 12Z" fill="currentColor"/></svg>自动展示</button>
+<button id="startTour" disabled title="自动展示 · 150 秒 (T)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8v16.4L20 12Z" fill="currentColor"/></svg>自动展示</button>
 <button id="pickCut" disabled title="选择影片长度" aria-label="选择影片长度" aria-controls="cutList" aria-expanded="false"><svg width="13" height="13" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
-<div id="cutList" hidden><button id="cutFull">完整体验 <small>90 秒</small></button><button id="cutQuick">快速展示 <small>45 秒</small></button></div>
+<div id="cutList" hidden><button id="cutFull">完整体验 <small>150 秒</small></button><button id="cutQuick">快速展示 <small>45 秒</small></button></div>
 </div><button id="present"  title="沉浸视图 (F)" disabled aria-label="沉浸视图"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button><button id="photos">渲染图</button><button id="drive" disabled>进入试驾</button><button id="reset" aria-label="恢复初始配置">↺<span>　恢复初始配置</span></button></header>
 <dialog id="photosPanel" aria-label="Blender 渲染图">
 <div class="photoStrip"><strong>BLENDER / CYCLES</strong><button data-still="Studio">整车</button><button data-still="Forged">轮毂</button><button data-still="Cockpit">座舱</button><button id="closePhoto" aria-label="关闭">×</button></div>
@@ -92,7 +92,7 @@
 <section id="partInfo" hidden><b></b><p></p><button aria-label="取消选中">×</button></section>
 <section id="tour" aria-label="AURORA EXPERIENCE 自动展示" tabindex="-1" hidden>
  <div id="curtain"></div>
- <div id="filmBrand" aria-hidden="true"><b>AURORA<i></i></b><small>EXPERIENCE</small></div>
+ <div id="filmBrand" aria-hidden="true"><b>AURORA<i></i></b><small>EXPERIENCE 2.0</small></div>
  <div id="labelMode">预设语音演示</div>
  <div id="tourHeading" aria-live="polite"><div><b id="tourCount"></b><span id="tourTitle"></span></div><p id="tourSub"></p></div>
  <div id="filmParts" hidden><span id="partName">机械结构</span><em><i id="partBand"></i></em><span id="partPercent"></span></div>
@@ -104,9 +104,11 @@
   <button id="tourPlay" title="暂停或继续 (空格)" aria-label="暂停展示"><svg viewBox="0 0 24 24"><path d="M8 6v12M16 6v12" stroke-width="4"/></svg></button>
   <button id="tourNext" title="下一幕 (→)" aria-label="下一幕"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l10 7-10 7z"/></svg></button>
   <button id="tourMute" aria-pressed="false" title="静音 (M)">静音</button>
+  <input id="tourVolume" type="range" min="0" max="100" step="1" value="84" aria-label="展示音量" title="总音量">
   <button id="tourMusic" aria-pressed="true" title="开关配乐">配乐</button>
   <button id="tourLoop" aria-pressed="false" title="循环播放">循环</button>
   <button id="tourRestart" title="重新播放">重播</button>
+  <button id="tourFullscreen" title="切换全屏 (F)" aria-label="切换全屏" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg></button>
   <button id="tourExit" title="退出展示 (Esc)">退出</button>
  </div>
  <div id="tourProgress"><div></div></div>
@@ -116,7 +118,7 @@
   <div class="turnKicker">AURORA <i></i></div>
   <h1>YOUR TURN<em>.</em></h1>
   <p>现在，试着和 AURORA 对话。</p>
-  <div class="suggestions"><button data-suggest="把车窗全部关上">把车窗全部关上</button><button data-suggest="让我看看车外">让我看看车外</button><button data-suggest="带我回到展厅">带我回到展厅</button></div>
+  <div class="suggestions"><button data-suggest="雨小一点">雨小一点</button><button data-suggest="切换湿地模式">切换湿地模式</button><button data-suggest="带我回展厅">带我回展厅</button></div>
   <div class="takeActions"><button id="takeVoice"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0014 0v-2M12 19v4"/></svg>开始语音体验</button><button id="takeWheel">自由试驾</button><button id="takeHome">返回展厅</button><button id="replayFilm">重新播放</button></div>
  </div>
 </section>

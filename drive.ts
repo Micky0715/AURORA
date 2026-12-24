@@ -1036,7 +1036,7 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
   const path=pose(travel+Math.min(29,6+.48*speed)).yaw-yaw;
   const aim=clamp(Math.atan2(Math.sin(path),Math.cos(path)),-.36,.36);
   seating.apply(camera,paused?0:dt,travel,speed,steer,gear,lookX+autoYaw,lookY,roadCamera,aim,focus,down,azimuth,sim.feedback);
-  if(shoulder&&!external&&!scenic)seating.insert(camera,shoulder,sim.pull);
+  if(shoulder&&!external&&!scenic)seating.insert(camera,shoulder,sim.pull,hands.angle);
   if(directRoad)directRoad();
   roadGloss.update(external,travel,dt>0&&!paused);
   course.wetView.render(renderer,scene,camera,climate.wet,paused?0:dt,priming);

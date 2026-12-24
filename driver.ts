@@ -7,6 +7,7 @@ type DriverMode='compact'|'full'|'none';
 const defaults={height:-.004,forward:.034,pitch:-.15882,horizontal:95,driver:'compact' as DriverMode,feedback:true};
 export function seatCamera(vehicle:Vehicle){
  const preferences={...defaults};
+ const current=()=>document.body.classList.contains('touring')||document.body.classList.contains('handoff')?defaults:preferences;
  const onChange=(id:string,fn:(v:string)=>void)=>{
   const input=el(id) as HTMLInputElement;
   input.oninput=()=>{
@@ -48,6 +49,7 @@ export function seatCamera(vehicle:Vehicle){
    exitLook=T.MathUtils.damp(exitLook,bend*Math.min(.31,speed*.016),4.6,dt);
    sway=T.MathUtils.damp(sway,-(turn+bend*.94)*Math.min(speed,37)*.00077*feedback,8,dt);
   }
+  const preferences=current();
   const response=preferences.feedback&&!reduced.matches;
   const impulse=Math.sin(pulse*Math.PI)*.009;
   const bodyPitch=response?(pitchOffset-impulse)*feedback:0;
@@ -74,13 +76,15 @@ export function seatCamera(vehicle:Vehicle){
  }
  // Short reverse over the glove, with the camera entirely inside the door.
  // A shoulder insert is a separate lens. The continuous tunnel view uses apply().
- function insert(camera:T.PerspectiveCamera,side:number,pull:number){
+ function insert(camera:T.PerspectiveCamera,side:number,pull:number,steering:number){
    const k=side>0?1:-1,shift=Math.abs(side)-1;
-   camera.position.set(.343+(.289+shift*.015)*k,.842+shift*.012,.219+shift*.029);
-   camera.lookAt(.343+.164*k,.765,.398-pull*.001);
-   camera.fov=37+shift*3;camera.updateProjectionMatrix();
+   // The fingers follow the rotating rim. The column-mounted blade stays still.
+   const rise=.135*Math.sin(steering)*k;
+   camera.position.set(.343+(.289+shift*.015)*k,.839+shift*.012+rise*.45,.217+shift*.029);
+   camera.lookAt(.343+.163*k,.758+rise,.398-pull*.001);
+   camera.fov=40.7+shift*3;camera.updateProjectionMatrix();
  }
- return {apply,insert,preferences,reset};
+ return {apply,insert,get preferences(){return current();},reset};
 }
 
 export function immersion(dispatch:(a:Action)=>unknown){

@@ -83,8 +83,10 @@ export class Assistant{
  preview(text:string){return interpret(text,this.vehicle.data,this.recent());}
  cancel(){this.request?.abort();this.request=undefined;}
  reset(){this.cancel();this.history={};this.last=undefined;}
+ // A paused showcase should not use up the conversation's turn timeout.
+ shiftClock(ms:number){if(this.history.stamp!==undefined)this.history.stamp+=Math.max(0,ms);}
  setContext(context:Context){this.history={...context,stamp:performance.now()};}
- async executeText(text:string,opts:{source:Source,signal?:AbortSignal,snap?:boolean,beforeGroup?:(index:number)=>Promise<void>}={source:'text'}):Promise<Result>{
+ async executeText(text:string,opts:{source:Source,signal?:AbortSignal,snap?:boolean,assemblyMs?:number,beforeGroup?:(index:number)=>Promise<void>}={source:'text'}):Promise<Result>{
   this.cancel();
   const req=new AbortController(),source=opts.source;
   this.request=req;
@@ -146,7 +148,7 @@ export class Assistant{
      notify({state:'EXECUTING',plan,message:status,cue,object:group.length>1?group.map(a=>describe(a).object).join(' · '):object,progress:x,actual});
     };
     report(0);
-    const answers=await Promise.all(group.map((a,i)=>this.vehicle.execute(a,{source,signal:req.signal,snap:opts.snap,progress:i?undefined:report})));
+    const answers=await Promise.all(group.map((a,i)=>this.vehicle.execute(a,{source,signal:req.signal,snap:opts.snap,assemblyMs:opts.assemblyMs,progress:i?undefined:report})));
     if(req.signal.aborted)return end(abortReply());
     const error=answers.find(r=>!r.ok);
     if(error)return end(error);

@@ -82,7 +82,7 @@ export type VehiclePort={
  volume:(key:string,value:number)=>void; getVolume:(k:string)=>number;
  event:(name:EventName,k:string,v:number)=>void;
 };
-type Options={signal?:AbortSignal,snap?:boolean,source?:Source,progress?:(v:number)=>void};
+type Options={signal?:AbortSignal,snap?:boolean,source?:Source,assemblyMs?:number,progress?:(v:number)=>void};
 type Running={channels:string[],time:number,limit:number,step:(ms:number)=>number,stop:()=>void,resolve:(v:Reply)=>void};
 type Stroke={from:number,to:number,ms:number,duration:number};
 const smooth=(x:number)=>x*x*(3-2*x);
@@ -259,7 +259,7 @@ export class Vehicle {
     let t=0;
     this.emit('spread','assembly',to);
     return this.follow(['assembly'],o,dt=>{
-     t=Math.min(1,t+dt/(330+1510*Math.abs(from-to)));
+     t=Math.min(1,t+dt/(o.assemblyMs??(330+1510*Math.abs(from-to))));
      b.explode(t===1?to:from+(to-from)*smooth(t));
      return b.spread()===to?1:Math.min(.999,t);
     },()=>{
