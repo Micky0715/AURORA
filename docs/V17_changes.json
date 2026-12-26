@@ -1,0 +1,4322 @@
+{
+ "scope": "Direct project work compared with the V16 snapshot, plus production outputs and portable runtime. Excludes this index and CHANGES.md.",
+ "files": [
+  {
+   "file": "README.md",
+   "status": "修改",
+   "priorSha256": "059c01d95d9ba09631e9f3467c409eb0f502bb857c52f97c99cd1cd482e6b861",
+   "sha256": "79f20b8478601fed6bdd8464f23e8159591e08b27fead942b0aecbdfdaa91803",
+   "bytes": 8724
+  },
+  {
+   "file": "Start-AURORA.cmd",
+   "status": "修改",
+   "priorSha256": "55a441bb97ba60d50000422a89fe53eead17fa59724c15404a055af7f98f7254",
+   "sha256": "8e6458885140a2d67ff188fb4a9439af88e22c1ea012edfd8f056706615be3bf",
+   "bytes": 573
+  },
+  {
+   "file": "Start-Voice-Check.cmd",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "40fd8a39f1090f59790e08ae518c3cc51bcab3db65b13de251fb199797fa3cc9",
+   "bytes": 76
+  },
+  {
+   "file": "assistant.ts",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "16d649504ee9406356c3dc78c4d1523d6fae37aa82d591c49ab0011a2d713d0d",
+   "bytes": 7272
+  },
+  {
+   "file": "audio/session.py",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "9fdd982ffc456fd87cb75db2d833aa174b57b13302d2a51f17141197982b0dbc",
+   "bytes": 5467
+  },
+  {
+   "file": "blender/Club.blend",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "7a6f47eb9bdc1fdc32fe4748316e75f1db978a1c7856a36bbd03493b33f205e3",
+   "bytes": 1828775
+  },
+  {
+   "file": "blender/club.py",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "48b032adec1f14792e573ba18802e2ce7847180244be00083b9595ae647f8088",
+   "bytes": 7380
+  },
+  {
+   "file": "cinema.ts",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "a9a54287a87a8843ee60089fcecc61ea070b62a6701cc5bf446a10225b593dc5",
+   "bytes": 8034
+  },
+  {
+   "file": "dialogue.ts",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "abb9df3d6b5fdec48fabc7f352f2527acac2ed809ac4e0bf122fd24b6f7850d1",
+   "bytes": 1270
+  },
+  {
+   "file": "drive.ts",
+   "status": "修改",
+   "priorSha256": "3fefd5e5f1928c7205d40d2c985818ba22b3d65dfb7d880c721c63bc40fccc55",
+   "sha256": "ca2616c37621bf28572e8b00fe9d259aceec7060fa97aa64d341df1627b2ecd3",
+   "bytes": 56557
+  },
+  {
+   "file": "driver.ts",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "52914590b90101d774e4e212c010287fb36c32df284951d09107a82bd0ae327e",
+   "bytes": 6741
+  },
+  {
+   "file": "explode.ts",
+   "status": "修改",
+   "priorSha256": "9ed9f158d7ffdbb31b847e3a138e565c5bf53896ffbca641846344d37b09474f",
+   "sha256": "fc7f7970ccc66ca39cf6a11c9ea81bc86e6a37f0d9dc6cab86424f7e7bb91ae3",
+   "bytes": 8577
+  },
+  {
+   "file": "gauntlet.ts",
+   "status": "修改",
+   "priorSha256": "5d87ec2f6b57dfcb34dc73f066786e8abc55ba803c5f0b33362350c59bba91c4",
+   "sha256": "136513f9589455d84a6fbf834ce41e312c10625a5882757ae84098a0e7f8d8be",
+   "bytes": 4064
+  },
+  {
+   "file": "glass.ts",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "562b07c7e2a17d053c3b0088989063fa957a63f1bf9b2ab4969bd93f6435884a",
+   "bytes": 3041
+  },
+  {
+   "file": "index.html",
+   "status": "修改",
+   "priorSha256": "e9f55067b1f38745eca0b8492964d93fbcda7ea5dad8cdfc2cc8da9eab050b5d",
+   "sha256": "48c7de228a8761a3450d5ccca4b6b215a36c859e618730898f129cbfc0fd181d",
+   "bytes": 15890
+  },
+  {
+   "file": "inspection.ts",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "b41062f0002d68432a1246cc23af4504810dc31029b9dd2e795091f4fba14bca",
+   "bytes": 3673
+  },
+  {
+   "file": "instruments.ts",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "87bb0dd72864f16def1d76e8811d86bf8e7a0d6b84eaa044655080bb277639a8",
+   "bytes": 3502
+  },
+  {
+   "file": "language.ts",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "6e1359dc2bc4c8c7454d1c30bede26cbd9c58d276989224ac0f0e893719bf9a7",
+   "bytes": 25598
+  },
+  {
+   "file": "lens.ts",
+   "status": "修改",
+   "priorSha256": "b1bd794e9eab93f4e1c449ca2c2f67416eb134e472aeac6afe569bca8ac138ff",
+   "sha256": "92dca9752940eb2c312d2a9bc55fbe4da17678764ce23a951d0dc321125c3395",
+   "bytes": 8563
+  },
+  {
+   "file": "photography.ts",
+   "status": "修改",
+   "priorSha256": "3f3e6853074e1dcd9e2546bd4766093f40200d3c3b3a873a677cc437b037aa3a",
+   "sha256": "6886205bda077630afb9fb195be8e65a4fa0b0454e6a9b8f16e52f7b773caf96",
+   "bytes": 24574
+  },
+  {
+   "file": "public/asr/accelerated.js",
+   "status": "修改",
+   "priorSha256": "53a1aa9b2432fcb0e5fd176763423c12eb7f9d423875a78fbc755b293de874c0",
+   "sha256": "781f95bd67a4b73b33abba795837a0f3b6efe1d9160cc14479d0a44d8dbd3842",
+   "bytes": 8051
+  },
+  {
+   "file": "public/asr/check-reading.js",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "bbea4757dc3883685a369f8e63e18991ce61d4302ca99d9f8a000a0c884fcec0",
+   "bytes": 3619
+  },
+  {
+   "file": "public/asr/local.js",
+   "status": "修改",
+   "priorSha256": "1e6ed01b9891835ce3db5686478c20efccdb08c522910d24a35f8adb29de19b2",
+   "sha256": "e09acabc3d62a7bb19c3e2c2839388c3f72024417a31a396fad8ec9628f6c1a2",
+   "bytes": 4511
+  },
+  {
+   "file": "public/assets/CREDITS.txt",
+   "status": "修改",
+   "priorSha256": "8a5b68c6192aec9f93712066a267106ffe0770063661370b6c82f0b3a7917ac9",
+   "sha256": "fd4b148330d0703c4f01663b5ac4502b6b36320e04169a7e5daea79c4824fc0d",
+   "bytes": 5169
+  },
+  {
+   "file": "public/assets/Club.glb",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "cae7a436747a4ad56bb6fa98b67ca98f846d0a66cfe32eb683ea5317479ad323",
+   "bytes": 1947856
+  },
+  {
+   "file": "public/assets/acoustics/Score45.mp3",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "f7b18bbd3bb732a016f5a2b570b1d59e063726916c0a22aca69b33f9f52e8375",
+   "bytes": 1081196
+  },
+  {
+   "file": "public/assets/acoustics/Score90.mp3",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "0324e3195e1cfe4ccebc0aaa7869d3c6a295e9e85ecdf1cb402dc7f29f403c71",
+   "bytes": 2161196
+  },
+  {
+   "file": "public/assets/acoustics/buckle.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "7a517e7f3b7a41dc1e715455028ead8bd8af0b42238bcace71e291ebe474f16d",
+   "bytes": 99884
+  },
+  {
+   "file": "public/assets/acoustics/cutout.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "04f5c7882ec59b7d636a2931cb48e414ecaa1fbf7bc91d3f21284849178dd71f",
+   "bytes": 50604
+  },
+  {
+   "file": "public/assets/acoustics/exhaust.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "d2f009bb1f333f831f2b4ee37931f76f90536d3970f8af096981edd3f18964b9",
+   "bytes": 82968
+  },
+  {
+   "file": "public/assets/acoustics/flare.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "c656a4c79a4942274cd72a4c1f3f36022ca297e5135dca4f37be9c20a20d4db7",
+   "bytes": 159404
+  },
+  {
+   "file": "public/assets/acoustics/forest.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "388f335c503dacf4fd55119b0ad0fc224f4e5b66f20c8f066dc86214281968a0",
+   "bytes": 2092844
+  },
+  {
+   "file": "public/assets/acoustics/highRelease.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "4dd1f7cd110159ac07fdef4e4009278fb9c2555dfc9bdf512886ff02074f3fc9",
+   "bytes": 136830
+  },
+  {
+   "file": "public/assets/acoustics/insideClose.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "48628df77b09e791a8710628a9ee6cddfa9362c7e439ed1c339be42c81fb7adc",
+   "bytes": 39084
+  },
+  {
+   "file": "public/assets/acoustics/lake.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "79d97195bb521fef46479732130cd7edf9fe22e54fc715dc84ce8909f6f4a46e",
+   "bytes": 1689644
+  },
+  {
+   "file": "public/assets/acoustics/latch.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "7f007ed7521b54770f8f373af09539d40c03aebb91cb0b32c343cee6b2a6f6a5",
+   "bytes": 22444
+  },
+  {
+   "file": "public/assets/acoustics/lift.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "9269848bad48856e134dc57325b43dc4c01c996eb698a822c8522b74f9ebb289",
+   "bytes": 42924
+  },
+  {
+   "file": "public/assets/acoustics/liftEnd.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "f816878134d236f39fe59aa29a9fc5d2554d0eb270163090437f87e27c7bdc2e",
+   "bytes": 19116
+  },
+  {
+   "file": "public/assets/acoustics/liftRun.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "b329ba06c579f203632f37c7f5e9a5c3a89bcdac7f29b3b1ad2bb9181677668d",
+   "bytes": 95788
+  },
+  {
+   "file": "public/assets/acoustics/liftStart.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "62351b2b7deaa2e30002f21d229afa4d23bcd0d8f3ec2cc8155a4b7005dd3e5d",
+   "bytes": 12332
+  },
+  {
+   "file": "public/assets/acoustics/lowRelease.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "f1d89b094182a8c3d67bff679f5c1afc8101b9f008b3bf2c91c7afe87a1b5cde",
+   "bytes": 70490
+  },
+  {
+   "file": "public/assets/acoustics/paddle.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "3dd9f25f9a7ad55d68be3abe56f6c7047a3350341e057cbda797e7b59929a457",
+   "bytes": 24364
+  },
+  {
+   "file": "public/assets/acoustics/room.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "9a44ef1b008912cdb0e14b93740501d6e710395a25001bfcd39dc9e15929f831",
+   "bytes": 518444
+  },
+  {
+   "file": "public/assets/acoustics/shiftDown.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "24b4c21736b2b3c1fed92aaa009d55e3aa13fade8d0e575b36724bcfde590ac3",
+   "bytes": 21164
+  },
+  {
+   "file": "public/assets/acoustics/shiftUp.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "6faee7770c90c5dead90618b886917d72dc29780432fb5a10a75f93416bc5b88",
+   "bytes": 19244
+  },
+  {
+   "file": "public/assets/acoustics/sources.json",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "2306145a4bf9912c8f314fcbd3bcf67b6d1affe0aec1571c23268490b88cb8f1",
+   "bytes": 6031
+  },
+  {
+   "file": "public/assets/acoustics/starter.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "373fc464c1f55d8beb86b0788ee2f9ab56e84a87902396ae3db4b203291b7759",
+   "bytes": 99884
+  },
+  {
+   "file": "public/assets/acoustics/thunk.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "7a1d13126591017c55f0c409870bbb0cc882892345efc1ce5618331e68bcb98a",
+   "bytes": 30124
+  },
+  {
+   "file": "public/assets/acoustics/tick.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "740340b9f3455eff4b460652f30eefa202a2bbbc144dc683442cff7a1f5047c4",
+   "bytes": 19244
+  },
+  {
+   "file": "public/assets/acoustics/tires.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "b82cb8c31b731a5cc72de396f2cc5612d50730a149266fa156f836f2db0e452c",
+   "bytes": 851244
+  },
+  {
+   "file": "public/assets/acoustics/tock.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "289ccd9e8a81d07f799c2552da6b4d8003f370ccebfd642b80556e03b00c4844",
+   "bytes": 18604
+  },
+  {
+   "file": "public/assets/acoustics/unlock.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "0dc41b738944318a02412c13a95cbcd38e5347cbaaedfaeb18dd5d363d10b489",
+   "bytes": 10284
+  },
+  {
+   "file": "public/assets/acoustics/unseal.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "6b260e8fd244cf388b4a47a5e1c6f226f4a9111c215dca22643856d3808c40f4",
+   "bytes": 37804
+  },
+  {
+   "file": "public/assets/acoustics/voice/black.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "e7731921c8ece2b11e7ee767ca8f58b14b5499d8ebddf18294be4019a990ca09",
+   "bytes": 85580
+  },
+  {
+   "file": "public/assets/acoustics/voice/depart.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "3ff737d96a275c34140526eaad97a6fff68b719a57d1fd7b7edf7d9c250caf9d",
+   "bytes": 54738
+  },
+  {
+   "file": "public/assets/acoustics/voice/doors.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "180a0c118cb635b7b657e400f6339244fe677a418052c4660caea7b41c738f22",
+   "bytes": 84422
+  },
+  {
+   "file": "public/assets/acoustics/voice/drive.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "49e37ec8dd5e0fdf3a4320f6468dca021e302b7b831b7baa2b25d08e3e594609",
+   "bytes": 121024
+  },
+  {
+   "file": "public/assets/acoustics/voice/engineering.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "23c2c91d627829644c2b7a9f9e4e9842bf262c340485929ef063d2b399ac6cf1",
+   "bytes": 84380
+  },
+  {
+   "file": "public/assets/acoustics/voice/enter.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "16efc7c4ca338e48e66255a29186d0b0b6ceb4ca281b1a67de88f23dba355d7c",
+   "bytes": 129684
+  },
+  {
+   "file": "public/assets/acoustics/voice/half.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "0a7c7c08d20a329c8a8b84ff5afc9aa7d0943bbcb2106ef0baa04580f861f63f",
+   "bytes": 133328
+  },
+  {
+   "file": "public/assets/acoustics/voice/home.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "e0b9d640da42ef09be325d492b4430034c63a2d01361e1bf54bfb31baeaf9712",
+   "bytes": 77616
+  },
+  {
+   "file": "public/assets/acoustics/voice/light.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "ee2177e5d5c0d5eb30fa9405c838de88612ba25c60f0742864f004d703afd6f7",
+   "bytes": 71522
+  },
+  {
+   "file": "public/assets/acoustics/voice/match.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "35ced153f4eb17dc42402e6c18fa6bdf6c37a192c05cb52d6960cffca90c369c",
+   "bytes": 62210
+  },
+  {
+   "file": "public/assets/acoustics/voice/more.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "9449c1681877458439e0d48c9aa7e3021585d58f3faa66117da483be30c9bc7c",
+   "bytes": 65322
+  },
+  {
+   "file": "public/assets/acoustics/voice/ok.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "48d39835af9e89ebff72a1b4eda1ed4beaf9f49cb8dda08914e82f77366b84b2",
+   "bytes": 42204
+  },
+  {
+   "file": "public/assets/acoustics/voice/opened.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "b30f37707511a82eff5515e274a05f1f0d4c194c19425e9f9523630c1e890831",
+   "bytes": 63640
+  },
+  {
+   "file": "public/assets/acoustics/voice/painted.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "248bc105bcb7f0fdad3d1c92a2a45a25613d7a95f98e8c9d71a21314ea7079b3",
+   "bytes": 95030
+  },
+  {
+   "file": "public/assets/acoustics/voice/panes.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "39291ce96ae67ca84cfe2f9227b6d7290b35d8e92a33e3f79bb301766be27a24",
+   "bytes": 91712
+  },
+  {
+   "file": "public/assets/acoustics/voice/quick.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "c0d68d5e1f2666d46c4292b68e6aa64f869f1d906587b47ce51bfcba7a546123",
+   "bytes": 94256
+  },
+  {
+   "file": "public/assets/acoustics/voice/rev.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "1bc1000ab6fbe44941aba73f3c6edf09adfcdb59e0249bf2d8542c57db9e9d85",
+   "bytes": 90240
+  },
+  {
+   "file": "public/assets/acoustics/voice/start.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "af6dafdfce77950453639396ee3f091385d497574d130b18ab2b076b90d588ce",
+   "bytes": 66094
+  },
+  {
+   "file": "public/assets/acoustics/voice/stop.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "43982b3bcd1e54ec58532b9609aec07e7dbc3fdd12e4ce993a19e7637cd65546",
+   "bytes": 74308
+  },
+  {
+   "file": "public/assets/acoustics/voice/welcome.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "0ebf892d721d37814500b7d6535c12cb66fbd508b3efeddab6438d2f136c2fb3",
+   "bytes": 95016
+  },
+  {
+   "file": "public/assets/acoustics/wind.wav",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "0ad9b097fd0b231ea65b176f6b2080ccd7719845d543e92a51eee9815752df6d",
+   "bytes": 785964
+  },
+  {
+   "file": "public/film.css",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "1c311a84bc8cb0f17be22a5f2a990c08ea58f514ebde59b9354f3efd3a71dd8b",
+   "bytes": 9562
+  },
+  {
+   "file": "public/speech.css",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "0b499ee2b3084428aaf4120e17edb2c0cb2985f8c1c1d9f086b3e8fc8e646bfa",
+   "bytes": 4546
+  },
+  {
+   "file": "public/studio.css",
+   "status": "修改",
+   "priorSha256": "1b73fbe703d532b208b27383b244219c1c1aa0b83e6d17b856713fb4b13cf1a9",
+   "sha256": "cedb110cb3b349428a9116770378c96772463ae3b8345c66ffa9d93f0b56c978",
+   "bytes": 29287
+  },
+  {
+   "file": "public/voice-check.html",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "b7e3b0f0fda6e9a0d311931c69bd6f613fa0a9e948580aeadc89fdc140131898",
+   "bytes": 12337
+  },
+  {
+   "file": "public/voice-control.js",
+   "status": "修改",
+   "priorSha256": "c897daaa03fa4384528572109486443d6f43a363f2e50974880603ae7087854d",
+   "sha256": "87e5497209520f68db923c746b91f4917fea180780b6a23a3bdbe0dbec7e1308",
+   "bytes": 11148
+  },
+  {
+   "file": "quality.ts",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "8f7eebfa7a5f568806119637b16b19ceb80505c771285094ee0b0a2d149efd54",
+   "bytes": 2102
+  },
+  {
+   "file": "recognition.py",
+   "status": "修改",
+   "priorSha256": "eab0b555675c32bc5541573346d1d69aafe1d13b9b37483f56d62a96dcadfba3",
+   "sha256": "a3a368d84fd674167c585422ecc62f807230cfb6ccbb887422d60fc0a2ad3658",
+   "bytes": 2630
+  },
+  {
+   "file": "roadprobe.ts",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "5ce0c72cbf75331039c8648bb261d6e866ab6bc5e6724c245ccd158dc402e10c",
+   "bytes": 2178
+  },
+  {
+   "file": "scene.ts",
+   "status": "修改",
+   "priorSha256": "5f6f4d6a9fe60c16da9ed9b20ff847fb4ebf9479586e91a5d7edc03516559ab1",
+   "sha256": "82cbf3397fc16f216de3bb33b9b9c42221a357d08ceb875c5466d2f8b61fb939",
+   "bytes": 52958
+  },
+  {
+   "file": "score.ts",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "d086460b6e34dc9d7c635e153a5b6be76018f2ae9a44a35f1f3258aefce1b527",
+   "bytes": 8163
+  },
+  {
+   "file": "serve.py",
+   "status": "修改",
+   "priorSha256": "b10fa1a098d0b47e4b3c0cb0643e1e9ba6f102e212bd63fa3428ea0c04beb23d",
+   "sha256": "9cb920ff0dd5c142b4974787e5776ff29c7413bf99ccb6d93a957e14735368a1",
+   "bytes": 5739
+  },
+  {
+   "file": "sound.ts",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "e6447e8ef71a60784b1a604a2abf25d763c2f780aa5f556e79dbb4ce78409df7",
+   "bytes": 17301
+  },
+  {
+   "file": "stage.ts",
+   "status": "修改",
+   "priorSha256": "04e927b7ad197adede959e60fd65d4471c1e8f0a36fd4ad579850ca861b1006d",
+   "sha256": "b4cd420b4db426c6986dfef0d69646fa292024de0f6888096037f1d7228d3903",
+   "bytes": 4913
+  },
+  {
+   "file": "tests/README.md",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "f32fc0d880755fbeffbe3f4ff962f722f55c049b564b106c51d5d0de49b096de",
+   "bytes": 5729
+  },
+  {
+   "file": "tests/actuators.mjs",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "64cad598d78f8dc452f18b935d303aa3daea3840f3a3d395f4b6e65b8dd75ab8",
+   "bytes": 2659
+  },
+  {
+   "file": "tests/adjustments.mjs",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "fad9479ed60075c371f6aded20b58ca1f8558595dca48327b1cd249f84ac525d",
+   "bytes": 3983
+  },
+  {
+   "file": "tests/browser.py",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "5baec6fce7c2e60985cbf6c6b187f4e485b6343d3923487e86c10908a8d17e7b",
+   "bytes": 7497
+  },
+  {
+   "file": "tests/browser/benchmark.py",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "38f9167ca9e2bcb3b88ba95c4a265d0718c16e7b950d22bcd5833a0a21dc030d",
+   "bytes": 5444
+  },
+  {
+   "file": "tests/browser/controls.py",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "5e20e9397426485dfb4ff3e56d17b75437d0e1821479f3e267c18da2fc4142e6",
+   "bytes": 3258
+  },
+  {
+   "file": "tests/browser/conversation.py",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "f686355d7d7388913ca986af53008bc7d3f164f580ba80d1275f0ab2a9602722",
+   "bytes": 2853
+  },
+  {
+   "file": "tests/browser/drive.py",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "7a8ad23582025f7f88dfa4098a4ee35e14d420cb42a6dffe6c5d1f7ee859222c",
+   "bytes": 5472
+  },
+  {
+   "file": "tests/browser/engines.py",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "204a182c0042a7019b8a91231c2d4a74b8ccb2115489611cbefea2f30800aa35",
+   "bytes": 2737
+  },
+  {
+   "file": "tests/browser/gpumem.py",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "8462d591f752a83b9817130f008a862b63a192c911da4ac5688d0ba515238cbb",
+   "bytes": 1349
+  },
+  {
+   "file": "tests/browser/handoff.py",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "5f9cfc11170148c99644d95f4a4dabf6d3eec0132141fb3871e92207e8833c2c",
+   "bytes": 3428
+  },
+  {
+   "file": "tests/browser/playback.py",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "345ee3c0b1b08e00cfa280100824d181948378cd77deb56c1e17af434f77a59f",
+   "bytes": 3296
+  },
+  {
+   "file": "tests/browser/showroom.py",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "69624b1814d92c1d3cd83fd37d5cffa18996aea6b69cadb0b05a65ebdb727996",
+   "bytes": 6083
+  },
+  {
+   "file": "tests/browser/voice.py",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "1154f1653e4e8d3234b4333674e4b94b2d7f966af2012effbb682790a70de4b8",
+   "bytes": 1988
+  },
+  {
+   "file": "tests/export-spec.mjs",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "b8eb5f104d43b52c1a1c1bb5dfba93e874c859a409fc2c67c8504bd157ae8bcb",
+   "bytes": 7324
+  },
+  {
+   "file": "tests/mandarin.mjs",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "377253c17e91d8b8326ca0342fa82237a854128c18a5d7265586cfc1d8311c81",
+   "bytes": 23145
+  },
+  {
+   "file": "tests/replay.py",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "534e5f10fe201518c9e22ec22ea3d2f9d499f27a80d1f87722bda705318a2f92",
+   "bytes": 2039
+  },
+  {
+   "file": "tests/road_speech.py",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "eef97371c69d6b13c48544b53dc9f947a9416f6211763c765b1540a126532482",
+   "bytes": 6616
+  },
+  {
+   "file": "tests/voice_check.py",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "f91a731fc159b1cbdc4f8f84df3ce40af4a7dd94561c848fec306bc5279d9788",
+   "bytes": 10516
+  },
+  {
+   "file": "tour.ts",
+   "status": "修改",
+   "priorSha256": "af27c669519161ab769aae9e255ffa9f10fba1e8a21bbc0fe40b8c01caff4e30",
+   "sha256": "c24a29b08d0e51e8665d93ccb0282d57b4b35e406e2ebb1820096c9201c0f71f",
+   "bytes": 20312
+  },
+  {
+   "file": "trim.ts",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "d147718a506e794da0764f42bc28b249d7a1e5ac79e6a5cc5bc415eb43ac72d9",
+   "bytes": 6852
+  },
+  {
+   "file": "vehicle.ts",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "2699bdad2b5774e6686eea9bff060c6b9f2dfaf5e202d0d830c2ed7f1d8a563e",
+   "bytes": 17335
+  },
+  {
+   "file": "woodland.ts",
+   "status": "修改",
+   "priorSha256": "42f5e464fb67ee7cdf9f2d18d4b256836103dedab69522a1af36e58de20fb124",
+   "sha256": "c0bf48a18e80ebc3013d5d81dee908f1bb2f0fe30e299d73f351aadedc7a902e",
+   "bytes": 4138
+  },
+  {
+   "file": "开始使用.html",
+   "status": "新增",
+   "priorSha256": null,
+   "sha256": "e7dc4c10da0549bb3598c903cb5e82a9ef387027ddcc7229a6ba9d463d79e92f",
+   "bytes": 271891
+  },
+  {
+   "file": "runtime/cpython-amd64/_asyncio.pyd",
+   "status": "便携运行时",
+   "sha256": "c77de90cad749087a0c5dc5e19d78d24f6ef44e7e5ac19b8420cfc0cea62395d",
+   "bytes": 74096
+  },
+  {
+   "file": "runtime/cpython-amd64/_bz2.pyd",
+   "status": "便携运行时",
+   "sha256": "65f610646d10d5babea080e060d244b546ec52c54012e5e937dc72dcc2e2e7bc",
+   "bytes": 86896
+  },
+  {
+   "file": "runtime/cpython-amd64/_ctypes.pyd",
+   "status": "便携运行时",
+   "sha256": "0e56107a891100535f2da79d85a5ae65ff1227b4765bd108f8593ac1a1110d81",
+   "bytes": 127480
+  },
+  {
+   "file": "runtime/cpython-amd64/_decimal.pyd",
+   "status": "便携运行时",
+   "sha256": "aeacfead2befcc0768063a037bb64bd32109ae09cb144e5f571b04dd7965db9d",
+   "bytes": 262000
+  },
+  {
+   "file": "runtime/cpython-amd64/_elementtree.pyd",
+   "status": "便携运行时",
+   "sha256": "5009a9a53c03ef8387443b5cf6ce08e5c3a79727466a0b931c5bbca915bf89ca",
+   "bytes": 135160
+  },
+  {
+   "file": "runtime/cpython-amd64/_hashlib.pyd",
+   "status": "便携运行时",
+   "sha256": "03d233dbace599168eaffec823de6ed7beec8c2a4ebfe9b8a3d8e042a59af3ba",
+   "bytes": 68976
+  },
+  {
+   "file": "runtime/cpython-amd64/_lzma.pyd",
+   "status": "便携运行时",
+   "sha256": "e3deecc1f59a3b811c608861decd84de1e8df8bafd5e2b39188861318c5a38cf",
+   "bytes": 161136
+  },
+  {
+   "file": "runtime/cpython-amd64/_msi.pyd",
+   "status": "便携运行时",
+   "sha256": "b49332bae154ebdd8c3d5e7ddfdde336d9c47f91ba028dc67bafb2420b3dbb5c",
+   "bytes": 46584
+  },
+  {
+   "file": "runtime/cpython-amd64/_multiprocessing.pyd",
+   "status": "便携运行时",
+   "sha256": "2c636df7059cb0dd7e978dd735c7c5c8ddb09cf94754cf9e232296b96c5c545a",
+   "bytes": 37368
+  },
+  {
+   "file": "runtime/cpython-amd64/_overlapped.pyd",
+   "status": "便携运行时",
+   "sha256": "662126ff80c3a1b4cedf74074029c12ae4743e6d3b37376e39ac70aacb7d4d3c",
+   "bytes": 57336
+  },
+  {
+   "file": "runtime/cpython-amd64/_queue.pyd",
+   "status": "便携运行时",
+   "sha256": "48e76e0ad63f6932b4a77b5819f41c1e7595636ca8d9e824f0943a14b8bb5035",
+   "bytes": 33784
+  },
+  {
+   "file": "runtime/cpython-amd64/_socket.pyd",
+   "status": "便携运行时",
+   "sha256": "3efa4636cf9e350856f6927d67a4c2564bf9bd2758a00bbf17d3aece5b60016d",
+   "bytes": 85496
+  },
+  {
+   "file": "runtime/cpython-amd64/_sqlite3.pyd",
+   "status": "便携运行时",
+   "sha256": "64b51df2805c58b023a875e8ae3be7ac7f61ef664f32ca6c90f6315da47ef0bc",
+   "bytes": 126184
+  },
+  {
+   "file": "runtime/cpython-amd64/_ssl.pyd",
+   "status": "便携运行时",
+   "sha256": "0bc527d2dbc50009f43b2ed5d5982c4f63f4b647647ffa9eda612dcda80f6040",
+   "bytes": 179432
+  },
+  {
+   "file": "runtime/cpython-amd64/_uuid.pyd",
+   "status": "便携运行时",
+   "sha256": "acce4f281d7ffb2dec0997527faf25b1df62ad7bd3032c568ddcf65c90edc867",
+   "bytes": 27128
+  },
+  {
+   "file": "runtime/cpython-amd64/_wmi.pyd",
+   "status": "便携运行时",
+   "sha256": "a980f1e7a29842bd946863fc2693fbeb555a9dc0f9e1630dfed9a2fcdef3ece2",
+   "bytes": 40304
+  },
+  {
+   "file": "runtime/cpython-amd64/_zoneinfo.pyd",
+   "status": "便携运行时",
+   "sha256": "76f1439cda82ab6976df6ba505c4079444703f6d44d8b0259ce59c0ff4279fb4",
+   "bytes": 49656
+  },
+  {
+   "file": "runtime/cpython-amd64/AURORA-NOTICE.txt",
+   "status": "便携运行时",
+   "sha256": "baa7b29ba38bee00c1e29a36f0171dd8a43b1bff327dfc48f5bf8f9ff88a4f3a",
+   "bytes": 441
+  },
+  {
+   "file": "runtime/cpython-amd64/libcrypto-3.dll",
+   "status": "便携运行时",
+   "sha256": "ccfffddcd3defb8d899026298af9af43bc186130f8483d77e97c93233d5f27d7",
+   "bytes": 5231472
+  },
+  {
+   "file": "runtime/cpython-amd64/libffi-8.dll",
+   "status": "便携运行时",
+   "sha256": "eff52743773eb550fcc6ce3efc37c85724502233b6b002a35496d828bd7b280a",
+   "bytes": 39696
+  },
+  {
+   "file": "runtime/cpython-amd64/libssl-3.dll",
+   "status": "便携运行时",
+   "sha256": "007142039f04d04e0ed607bda53de095e5bc6a8a10d26ecedde94ea7d2d7eefe",
+   "bytes": 794992
+  },
+  {
+   "file": "runtime/cpython-amd64/LICENSE.txt",
+   "status": "便携运行时",
+   "sha256": "e502c6b880ff58d614901495a9009c136539cd0b1e2a2abb8fc00b934c203419",
+   "bytes": 36874
+  },
+  {
+   "file": "runtime/cpython-amd64/pyexpat.pyd",
+   "status": "便携运行时",
+   "sha256": "d615e193d1affcdbfe504e90d3621cbdcff94bf72b79d899126534507fd6d27a",
+   "bytes": 205304
+  },
+  {
+   "file": "runtime/cpython-amd64/python.cat",
+   "status": "便携运行时",
+   "sha256": "5d85439736ae088d9680b391e2bca55ca7e9cc5b41a12ebe8e2f554506c7e72e",
+   "bytes": 574231
+  },
+  {
+   "file": "runtime/cpython-amd64/python.exe",
+   "status": "便携运行时",
+   "sha256": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a",
+   "bytes": 104952
+  },
+  {
+   "file": "runtime/cpython-amd64/python3.dll",
+   "status": "便携运行时",
+   "sha256": "fb975a606e7fbf74f64260e3f60c3490b4f74a183c0926fd6ed1ac4c52ac7b1c",
+   "bytes": 70376
+  },
+  {
+   "file": "runtime/cpython-amd64/python312._pth",
+   "status": "便携运行时",
+   "sha256": "5d0371350a9a5c58ed46e835f2cc95c0c99e62888bf42f3cd6f56a651746778b",
+   "bytes": 87
+  },
+  {
+   "file": "runtime/cpython-amd64/python312.dll",
+   "status": "便携运行时",
+   "sha256": "9a0e3435aaa680d868150f87ab3e388ad2eebc22f87e036155c7b4eda8cd2120",
+   "bytes": 6945272
+  },
+  {
+   "file": "runtime/cpython-amd64/python312.zip",
+   "status": "便携运行时",
+   "sha256": "fb131c0ef7e35cc5250a74c8cd18744bf4115fb8163710711f3758d7df3d1f88",
+   "bytes": 3835482
+  },
+  {
+   "file": "runtime/cpython-amd64/pythonw.exe",
+   "status": "便携运行时",
+   "sha256": "d72294fb338bc2fc8896d25a7395a4db466425427e1559e77185d5135a830681",
+   "bytes": 104304
+  },
+  {
+   "file": "runtime/cpython-amd64/select.pyd",
+   "status": "便携运行时",
+   "sha256": "d4d7181b11db0bd22a6cd5cda6f8583d1f5c77615fd0a6ca33350619d6e0438a",
+   "bytes": 33136
+  },
+  {
+   "file": "runtime/cpython-amd64/sqlite3.dll",
+   "status": "便携运行时",
+   "sha256": "8daa45684bf6688fca28d956b2e8942f2fa98f656675ce68e6d61dd869848a7a",
+   "bytes": 1583608
+  },
+  {
+   "file": "runtime/cpython-amd64/unicodedata.pyd",
+   "status": "便携运行时",
+   "sha256": "208ee1cd3cbad0828433ca7246b05be2b1ff5569983d27d296c0b38888585488",
+   "bytes": 1140592
+  },
+  {
+   "file": "runtime/cpython-amd64/vcruntime140.dll",
+   "status": "便携运行时",
+   "sha256": "052ad6a20d375957e82aa6a3c441ea548d89be0981516ca7eb306e063d5027f4",
+   "bytes": 120400
+  },
+  {
+   "file": "runtime/cpython-amd64/vcruntime140_1.dll",
+   "status": "便携运行时",
+   "sha256": "6a99bc0128e0c7d6cbbf615fcc26909565e17d4ca3451b97f8987f9c6acbc6c8",
+   "bytes": 49776
+  },
+  {
+   "file": "runtime/cpython-amd64/winsound.pyd",
+   "status": "便携运行时",
+   "sha256": "100e8d676777603c7258daf9b2f23ef001f09f1596d8708de359326fff72bddd",
+   "bytes": 31736
+  },
+  {
+   "file": "docs/ACCEPTANCE_CHECKLIST.md",
+   "status": "文档及证据",
+   "sha256": "067bcf6e8a067d0ae44e8ee7b9f555a10cf368cf2aca80cebf6dae1b7ca9bc60",
+   "bytes": 5862
+  },
+  {
+   "file": "docs/ASR_LICENSES.md",
+   "status": "文档及证据",
+   "sha256": "e0f6e1e16d6b1456648f0413654c6285a197e1ee9bd9f9a6fe96489e9aa3268b",
+   "bytes": 2490
+  },
+  {
+   "file": "docs/ASR_SOURCES.json",
+   "status": "文档及证据",
+   "sha256": "34c8d2c0509d252e3cfaa4d0c6f5c1c6480d01f688ba813dcb7f460282039db2",
+   "bytes": 852
+  },
+  {
+   "file": "docs/ASSET_MANIFEST.md",
+   "status": "文档及证据",
+   "sha256": "8f1b30cdee732c1d3ec86118613319a140ba4051d9ddf7be734e3aaa57c55b89",
+   "bytes": 20962
+  },
+  {
+   "file": "docs/AUDIO_SYSTEM.md",
+   "status": "文档及证据",
+   "sha256": "36eac8644ae0b1d076d99bd8cc6424c53e9d6beb6c125fff091be096e0fdf0d5",
+   "bytes": 4111
+  },
+  {
+   "file": "docs/AURORA_UPGRADE_SDD.md",
+   "status": "文档及证据",
+   "sha256": "517331d0a75551ed2decb1c0ff7206267af6f740fef02daa54e49c1ede5df788",
+   "bytes": 7746
+  },
+  {
+   "file": "docs/baseline/base-back.png",
+   "status": "文档及证据",
+   "sha256": "c0a603b4b247b0fa65dc54de7207fd977eab1be1aa9db7650bb1ebf7c714cab7",
+   "bytes": 893158
+  },
+  {
+   "file": "docs/baseline/base-cabin.png",
+   "status": "文档及证据",
+   "sha256": "e165b008798128d2c1f21ac722e8b389657d068633b5d27b2368c776130d8d1e",
+   "bytes": 1647832
+  },
+  {
+   "file": "docs/baseline/base-door.png",
+   "status": "文档及证据",
+   "sha256": "3234c2dd580f48cf78ca2adbcc034015489a0b4515665f56a659912cd4723c69",
+   "bytes": 1165141
+  },
+  {
+   "file": "docs/baseline/base-drive.png",
+   "status": "文档及证据",
+   "sha256": "3f8c0504b6b26e6c956f45702ca0b888cff118551aa84a8c837a16c079e6d014",
+   "bytes": 1827857
+  },
+  {
+   "file": "docs/baseline/base-explode.png",
+   "status": "文档及证据",
+   "sha256": "342a95f2326eeca64c995ae906deeea935b479f3101b80299ca56439051a1580",
+   "bytes": 1685513
+  },
+  {
+   "file": "docs/baseline/base-front.png",
+   "status": "文档及证据",
+   "sha256": "fb56f8e215d1f12e3e401fa19397141c92250e69f87196e641fa42ac20ec3306",
+   "bytes": 1069561
+  },
+  {
+   "file": "docs/baseline/base-half.png",
+   "status": "文档及证据",
+   "sha256": "5a05eaa20679640ce84de26e78d9c3f30377f53605d6365864044b6eb9001ad9",
+   "bytes": 1205378
+  },
+  {
+   "file": "docs/baseline/base-home.png",
+   "status": "文档及证据",
+   "sha256": "f976c8f1f1a80bc83cc3b9f8c8dbfdfda17e083c6f65573fadfd8acb4e66479a",
+   "bytes": 1203686
+  },
+  {
+   "file": "docs/baseline/base-road.png",
+   "status": "文档及证据",
+   "sha256": "3bcd500e72d3ce604b64d2db17ae267c501c5e444f9b80241363a1092709508e",
+   "bytes": 2038312
+  },
+  {
+   "file": "docs/baseline/base-side.png",
+   "status": "文档及证据",
+   "sha256": "4bd6df21b9670b8e903bbf76a678b729ab411af7fa182dded7552e6edc14805f",
+   "bytes": 1079845
+  },
+  {
+   "file": "docs/baseline/base-tour.png",
+   "status": "文档及证据",
+   "sha256": "6925a52776d717a45881beeabae84d6f55cca6dbd3bbe2d0f75e44375c923a59",
+   "bytes": 1296471
+  },
+  {
+   "file": "docs/baseline/base-voice.png",
+   "status": "文档及证据",
+   "sha256": "b9a7571b4579cd11c39aeaefbf505d89e9fad237c6d51977bf265e6be2c6537b",
+   "bytes": 1056422
+  },
+  {
+   "file": "docs/baseline/base.log",
+   "status": "文档及证据",
+   "sha256": "58e8042d1a0539a3444267782a74dd931d22d9f1cb29eb751088099c143f11cc",
+   "bytes": 487
+  },
+  {
+   "file": "docs/baseline/baseline.json",
+   "status": "文档及证据",
+   "sha256": "3edddb209e62c1dd9b1a384f42e762aaf2e8ec3d704b8887ded14d58fd2504cb",
+   "bytes": 4569
+  },
+  {
+   "file": "docs/baseline/models.json",
+   "status": "文档及证据",
+   "sha256": "0e132e85530d82ad245deca18f8bea6a2ddb51c05128488e10355d28653b894a",
+   "bytes": 3978700
+  },
+  {
+   "file": "docs/CHECKED_TASKS.json",
+   "status": "文档及证据",
+   "sha256": "64324055ac430b2a78f54b5b91f7ca4e6533b4a6f77d0a56475b878b3cb4c857",
+   "bytes": 82134
+  },
+  {
+   "file": "docs/compare.html",
+   "status": "文档及证据",
+   "sha256": "1c2b89396f8e5fe61561c37db9a7446c1f072004940f10477cdc3ad6353331c9",
+   "bytes": 15027
+  },
+  {
+   "file": "docs/evidence/abWindow.json",
+   "status": "文档及证据",
+   "sha256": "3253b8a6ce945e729b8456c02f9dac96666bc05a63902263c8035afad444ae33",
+   "bytes": 3722
+  },
+  {
+   "file": "docs/evidence/adjustments.log",
+   "status": "文档及证据",
+   "sha256": "9978ce302613daede0a0e9dcd56159074cab7d60feb01cd0f71e3349f7463d02",
+   "bytes": 62
+  },
+  {
+   "file": "docs/evidence/allmic17.json",
+   "status": "文档及证据",
+   "sha256": "71b43d03591abb5affb3f33a051e520838aeb1bbbacda4cf1e09017b8c21d323",
+   "bytes": 60737
+  },
+  {
+   "file": "docs/evidence/allvoices.json",
+   "status": "文档及证据",
+   "sha256": "4406b4f728f0fbfaebb34269af59d3b6f3246eeda7cb753187e11306eeabcd13",
+   "bytes": 53693
+  },
+  {
+   "file": "docs/evidence/audiofirst.json",
+   "status": "文档及证据",
+   "sha256": "f9e38e91c6bbcf7da0ac39caac99147d10f8820cf692a6d1abfcbc49cdb9a0f8",
+   "bytes": 1507
+  },
+  {
+   "file": "docs/evidence/bare45.json",
+   "status": "文档及证据",
+   "sha256": "d974028c2f232651b61753ae6de9ff82144be589ed068cd198ce05609ea4fe9e",
+   "bytes": 91010
+  },
+  {
+   "file": "docs/evidence/cams17b.log",
+   "status": "文档及证据",
+   "sha256": "af3218c89493e05be47dab22148bbbb7088c4ecaf2ebef2478a7868a9ad3121a",
+   "bytes": 318
+  },
+  {
+   "file": "docs/evidence/check-chrome-cabin-140-manual-confirmed.png",
+   "status": "文档及证据",
+   "sha256": "a8a56a3ba8018b40341a00e868cb4544a0f6f957cc9c6064389508d3bfa21363",
+   "bytes": 476359
+  },
+  {
+   "file": "docs/evidence/check-chrome-cabin-140-result.png",
+   "status": "文档及证据",
+   "sha256": "80c0cd3455444683b0f729eed353f9222c122cd860dc6e984418d7e9bfa99290",
+   "bytes": 475108
+  },
+  {
+   "file": "docs/evidence/check-chrome-cabin-140.json",
+   "status": "文档及证据",
+   "sha256": "f9255a7a1029b53a89f3237e0ca12784a4b907e894a23a1e1527142cadabd51c",
+   "bytes": 1555
+  },
+  {
+   "file": "docs/evidence/check-chrome-cabin-165-manual-confirmed.png",
+   "status": "文档及证据",
+   "sha256": "511284dee0c9ebeef1ae45bd9af325d522e993f2bfec4cd690522b26b917bf3a",
+   "bytes": 476419
+  },
+  {
+   "file": "docs/evidence/check-chrome-cabin-165-result.png",
+   "status": "文档及证据",
+   "sha256": "a39deadceeb525b83d7bdb911ac578c06190eb00f4118b91037330ebf2563eaf",
+   "bytes": 475168
+  },
+  {
+   "file": "docs/evidence/check-chrome-cabin-165.json",
+   "status": "文档及证据",
+   "sha256": "b5dd5bc5f077c1d7b9b6f4b7f685afd6d45309c873cbac8061e1c13f79fedfb1",
+   "bytes": 1556
+  },
+  {
+   "file": "docs/evidence/check-chrome-denied.json",
+   "status": "文档及证据",
+   "sha256": "9a66046c950b5183d8906b4e4bba6d642c26d14b7bd0bef1f6f5187aa3146e5e",
+   "bytes": 1170
+  },
+  {
+   "file": "docs/evidence/check-chrome-nominal-confirm.png",
+   "status": "文档及证据",
+   "sha256": "4f880f9ab2d4b6761a31eb2e7b6f687203beee2d99407fcd72db5637d11baa2b",
+   "bytes": 469399
+  },
+  {
+   "file": "docs/evidence/check-chrome-nominal-mismatch.png",
+   "status": "文档及证据",
+   "sha256": "91d30324f4017b89bdf5dcf9457f5b708e4ebb4bc5f9c1a5868df7a04ac04cc7",
+   "bytes": 467021
+  },
+  {
+   "file": "docs/evidence/check-chrome-nominal.json",
+   "status": "文档及证据",
+   "sha256": "4fa7bb4a3d48cbb7792101bcb3f714df85fb6cfb56503fd3a98ad2f695aeb6bc",
+   "bytes": 2494
+  },
+  {
+   "file": "docs/evidence/check-msedge-fast.json",
+   "status": "文档及证据",
+   "sha256": "08c5adb6f245b898ddbec358e4a1dc6f72135b4ab3c847ce8182d0a089335b54",
+   "bytes": 2430
+  },
+  {
+   "file": "docs/evidence/controlb-controls.json",
+   "status": "文档及证据",
+   "sha256": "441867e8b52780c059a746b7cd5a41eec6bed8f2124f6aa739eba59bc475208c",
+   "bytes": 6394
+  },
+  {
+   "file": "docs/evidence/controlq-controls.json",
+   "status": "文档及证据",
+   "sha256": "065642edbc28d3d148c1e6287f88457ec3cda4cf0f9801b94579e1f291674f16",
+   "bytes": 5539
+  },
+  {
+   "file": "docs/evidence/docproof.json",
+   "status": "文档及证据",
+   "sha256": "ac65187a95badf4d4839e9350b53efec32a684391e6a96d688b36ecd5412957f",
+   "bytes": 391
+  },
+  {
+   "file": "docs/evidence/endChrome.json",
+   "status": "文档及证据",
+   "sha256": "f7d15060839edf60d8b7b216631e1c8113af344184b48bb11c6071c4ead4b01e",
+   "bytes": 26381
+  },
+  {
+   "file": "docs/evidence/endChromeStats.json",
+   "status": "文档及证据",
+   "sha256": "4400c6684a5ec0eb620c4e1e02b01faec1655c467b47ae3c928374090245cf2c",
+   "bytes": 30735
+  },
+  {
+   "file": "docs/evidence/endEdge.json",
+   "status": "文档及证据",
+   "sha256": "6e5f114bbb00c733a9bd63bb5a457f9c6e8b33d0d1ed64c80ae20baa9a6aabaf",
+   "bytes": 24470
+  },
+  {
+   "file": "docs/evidence/endLow.json",
+   "status": "文档及证据",
+   "sha256": "702a0fabc80e20ed05d8b98f6803e190c4f1046297c53e6d6f60f3b9e4833462",
+   "bytes": 24982
+  },
+  {
+   "file": "docs/evidence/endLowStats.json",
+   "status": "文档及证据",
+   "sha256": "d6812d78e796cc4e11a4dd2df1ebef20c8eccdb5633bb064c80fd6e666bcaf21",
+   "bytes": 25049
+  },
+  {
+   "file": "docs/evidence/endMid.json",
+   "status": "文档及证据",
+   "sha256": "a9a1d5a700dd78a197ecd9e4e62c5e41698cc81b7e5ed9ee4a09463f12dbb9e0",
+   "bytes": 26812
+  },
+  {
+   "file": "docs/evidence/eyes.json",
+   "status": "文档及证据",
+   "sha256": "3b308d1b6b8d44f92fdd4e856b9485cdf83288fc640ed646f0b3eb51f144dda8",
+   "bytes": 633
+  },
+  {
+   "file": "docs/evidence/final45-output.json",
+   "status": "文档及证据",
+   "sha256": "e9c600c26ebd8e2b1e057b2342876e470518af1b3a072eb2310390df06b7196b",
+   "bytes": 1614
+  },
+  {
+   "file": "docs/evidence/final90-output.json",
+   "status": "文档及证据",
+   "sha256": "8cca71f43f44f06bf65f098e3c38ec218862b2cee5e82bc5a93420f1e75dc094",
+   "bytes": 3413
+  },
+  {
+   "file": "docs/evidence/gallery17.json",
+   "status": "文档及证据",
+   "sha256": "5679271298ad818d432657f777ce53ce4e4155d6a54a32e6d4e6523da58d2a37",
+   "bytes": 449
+  },
+  {
+   "file": "docs/evidence/handoff17.json",
+   "status": "文档及证据",
+   "sha256": "3c196796e32a6056d4905f720a0d84a2e7b85988b4023944fc553c993000d269",
+   "bytes": 1338
+  },
+  {
+   "file": "docs/evidence/hitch17.json",
+   "status": "文档及证据",
+   "sha256": "8acf4e7f7769636054b359a91892b6bce73fd6777f682d70a99f9481f5518979",
+   "bytes": 292613
+  },
+  {
+   "file": "docs/evidence/hitchBare.json",
+   "status": "文档及证据",
+   "sha256": "565870c6360669ac70c657fc5ddceaad8acd728773806718856df8d257c9d55c",
+   "bytes": 486050
+  },
+  {
+   "file": "docs/evidence/hitchPrimed.json",
+   "status": "文档及证据",
+   "sha256": "0376d2c61844f9b44d476117db513524fa31bcd3f02add86b33fd22dc02bde61",
+   "bytes": 482217
+  },
+  {
+   "file": "docs/evidence/hitchTrace.json",
+   "status": "文档及证据",
+   "sha256": "df29ad8cc31b32dd13fa027f227625d24cb6c621a74b39cc0794d502e3c03298",
+   "bytes": 458157
+  },
+  {
+   "file": "docs/evidence/idle17.log",
+   "status": "文档及证据",
+   "sha256": "2d472c7699c877f8c6edd32e99949a9d581639f4320b3cb73cdbe48e83aa25ac",
+   "bytes": 2071
+  },
+  {
+   "file": "docs/evidence/last45.json",
+   "status": "文档及证据",
+   "sha256": "48231a24f41542f6803bb7f3cbdf46320e96093f608bd1a4731c7123c72e3efd",
+   "bytes": 100127
+  },
+  {
+   "file": "docs/evidence/last90.json",
+   "status": "文档及证据",
+   "sha256": "a18bd3eddf4eb40f1a92015d6533eb55525b382d874c9c1570e3d8ed040b4ea6",
+   "bytes": 186488
+  },
+  {
+   "file": "docs/evidence/lowEdge.json",
+   "status": "文档及证据",
+   "sha256": "d7f7833f96ea79d6449ce5372253b93502c2a088cb2034faff60a8ded83844bc",
+   "bytes": 21782
+  },
+  {
+   "file": "docs/evidence/micblocked-states.json",
+   "status": "文档及证据",
+   "sha256": "7c5ba261627b67040848ac5d7a0b19f50c5fd984682c91fa2da157e1fd4606fa",
+   "bytes": 12864
+  },
+  {
+   "file": "docs/evidence/midChrome.json",
+   "status": "文档及证据",
+   "sha256": "0ec240ff0689aca3667c74d1cbed4121f57b8999023b3670b00e4f1531993bb8",
+   "bytes": 23073
+  },
+  {
+   "file": "docs/evidence/mirrorNew-cases.json",
+   "status": "文档及证据",
+   "sha256": "876d62c67c34a92a77f23a94b350cf3e2f77745135c3ee0f9a4cc036e596f1ca",
+   "bytes": 396
+  },
+  {
+   "file": "docs/evidence/noaudio17.json",
+   "status": "文档及证据",
+   "sha256": "09267551a72337a0e5097c8849d8f0fbddcfbdbd1424da538d66adb4c4f5d404",
+   "bytes": 870
+  },
+  {
+   "file": "docs/evidence/p2.log",
+   "status": "文档及证据",
+   "sha256": "ef8937f8674563f85eeea8f8a9f54c8ff8d058a6791a48b15914f9a460920cd8",
+   "bytes": 1277
+  },
+  {
+   "file": "docs/evidence/p3b.log",
+   "status": "文档及证据",
+   "sha256": "9360bf1b022b704841b5c27c209a37c58c68b0deb80d715e6b0eea0b0c697e11",
+   "bytes": 721
+  },
+  {
+   "file": "docs/evidence/p4b.log",
+   "status": "文档及证据",
+   "sha256": "61667429cb90b590a1dd2a7f28d6550826149b9a31fd45317991b560de6d641c",
+   "bytes": 396
+  },
+  {
+   "file": "docs/evidence/perf17a.json",
+   "status": "文档及证据",
+   "sha256": "a8d20f881647c44ed25846e2b0203dc379873aa07d3c549222f8ce63160377d1",
+   "bytes": 19784
+  },
+  {
+   "file": "docs/evidence/perf17b.json",
+   "status": "文档及证据",
+   "sha256": "15bf8853b711277612fb6ff3db6e743a0e5b25630cabe2a56040b15b4defc05a",
+   "bytes": 14048
+  },
+  {
+   "file": "docs/evidence/perf17l.json",
+   "status": "文档及证据",
+   "sha256": "4c39ee20b681dcaf979e9455223878088d7a80658cfe97915f3f6882db79075c",
+   "bytes": 13198
+  },
+  {
+   "file": "docs/evidence/pre-check-chrome-cabin-140.json",
+   "status": "文档及证据",
+   "sha256": "f1aa14cad76aef957c033da0e3bf1f289d639b2906d6b05ab40d3cca95163b69",
+   "bytes": 1409
+  },
+  {
+   "file": "docs/evidence/pre-check-chrome-cabin-165.json",
+   "status": "文档及证据",
+   "sha256": "494da9fef6c38d83688461429c1c6ef0c10fb981d0cf4d21ad74932c669a4772",
+   "bytes": 1410
+  },
+  {
+   "file": "docs/evidence/proofEdge.json",
+   "status": "文档及证据",
+   "sha256": "7ef41c5b02f6677e0ab81bcdc9c77f4541d5abe4589be9a75c08a869da5df9d6",
+   "bytes": 57499
+  },
+  {
+   "file": "docs/evidence/pulse17.json",
+   "status": "文档及证据",
+   "sha256": "390fbf7b112dd530008ad2cf6f7ccbc27e5fd09ad807bbb1e0e5ac6831284604",
+   "bytes": 56122
+  },
+  {
+   "file": "docs/evidence/qa17c-cases.json",
+   "status": "文档及证据",
+   "sha256": "09025f047ce737135b2857f80a90f2f8910573033e23039f66868ec522c9c8e4",
+   "bytes": 2426
+  },
+  {
+   "file": "docs/evidence/readyChrome.json",
+   "status": "文档及证据",
+   "sha256": "8ccef2cdc8c4903f4f1e4a68609a9110880c9b200a5d0811eccb3b4cf994b0dc",
+   "bytes": 25106
+  },
+  {
+   "file": "docs/evidence/readyEdge.json",
+   "status": "文档及证据",
+   "sha256": "2bda72646298beaa1e690c6ff51dfba88a6c5f4ba903c3e0d12b213ebb66f384",
+   "bytes": 21774
+  },
+  {
+   "file": "docs/evidence/repeat45.json",
+   "status": "文档及证据",
+   "sha256": "b78e4b93281fe4696ff5a8b85dfc94bc83d650ff63c02c984598728df1919fab",
+   "bytes": 97623
+  },
+  {
+   "file": "docs/evidence/repeat90.json",
+   "status": "文档及证据",
+   "sha256": "6136515531d7bc6ebf13d77b9cd360ff81a3b9cbd506994eb8dfd5431730eda8",
+   "bytes": 186462
+  },
+  {
+   "file": "docs/evidence/riding17-cases.json",
+   "status": "文档及证据",
+   "sha256": "63ee7776e391f89355f06c2bf74fce3bf1af51f7c2169c03cfb42fe5f54049f2",
+   "bytes": 2524
+  },
+  {
+   "file": "docs/evidence/ridingEdge-cases.json",
+   "status": "文档及证据",
+   "sha256": "4dc9609066b9a06e53b35e52899d403f9ab3d6d7de9e3db8fb5c6f476d670ed3",
+   "bytes": 2523
+  },
+  {
+   "file": "docs/evidence/road-pre.log",
+   "status": "文档及证据",
+   "sha256": "ea60cd82a5381cdbbdc5d563c94afd3255c48e891d678b9a255f5768d0efcf75",
+   "bytes": 3322
+  },
+  {
+   "file": "docs/evidence/road-speech-before.json",
+   "status": "文档及证据",
+   "sha256": "f783dfecc3e127d210eddd0ae7e95064caec40aafc7fad2c6d525637884a68d6",
+   "bytes": 231246
+  },
+  {
+   "file": "docs/evidence/road-speech.json",
+   "status": "文档及证据",
+   "sha256": "63fc73af94e36ef0da1f27676b4512a725583708052647a2c31959909828e7f1",
+   "bytes": 259912
+  },
+  {
+   "file": "docs/evidence/roadb-cases.json",
+   "status": "文档及证据",
+   "sha256": "46f8467115cdd8b844b1ce70ad830873fc082c09180b6f7e2dcb59fdb77a8b17",
+   "bytes": 2524
+  },
+  {
+   "file": "docs/evidence/roll45-alignment.json",
+   "status": "文档及证据",
+   "sha256": "b218ada6917d80d73b501309e3f49768d59153b0ce15402e98e05787233f29fc",
+   "bytes": 11087
+  },
+  {
+   "file": "docs/evidence/roll45.log",
+   "status": "文档及证据",
+   "sha256": "2a0fdd199173bc2b9bc102e322ac660cbd544c810a5144893f9529b12066fa89",
+   "bytes": 1459
+  },
+  {
+   "file": "docs/evidence/roll90-alignment.json",
+   "status": "文档及证据",
+   "sha256": "bfae53bbe363c612488d2ecaa3b038dd8b02358c4e08e88c26a10dda85fa7615",
+   "bytes": 13098
+  },
+  {
+   "file": "docs/evidence/roll90.log",
+   "status": "文档及证据",
+   "sha256": "9e108118b4ef9c596aa69d9fccc421e6f786aafcc86c82a2de2da85259a782a5",
+   "bytes": 1860
+  },
+  {
+   "file": "docs/evidence/soundcheck.json",
+   "status": "文档及证据",
+   "sha256": "9919da133112765ce0ed66b1fb856ff843833de2a27a934eecd4c7ef0af5ca92",
+   "bytes": 1716
+  },
+  {
+   "file": "docs/evidence/speech17-states.json",
+   "status": "文档及证据",
+   "sha256": "26c9ef97f163f3173534297cdfd78e23e1a8797b88b61e874c6ba396e3ebee0d",
+   "bytes": 24087
+  },
+  {
+   "file": "docs/evidence/splitChrome.json",
+   "status": "文档及证据",
+   "sha256": "17a7b75b7893c690b01a57d4d8553b2f33b5bfac022ec31ea27834def4603f07",
+   "bytes": 18511
+  },
+  {
+   "file": "docs/evidence/splitEdge.json",
+   "status": "文档及证据",
+   "sha256": "176005d87b2d641864f4624939d82814306f803f10a9d0e636748fe8627d1bfb",
+   "bytes": 16644
+  },
+  {
+   "file": "docs/evidence/studio17-cases.json",
+   "status": "文档及证据",
+   "sha256": "88c3116104f2d341820048531473a8101922920c04f99a6cfbee17a6f311ce50",
+   "bytes": 2429
+  },
+  {
+   "file": "docs/evidence/synced45.json",
+   "status": "文档及证据",
+   "sha256": "eea0c64f6a11c5302a8f43508485d44a6e37c29e8d3246699a7c00c605c09162",
+   "bytes": 99754
+  },
+  {
+   "file": "docs/evidence/synced90.json",
+   "status": "文档及证据",
+   "sha256": "6ebc5720bed05dc854757dd1a53fbed12219fdc625f004586bdf836981447153",
+   "bytes": 188872
+  },
+  {
+   "file": "docs/evidence/talk17.json",
+   "status": "文档及证据",
+   "sha256": "b7ac1b635dcc70550400a3d2798dede3a11b6f8e2ac850a10632f4653869f7e8",
+   "bytes": 13993
+  },
+  {
+   "file": "docs/evidence/talk17edge.json",
+   "status": "文档及证据",
+   "sha256": "08ff6854ee2c0b93a64c94af1120a15dfd4a1d38886dcc471df8ccc864ec6c4f",
+   "bytes": 13993
+  },
+  {
+   "file": "docs/evidence/test-extra-before.log",
+   "status": "文档及证据",
+   "sha256": "656247cf8b40b0695ce0c4263cc587bb950d0773e849615aa2a6b9862312d571",
+   "bytes": 5425
+  },
+  {
+   "file": "docs/evidence/tests-checked.log",
+   "status": "文档及证据",
+   "sha256": "7c91a1d6b964ebcc890d33ec572082ef5fb6ebab7ba111260d7e873c20bde6e9",
+   "bytes": 1246
+  },
+  {
+   "file": "docs/evidence/tests-recordings.log",
+   "status": "文档及证据",
+   "sha256": "1d15398da65ba79e1af9d61f4fea87a10a13ae183f5f2754e0debf8c1db0402b",
+   "bytes": 1908
+  },
+  {
+   "file": "docs/evidence/tests-state.log",
+   "status": "文档及证据",
+   "sha256": "6a96aa0ed25aab4a305cdad2eb2e81f82205fcd5aba06f0d327d52224448a845",
+   "bytes": 198
+  },
+  {
+   "file": "docs/evidence/tests-voice.log",
+   "status": "文档及证据",
+   "sha256": "e8c656b320544289df093f77191ebaad4e05ad65f9af0fbe71f1cf74a220227d",
+   "bytes": 413
+  },
+  {
+   "file": "docs/evidence/visChrome.json",
+   "status": "文档及证据",
+   "sha256": "6ba0876d994ffafb59bc39de390dc2d67e33f90c4f52e8174323c4ad4f8d63c9",
+   "bytes": 19606
+  },
+  {
+   "file": "docs/evidence/visEdge.json",
+   "status": "文档及证据",
+   "sha256": "37cd5ae98dbf20bd8512001583353a7bd1034c4dc310a1a714d389b217cfbeca",
+   "bytes": 15928
+  },
+  {
+   "file": "docs/evidence/winChrome.json",
+   "status": "文档及证据",
+   "sha256": "c49ae2951c6759b6020737f774b27c47d098f632b74c0877a4ae5dfeb0604017",
+   "bytes": 22554
+  },
+  {
+   "file": "docs/evidence/winEdge.json",
+   "status": "文档及证据",
+   "sha256": "5336c73a9b79958280aeb6294359c444e1e952a07cc84af646e0d64fd46eb217",
+   "bytes": 19974
+  },
+  {
+   "file": "docs/FEATURE_INVENTORY.md",
+   "status": "文档及证据",
+   "sha256": "2efe7d0e5b1058ada202f9c74eaefa77bd8b831068e7de68efe0c9f09582f99c",
+   "bytes": 4431
+  },
+  {
+   "file": "docs/FUNCTIONAL_REPORT.md",
+   "status": "文档及证据",
+   "sha256": "d193e03e1a383a6113d2339e6a232c9973fbc565272967ee999526a0eac50e17",
+   "bytes": 10053
+  },
+  {
+   "file": "docs/images/carb0-r150.png",
+   "status": "文档及证据",
+   "sha256": "9bf5c264da436091d7a15fbcad67cf5cc9d6e0b47554a0601e683f49e87f7190",
+   "bytes": 3334041
+  },
+  {
+   "file": "docs/images/carb1-r150.png",
+   "status": "文档及证据",
+   "sha256": "7dcbe93228a045ff25bc2ea928f75741373713c97e892540d98f7e023ceb4cd3",
+   "bytes": 3417357
+  },
+  {
+   "file": "docs/images/detail17-home.png",
+   "status": "文档及证据",
+   "sha256": "0ba2916fa732a58bb0fbe9e197fa7fdc13cf30b7be56b6a9f1c9db0b3d5d75ff",
+   "bytes": 1201617
+  },
+  {
+   "file": "docs/images/eyes-a75.png",
+   "status": "文档及证据",
+   "sha256": "487f3b07e71830d816e23ad3023d69ca0dd76a6ba75a177b1ac03f05c574f304",
+   "bytes": 2369743
+  },
+  {
+   "file": "docs/images/eyes-a85.png",
+   "status": "文档及证据",
+   "sha256": "7f26aa05cc991c568f9dd2b5a6a9a6a31cb2c868ee461c12784ebff104fda017",
+   "bytes": 2324161
+  },
+  {
+   "file": "docs/images/eyes-a95.png",
+   "status": "文档及证据",
+   "sha256": "be0a36803447c1126b172a60766effc43db629bf7b2eb77d2695306cca27be7f",
+   "bytes": 2261944
+  },
+  {
+   "file": "docs/images/eyes-f03.png",
+   "status": "文档及证据",
+   "sha256": "28418666b875677752c560a79a568a5fe6f57626c4e8e3264732ef750668dd64",
+   "bytes": 2287187
+  },
+  {
+   "file": "docs/images/eyes-f06.png",
+   "status": "文档及证据",
+   "sha256": "ee09d471e996dbe996949a32abf208eb93619ff6fe5b1048c442cd9759876a7a",
+   "bytes": 2266600
+  },
+  {
+   "file": "docs/images/eyes-f08.png",
+   "status": "文档及证据",
+   "sha256": "16e47f6e157e8cfafdbad66575333385f7e3bf54d5b544ba12863e327c860247",
+   "bytes": 2283171
+  },
+  {
+   "file": "docs/images/eyes-h03.png",
+   "status": "文档及证据",
+   "sha256": "d8422f96cfdf9f086ca9095ddd5d7240cd43cfbe0cf88e79baf8cae2efb4ae16",
+   "bytes": 2297644
+  },
+  {
+   "file": "docs/images/eyes-h06.png",
+   "status": "文档及证据",
+   "sha256": "cfee88f1e5a3490f45079f02423dde82c18f8c2d90684aad8236c3dd4e23a7f3",
+   "bytes": 2211974
+  },
+  {
+   "file": "docs/images/eyes-hi95.png",
+   "status": "文档及证据",
+   "sha256": "320734596a3a0d61233f0d274642ef5586fdfd11df63f64dc34cd09da5f4d050",
+   "bytes": 2230456
+  },
+  {
+   "file": "docs/images/eyes-lo95.png",
+   "status": "文档及证据",
+   "sha256": "c818f68b17ba352bd2fc32946d9312fad58df1abaf0968a11a79869a086a7e36",
+   "bytes": 2446371
+  },
+  {
+   "file": "docs/images/eyes-origin.png",
+   "status": "文档及证据",
+   "sha256": "f00cf40f3279262f573c514467623e9c7a5415c14bc06310c2dfa69a924d6702",
+   "bytes": 2382045
+  },
+  {
+   "file": "docs/images/eyes-p12.png",
+   "status": "文档及证据",
+   "sha256": "2e0bcb95dec8add3154898c97e2f2aacc274b1e2efe026a57ac79006d7cd2940",
+   "bytes": 2216949
+  },
+  {
+   "file": "docs/images/film17-home.png",
+   "status": "文档及证据",
+   "sha256": "51836c420313edcd4de60d08593713db57c8f00e8d7527d5af8115f10b7c8aaf",
+   "bytes": 1195271
+  },
+  {
+   "file": "docs/images/film45-0032.jpg",
+   "status": "文档及证据",
+   "sha256": "cfbb2e74aa4d2ecb79e5c322b5623c3e88696cd77d52a84baf4fb8b33c582c8b",
+   "bytes": 356557
+  },
+  {
+   "file": "docs/images/film45-0180.jpg",
+   "status": "文档及证据",
+   "sha256": "51728d1bd7fab7915b78dd81c5b423711acad152a810ee8bcc3548e6dfa59dfb",
+   "bytes": 252517
+  },
+  {
+   "file": "docs/images/film45-0211.jpg",
+   "status": "文档及证据",
+   "sha256": "158e433b441e09a731a90caa9314abded9972551a1643610fbed50810ac0ed80",
+   "bytes": 436537
+  },
+  {
+   "file": "docs/images/film45-0390.jpg",
+   "status": "文档及证据",
+   "sha256": "6af9d30dc6328b333a902b6300fc747c4cd6cea28dafbe77fb319d621c92fa0a",
+   "bytes": 395765
+  },
+  {
+   "file": "docs/images/film45-0570.jpg",
+   "status": "文档及证据",
+   "sha256": "922ac2b26e90d778cb7efc4026f4048964f17f80e0da4bc6b990ea044eb58435",
+   "bytes": 358767
+  },
+  {
+   "file": "docs/images/film45-0750.jpg",
+   "status": "文档及证据",
+   "sha256": "e7df3810f4cde13151fbc0aae4c16b702c7685e7ceef0fee836fece58268dc9e",
+   "bytes": 436485
+  },
+  {
+   "file": "docs/images/film45-0934.jpg",
+   "status": "文档及证据",
+   "sha256": "ac75509331bb24dde85c32ccce6837a110c1b5a8e67ad61cd7343e56c35a15c3",
+   "bytes": 544412
+  },
+  {
+   "file": "docs/images/film45-1110.jpg",
+   "status": "文档及证据",
+   "sha256": "def602ec9fdecdbf5f70db684007e19e1f426e141fb9d7d8882ee4f5af3b868d",
+   "bytes": 727049
+  },
+  {
+   "file": "docs/images/film45-1195.jpg",
+   "status": "文档及证据",
+   "sha256": "81270df2d2582e52feccea1844c83ceed6a3efe8612f5bfe737c7861c8132e93",
+   "bytes": 641258
+  },
+  {
+   "file": "docs/images/film45-1330.jpg",
+   "status": "文档及证据",
+   "sha256": "c7168dbce705c7e21e157484f75bce34b680aa23f57b8a8d9cbb5315f2f4049f",
+   "bytes": 570782
+  },
+  {
+   "file": "docs/images/film90-0034.jpg",
+   "status": "文档及证据",
+   "sha256": "3124ffe83a6727e55eae813c53d70c8e6b3ad39e9f986405c52a2104a77cb621",
+   "bytes": 278212
+  },
+  {
+   "file": "docs/images/film90-0154.jpg",
+   "status": "文档及证据",
+   "sha256": "31d4a45c3c7d3e10e6a8f24d520ad57e7277a11d6e141605bbde11657528d676",
+   "bytes": 415688
+  },
+  {
+   "file": "docs/images/film90-0322.jpg",
+   "status": "文档及证据",
+   "sha256": "8c3c615a268e9927ffe2e990b4a80fa42534cf2a91e0402c608884f6b902d4e5",
+   "bytes": 406399
+  },
+  {
+   "file": "docs/images/film90-0407.jpg",
+   "status": "文档及证据",
+   "sha256": "66e42b11ed6453eee5b9b7004411b0420c1a4e94a72d4206133c04416ae26094",
+   "bytes": 453675
+  },
+  {
+   "file": "docs/images/film90-0610.jpg",
+   "status": "文档及证据",
+   "sha256": "fe0fc967d49f6842ffc2d18861625b251e20ce1b20c9f0f5c1ab6de08c39386f",
+   "bytes": 396237
+  },
+  {
+   "file": "docs/images/film90-0750.jpg",
+   "status": "文档及证据",
+   "sha256": "5fa03cdf72b7f95e42b9a0abde60eaac5dc3b687559a97a2e82c217ee2bf728c",
+   "bytes": 346686
+  },
+  {
+   "file": "docs/images/film90-0893.jpg",
+   "status": "文档及证据",
+   "sha256": "e066b01a5b002455cdc26b09872fa67e40253ac78fa3d2c48c386c21d830da9d",
+   "bytes": 404292
+  },
+  {
+   "file": "docs/images/film90-1192.jpg",
+   "status": "文档及证据",
+   "sha256": "0aaa54f9a7e06293c488d835d3f230ef4c11eed10507d93dbe40e9627e901b0a",
+   "bytes": 366586
+  },
+  {
+   "file": "docs/images/film90-1463.jpg",
+   "status": "文档及证据",
+   "sha256": "a6abd8f73f38b718fbf68a0d6f01c5222fffe6ea3cfdd1ad4b77294bbc3ca632",
+   "bytes": 430611
+  },
+  {
+   "file": "docs/images/film90-1624.jpg",
+   "status": "文档及证据",
+   "sha256": "901b915264c10fe872417ded1d71e351dbf702c2a8f5fa6a296f60562d91efb8",
+   "bytes": 588562
+  },
+  {
+   "file": "docs/images/film90-1720.jpg",
+   "status": "文档及证据",
+   "sha256": "ec9225dd38baeffe3095603fb2d32f2d6091c5615debf3907c02f23eed07185c",
+   "bytes": 547316
+  },
+  {
+   "file": "docs/images/film90-2010.jpg",
+   "status": "文档及证据",
+   "sha256": "ce5f2529f87c83422ff76f4c72efe0f486bfb7ae7f885947b7181329da62b6f3",
+   "bytes": 640798
+  },
+  {
+   "file": "docs/images/film90-2119.jpg",
+   "status": "文档及证据",
+   "sha256": "b25971a8fd38fedadf68afe8b3f426d83ae1039224c3aaf2ca75292e7219d265",
+   "bytes": 690265
+  },
+  {
+   "file": "docs/images/film90-2366.jpg",
+   "status": "文档及证据",
+   "sha256": "9b8103a6f289f5b13623333278ca192f8a2243e85d951c206ffc10461d2588ac",
+   "bytes": 613765
+  },
+  {
+   "file": "docs/images/film90-2446.jpg",
+   "status": "文档及证据",
+   "sha256": "c143e803966d11bb0b23ec37a2ccf433496e5dcbb626d2cbbcb8ad726c850292",
+   "bytes": 616272
+  },
+  {
+   "file": "docs/images/film90-2520.jpg",
+   "status": "文档及证据",
+   "sha256": "19b369e0c6a0b1581487f9552b7066c9235e0ba37dd9711572c1db9837854da1",
+   "bytes": 431008
+  },
+  {
+   "file": "docs/images/film90-2648.jpg",
+   "status": "文档及证据",
+   "sha256": "c62b097c8efb5b6136b7e8880e86a88174b37540413bcbdb574aabc6b3481142",
+   "bytes": 556783
+  },
+  {
+   "file": "docs/images/idle17-1024.png",
+   "status": "文档及证据",
+   "sha256": "5d7a9b0f391d260d10a6c434e2764ab4adb9c49b4bb87604c4116c49c5a66783",
+   "bytes": 509185
+  },
+  {
+   "file": "docs/images/idle17-1366.png",
+   "status": "文档及证据",
+   "sha256": "9cf24b99a9c4df5b0cfad7ac11f4dbc0313cfd4d1527142bfaaa793d770b52ba",
+   "bytes": 657277
+  },
+  {
+   "file": "docs/images/idle17-1440.png",
+   "status": "文档及证据",
+   "sha256": "68a93ab581ac215bc56d669859ea8461902d83f5f00a6c3f59e703ba9e3c3639",
+   "bytes": 814856
+  },
+  {
+   "file": "docs/images/idle17-1920.png",
+   "status": "文档及证据",
+   "sha256": "d74f552da41b160406ce210b38c08d9a024ec74be99dc90cca0121f8047b8cbc",
+   "bytes": 1200720
+  },
+  {
+   "file": "docs/images/idle17-390.png",
+   "status": "文档及证据",
+   "sha256": "4b775fa9429437f3349ac79c24006bf2ef77dbf471c30ee2acd810198cdee361",
+   "bytes": 187536
+  },
+  {
+   "file": "docs/images/idle17-800.png",
+   "status": "文档及证据",
+   "sha256": "be3af4e293f1e3862a67f629683756c79d7c2a849dfe2dab502b2bd14c5d1dc1",
+   "bytes": 329244
+  },
+  {
+   "file": "docs/images/idle17-highRoad.png",
+   "status": "文档及证据",
+   "sha256": "6f488b1a087e9816ac208edb487e59f9464adcc60da3e95087502f93ba281b0c",
+   "bytes": 2510827
+  },
+  {
+   "file": "docs/images/idle17-lowRoad.png",
+   "status": "文档及证据",
+   "sha256": "ffbaacda86ca486929ed1006bb65ab22bcf56d0a599f0296b9f52889e4a6835b",
+   "bytes": 2088196
+  },
+  {
+   "file": "docs/images/idle17-mediumRoad.png",
+   "status": "文档及证据",
+   "sha256": "217fc800e6b692d4248cbec6d957f0224074d337e34c9930f7ffc9f9edaec6e6",
+   "bytes": 2350176
+  },
+  {
+   "file": "docs/images/idle17-selected.png",
+   "status": "文档及证据",
+   "sha256": "526c86b1b721c2c1b819e9be4449ea9688caf182dd601d404b12289985248c0d",
+   "bytes": 1552016
+  },
+  {
+   "file": "docs/images/micblocked-denied.png",
+   "status": "文档及证据",
+   "sha256": "baab557e64174a9d238675abdd08103fed8533ca357609f8062b0e50c2742678",
+   "bytes": 1205499
+  },
+  {
+   "file": "docs/images/mirrorNew-centreMirror.png",
+   "status": "文档及证据",
+   "sha256": "30ce04b74358f113995ec418bbb6423ca4b1ba0286a07d6409a9bba654f4c412",
+   "bytes": 2198111
+  },
+  {
+   "file": "docs/images/mirrorNew-chase.png",
+   "status": "文档及证据",
+   "sha256": "2366baca86c3df6463083553a382fd4ac4fcd624963750fec1271ca12af6afa8",
+   "bytes": 2793001
+  },
+  {
+   "file": "docs/images/mirrorNew-haze.png",
+   "status": "文档及证据",
+   "sha256": "8928e340fd25d6a55ee0e7ddf6fad7a0ad9d8804d570e92b353778a1648d0dc8",
+   "bytes": 2124375
+  },
+  {
+   "file": "docs/images/mirrorNew-mirrors.png",
+   "status": "文档及证据",
+   "sha256": "878bee1678ad97243300b958f56f6501ebc670a9ad1902d0f330171c9fdc5f5e",
+   "bytes": 3310490
+  },
+  {
+   "file": "docs/images/mirrorNew-movingLeft.png",
+   "status": "文档及证据",
+   "sha256": "5d4748de37a77494f97cb50e83fd2600b2eb9454207f843d6e3a36b4c740dfaa",
+   "bytes": 2435328
+  },
+  {
+   "file": "docs/images/mirrorNew-movingMirror.png",
+   "status": "文档及证据",
+   "sha256": "4c5b542458f3a33796b482e0847bf0e9c12beec9158e21329a1eac8d06902a3e",
+   "bytes": 2044548
+  },
+  {
+   "file": "docs/images/mirrorNew-rightMirror.png",
+   "status": "文档及证据",
+   "sha256": "5ac40898e00b777aae2c5902b8fd4a6be294fac470be6d0b20f9fd052b9d65dd",
+   "bytes": 2162826
+  },
+  {
+   "file": "docs/images/mirrorNew-scenic.png",
+   "status": "文档及证据",
+   "sha256": "832dd40057b08fe16d8f61c116576bec1cbbadb4d7807d09558d8ec3cfbc82e0",
+   "bytes": 2519467
+  },
+  {
+   "file": "docs/images/p3-turn.png",
+   "status": "文档及证据",
+   "sha256": "4bd47571c7b0090cf536c04dec20ecd4a7f34a19606fa360a9702dcc73d818d3",
+   "bytes": 2667338
+  },
+  {
+   "file": "docs/images/p3b-turn.png",
+   "status": "文档及证据",
+   "sha256": "4a62ccd833b2215691d75ba0a95ed15ead17aca2fd661ef8e5143e44407e00c2",
+   "bytes": 2638941
+  },
+  {
+   "file": "docs/images/p4-closed.png",
+   "status": "文档及证据",
+   "sha256": "a7f9e3b42155013f698e7d6c97a86c8af7d1a6732153284297eae6725a6194bf",
+   "bytes": 1149743
+  },
+  {
+   "file": "docs/images/p4b-blink1.png",
+   "status": "文档及证据",
+   "sha256": "13973b83e55eacabb1a58de80c0ed7ded20c5d4ab705bb4fbca28d125c3379ba",
+   "bytes": 1081928
+  },
+  {
+   "file": "docs/images/p4b-closed.png",
+   "status": "文档及证据",
+   "sha256": "cc3b8eb580e6cce8b8835a9ebe9da8567c39982040b54e74ca7d941a3922fc5a",
+   "bytes": 1139643
+  },
+  {
+   "file": "docs/images/p4b-drl.png",
+   "status": "文档及证据",
+   "sha256": "45bea1d1ee5ab0973791055db3d180ed8d3e51a9abe3133b40a2ed99c05525c1",
+   "bytes": 1065483
+  },
+  {
+   "file": "docs/images/p4b-half.png",
+   "status": "文档及证据",
+   "sha256": "4d2f932132735e7370e71d431bfb0f8c0491cdf70de86e0eed3b55e168bfc8a2",
+   "bytes": 1161414
+  },
+  {
+   "file": "docs/images/p4b-headlight.png",
+   "status": "文档及证据",
+   "sha256": "f1feab3f53aa190d4d0bc4bd2814c5bf9ca9184a5e6e497ff518c6d01adaea34",
+   "bytes": 1065435
+  },
+  {
+   "file": "docs/images/p4b-hinge.png",
+   "status": "文档及证据",
+   "sha256": "93cc907452700c4d779dd6a6a61336cbec2ad5b60ddb3578e3535d5676c618c1",
+   "bytes": 1229322
+  },
+  {
+   "file": "docs/images/p4b-open.png",
+   "status": "文档及证据",
+   "sha256": "d334dc3b8dcfbb2db55922f5643849c3ca4ab32cb1e15a00688542fdb827905e",
+   "bytes": 1170197
+  },
+  {
+   "file": "docs/images/p4b-tail.png",
+   "status": "文档及证据",
+   "sha256": "281ad5c9fc0d2af9dcec89dfbfda0f123fe52760071b8d457fc89a102447cde3",
+   "bytes": 1590726
+  },
+  {
+   "file": "docs/images/ridingEdge-chase.png",
+   "status": "文档及证据",
+   "sha256": "35ef7091da27a274e0df5d9fbdf81d321e42f202fa5d812d81fae73fd071f887",
+   "bytes": 2835075
+  },
+  {
+   "file": "docs/images/ridingEdge-compact.png",
+   "status": "文档及证据",
+   "sha256": "9c56642192f3dc04bebb1cd9a15ed031b4c05c034259700a7dcd36c491303f68",
+   "bytes": 2518299
+  },
+  {
+   "file": "docs/images/ridingEdge-full.png",
+   "status": "文档及证据",
+   "sha256": "32561b494dfcb450a1261c8ecf1a5dd510424f0d77186cb557c6a28a6bd3483f",
+   "bytes": 2561694
+  },
+  {
+   "file": "docs/images/ridingEdge-left.png",
+   "status": "文档及证据",
+   "sha256": "493cae9b6b9c4557efdbc089bbfa7f4bb75d64fed57a9292ae81ed6e8f75cf49",
+   "bytes": 2597027
+  },
+  {
+   "file": "docs/images/ridingEdge-none.png",
+   "status": "文档及证据",
+   "sha256": "5a0148c19ab39af8d0f7c538fb289278d910b7b65df1c6349a3e46252ec7439b",
+   "bytes": 2425259
+  },
+  {
+   "file": "docs/images/ridingEdge-passenger.png",
+   "status": "文档及证据",
+   "sha256": "2e472defcbfe153ec7f18ef8d976203ee4fa0076d6542f47b3ac5f071fd781e4",
+   "bytes": 1755987
+  },
+  {
+   "file": "docs/images/ridingEdge-right.png",
+   "status": "文档及证据",
+   "sha256": "afdc0bfe456afa3f6242f1759795683c4e831760e926e2a0497fa25b7741244b",
+   "bytes": 2322368
+  },
+  {
+   "file": "docs/images/ridingEdge-rightMirror.png",
+   "status": "文档及证据",
+   "sha256": "3d8f6d7fca6f414b6734a635a7ea32e3f89f3bb04f8075d9ae6f8889d6620875",
+   "bytes": 2160663
+  },
+  {
+   "file": "docs/images/ridingEdge-scenic.png",
+   "status": "文档及证据",
+   "sha256": "e94ccf8242ea037a4833aa1318d9121c4e688bda16a1e8973f200ba66cd31849",
+   "bytes": 3709942
+  },
+  {
+   "file": "docs/images/ridingEdge-settings.png",
+   "status": "文档及证据",
+   "sha256": "503fe654bc46f2c94564678d125fa7c1793641b44d341eb00b3acd0e741132ab",
+   "bytes": 2284181
+  },
+  {
+   "file": "docs/images/ridingEdge-shade.png",
+   "status": "文档及证据",
+   "sha256": "460099271bfef904540a6a2052bccf7974a66d87d9d661210a6f43b99f05523f",
+   "bytes": 2158343
+  },
+  {
+   "file": "docs/images/ridingEdge-sun.png",
+   "status": "文档及证据",
+   "sha256": "6208422251ad5b3a1bbd67aa8c30e66fe73a96c6c6dd81350acb2d839c2e5575",
+   "bytes": 2519681
+  },
+  {
+   "file": "docs/images/roll45-handoff.png",
+   "status": "文档及证据",
+   "sha256": "35cc391c7da3e1c0703341e264f8930d327091cc2a01af5d87243ee01ea00903",
+   "bytes": 2058715
+  },
+  {
+   "file": "docs/images/roll90-handoff.png",
+   "status": "文档及证据",
+   "sha256": "340b4d649f6fa47b50b8b7e1224cbe4de7f0310b2a03517729a2dbb2fce9e550",
+   "bytes": 2033915
+  },
+  {
+   "file": "docs/images/speech17-action.png",
+   "status": "文档及证据",
+   "sha256": "738947bcf3cdc99ebf9fde3dd6cbeed5df3af35e04d9bc758c3b63833cf89cae",
+   "bytes": 1224191
+  },
+  {
+   "file": "docs/images/speech17-asr.png",
+   "status": "文档及证据",
+   "sha256": "4bb8eeba9060ff43cb12557d7dd6361f4ccbd3f43149716be132dc69ad13aba9",
+   "bytes": 1225690
+  },
+  {
+   "file": "docs/images/speech17-cancel.png",
+   "status": "文档及证据",
+   "sha256": "d04ad829e2aa4ea37e23f424a80650b850499472fcb2f343d5005d76b9f1880e",
+   "bytes": 1218113
+  },
+  {
+   "file": "docs/images/speech17-done.png",
+   "status": "文档及证据",
+   "sha256": "0376775dab3593a56b6b2c5d182ff25bd05b2fca9a307b398cbd765798126cf1",
+   "bytes": 1207095
+  },
+  {
+   "file": "docs/images/speech17-interim.png",
+   "status": "文档及证据",
+   "sha256": "91ff69f0d1a84d8408accb1d9ccd21626eaedc7c31bd60e68bc5656cbe0de522",
+   "bytes": 1205703
+  },
+  {
+   "file": "docs/images/speech17-listen.png",
+   "status": "文档及证据",
+   "sha256": "228234ce13fba4de7d126bea4d7f5b06f64d42c0d4debc37c6d9a62ebafd7889",
+   "bytes": 1206195
+  },
+  {
+   "file": "docs/images/speech17-settings.png",
+   "status": "文档及证据",
+   "sha256": "a3fda35c61dd6d8cf19282562f8e5ac2081153da22f775d479397b7c21171b92",
+   "bytes": 1179955
+  },
+  {
+   "file": "docs/images/studio17-all.png",
+   "status": "文档及证据",
+   "sha256": "55ba9708035eed43fb69340a0e8b2c419900c991c97c593e8b0e0cbd785a8455",
+   "bytes": 1296446
+  },
+  {
+   "file": "docs/images/studio17-assembly0.png",
+   "status": "文档及证据",
+   "sha256": "6870f4868593dffa88913730832adfea4f0fd3751806ac6a6693770f5d54287b",
+   "bytes": 1208998
+  },
+  {
+   "file": "docs/images/studio17-assembly100.png",
+   "status": "文档及证据",
+   "sha256": "9c560221dafeca2cf694567afc3281442ad4c139ad620e87748aded535a8b04e",
+   "bytes": 1444179
+  },
+  {
+   "file": "docs/images/studio17-assembly50.png",
+   "status": "文档及证据",
+   "sha256": "81395f116a832e89893d099a2abbae00381154481ba475bc919f779f5ce2db48",
+   "bytes": 1478489
+  },
+  {
+   "file": "docs/images/studio17-black.png",
+   "status": "文档及证据",
+   "sha256": "f6ab5b563f71e246cff15cc557e08cc90bebb280dd5961897ced992562a9e459",
+   "bytes": 1164783
+  },
+  {
+   "file": "docs/images/studio17-closed.png",
+   "status": "文档及证据",
+   "sha256": "3e8cef5eb0b1cae91849135b467181d57f048c499cfee77828977b075a1d2158",
+   "bytes": 1133065
+  },
+  {
+   "file": "docs/images/studio17-doors.png",
+   "status": "文档及证据",
+   "sha256": "81cd6855912d6a65ed70496966b1fd3de80967478f392da6b185b911793ad86d",
+   "bytes": 1187549
+  },
+  {
+   "file": "docs/images/studio17-home.png",
+   "status": "文档及证据",
+   "sha256": "b2713dc8a4b853a9090ceccada5dff9cd62d4e721bffaeb300b29f82925b4b92",
+   "bytes": 1208325
+  },
+  {
+   "file": "docs/images/studio17-interior.png",
+   "status": "文档及证据",
+   "sha256": "560a436e0b4e0fdcac908395855f46222f5e407431c60578b010592f86331beb",
+   "bytes": 2162106
+  },
+  {
+   "file": "docs/images/studio17-rear.png",
+   "status": "文档及证据",
+   "sha256": "b35d1d40e59176ba5eee7cc826ac5d637fc3d5ab2630e695bc97773e3a9af349",
+   "bytes": 1270908
+  },
+  {
+   "file": "docs/images/studio17-red.png",
+   "status": "文档及证据",
+   "sha256": "4df759761f814de44b221af7efc1cb2ecfb4dc8bdbb1995ebaff04e1a3d7a04b",
+   "bytes": 1208326
+  },
+  {
+   "file": "docs/images/studio17-seats.png",
+   "status": "文档及证据",
+   "sha256": "5fe03ae00d1c8b49f62798d47473d354ce354009b1c15bf5485afdfc97570a40",
+   "bytes": 2113235
+  },
+  {
+   "file": "docs/images/studio17-spec.png",
+   "status": "文档及证据",
+   "sha256": "ad736512f5310ea01b337351726c91e7424d4014d58aab0486bef4b7d9f0534a",
+   "bytes": 1188247
+  },
+  {
+   "file": "docs/images/studio17-standby.png",
+   "status": "文档及证据",
+   "sha256": "329fafdb186d0bba11e92507d62908420b8be06a7b75cdc9ec360ee0f4b58ec1",
+   "bytes": 1249587
+  },
+  {
+   "file": "docs/images/studio17-window100.png",
+   "status": "文档及证据",
+   "sha256": "2d9fae71b7dcc9aed652cb822d309e04a7e0a243ba09842f19de26ee5aec2a39",
+   "bytes": 1133624
+  },
+  {
+   "file": "docs/images/studio17-window50.png",
+   "status": "文档及证据",
+   "sha256": "e8432fdb95785a58e6a497bcddf0b71900a0209c6393b617a1bd98a53812b122",
+   "bytes": 1135038
+  },
+  {
+   "file": "docs/images/talk17-brake.png",
+   "status": "文档及证据",
+   "sha256": "49609f8f58080609d9c03fe3d7ae74e7ffda26b22e6529fe433a1b265ea2a742",
+   "bytes": 2294537
+  },
+  {
+   "file": "docs/images/talk17-clarify.png",
+   "status": "文档及证据",
+   "sha256": "8171b32455ccae4a13bd2b072f30f3fcafca5b341589ea02aa0d1ea77ff0378e",
+   "bytes": 1207813
+  },
+  {
+   "file": "docs/images/talk17-compound.png",
+   "status": "文档及证据",
+   "sha256": "d7d491a35755f87eec37966d209acadbd835ef4a3ba8cf3f13268528d21e4d43",
+   "bytes": 1824816
+  },
+  {
+   "file": "docs/images/talk17-passenger.png",
+   "status": "文档及证据",
+   "sha256": "4acf7a0eb3d3526fda9706f58ee34dcba472fdac5f5596ed5454b30c21e0a50b",
+   "bytes": 1222586
+  },
+  {
+   "file": "docs/images/talk17-refuse.png",
+   "status": "文档及证据",
+   "sha256": "8c80d0e463e8615caaafdce3518f3e426163199759bce7fcfa6ebe0f87f31294",
+   "bytes": 2227502
+  },
+  {
+   "file": "docs/images.json",
+   "status": "文档及证据",
+   "sha256": "e71a0f0bd109c090708e6c61d4e0e21970103ad8d5d35755a59216b41d76cea9",
+   "bytes": 20761
+  },
+  {
+   "file": "docs/IMPLEMENTATION_PLAN.md",
+   "status": "文档及证据",
+   "sha256": "7bc45ff768a680d26e22530916a10b500c2e5b3143ca2e9dc26ef1a4dc27c4fd",
+   "bytes": 1921
+  },
+  {
+   "file": "docs/KNOWN_ISSUES.md",
+   "status": "文档及证据",
+   "sha256": "7ddc0c5cb040b33e215dd7feec90be247b012fbd906fe384a9df71876efc8e98",
+   "bytes": 4827
+  },
+  {
+   "file": "docs/PERFORMANCE.md",
+   "status": "文档及证据",
+   "sha256": "04269ff72894d9a116bef5d807e4a6c7ba57bf02d856e15c1d278ab63b46350c",
+   "bytes": 14114
+  },
+  {
+   "file": "docs/PRERECORDED_ASR.json",
+   "status": "文档及证据",
+   "sha256": "d6ad6b74b7c8cfd9e33d4c432ee1157012893fdd994def12565a0b35f6f55483",
+   "bytes": 17471
+  },
+  {
+   "file": "docs/PRERECORDED_TASKS.json",
+   "status": "文档及证据",
+   "sha256": "81e645133fcee6ac5e5bf8ad494a98e7e5677200e95e0265439bd9e333e93081",
+   "bytes": 159766
+  },
+  {
+   "file": "docs/SCRIPT_45.md",
+   "status": "文档及证据",
+   "sha256": "5a3775ff830ecbf9d58fd7a52d3d988163e26f16561da24b249fe5c2ac59c975",
+   "bytes": 8507
+  },
+  {
+   "file": "docs/SCRIPT_90.md",
+   "status": "文档及证据",
+   "sha256": "0650514e752352ac73744c78d8ad1121ef0ebbccb5c4236fac81dcceeb9893ec",
+   "bytes": 9979
+  },
+  {
+   "file": "docs/TIMELINE.json",
+   "status": "文档及证据",
+   "sha256": "7d31146078ee5bfe9ebed9081d7fc011833b672fad26bcb2c3a738996e1f491d",
+   "bytes": 35624
+  },
+  {
+   "file": "docs/TOOL_REGISTRY.json",
+   "status": "文档及证据",
+   "sha256": "944632de1b7fc348aeea6508b0355fa734a7e1878c541c1bb68aae525a904b75",
+   "bytes": 4152
+  },
+  {
+   "file": "docs/TOOL_REGISTRY.md",
+   "status": "文档及证据",
+   "sha256": "4cc4b59c94ff5e6cab0b0d67873ebd2fe675de52b8e7c396ed19af0c50bdfa12",
+   "bytes": 3264
+  },
+  {
+   "file": "docs/VEHICLE.md",
+   "status": "文档及证据",
+   "sha256": "ee073fb6bb51e7d7bb380ae8a3db1573652f16cc03e0d4c6c8d681e751bda002",
+   "bytes": 4726
+  },
+  {
+   "file": "docs/VISUAL_BASELINE.md",
+   "status": "文档及证据",
+   "sha256": "d97f82bf9310d2d6ef8fff81265107950de148bb83e01ed80ed11161c5f37872",
+   "bytes": 1884
+  },
+  {
+   "file": "docs/VISUAL_COMPARISON.md",
+   "status": "文档及证据",
+   "sha256": "908cdf8a0f6554121bb4802ee029fa0f5e999c9a2f0bc1f614bfa5d94a0d69c9",
+   "bytes": 8333
+  },
+  {
+   "file": "docs/VOICE_ARCHITECTURE.md",
+   "status": "文档及证据",
+   "sha256": "c8d793b848e3d718ef4c77f8653e3fc7bc5500f0800f8ef99db400201137219b",
+   "bytes": 6398
+  },
+  {
+   "file": "docs/VOICE_CASES.json",
+   "status": "文档及证据",
+   "sha256": "8c444caa9c204bbb33c8ceca5179a3e976fb226a37c7b1473c2d106fd37dd228",
+   "bytes": 428960
+  },
+  {
+   "file": "docs/VOICE_REPORT.md",
+   "status": "文档及证据",
+   "sha256": "8045c3c8c156492fc25882ce41adb0950e255c24ad09e4075aa4b3c2f2fe6b25",
+   "bytes": 12346
+  },
+  {
+   "file": "dist/asr/accelerated.js",
+   "status": "发行构建",
+   "sha256": "781f95bd67a4b73b33abba795837a0f3b6efe1d9160cc14479d0a44d8dbd3842",
+   "bytes": 8051
+  },
+  {
+   "file": "dist/asr/check-reading.js",
+   "status": "发行构建",
+   "sha256": "bbea4757dc3883685a369f8e63e18991ce61d4302ca99d9f8a000a0c884fcec0",
+   "bytes": 3619
+  },
+  {
+   "file": "dist/asr/cn-0.22.tar.gz",
+   "status": "发行构建",
+   "sha256": "87df3e39a869fcf1e40beaf8ce0a9c716d39cc3015c0be83b2cebb4e090a8ddf",
+   "bytes": 44541984
+  },
+  {
+   "file": "dist/asr/commands.js",
+   "status": "发行构建",
+   "sha256": "b8f853910a18db3ca465db270bbc08c6c5d4d856918c321aee4b89ac20b31255",
+   "bytes": 6619
+  },
+  {
+   "file": "dist/asr/CREDITS.txt",
+   "status": "发行构建",
+   "sha256": "dbdeff6d26cc2c9cdea727eb1b9a295f9d9f0f18da3b1aff237dceb5d4c484c8",
+   "bytes": 834
+  },
+  {
+   "file": "dist/asr/detector.js",
+   "status": "发行构建",
+   "sha256": "9e83d5aa9dd635873d85b59001fca9e7195bd15e8f8ef9b0294162c97bc81208",
+   "bytes": 2620
+  },
+  {
+   "file": "dist/asr/LICENSE-ort.txt",
+   "status": "发行构建",
+   "sha256": "be8bba134c9419ccc1f405fce8cd2d2504807b1f3d3a35d827f704188da0f881",
+   "bytes": 1075
+  },
+  {
+   "file": "dist/asr/LICENSE-silero.txt",
+   "status": "发行构建",
+   "sha256": "5d2b7d5bdc034dff5daf41edaac7b09ae76ad8523a628f9f8b403330374ad7de",
+   "bytes": 1077
+  },
+  {
+   "file": "dist/asr/LICENSE-uuid.md",
+   "status": "发行构建",
+   "sha256": "beaa6b04fb82e41dd2ad679e19e27953afb5999b1abbb455b6564e78ebfeb332",
+   "bytes": 1109
+  },
+  {
+   "file": "dist/asr/LICENSE-vad.txt",
+   "status": "发行构建",
+   "sha256": "804187fbd27565720027fa9e4bab90c4b69f78ff7b4ed5869ab08edd18e2efae",
+   "bytes": 1898
+  },
+  {
+   "file": "dist/asr/LICENSE.txt",
+   "status": "发行构建",
+   "sha256": "bb618af833c817ab01c1564bd3ec75ba4b4f9cf30910a4a2168e30a674ee8cc6",
+   "bytes": 10173
+  },
+  {
+   "file": "dist/asr/local.js",
+   "status": "发行构建",
+   "sha256": "e09acabc3d62a7bb19c3e2c2839388c3f72024417a31a396fad8ec9628f6c1a2",
+   "bytes": 4511
+  },
+  {
+   "file": "dist/asr/ort-wasm-simd-threaded.mjs",
+   "status": "发行构建",
+   "sha256": "30dd851d9c00622940500f71ddd2ff8820c5cb65270816080175b958705385a8",
+   "bytes": 20856
+  },
+  {
+   "file": "dist/asr/ort-wasm-simd-threaded.wasm",
+   "status": "发行构建",
+   "sha256": "71aef04959c5c1b6de461b6538e2058e306610034a85aad2742d0c7fd4533fe4",
+   "bytes": 11210254
+  },
+  {
+   "file": "dist/asr/ort.wasm.min.mjs",
+   "status": "发行构建",
+   "sha256": "6ef726f355b791129f7ddf3f62e7877a16b9b777abe87004b8ab306e6b9cf265",
+   "bytes": 48259
+  },
+  {
+   "file": "dist/asr/pcm-worklet.js",
+   "status": "发行构建",
+   "sha256": "e6180b948ea18bfc36de4aa7c710f3598c21e1b4d338b0c064f758587fe1bd37",
+   "bytes": 978
+  },
+  {
+   "file": "dist/asr/silero_vad_v5.onnx",
+   "status": "发行构建",
+   "sha256": "2623a2953f6ff3d2c1e61740c6cdb7168133479b267dfef114a4a3cc5bdd788f",
+   "bytes": 2327524
+  },
+  {
+   "file": "dist/asr/stretch.js",
+   "status": "发行构建",
+   "sha256": "b70a260a0a590e1980f706e96dd14d7a9355a2c61cef40abff70dd7bfb349d8c",
+   "bytes": 1180
+  },
+  {
+   "file": "dist/asr/vosk.js",
+   "status": "发行构建",
+   "sha256": "1ef973616d30d1b6451d3ba1bdbb3126aee5f82f3cc5fd525e4089626c55d8f4",
+   "bytes": 5804677
+  },
+  {
+   "file": "dist/assets/acoustics/buckle.wav",
+   "status": "发行构建",
+   "sha256": "7a517e7f3b7a41dc1e715455028ead8bd8af0b42238bcace71e291ebe474f16d",
+   "bytes": 99884
+  },
+  {
+   "file": "dist/assets/acoustics/cutout.wav",
+   "status": "发行构建",
+   "sha256": "04f5c7882ec59b7d636a2931cb48e414ecaa1fbf7bc91d3f21284849178dd71f",
+   "bytes": 50604
+  },
+  {
+   "file": "dist/assets/acoustics/exhaust.wav",
+   "status": "发行构建",
+   "sha256": "d2f009bb1f333f831f2b4ee37931f76f90536d3970f8af096981edd3f18964b9",
+   "bytes": 82968
+  },
+  {
+   "file": "dist/assets/acoustics/flare.wav",
+   "status": "发行构建",
+   "sha256": "c656a4c79a4942274cd72a4c1f3f36022ca297e5135dca4f37be9c20a20d4db7",
+   "bytes": 159404
+  },
+  {
+   "file": "dist/assets/acoustics/forest.wav",
+   "status": "发行构建",
+   "sha256": "388f335c503dacf4fd55119b0ad0fc224f4e5b66f20c8f066dc86214281968a0",
+   "bytes": 2092844
+  },
+  {
+   "file": "dist/assets/acoustics/highRelease.wav",
+   "status": "发行构建",
+   "sha256": "4dd1f7cd110159ac07fdef4e4009278fb9c2555dfc9bdf512886ff02074f3fc9",
+   "bytes": 136830
+  },
+  {
+   "file": "dist/assets/acoustics/insideClose.wav",
+   "status": "发行构建",
+   "sha256": "48628df77b09e791a8710628a9ee6cddfa9362c7e439ed1c339be42c81fb7adc",
+   "bytes": 39084
+  },
+  {
+   "file": "dist/assets/acoustics/lake.wav",
+   "status": "发行构建",
+   "sha256": "79d97195bb521fef46479732130cd7edf9fe22e54fc715dc84ce8909f6f4a46e",
+   "bytes": 1689644
+  },
+  {
+   "file": "dist/assets/acoustics/latch.wav",
+   "status": "发行构建",
+   "sha256": "7f007ed7521b54770f8f373af09539d40c03aebb91cb0b32c343cee6b2a6f6a5",
+   "bytes": 22444
+  },
+  {
+   "file": "dist/assets/acoustics/lift.wav",
+   "status": "发行构建",
+   "sha256": "9269848bad48856e134dc57325b43dc4c01c996eb698a822c8522b74f9ebb289",
+   "bytes": 42924
+  },
+  {
+   "file": "dist/assets/acoustics/liftEnd.wav",
+   "status": "发行构建",
+   "sha256": "f816878134d236f39fe59aa29a9fc5d2554d0eb270163090437f87e27c7bdc2e",
+   "bytes": 19116
+  },
+  {
+   "file": "dist/assets/acoustics/liftRun.wav",
+   "status": "发行构建",
+   "sha256": "b329ba06c579f203632f37c7f5e9a5c3a89bcdac7f29b3b1ad2bb9181677668d",
+   "bytes": 95788
+  },
+  {
+   "file": "dist/assets/acoustics/liftStart.wav",
+   "status": "发行构建",
+   "sha256": "62351b2b7deaa2e30002f21d229afa4d23bcd0d8f3ec2cc8155a4b7005dd3e5d",
+   "bytes": 12332
+  },
+  {
+   "file": "dist/assets/acoustics/lowRelease.wav",
+   "status": "发行构建",
+   "sha256": "f1d89b094182a8c3d67bff679f5c1afc8101b9f008b3bf2c91c7afe87a1b5cde",
+   "bytes": 70490
+  },
+  {
+   "file": "dist/assets/acoustics/paddle.wav",
+   "status": "发行构建",
+   "sha256": "3dd9f25f9a7ad55d68be3abe56f6c7047a3350341e057cbda797e7b59929a457",
+   "bytes": 24364
+  },
+  {
+   "file": "dist/assets/acoustics/room.wav",
+   "status": "发行构建",
+   "sha256": "9a44ef1b008912cdb0e14b93740501d6e710395a25001bfcd39dc9e15929f831",
+   "bytes": 518444
+  },
+  {
+   "file": "dist/assets/acoustics/Score45.mp3",
+   "status": "发行构建",
+   "sha256": "f7b18bbd3bb732a016f5a2b570b1d59e063726916c0a22aca69b33f9f52e8375",
+   "bytes": 1081196
+  },
+  {
+   "file": "dist/assets/acoustics/Score90.mp3",
+   "status": "发行构建",
+   "sha256": "0324e3195e1cfe4ccebc0aaa7869d3c6a295e9e85ecdf1cb402dc7f29f403c71",
+   "bytes": 2161196
+  },
+  {
+   "file": "dist/assets/acoustics/shiftDown.wav",
+   "status": "发行构建",
+   "sha256": "24b4c21736b2b3c1fed92aaa009d55e3aa13fade8d0e575b36724bcfde590ac3",
+   "bytes": 21164
+  },
+  {
+   "file": "dist/assets/acoustics/shiftUp.wav",
+   "status": "发行构建",
+   "sha256": "6faee7770c90c5dead90618b886917d72dc29780432fb5a10a75f93416bc5b88",
+   "bytes": 19244
+  },
+  {
+   "file": "dist/assets/acoustics/sources.json",
+   "status": "发行构建",
+   "sha256": "2306145a4bf9912c8f314fcbd3bcf67b6d1affe0aec1571c23268490b88cb8f1",
+   "bytes": 6031
+  },
+  {
+   "file": "dist/assets/acoustics/starter.wav",
+   "status": "发行构建",
+   "sha256": "373fc464c1f55d8beb86b0788ee2f9ab56e84a87902396ae3db4b203291b7759",
+   "bytes": 99884
+  },
+  {
+   "file": "dist/assets/acoustics/thunk.wav",
+   "status": "发行构建",
+   "sha256": "7a1d13126591017c55f0c409870bbb0cc882892345efc1ce5618331e68bcb98a",
+   "bytes": 30124
+  },
+  {
+   "file": "dist/assets/acoustics/tick.wav",
+   "status": "发行构建",
+   "sha256": "740340b9f3455eff4b460652f30eefa202a2bbbc144dc683442cff7a1f5047c4",
+   "bytes": 19244
+  },
+  {
+   "file": "dist/assets/acoustics/tires.wav",
+   "status": "发行构建",
+   "sha256": "b82cb8c31b731a5cc72de396f2cc5612d50730a149266fa156f836f2db0e452c",
+   "bytes": 851244
+  },
+  {
+   "file": "dist/assets/acoustics/tock.wav",
+   "status": "发行构建",
+   "sha256": "289ccd9e8a81d07f799c2552da6b4d8003f370ccebfd642b80556e03b00c4844",
+   "bytes": 18604
+  },
+  {
+   "file": "dist/assets/acoustics/unlock.wav",
+   "status": "发行构建",
+   "sha256": "0dc41b738944318a02412c13a95cbcd38e5347cbaaedfaeb18dd5d363d10b489",
+   "bytes": 10284
+  },
+  {
+   "file": "dist/assets/acoustics/unseal.wav",
+   "status": "发行构建",
+   "sha256": "6b260e8fd244cf388b4a47a5e1c6f226f4a9111c215dca22643856d3808c40f4",
+   "bytes": 37804
+  },
+  {
+   "file": "dist/assets/acoustics/voice/black.wav",
+   "status": "发行构建",
+   "sha256": "e7731921c8ece2b11e7ee767ca8f58b14b5499d8ebddf18294be4019a990ca09",
+   "bytes": 85580
+  },
+  {
+   "file": "dist/assets/acoustics/voice/depart.wav",
+   "status": "发行构建",
+   "sha256": "3ff737d96a275c34140526eaad97a6fff68b719a57d1fd7b7edf7d9c250caf9d",
+   "bytes": 54738
+  },
+  {
+   "file": "dist/assets/acoustics/voice/doors.wav",
+   "status": "发行构建",
+   "sha256": "180a0c118cb635b7b657e400f6339244fe677a418052c4660caea7b41c738f22",
+   "bytes": 84422
+  },
+  {
+   "file": "dist/assets/acoustics/voice/drive.wav",
+   "status": "发行构建",
+   "sha256": "49e37ec8dd5e0fdf3a4320f6468dca021e302b7b831b7baa2b25d08e3e594609",
+   "bytes": 121024
+  },
+  {
+   "file": "dist/assets/acoustics/voice/engineering.wav",
+   "status": "发行构建",
+   "sha256": "23c2c91d627829644c2b7a9f9e4e9842bf262c340485929ef063d2b399ac6cf1",
+   "bytes": 84380
+  },
+  {
+   "file": "dist/assets/acoustics/voice/enter.wav",
+   "status": "发行构建",
+   "sha256": "16efc7c4ca338e48e66255a29186d0b0b6ceb4ca281b1a67de88f23dba355d7c",
+   "bytes": 129684
+  },
+  {
+   "file": "dist/assets/acoustics/voice/half.wav",
+   "status": "发行构建",
+   "sha256": "0a7c7c08d20a329c8a8b84ff5afc9aa7d0943bbcb2106ef0baa04580f861f63f",
+   "bytes": 133328
+  },
+  {
+   "file": "dist/assets/acoustics/voice/home.wav",
+   "status": "发行构建",
+   "sha256": "e0b9d640da42ef09be325d492b4430034c63a2d01361e1bf54bfb31baeaf9712",
+   "bytes": 77616
+  },
+  {
+   "file": "dist/assets/acoustics/voice/light.wav",
+   "status": "发行构建",
+   "sha256": "ee2177e5d5c0d5eb30fa9405c838de88612ba25c60f0742864f004d703afd6f7",
+   "bytes": 71522
+  },
+  {
+   "file": "dist/assets/acoustics/voice/match.wav",
+   "status": "发行构建",
+   "sha256": "35ced153f4eb17dc42402e6c18fa6bdf6c37a192c05cb52d6960cffca90c369c",
+   "bytes": 62210
+  },
+  {
+   "file": "dist/assets/acoustics/voice/more.wav",
+   "status": "发行构建",
+   "sha256": "9449c1681877458439e0d48c9aa7e3021585d58f3faa66117da483be30c9bc7c",
+   "bytes": 65322
+  },
+  {
+   "file": "dist/assets/acoustics/voice/ok.wav",
+   "status": "发行构建",
+   "sha256": "48d39835af9e89ebff72a1b4eda1ed4beaf9f49cb8dda08914e82f77366b84b2",
+   "bytes": 42204
+  },
+  {
+   "file": "dist/assets/acoustics/voice/opened.wav",
+   "status": "发行构建",
+   "sha256": "b30f37707511a82eff5515e274a05f1f0d4c194c19425e9f9523630c1e890831",
+   "bytes": 63640
+  },
+  {
+   "file": "dist/assets/acoustics/voice/painted.wav",
+   "status": "发行构建",
+   "sha256": "248bc105bcb7f0fdad3d1c92a2a45a25613d7a95f98e8c9d71a21314ea7079b3",
+   "bytes": 95030
+  },
+  {
+   "file": "dist/assets/acoustics/voice/panes.wav",
+   "status": "发行构建",
+   "sha256": "39291ce96ae67ca84cfe2f9227b6d7290b35d8e92a33e3f79bb301766be27a24",
+   "bytes": 91712
+  },
+  {
+   "file": "dist/assets/acoustics/voice/quick.wav",
+   "status": "发行构建",
+   "sha256": "c0d68d5e1f2666d46c4292b68e6aa64f869f1d906587b47ce51bfcba7a546123",
+   "bytes": 94256
+  },
+  {
+   "file": "dist/assets/acoustics/voice/rev.wav",
+   "status": "发行构建",
+   "sha256": "1bc1000ab6fbe44941aba73f3c6edf09adfcdb59e0249bf2d8542c57db9e9d85",
+   "bytes": 90240
+  },
+  {
+   "file": "dist/assets/acoustics/voice/start.wav",
+   "status": "发行构建",
+   "sha256": "af6dafdfce77950453639396ee3f091385d497574d130b18ab2b076b90d588ce",
+   "bytes": 66094
+  },
+  {
+   "file": "dist/assets/acoustics/voice/stop.wav",
+   "status": "发行构建",
+   "sha256": "43982b3bcd1e54ec58532b9609aec07e7dbc3fdd12e4ce993a19e7637cd65546",
+   "bytes": 74308
+  },
+  {
+   "file": "dist/assets/acoustics/voice/welcome.wav",
+   "status": "发行构建",
+   "sha256": "0ebf892d721d37814500b7d6535c12cb66fbd508b3efeddab6438d2f136c2fb3",
+   "bytes": 95016
+  },
+  {
+   "file": "dist/assets/acoustics/wind.wav",
+   "status": "发行构建",
+   "sha256": "0ad9b097fd0b231ea65b176f6b2080ccd7719845d543e92a51eee9815752df6d",
+   "bytes": 785964
+  },
+  {
+   "file": "dist/assets/Alpine.glb",
+   "status": "发行构建",
+   "sha256": "3f8b036af317b6319a83c490c7b0125c3cc929ff8f68c2cb297ff7767f606c18",
+   "bytes": 2808208
+  },
+  {
+   "file": "dist/assets/Atelier.glb",
+   "status": "发行构建",
+   "sha256": "5a2cad1bac1c2a89b76de895bd15c25fa23677bcadff24004f7736bbd6160ee4",
+   "bytes": 1067128
+  },
+  {
+   "file": "dist/assets/Autodrome.glb",
+   "status": "发行构建",
+   "sha256": "096cdd7827670c3835683d135ef6062ea756b20c4b404734341add9eab6b8d7a",
+   "bytes": 14101928
+  },
+  {
+   "file": "dist/assets/Berlinetta.glb",
+   "status": "发行构建",
+   "sha256": "6fe23018183db1355cf22cb7c2d493b378181ea4c5f2e63a91cc276af69d9318",
+   "bytes": 8225356
+  },
+  {
+   "file": "dist/assets/Bosco.glb",
+   "status": "发行构建",
+   "sha256": "aa0dfae4836bea1f4e7d272e0c90505e7209f46c6d781bf62fe01d2a3158bda5",
+   "bytes": 7981504
+  },
+  {
+   "file": "dist/assets/cavity.bin",
+   "status": "发行构建",
+   "sha256": "2bfaaf486052772b0963884599b6b8873c2fe02e165731796f50dca73b2d0183",
+   "bytes": 133273
+  },
+  {
+   "file": "dist/assets/Club.glb",
+   "status": "发行构建",
+   "sha256": "cae7a436747a4ad56bb6fa98b67ca98f846d0a66cfe32eb683ea5317479ad323",
+   "bytes": 1947856
+  },
+  {
+   "file": "dist/assets/contact.png",
+   "status": "发行构建",
+   "sha256": "054ae4b566a4bd305469c6535eac5a110d4c91b3ae1b97cd5e6b44b914d33ac2",
+   "bytes": 32821
+  },
+  {
+   "file": "dist/assets/CREDITS.txt",
+   "status": "发行构建",
+   "sha256": "fd4b148330d0703c4f01663b5ac4502b6b36320e04169a7e5daea79c4824fc0d",
+   "bytes": 5169
+  },
+  {
+   "file": "dist/assets/fair.bin",
+   "status": "发行构建",
+   "sha256": "1b9b82693028fa7c6efa4f0f837c19dee8f93199b71e75abefb6dbc3456c6eff",
+   "bytes": 79050
+  },
+  {
+   "file": "dist/assets/Forest0.png",
+   "status": "发行构建",
+   "sha256": "31f026888dba9e1cf1239fd46a66423f49b7f2df862e01c3b8e7d9c7ea42d0e7",
+   "bytes": 694309
+  },
+  {
+   "file": "dist/assets/Forest1.png",
+   "status": "发行构建",
+   "sha256": "37a3f5bb559b2afca633cf726d22a1b6c048fb2db153698f1f6345f7f49f4720",
+   "bytes": 653545
+  },
+  {
+   "file": "dist/assets/Forest2.png",
+   "status": "发行构建",
+   "sha256": "23c8f938d76bfd8acdb5749728141ad627784f638e4bd56891582645d6708175",
+   "bytes": 544409
+  },
+  {
+   "file": "dist/assets/Gallery.glb",
+   "status": "发行构建",
+   "sha256": "ae2801f1bbc70534d8484df407fb9d1a9e9ae1bace2f13036a7befea90b192c2",
+   "bytes": 703868
+  },
+  {
+   "file": "dist/assets/Grip.glb",
+   "status": "发行构建",
+   "sha256": "2a5c6f0f39783566b992e97860329a3f34a2d7fb62241b46da1d66434470bf47",
+   "bytes": 1675764
+  },
+  {
+   "file": "dist/assets/Grove.glb",
+   "status": "发行构建",
+   "sha256": "9915a2a24c7d3b098e904385db6c5ca6b12a1bb47dbe15e27f0f15eb8ef8746d",
+   "bytes": 961904
+  },
+  {
+   "file": "dist/assets/guide-window.pcm",
+   "status": "发行构建",
+   "sha256": "22e5dac2e9b4e8614ff5c5e4e63a2c8dd81db5b243cf8546e4253bbbc402e4b1",
+   "bytes": 38252
+  },
+  {
+   "file": "dist/assets/index-DzXhI-vw.js",
+   "status": "发行构建",
+   "sha256": "24b062ad77f9a157321b8b2d2c3eaae07ba345a90c0cb9ef35c6e3b33df310b5",
+   "bytes": 912954
+  },
+  {
+   "file": "dist/assets/kloppenheim_03_puresky_2k.hdr",
+   "status": "发行构建",
+   "sha256": "cf28b37889826b2c9af5059b67110d11fff159d6cef31226ba117034e27c7287",
+   "bytes": 5324445
+  },
+  {
+   "file": "dist/assets/lake/asphalt_02Diffuse.jpg",
+   "status": "发行构建",
+   "sha256": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed",
+   "bytes": 731707
+  },
+  {
+   "file": "dist/assets/lake/asphalt_02nor_gl.jpg",
+   "status": "发行构建",
+   "sha256": "42a1c381b53204e83a982db2864479a30bc127bbdeebb1006f8ee51bff099df3",
+   "bytes": 1240122
+  },
+  {
+   "file": "dist/assets/lake/asphalt_02Rough.jpg",
+   "status": "发行构建",
+   "sha256": "70ba3edc65525eb4dc366cf010ca7ae0bd34e0251ff0225c2dad627a873d0712",
+   "bytes": 544032
+  },
+  {
+   "file": "dist/assets/lake/fern_02_alpha.jpg",
+   "status": "发行构建",
+   "sha256": "4d8c4d57373651e500f1a3b2071cd59d2d9cc031bc30ff73bc8a5d2b2c91571a",
+   "bytes": 246038
+  },
+  {
+   "file": "dist/assets/lake/fern_02_diff_1k.jpg",
+   "status": "发行构建",
+   "sha256": "a828a6e7b4c01c826911e2eac4b3afc7457dab7b3b392a31c681ed88b7d50029",
+   "bytes": 315705
+  },
+  {
+   "file": "dist/assets/lake/fern_02_nor_gl_1k.jpg",
+   "status": "发行构建",
+   "sha256": "45bce132c6e96a0864bc89ab5da51361ab3f4afa83a6669ae499ab5ca811f621",
+   "bytes": 367222
+  },
+  {
+   "file": "dist/assets/lake/forest_leaves_04Diffuse.jpg",
+   "status": "发行构建",
+   "sha256": "a898e6ef0668a40faaf1bcbc6b024f6ef437ec424a10fa47aa6d35d013c9dade",
+   "bytes": 423500
+  },
+  {
+   "file": "dist/assets/lake/forest_leaves_04nor_gl.jpg",
+   "status": "发行构建",
+   "sha256": "6b7c4086fc28b7b1f11f4d04aedcc27772ce3bb894cfc00835b4637092c1bb0c",
+   "bytes": 581919
+  },
+  {
+   "file": "dist/assets/lake/tree_small_02_alpha.jpg",
+   "status": "发行构建",
+   "sha256": "66d49e18d043c483d0f4a8638f379ec164e30a61e9c10e60384e72815ca0bb40",
+   "bytes": 245083
+  },
+  {
+   "file": "dist/assets/lake/tree_small_02_diff_1k.jpg",
+   "status": "发行构建",
+   "sha256": "4e0093f407b3a1120a36de49a48ebe5a465a9a9b77e361c7a3e66866e115e404",
+   "bytes": 863246
+  },
+  {
+   "file": "dist/assets/Lario.glb",
+   "status": "发行构建",
+   "sha256": "b8fc01c000f2a270af38259e135b805cecc271a7b8f957d9127810f5d96c1866",
+   "bytes": 3408700
+  },
+  {
+   "file": "dist/assets/Meadow.glb",
+   "status": "发行构建",
+   "sha256": "f17ff97f398c27adf595af228f7ae809c45f56267b78019c784690253f713091",
+   "bytes": 39972
+  },
+  {
+   "file": "dist/assets/motor-coast.wav",
+   "status": "发行构建",
+   "sha256": "af08052636d1033e8c8b59015bdd4853f16f5d619c87ec6ba5d5d7cc6c7dd2bd",
+   "bytes": 139016
+  },
+  {
+   "file": "dist/assets/motor-high.wav",
+   "status": "发行构建",
+   "sha256": "7669455ec9a685e7833dd2d53c7d3459fabcce878e87eb62a89fce731a927eda",
+   "bytes": 98994
+  },
+  {
+   "file": "dist/assets/motor-idle.wav",
+   "status": "发行构建",
+   "sha256": "96c2b37afae6b496c807af92c8ec9c6d31320e01c770f7a340bd5f8551e200ba",
+   "bytes": 585264
+  },
+  {
+   "file": "dist/assets/motor-low.wav",
+   "status": "发行构建",
+   "sha256": "40171df9ecd866e9d3188c0775d5b448be0781a073bb0e56121fc41c7399d538",
+   "bytes": 67440
+  },
+  {
+   "file": "dist/assets/motor-mid.wav",
+   "status": "发行构建",
+   "sha256": "96de41d8e7be18e1a9f7586c683e579b37117f66a523fafe213ea2a2e417a668",
+   "bytes": 92916
+  },
+  {
+   "file": "dist/assets/motor-pull.wav",
+   "status": "发行构建",
+   "sha256": "a266313d19be154568a670cda509399f7860c68d3224261faf3f167fb1f357ff",
+   "bytes": 191540
+  },
+  {
+   "file": "dist/assets/Noir.exr",
+   "status": "发行构建",
+   "sha256": "560bd8415d796408cc05fdf1dd8f1aa63c313656898f75b853dc9b7bcfe1a7bd",
+   "bytes": 907366
+  },
+  {
+   "file": "dist/assets/ProbeNose.exr",
+   "status": "发行构建",
+   "sha256": "8a88e1c994962926a225fe8a93d595538ae7aef7da907bc6d868c71273b9cbe1",
+   "bytes": 349598
+  },
+  {
+   "file": "dist/assets/ProbeTail.exr",
+   "status": "发行构建",
+   "sha256": "888e07521473bf3a2ac356b44c9375f2f651d29d4f5d1c9c5f9bb064cee8c4f9",
+   "bytes": 369597
+  },
+  {
+   "file": "dist/assets/Promo.mp3",
+   "status": "发行构建",
+   "sha256": "ed559bb0add3ccb8ac0890fe87a10e438ff5e6d02b2eb61b06667414fcc453bd",
+   "bytes": 569300
+  },
+  {
+   "file": "dist/assets/SF90XX.glb",
+   "status": "发行构建",
+   "sha256": "f551826f6b09abaebef2a407ace2420b446f17f4e964023564798a88b46de636",
+   "bytes": 9545228
+  },
+  {
+   "file": "dist/assets/Silk.glb",
+   "status": "发行构建",
+   "sha256": "2f90581aa874602268b00ac05aaf511e2df21cdf826a3359f5b3eb8d35b4c7a0",
+   "bytes": 2292664
+  },
+  {
+   "file": "dist/assets/THREE-LICENSE.txt",
+   "status": "发行构建",
+   "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+   "bytes": 1081
+  },
+  {
+   "file": "dist/compare/afterdoor.png",
+   "status": "发行构建",
+   "sha256": "b86ee4bc5a28ac393f96991563cdcf253c73d5d5683d9c74581d7c2af686d09d",
+   "bytes": 348650
+  },
+  {
+   "file": "dist/compare/afterfront.png",
+   "status": "发行构建",
+   "sha256": "b8e077a801297700bd2032be3749bbb58079be35af06fb347d34a373e093ada0",
+   "bytes": 347689
+  },
+  {
+   "file": "dist/compare/afterhome.png",
+   "status": "发行构建",
+   "sha256": "32e3049a1ab8c62829263f78118281bf28aad388bbdaa83d5b80f4497169ca37",
+   "bytes": 425814
+  },
+  {
+   "file": "dist/compare/afterinside.png",
+   "status": "发行构建",
+   "sha256": "b91b41b070a135c730ca40d79c5e05d333a55b7ea2ef925177bca9d6a3765a6d",
+   "bytes": 655649
+  },
+  {
+   "file": "dist/compare/afterpaint0.png",
+   "status": "发行构建",
+   "sha256": "b8e077a801297700bd2032be3749bbb58079be35af06fb347d34a373e093ada0",
+   "bytes": 347689
+  },
+  {
+   "file": "dist/compare/afterpaint2.png",
+   "status": "发行构建",
+   "sha256": "ec43570bc35acffac556a1c8fcdd802505d69c39870aaafd9ed17e8c90bada26",
+   "bytes": 341083
+  },
+  {
+   "file": "dist/compare/afterpaint3.png",
+   "status": "发行构建",
+   "sha256": "8dbf8e00129e9282a5cde641e64ca064d011874699e43d847333287b5a32aef3",
+   "bytes": 354784
+  },
+  {
+   "file": "dist/compare/afterpaint5.png",
+   "status": "发行构建",
+   "sha256": "8b3b8ab7317ee8c214204956732a8dc95381aaf1e7b18479cb10220919562fca",
+   "bytes": 338442
+  },
+  {
+   "file": "dist/compare/afterrear.png",
+   "status": "发行构建",
+   "sha256": "908b214ef97add39bf867c284be9bdc6343d0a24a7f2d1b61d5ad30561496f2f",
+   "bytes": 336980
+  },
+  {
+   "file": "dist/compare/afterside.png",
+   "status": "发行构建",
+   "sha256": "37006f0c2d489e248b6e01f94265aad3bcca5bc505f6c939aae197ebf80874cd",
+   "bytes": 313061
+  },
+  {
+   "file": "dist/compare/afterspread.png",
+   "status": "发行构建",
+   "sha256": "8d8874bf6f88815786ba9ffba54d236268fc3e257e630c967f47264c46ffca15",
+   "bytes": 330268
+  },
+  {
+   "file": "dist/compare/afterwheel.png",
+   "status": "发行构建",
+   "sha256": "683e93590ae6ddb33e8e8289b39224cf114d405542ee7d32dc145cc0eb12d35b",
+   "bytes": 571243
+  },
+  {
+   "file": "dist/compare/beforedoor.png",
+   "status": "发行构建",
+   "sha256": "4f0c54626850db23a9e28b4e1d3fbfe029b8cedfba48dadb62eadf5ce5a33fdb",
+   "bytes": 353790
+  },
+  {
+   "file": "dist/compare/beforefront.png",
+   "status": "发行构建",
+   "sha256": "30e226b1182db1a1786e2d0865604a3f9e96ce1b2c30baa541d5366967a359cc",
+   "bytes": 358112
+  },
+  {
+   "file": "dist/compare/beforehome.png",
+   "status": "发行构建",
+   "sha256": "1bfdf6ae88e9f3baf8451e23fc5d7c53ed65664661ce2013a07120adb95dd102",
+   "bytes": 437980
+  },
+  {
+   "file": "dist/compare/beforeinside.png",
+   "status": "发行构建",
+   "sha256": "d476775fbd247310f1ad0d67271a71df6b0c96c1c72040078a37548a219b5075",
+   "bytes": 535213
+  },
+  {
+   "file": "dist/compare/beforepaint0.png",
+   "status": "发行构建",
+   "sha256": "30e226b1182db1a1786e2d0865604a3f9e96ce1b2c30baa541d5366967a359cc",
+   "bytes": 358112
+  },
+  {
+   "file": "dist/compare/beforepaint2.png",
+   "status": "发行构建",
+   "sha256": "4c7eb5c78ab29d6ddc1fe725f845a9cb66fd53d9af7945be68e6842a78e598af",
+   "bytes": 337453
+  },
+  {
+   "file": "dist/compare/beforepaint3.png",
+   "status": "发行构建",
+   "sha256": "326e598264225456af939dfb6b563420efffec1d6505bb6ef22b4caf8a4faed2",
+   "bytes": 357038
+  },
+  {
+   "file": "dist/compare/beforepaint5.png",
+   "status": "发行构建",
+   "sha256": "c7ff96accbf61017ffc92ffff63715d1dad2a332785d268305fc08eb61050bbe",
+   "bytes": 347795
+  },
+  {
+   "file": "dist/compare/beforerear.png",
+   "status": "发行构建",
+   "sha256": "be7e75695e8d37a33383a4c38d8ec9f1a349827fc7bbd8ceee79313ba0d95c20",
+   "bytes": 321551
+  },
+  {
+   "file": "dist/compare/beforeside.png",
+   "status": "发行构建",
+   "sha256": "1d31fe82c3cf6580f146175f74731e8382454781cdf7f4e6b09837a43fb0a0eb",
+   "bytes": 292478
+  },
+  {
+   "file": "dist/compare/beforespread.png",
+   "status": "发行构建",
+   "sha256": "6f86a914215f0bcc276bbe87970b69aac5e1a1f85fe3976e6f6fabca883965e1",
+   "bytes": 305908
+  },
+  {
+   "file": "dist/compare/beforewheel.png",
+   "status": "发行构建",
+   "sha256": "3e51987ba309134c532aaa11e773004c21cc02af241b410948a81dee0180e201",
+   "bytes": 534094
+  },
+  {
+   "file": "dist/compare/index.html",
+   "status": "发行构建",
+   "sha256": "08912a4fcac5efbb550f7574d54908e9c145f3378b96bf262b79b0b02a719809",
+   "bytes": 2843
+  },
+  {
+   "file": "dist/compare10/afterdoor.png",
+   "status": "发行构建",
+   "sha256": "775260acd3d6f2ab8edd439bbf3528578c20d80755fd77e2f56ab62cd0ed98b5",
+   "bytes": 340798
+  },
+  {
+   "file": "dist/compare10/afterdrive.png",
+   "status": "发行构建",
+   "sha256": "265e4ee34ef31d107f35afbe31ef4f749df8bff8a4b1768a62b34ee2f156e7e9",
+   "bytes": 835825
+  },
+  {
+   "file": "dist/compare10/afterforest.png",
+   "status": "发行构建",
+   "sha256": "35d7258e5ec8506782633e777e9e4d960dc9b32a34a1fad8dcdd813e44fdda3d",
+   "bytes": 663733
+  },
+  {
+   "file": "dist/compare10/afterfront.png",
+   "status": "发行构建",
+   "sha256": "76ca6a3a496b6d203f470b2dd352f7d15205d1ed9d3607cda1c09f8f9f67ad13",
+   "bytes": 342042
+  },
+  {
+   "file": "dist/compare10/afterhome.png",
+   "status": "发行构建",
+   "sha256": "6fb294a33c530d91e050c114a70e3e39590f5f5535710d6bcba9ff57df753403",
+   "bytes": 420703
+  },
+  {
+   "file": "dist/compare10/afterinside.png",
+   "status": "发行构建",
+   "sha256": "ea50917295c7722bad61323886bedb7f7545605451ce62f815ac2ae41043e2bf",
+   "bytes": 654708
+  },
+  {
+   "file": "dist/compare10/afterpaint2.png",
+   "status": "发行构建",
+   "sha256": "bc4c86b3da949d47355ff4e0df9a80ba80d853511a8d2e922f08465ec06ba587",
+   "bytes": 338359
+  },
+  {
+   "file": "dist/compare10/afterpaint3.png",
+   "status": "发行构建",
+   "sha256": "a4b2b8e48c910a9bca76c5d0276b2b05df90f546dff0a11b37d1c54cb452991f",
+   "bytes": 351195
+  },
+  {
+   "file": "dist/compare10/afterpaint5.png",
+   "status": "发行构建",
+   "sha256": "90a558dd3f79492a1f5123ca6b298679b3dc8963f18468eaf7a256bf1475ae7e",
+   "bytes": 331602
+  },
+  {
+   "file": "dist/compare10/afterrear.png",
+   "status": "发行构建",
+   "sha256": "6d3bc57fb2f7db320f3b4e0d49ac4622f3eb63d2e62eb7241f10d7aced96bd12",
+   "bytes": 337123
+  },
+  {
+   "file": "dist/compare10/afterside.png",
+   "status": "发行构建",
+   "sha256": "25d95fc0d17a73d7623738748d9f62705fef895818f7bf56b564c8edee5edc16",
+   "bytes": 312524
+  },
+  {
+   "file": "dist/compare10/afterspread.png",
+   "status": "发行构建",
+   "sha256": "58d1e4091c2fd5521aa23118c5a1ef00f4be520bcb51abd1e0b7d2a49a67ed00",
+   "bytes": 329077
+  },
+  {
+   "file": "dist/compare10/afterwheel.png",
+   "status": "发行构建",
+   "sha256": "fe26d2fc1b6b75766c747474c4dd9f483e0841c65c5dff7728c3e91e5bac2f6a",
+   "bytes": 583213
+  },
+  {
+   "file": "dist/compare10/beforedoor.png",
+   "status": "发行构建",
+   "sha256": "f462439ba412ce06abaeddf7cfb186547171b4846f69ba8aa86c64702a6816a9",
+   "bytes": 341492
+  },
+  {
+   "file": "dist/compare10/beforedrive.png",
+   "status": "发行构建",
+   "sha256": "59fa2982a6a99c596f1d402083d6bc731f78a7598ee2265f13ca5fae8e5e1085",
+   "bytes": 680174
+  },
+  {
+   "file": "dist/compare10/beforeforest.png",
+   "status": "发行构建",
+   "sha256": "9f0b51bc78cd424c6e53b64ccde25216197a49045c8f2d96b05305e3b17debbc",
+   "bytes": 573357
+  },
+  {
+   "file": "dist/compare10/beforefront.png",
+   "status": "发行构建",
+   "sha256": "135d76f43656be2158a9eb99b26f1b58f935eeb1cf42e8fa31e970912cde33a1",
+   "bytes": 342264
+  },
+  {
+   "file": "dist/compare10/beforehome.png",
+   "status": "发行构建",
+   "sha256": "2f41773f4de2ae25e54ecb0e587e2aa6dc426ef26de4eb3706d6354599609280",
+   "bytes": 420863
+  },
+  {
+   "file": "dist/compare10/beforeinside.png",
+   "status": "发行构建",
+   "sha256": "40cdb43f4447e0440de081c575e790c04283dcf86d6893314976d6482939e2ed",
+   "bytes": 655081
+  },
+  {
+   "file": "dist/compare10/beforepaint2.png",
+   "status": "发行构建",
+   "sha256": "3a440a52ae354a0d61e3099ef12d647942b0f536919907abff31b0646d5041ba",
+   "bytes": 338397
+  },
+  {
+   "file": "dist/compare10/beforepaint3.png",
+   "status": "发行构建",
+   "sha256": "f9e0312593f9cc1b9ac9b4bc12f32f51327a1480eee6e618416cdd327986ed7e",
+   "bytes": 351601
+  },
+  {
+   "file": "dist/compare10/beforepaint5.png",
+   "status": "发行构建",
+   "sha256": "3098def1b60b55b25335c5e0090c47f0bd6143307337e89997b5f5c0abbc1d0f",
+   "bytes": 331996
+  },
+  {
+   "file": "dist/compare10/beforerear.png",
+   "status": "发行构建",
+   "sha256": "99a97a608dd5e6debc58dad795bef1d26a0549ebad124526acd23de73dc17d11",
+   "bytes": 339126
+  },
+  {
+   "file": "dist/compare10/beforeside.png",
+   "status": "发行构建",
+   "sha256": "1f9de1b57d26ddc8b67ccf2f7abd506f7bf056f81db2796d0f39234053792ca4",
+   "bytes": 314997
+  },
+  {
+   "file": "dist/compare10/beforespread.png",
+   "status": "发行构建",
+   "sha256": "9531bcf0a9319d18913369a5677da32b061bbdaebc449967c0308ed7c8c2b4a3",
+   "bytes": 329162
+  },
+  {
+   "file": "dist/compare10/beforewheel.png",
+   "status": "发行构建",
+   "sha256": "83881ba7317b34b2df22cde6e21c12fab9182b3befa4146798d095efb76d45de",
+   "bytes": 587066
+  },
+  {
+   "file": "dist/compare10/index.html",
+   "status": "发行构建",
+   "sha256": "f9b3bb5e11578e1b84d2fb4203f862906eb70869ee9b19fe54c57d0ab573a3d6",
+   "bytes": 3314
+  },
+  {
+   "file": "dist/compare11/afterlake.png",
+   "status": "发行构建",
+   "sha256": "adf0efb2a695ee3648a3fad010b9248b1a8a14d768eb033f771d1bac111e663b",
+   "bytes": 1146654
+  },
+  {
+   "file": "dist/compare11/afterroad.png",
+   "status": "发行构建",
+   "sha256": "3a54b14e080819ec6f523a68315737e68b34b12ea5a3afdbc4f23442851f6947",
+   "bytes": 774472
+  },
+  {
+   "file": "dist/compare11/aftertravel.png",
+   "status": "发行构建",
+   "sha256": "74aedf3aff5453e3a6a11b3194c9b630fcc6c80283c35b481d23e92109bda39c",
+   "bytes": 732097
+  },
+  {
+   "file": "dist/compare11/afterwood.png",
+   "status": "发行构建",
+   "sha256": "5d97d6304886391f074669ea0c0828e735ef6832e5c2bd6a24f4c02060913c54",
+   "bytes": 574748
+  },
+  {
+   "file": "dist/compare11/beforelake.png",
+   "status": "发行构建",
+   "sha256": "8345fb103155103c47c0ba51a9637803277c396067495b0cd2645d57b0642330",
+   "bytes": 935242
+  },
+  {
+   "file": "dist/compare11/beforeroad.png",
+   "status": "发行构建",
+   "sha256": "0d00bc7d42161af10f4bb91602ad66a94e7bd68bebd05b3c068bc8462a172c98",
+   "bytes": 835821
+  },
+  {
+   "file": "dist/compare11/beforetravel.png",
+   "status": "发行构建",
+   "sha256": "e14c7337c54629bc3757c4b6775f526637672c6ea362317145d13e73bc3345b0",
+   "bytes": 834140
+  },
+  {
+   "file": "dist/compare11/beforewood.png",
+   "status": "发行构建",
+   "sha256": "79266c28572abd3404a5b974bae7b7c2e03a8fc83dd719388e619c76e58cbfde",
+   "bytes": 693874
+  },
+  {
+   "file": "dist/compare11/concept.png",
+   "status": "发行构建",
+   "sha256": "658913157efdbd6ddde1ba511a04e60eb6c3be267c5aebfc8dcf84f354ba7a84",
+   "bytes": 3557713
+  },
+  {
+   "file": "dist/compare11/index.html",
+   "status": "发行构建",
+   "sha256": "6993a7bfa81f223dd08d8f7be4cf3f848e2445c0d4d666e778f5535801e6e62d",
+   "bytes": 3166
+  },
+  {
+   "file": "dist/compare12/afterbeam.png",
+   "status": "发行构建",
+   "sha256": "d797753be095f63e8e2c7f8e09b15c1646d98bd7a2fcc8c069e30bf36af1cd70",
+   "bytes": 1414349
+  },
+  {
+   "file": "dist/compare12/afterhill.png",
+   "status": "发行构建",
+   "sha256": "816de77df61ab8e03a8880d607d3c0b59069c5ed015b1a942bf6aa285079b7f3",
+   "bytes": 1636407
+  },
+  {
+   "file": "dist/compare12/afterlake.png",
+   "status": "发行构建",
+   "sha256": "c6616f5f199625af75e455093532ff2bb4eb7877ed9e05be11e44a6d1f59c26c",
+   "bytes": 666115
+  },
+  {
+   "file": "dist/compare12/afterlight.png",
+   "status": "发行构建",
+   "sha256": "2cddc2582c5a6fbdd93b75579ca43e5d6b85b5e24a6ec6d7cb720479ca1f01b7",
+   "bytes": 861257
+  },
+  {
+   "file": "dist/compare12/afteropen.png",
+   "status": "发行构建",
+   "sha256": "c718fc2431862e769fdd3ca9b650d30dbb74411014bd7c7b1b698ed79a44fe30",
+   "bytes": 1575100
+  },
+  {
+   "file": "dist/compare12/afterroad.png",
+   "status": "发行构建",
+   "sha256": "6a71b687bb539d937fbd6bd4833c5a666bdca9a02438adeff875082eb31239ca",
+   "bytes": 851938
+  },
+  {
+   "file": "dist/compare12/aftershore.png",
+   "status": "发行构建",
+   "sha256": "8042d0e4b4f4059c15ac4fafe2e3c65a6aed8a24630f16700331dea28f2749b8",
+   "bytes": 816077
+  },
+  {
+   "file": "dist/compare12/aftertravel.png",
+   "status": "发行构建",
+   "sha256": "9f53a73b56dbb22394410be7c9cca1bf67110e50709433a9405ad828e5b7755e",
+   "bytes": 711332
+  },
+  {
+   "file": "dist/compare12/aftervista.png",
+   "status": "发行构建",
+   "sha256": "f2576bd925f1612ba3668b1e306e23f1880ebfa85f561f1702a16890bc0e280a",
+   "bytes": 1216473
+  },
+  {
+   "file": "dist/compare12/afterwood.png",
+   "status": "发行构建",
+   "sha256": "4cfd6dcda5e0a407e2c88c89324b12b2929be718f8f9d604bb132928ff6a04af",
+   "bytes": 1030494
+  },
+  {
+   "file": "dist/compare12/beforebeam.png",
+   "status": "发行构建",
+   "sha256": "fec5615d5d353c245f13e3cd547848b1497d9959b378cb1cd4705d1173b7f8fd",
+   "bytes": 1299023
+  },
+  {
+   "file": "dist/compare12/beforehill.png",
+   "status": "发行构建",
+   "sha256": "b5fea41e2f5e62ce574a6a5d6aea4d55e8e5332400ce41dcc7358e348950dcac",
+   "bytes": 1624243
+  },
+  {
+   "file": "dist/compare12/beforelake.png",
+   "status": "发行构建",
+   "sha256": "58d3920f015e860f29c69cd84b40c2522700e970e98833e973f38f8942ce3629",
+   "bytes": 582161
+  },
+  {
+   "file": "dist/compare12/beforelight.png",
+   "status": "发行构建",
+   "sha256": "46b5554ebfb669be67a825ddc58147bb1cca19c43e20ca58abde07127e5046db",
+   "bytes": 778620
+  },
+  {
+   "file": "dist/compare12/beforeopen.png",
+   "status": "发行构建",
+   "sha256": "00429b9c67497884d7847d769653f984fecaa89b9e23ad268382036dd65a9879",
+   "bytes": 1461400
+  },
+  {
+   "file": "dist/compare12/beforeroad.png",
+   "status": "发行构建",
+   "sha256": "972e97ab1eef3b0e4ac242144d3282e90829d0e3e7f6327c82d14293588475f6",
+   "bytes": 774461
+  },
+  {
+   "file": "dist/compare12/beforeshore.png",
+   "status": "发行构建",
+   "sha256": "caed157f51b4fcd979dc004b6799c48e5993e9e9aff9b66303287a425f234da7",
+   "bytes": 739714
+  },
+  {
+   "file": "dist/compare12/beforetravel.png",
+   "status": "发行构建",
+   "sha256": "304db30c165c9b77d594bab397ca58214cc8312ff601844d2c8a91b6ee3c4d5b",
+   "bytes": 727889
+  },
+  {
+   "file": "dist/compare12/beforevista.png",
+   "status": "发行构建",
+   "sha256": "c2a14ad7e2bf7f36adde2b2d25e33b5f58fcfb4bfe28c275ab0fd203512dcf28",
+   "bytes": 1117170
+  },
+  {
+   "file": "dist/compare12/beforewood.png",
+   "status": "发行构建",
+   "sha256": "2e07ebf755c7f9a76f382eba7f57cf265a18f15f7d92b2b65a2a526035d2ca1f",
+   "bytes": 1048580
+  },
+  {
+   "file": "dist/compare12/concept.png",
+   "status": "发行构建",
+   "sha256": "658913157efdbd6ddde1ba511a04e60eb6c3be267c5aebfc8dcf84f354ba7a84",
+   "bytes": 3557713
+  },
+  {
+   "file": "dist/compare12/index.html",
+   "status": "发行构建",
+   "sha256": "d5316309b10373b26c785fcdd8137bd856f74c7cd30b70bfae0a6585107c3e9f",
+   "bytes": 3614
+  },
+  {
+   "file": "dist/compare13/aftercentre.png",
+   "status": "发行构建",
+   "sha256": "136ef4cc3b1afa2759a7e1637b74e56422be14baa95d7670fba593dfd6023d38",
+   "bytes": 790691
+  },
+  {
+   "file": "dist/compare13/aftercentremove.png",
+   "status": "发行构建",
+   "sha256": "c831da5d2588dfbfe646918b86c47ba8b94feeeeb75483479fd2a7b37919aee4",
+   "bytes": 784549
+  },
+  {
+   "file": "dist/compare13/afterfront.png",
+   "status": "发行构建",
+   "sha256": "54514d1ccc48d280401178af5a8273bf7bc5489ad019e9f5b726206063686829",
+   "bytes": 853112
+  },
+  {
+   "file": "dist/compare13/afterfrontmove.png",
+   "status": "发行构建",
+   "sha256": "6a434879619c38dc6f460d38cb2722dfe3a5a0e7743627b1001b367a5593c158",
+   "bytes": 855240
+  },
+  {
+   "file": "dist/compare13/afterhill.png",
+   "status": "发行构建",
+   "sha256": "8d9d6fdf009efe197fd5bcc5f7604d219c8dc85cb758181f406001bf8058009b",
+   "bytes": 1619637
+  },
+  {
+   "file": "dist/compare13/afterleft.png",
+   "status": "发行构建",
+   "sha256": "0a1564ac15b0b5cb2ff243e5b3358b6e37c84c311985448cd873fc220b0e9878",
+   "bytes": 1069028
+  },
+  {
+   "file": "dist/compare13/afterleftmove.png",
+   "status": "发行构建",
+   "sha256": "8eb610791c8432048e2a9ef0a8683e975bd4cb2efcc758891369f6ef8ae106a2",
+   "bytes": 1104919
+  },
+  {
+   "file": "dist/compare13/afterright.png",
+   "status": "发行构建",
+   "sha256": "f92d349513fc9ad30be1286bc660986d3f4d09334a9a1ea05aa886231f3ddc68",
+   "bytes": 624857
+  },
+  {
+   "file": "dist/compare13/afterrightmove.png",
+   "status": "发行构建",
+   "sha256": "418dfc4e2b4328e57a8f8b8249996dcd83e74f4e9739bb4a74071ff73b4abb02",
+   "bytes": 654145
+  },
+  {
+   "file": "dist/compare13/beforecentre.png",
+   "status": "发行构建",
+   "sha256": "ad4b12096d4c6e70831011e49bc1898f53b1c8ce8db2e2c84d2ea43b4b0ebec6",
+   "bytes": 736937
+  },
+  {
+   "file": "dist/compare13/beforecentremove.png",
+   "status": "发行构建",
+   "sha256": "2401a1a25689b9f7dca8ec6485d40ec6f25f7b33f93f17d2dd8c2917106ce461",
+   "bytes": 724271
+  },
+  {
+   "file": "dist/compare13/beforefront.png",
+   "status": "发行构建",
+   "sha256": "33b314377040197840b377be8d94c47f6a6fca932f978e9b6a3317a132ed1dde",
+   "bytes": 815761
+  },
+  {
+   "file": "dist/compare13/beforefrontmove.png",
+   "status": "发行构建",
+   "sha256": "cb89a8218285cc160c2b42ff6e9f51d74c5756bed70979b59267620e499437c2",
+   "bytes": 810095
+  },
+  {
+   "file": "dist/compare13/beforehill.png",
+   "status": "发行构建",
+   "sha256": "3e4c16ba195f90e806b4f360e76eb1d1b2607ebfcfb2123591b191e54ea7b36b",
+   "bytes": 1574399
+  },
+  {
+   "file": "dist/compare13/beforeleft.png",
+   "status": "发行构建",
+   "sha256": "6d3f65bc97752a91cbf34ff15e2f429c82d654b6b7b9e10c0e218fb48f79def2",
+   "bytes": 1033155
+  },
+  {
+   "file": "dist/compare13/beforeleftmove.png",
+   "status": "发行构建",
+   "sha256": "749dabb5e0b3923aff6f098a817f38f1a8f39f6d32aa70bfd9e021a3b8f1f839",
+   "bytes": 1033071
+  },
+  {
+   "file": "dist/compare13/beforeright.png",
+   "status": "发行构建",
+   "sha256": "e59932a8218f16ccf217d49bbf2e456aa69d52de4367c12c91260bfdc12cb4e8",
+   "bytes": 569802
+  },
+  {
+   "file": "dist/compare13/beforerightmove.png",
+   "status": "发行构建",
+   "sha256": "24f15ed096b4f559670271a0e3c0f35c30a67bb514abc7523f71255896187ce3",
+   "bytes": 595664
+  },
+  {
+   "file": "dist/compare13/index.html",
+   "status": "发行构建",
+   "sha256": "965622454cfa455f4dd00008f3091723a9a67fc3e6dd2341b0bb6dbaf2cb61e0",
+   "bytes": 4416
+  },
+  {
+   "file": "dist/compare14/drawer.png",
+   "status": "发行构建",
+   "sha256": "84afa6162a1105709354a2934e0b426df75a0c8c780614d0afdc4855209c3dfa",
+   "bytes": 463664
+  },
+  {
+   "file": "dist/compare14/driver.png",
+   "status": "发行构建",
+   "sha256": "f2c456add33f9b45a7a0c18d41b5c853afbd1b821836b9ef0974410348bc89e5",
+   "bytes": 2888308
+  },
+  {
+   "file": "dist/compare14/driverReal.png",
+   "status": "发行构建",
+   "sha256": "61260ab73bd06bb3530a0c4e12a05cac16327be374475fc188431ce2e27e4e20",
+   "bytes": 929194
+  },
+  {
+   "file": "dist/compare14/full.png",
+   "status": "发行构建",
+   "sha256": "e555340d2c45d1cf409d21880051d4d93b7051c35ea14f7cddf11a254d78b3ee",
+   "bytes": 1278469
+  },
+  {
+   "file": "dist/compare14/home.png",
+   "status": "发行构建",
+   "sha256": "7ad5add553153e838a8b6874d62789ce480155753e5f35d0918cd8d2a7af770f",
+   "bytes": 579917
+  },
+  {
+   "file": "dist/compare14/index.html",
+   "status": "发行构建",
+   "sha256": "54ed4ac3dd1dc1f4473a8b1bb652c8aa420c895ccd389015ca6bfc4b671bd2fa",
+   "bytes": 3004
+  },
+  {
+   "file": "dist/compare14/left.png",
+   "status": "发行构建",
+   "sha256": "5463032bb910c73453c9cb35752fd0e585a8b44f0b53ec74f076ad004781d6d1",
+   "bytes": 939828
+  },
+  {
+   "file": "dist/compare14/oldcar.png",
+   "status": "发行构建",
+   "sha256": "54514d1ccc48d280401178af5a8273bf7bc5489ad019e9f5b726206063686829",
+   "bytes": 853112
+  },
+  {
+   "file": "dist/compare14/previous.png",
+   "status": "发行构建",
+   "sha256": "6fb294a33c530d91e050c114a70e3e39590f5f5535710d6bcba9ff57df753403",
+   "bytes": 420703
+  },
+  {
+   "file": "dist/compare14/right.png",
+   "status": "发行构建",
+   "sha256": "779b2350095b443f790c2cf9dd2b136348abdf3122297138495ac1a98f69e878",
+   "bytes": 824294
+  },
+  {
+   "file": "dist/compare14/road.png",
+   "status": "发行构建",
+   "sha256": "1d7e93137bf8ead0f3ee7151f935db81f4904a71b9277ce48cc1595d6bcaef84",
+   "bytes": 2284811
+  },
+  {
+   "file": "dist/compare14/studio.png",
+   "status": "发行构建",
+   "sha256": "069252529c549eb0b2d48a5a8f211c19e9124ef05b2411365803cc480882ba02",
+   "bytes": 1933416
+  },
+  {
+   "file": "dist/compare15/a.png",
+   "status": "发行构建",
+   "sha256": "3ff3ab30baa64ac826e62a6edb26697138da5c129e409eb74ee267420a49cd1b",
+   "bytes": 1400557
+  },
+  {
+   "file": "dist/compare15/d.png",
+   "status": "发行构建",
+   "sha256": "1e2d1f5b02f1ae450c7f168d931006f54305da4153279693fe2ba2c2258247a6",
+   "bytes": 1231789
+  },
+  {
+   "file": "dist/compare15/driver-left.png",
+   "status": "发行构建",
+   "sha256": "76f4f6e1aecbc36bd909e345d5596a75e10fcee368745fc3727dfcd58d957e53",
+   "bytes": 1985282
+  },
+  {
+   "file": "dist/compare15/driver-right.png",
+   "status": "发行构建",
+   "sha256": "7d10c505c567b92406377687b2d89f59a6d070d401fee68b4caaa15d14cac140",
+   "bytes": 891608
+  },
+  {
+   "file": "dist/compare15/hands.png",
+   "status": "发行构建",
+   "sha256": "1603b0b591252d04a128168c13d7d743a7d2de041608d65c913a04c24ce987d0",
+   "bytes": 1347588
+  },
+  {
+   "file": "dist/compare15/home.png",
+   "status": "发行构建",
+   "sha256": "45e88d6433a62027bba0bf1a2090e72bdfb8cd8c91919a5394f288c711c0cb4a",
+   "bytes": 817393
+  },
+  {
+   "file": "dist/compare15/index.html",
+   "status": "发行构建",
+   "sha256": "755d566594f9793a64d9eb3fcb83524fd778a579423895552a382f4055b6f807",
+   "bytes": 5764
+  },
+  {
+   "file": "dist/compare15/lake.png",
+   "status": "发行构建",
+   "sha256": "5df85e13068ad28f4ad4867ff6bb926e448aab65384392ba4efaf5c399b4aaa6",
+   "bytes": 2300221
+  },
+  {
+   "file": "dist/compare15/opened.png",
+   "status": "发行构建",
+   "sha256": "9bb6a77734039e0c750b17bdbd491cda59432dadeaa43a116b518368ad62031e",
+   "bytes": 785858
+  },
+  {
+   "file": "dist/compare15/split.png",
+   "status": "发行构建",
+   "sha256": "a1bc26f57e0336188b47854becb63fff019384b73f8b882b82549e603509adaa",
+   "bytes": 1079766
+  },
+  {
+   "file": "dist/compare16/after-bend.png",
+   "status": "发行构建",
+   "sha256": "2a83a8d54f00b63444a377f1496d4c40abbc3e3b3b6035750bbec26299fea9f5",
+   "bytes": 1776232
+  },
+  {
+   "file": "dist/compare16/after-cockpit.png",
+   "status": "发行构建",
+   "sha256": "065c97ba8d0093634b38943901b8d6deca69741104fb7f63092ef10c3669bde0",
+   "bytes": 1268306
+  },
+  {
+   "file": "dist/compare16/after-curve.png",
+   "status": "发行构建",
+   "sha256": "e80463f7805963e81a0965245c4db1e687a0e530ebe3e72e4c10d4dfff90e9af",
+   "bytes": 1850350
+  },
+  {
+   "file": "dist/compare16/after-inside.png",
+   "status": "发行构建",
+   "sha256": "a520cacfa2992ebaf8bd2ffe4cf54bc3eee7045441971e8cecb0f32aabad0c7c",
+   "bytes": 1521609
+  },
+  {
+   "file": "dist/compare16/after-lake.png",
+   "status": "发行构建",
+   "sha256": "e361d2dd1360596128d17f2be04c8cae607c4cfef7d93198aab71c4f9e671f01",
+   "bytes": 2388351
+  },
+  {
+   "file": "dist/compare16/after-start.png",
+   "status": "发行构建",
+   "sha256": "91d893d54a584ba201255fdf2b0c8d0a32b2829fb1d29586b27ac9ca80cb99e1",
+   "bytes": 1936088
+  },
+  {
+   "file": "dist/compare16/before-bend.png",
+   "status": "发行构建",
+   "sha256": "14d067cd7eb2cde1e0c47adecea43bd8b78f8c058e2542e6263514320dfcabc0",
+   "bytes": 2184309
+  },
+  {
+   "file": "dist/compare16/before-cockpit.png",
+   "status": "发行构建",
+   "sha256": "c715050006cedcc4ef53ffc7b5974cdd21fe367716c7fd780cf171ade58d4c1d",
+   "bytes": 1161980
+  },
+  {
+   "file": "dist/compare16/before-curve.png",
+   "status": "发行构建",
+   "sha256": "b682d99cb2b9f7a55fbad87c4578ba50304961ea59f6f8c512d14b5a33169a50",
+   "bytes": 2213438
+  },
+  {
+   "file": "dist/compare16/before-inside.png",
+   "status": "发行构建",
+   "sha256": "ff76866a776c0da9e5b9b0ccda4675c30a874fe873ab37952b448d85a175a9d1",
+   "bytes": 1348288
+  },
+  {
+   "file": "dist/compare16/before-lake.png",
+   "status": "发行构建",
+   "sha256": "dbc4516e3a57c2e147790866156effef6db55cd1b8f880c8bd8b445ce5ec0b54",
+   "bytes": 2302851
+  },
+  {
+   "file": "dist/compare16/before-start.png",
+   "status": "发行构建",
+   "sha256": "888d33b38690c56a5d88f91d039266718df0f9ba0d1ec4741bf3b811137aaeb1",
+   "bytes": 2229456
+  },
+  {
+   "file": "dist/compare16/index.html",
+   "status": "发行构建",
+   "sha256": "f1edd687870fc541230f3f867c13bbb7373e023af91e7b71cc2bee7b67c47cae",
+   "bytes": 5970
+  },
+  {
+   "file": "dist/compare8/afterdoor.png",
+   "status": "发行构建",
+   "sha256": "5a101b711a0a47041d56c208c5ffa75db50b9bf5f7aec27ea07137c037d301ad",
+   "bytes": 352661
+  },
+  {
+   "file": "dist/compare8/afterfront.png",
+   "status": "发行构建",
+   "sha256": "970a1aa1518f144d4d530efc90e7e85a351c879df01c9c2d6c5c253d52b0aa4c",
+   "bytes": 354085
+  },
+  {
+   "file": "dist/compare8/afterhome.png",
+   "status": "发行构建",
+   "sha256": "0a05819744582f318d033283f36798b1a286574c83ea49d2facd27716927beab",
+   "bytes": 432315
+  },
+  {
+   "file": "dist/compare8/afterinside.png",
+   "status": "发行构建",
+   "sha256": "46883e8709cfa1322eb081b135773184e62b42e0356ad4fb87681ab067a143b0",
+   "bytes": 655191
+  },
+  {
+   "file": "dist/compare8/afterpaint2.png",
+   "status": "发行构建",
+   "sha256": "f9177da11672ba17e365cde7adf079cc5ee9b60e3297840be45d9bbc70636346",
+   "bytes": 343673
+  },
+  {
+   "file": "dist/compare8/afterpaint3.png",
+   "status": "发行构建",
+   "sha256": "04b1d416010c56ce722a3f5894e3f754f22f2e826abd2ba7659068c3491c1b33",
+   "bytes": 360174
+  },
+  {
+   "file": "dist/compare8/afterpaint5.png",
+   "status": "发行构建",
+   "sha256": "b53955fd6a8e3911725073ec912e17168676142e03ec048a8e4764faadabdad8",
+   "bytes": 345466
+  },
+  {
+   "file": "dist/compare8/afterrear.png",
+   "status": "发行构建",
+   "sha256": "579594083f9f31534511429f01672cd046b5fa52225f3ed0e7254e4c2a07498a",
+   "bytes": 345436
+  },
+  {
+   "file": "dist/compare8/afterside.png",
+   "status": "发行构建",
+   "sha256": "fab4fe1943f9241380f2dc5096c3866dc3d700ac483d654faa534d12117f2d51",
+   "bytes": 324074
+  },
+  {
+   "file": "dist/compare8/afterspread.png",
+   "status": "发行构建",
+   "sha256": "b3c89f3d4b692e73d7b566c93b50125e9a4d268432b24492c13dc53be72062ed",
+   "bytes": 332955
+  },
+  {
+   "file": "dist/compare8/afterwheel.png",
+   "status": "发行构建",
+   "sha256": "163fff2d784813eebe26b5ab0e3cbc38e45610f71b7142fb0d7c3a8c32504364",
+   "bytes": 601832
+  },
+  {
+   "file": "dist/compare8/beforedoor.png",
+   "status": "发行构建",
+   "sha256": "91032e960cb64b44089cd59417452047eff82b46b3fb40d1c54f2e2760ba8bd2",
+   "bytes": 348645
+  },
+  {
+   "file": "dist/compare8/beforefront.png",
+   "status": "发行构建",
+   "sha256": "5fa967afea8310a0aab01c82bf6cc6df27c97be32f99d3f3a680ab5042a96037",
+   "bytes": 347690
+  },
+  {
+   "file": "dist/compare8/beforehome.png",
+   "status": "发行构建",
+   "sha256": "a21bbc2f9dec00f0764962699bdaf30bf4b8b895489aa2319ca21cffd25cfb95",
+   "bytes": 425826
+  },
+  {
+   "file": "dist/compare8/beforeinside.png",
+   "status": "发行构建",
+   "sha256": "2267c1950a99b0de0a8ced61af0ca73e67813edba99f83a3a2a049f7f821967f",
+   "bytes": 655649
+  },
+  {
+   "file": "dist/compare8/beforepaint2.png",
+   "status": "发行构建",
+   "sha256": "ec43570bc35acffac556a1c8fcdd802505d69c39870aaafd9ed17e8c90bada26",
+   "bytes": 341083
+  },
+  {
+   "file": "dist/compare8/beforepaint3.png",
+   "status": "发行构建",
+   "sha256": "53d973378508ba1a9ecc03f515cb99ba1bf0fa7b11997346b24cf69e8bae9ff3",
+   "bytes": 354785
+  },
+  {
+   "file": "dist/compare8/beforepaint5.png",
+   "status": "发行构建",
+   "sha256": "8b3b8ab7317ee8c214204956732a8dc95381aaf1e7b18479cb10220919562fca",
+   "bytes": 338442
+  },
+  {
+   "file": "dist/compare8/beforerear.png",
+   "status": "发行构建",
+   "sha256": "908b214ef97add39bf867c284be9bdc6343d0a24a7f2d1b61d5ad30561496f2f",
+   "bytes": 336980
+  },
+  {
+   "file": "dist/compare8/beforeside.png",
+   "status": "发行构建",
+   "sha256": "2a82055d2f2348abd7613ff118ad458ae01e2b1f2aa1cbd540b8edb38f76b88e",
+   "bytes": 313063
+  },
+  {
+   "file": "dist/compare8/beforespread.png",
+   "status": "发行构建",
+   "sha256": "8d8874bf6f88815786ba9ffba54d236268fc3e257e630c967f47264c46ffca15",
+   "bytes": 330268
+  },
+  {
+   "file": "dist/compare8/beforewheel.png",
+   "status": "发行构建",
+   "sha256": "683e93590ae6ddb33e8e8289b39224cf114d405542ee7d32dc145cc0eb12d35b",
+   "bytes": 571243
+  },
+  {
+   "file": "dist/compare8/index.html",
+   "status": "发行构建",
+   "sha256": "6ee06f76f6a5f525871ebc348e1d9b065df5373b22c96b471e26710248d35c68",
+   "bytes": 3241
+  },
+  {
+   "file": "dist/compare9/afterdoor.png",
+   "status": "发行构建",
+   "sha256": "f462439ba412ce06abaeddf7cfb186547171b4846f69ba8aa86c64702a6816a9",
+   "bytes": 341492
+  },
+  {
+   "file": "dist/compare9/afterdrive.png",
+   "status": "发行构建",
+   "sha256": "304243e22716a4f07e4ee4252b3a2ec693e6cca0d7e358366bdcc65ec32b8ebe",
+   "bytes": 680112
+  },
+  {
+   "file": "dist/compare9/afterfront.png",
+   "status": "发行构建",
+   "sha256": "348381560cfc1489b37eaf47bcb319eacdbb3f3df97776b772e11ab862d98ba7",
+   "bytes": 342262
+  },
+  {
+   "file": "dist/compare9/afterhome.png",
+   "status": "发行构建",
+   "sha256": "18ce15f0e44bc0c9e14a756609f422e52f3f0bf2f744b6407ff4eb40c26f302c",
+   "bytes": 420859
+  },
+  {
+   "file": "dist/compare9/afterinside.png",
+   "status": "发行构建",
+   "sha256": "7cd7189296056ab5599f8a49b46404c8b51ebfebd7f38c9a42d1f4504bef0aff",
+   "bytes": 655078
+  },
+  {
+   "file": "dist/compare9/afterpaint2.png",
+   "status": "发行构建",
+   "sha256": "b4f3820e9b133898c7fdc7f7fc87881f580e29ceae865d0a049c0b8ff7c9d3b7",
+   "bytes": 338396
+  },
+  {
+   "file": "dist/compare9/afterpaint3.png",
+   "status": "发行构建",
+   "sha256": "f9e0312593f9cc1b9ac9b4bc12f32f51327a1480eee6e618416cdd327986ed7e",
+   "bytes": 351601
+  },
+  {
+   "file": "dist/compare9/afterpaint5.png",
+   "status": "发行构建",
+   "sha256": "3098def1b60b55b25335c5e0090c47f0bd6143307337e89997b5f5c0abbc1d0f",
+   "bytes": 331996
+  },
+  {
+   "file": "dist/compare9/afterrear.png",
+   "status": "发行构建",
+   "sha256": "99a97a608dd5e6debc58dad795bef1d26a0549ebad124526acd23de73dc17d11",
+   "bytes": 339126
+  },
+  {
+   "file": "dist/compare9/afterside.png",
+   "status": "发行构建",
+   "sha256": "1f9de1b57d26ddc8b67ccf2f7abd506f7bf056f81db2796d0f39234053792ca4",
+   "bytes": 314997
+  },
+  {
+   "file": "dist/compare9/afterspread.png",
+   "status": "发行构建",
+   "sha256": "9531bcf0a9319d18913369a5677da32b061bbdaebc449967c0308ed7c8c2b4a3",
+   "bytes": 329162
+  },
+  {
+   "file": "dist/compare9/afterwheel.png",
+   "status": "发行构建",
+   "sha256": "83881ba7317b34b2df22cde6e21c12fab9182b3befa4146798d095efb76d45de",
+   "bytes": 587066
+  },
+  {
+   "file": "dist/compare9/beforedoor.png",
+   "status": "发行构建",
+   "sha256": "5a101b711a0a47041d56c208c5ffa75db50b9bf5f7aec27ea07137c037d301ad",
+   "bytes": 352661
+  },
+  {
+   "file": "dist/compare9/beforedrive.png",
+   "status": "发行构建",
+   "sha256": "676fb329989452c3199482c7e18cd5b9efb88b67336e31f93e932a3c197f8f1f",
+   "bytes": 609846
+  },
+  {
+   "file": "dist/compare9/beforefront.png",
+   "status": "发行构建",
+   "sha256": "83970129a0d8771b9d8fefec7eaa489acabc966487e8b60249e07e80b59ee289",
+   "bytes": 354083
+  },
+  {
+   "file": "dist/compare9/beforehome.png",
+   "status": "发行构建",
+   "sha256": "2bec87dda42ede7c0f43effc9c0418193a5f2993959ffdb27f5ff0e920602ca5",
+   "bytes": 432316
+  },
+  {
+   "file": "dist/compare9/beforeinside.png",
+   "status": "发行构建",
+   "sha256": "5af34be97bc6578861812c77c63f143bd696b38fc93fff1dab585fe901b239f3",
+   "bytes": 655193
+  },
+  {
+   "file": "dist/compare9/beforepaint2.png",
+   "status": "发行构建",
+   "sha256": "f9177da11672ba17e365cde7adf079cc5ee9b60e3297840be45d9bbc70636346",
+   "bytes": 343673
+  },
+  {
+   "file": "dist/compare9/beforepaint3.png",
+   "status": "发行构建",
+   "sha256": "04b1d416010c56ce722a3f5894e3f754f22f2e826abd2ba7659068c3491c1b33",
+   "bytes": 360174
+  },
+  {
+   "file": "dist/compare9/beforepaint5.png",
+   "status": "发行构建",
+   "sha256": "b53955fd6a8e3911725073ec912e17168676142e03ec048a8e4764faadabdad8",
+   "bytes": 345466
+  },
+  {
+   "file": "dist/compare9/beforerear.png",
+   "status": "发行构建",
+   "sha256": "579594083f9f31534511429f01672cd046b5fa52225f3ed0e7254e4c2a07498a",
+   "bytes": 345436
+  },
+  {
+   "file": "dist/compare9/beforeside.png",
+   "status": "发行构建",
+   "sha256": "992f4b1807a7066438d84c218b9f3046253fd303355021cba5c57c94b1cae6aa",
+   "bytes": 324072
+  },
+  {
+   "file": "dist/compare9/beforespread.png",
+   "status": "发行构建",
+   "sha256": "b3c89f3d4b692e73d7b566c93b50125e9a4d268432b24492c13dc53be72062ed",
+   "bytes": 332955
+  },
+  {
+   "file": "dist/compare9/beforewheel.png",
+   "status": "发行构建",
+   "sha256": "163fff2d784813eebe26b5ab0e3cbc38e45610f71b7142fb0d7c3a8c32504364",
+   "bytes": 601832
+  },
+  {
+   "file": "dist/compare9/index.html",
+   "status": "发行构建",
+   "sha256": "10f4083ec6c61f1ba117a6314e1b11b8644d470685610307c5f7caf1cd6b9a1f",
+   "bytes": 3286
+  },
+  {
+   "file": "dist/film.css",
+   "status": "发行构建",
+   "sha256": "1c311a84bc8cb0f17be22a5f2a990c08ea58f514ebde59b9354f3efd3a71dd8b",
+   "bytes": 9562
+  },
+  {
+   "file": "dist/index.html",
+   "status": "发行构建",
+   "sha256": "09dc81bb8b6fbb4f12457b84d91be116b2514f3a3296b0e90a019b46e0df26e8",
+   "bytes": 15921
+  },
+  {
+   "file": "dist/lab.css",
+   "status": "发行构建",
+   "sha256": "fb1e0b46a5b40b9581cdea34fa16d9cb4b7ea0bff79f18fff5d93d6425636b4d",
+   "bytes": 1340
+  },
+  {
+   "file": "dist/renders/Cockpit.png",
+   "status": "发行构建",
+   "sha256": "969e2bc284ab98a5e8927b2d9f0655184b9ee7d1acd316f50cedbb285588e091",
+   "bytes": 4210955
+  },
+  {
+   "file": "dist/renders/Forged.png",
+   "status": "发行构建",
+   "sha256": "fd527e6a293bee4beb307152904c74f96cad48e13e9b08beb9dfde541566bd4a",
+   "bytes": 4606988
+  },
+  {
+   "file": "dist/renders/Studio.png",
+   "status": "发行构建",
+   "sha256": "dc6fefcb0fa6d0ce671a6e0a3fd062adff5cfe42fd9b37ad7c8278771447fee3",
+   "bytes": 3845452
+  },
+  {
+   "file": "dist/speech.css",
+   "status": "发行构建",
+   "sha256": "0b499ee2b3084428aaf4120e17edb2c0cb2985f8c1c1d9f086b3e8fc8e646bfa",
+   "bytes": 4546
+  },
+  {
+   "file": "dist/speech.html",
+   "status": "发行构建",
+   "sha256": "6503d90019de7ba5b9f8154b777c4322151bfdd567152cb33648c18790dec095",
+   "bytes": 1561
+  },
+  {
+   "file": "dist/speech.js",
+   "status": "发行构建",
+   "sha256": "eed7c02f20b1b4a0b590d4d70b7c689de63a3cb0d11c1eae26de23a29af46304",
+   "bytes": 8041
+  },
+  {
+   "file": "dist/studio.css",
+   "status": "发行构建",
+   "sha256": "cedb110cb3b349428a9116770378c96772463ae3b8345c66ffa9d93f0b56c978",
+   "bytes": 29287
+  },
+  {
+   "file": "dist/voice-check.html",
+   "status": "发行构建",
+   "sha256": "b7e3b0f0fda6e9a0d311931c69bd6f613fa0a9e948580aeadc89fdc140131898",
+   "bytes": 12337
+  },
+  {
+   "file": "dist/voice-control.js",
+   "status": "发行构建",
+   "sha256": "87e5497209520f68db923c746b91f4917fea180780b6a23a3bdbe0dbec7e1308",
+   "bytes": 11148
+  }
+ ]
+}

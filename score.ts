@@ -1,5 +1,5 @@
-import {action as a,type Action} from './vehicle';
-import {marks} from './ride';
+import {action as a,type Action} from './vehicle.ts';
+import {marks} from './ride.ts';
 import type {Shot} from './cinema';
 
 export type Event={at:number,id:string,after?:string[],acts?:Action[],voice?:string,dispatch?:number[],fx?:string,place?:Place};
@@ -35,7 +35,15 @@ const keys:Record<string,[string,string,string,string]>={
  turn:['YOUR TURN','交给你了','道路试驾','停稳并归还控制权']
 };
 const chapter=(id:string,start:number,end:number,shots:Track[],events:Event[]):Chapter=>{
- const [title,cn,needs,goal]=keys[id];return {id,cn,title,start,end,shots,events,needs,goal,limit:end-start+6};
+ const [title,cn,needs,goal]=keys[id];
+ const c={id,cn,title,start,end,shots,events,needs,goal,limit:end-start+6};
+ if(id==='ignition'&&!events.some(e=>e.id==='rev'))c.goal='引擎完成启动';
+ if(id==='performance'&&!events.some(e=>e.voice==='sport'))c.needs='湖畔，车窗闭合';
+ if(id==='tunnel'&&events.some(e=>e.place)){
+   c.needs='运动模式，剪接到入口前雨夜';
+   c.goal='四降三、三升四、进入停车带';
+ }
+ return c;
 };
 // Absolute positions in seconds. The dispatch gates follow recorded speech,
 // not a guess at the time needed by the actuator. Each event ID resolves

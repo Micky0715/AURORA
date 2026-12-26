@@ -1,0 +1,185 @@
+{
+ "note": "Separate fresh Python processes, same two local engines, OS caching not controlled. Elapsed in ms, working-set snapshots before/after in MiB. The only input is the same generated file capture. No speaker, microphone or vehicle action.",
+ "trials": [
+  [
+   {
+    "name": "sensevoice",
+    "cold": 1907.0,
+    "threadGapMs": 32.0,
+    "before": 33.04,
+    "after": 330.72,
+    "reads": [
+     {
+      "provider": "sensevoice",
+      "text": "再开大一。",
+      "decodeMs": 248
+     },
+     {
+      "provider": "sensevoice",
+      "text": "再开大一。",
+      "decodeMs": 244
+     },
+     {
+      "provider": "sensevoice",
+      "text": "再开大一。",
+      "decodeMs": 253
+     },
+     {
+      "provider": "sensevoice",
+      "text": "再开大一。",
+      "decodeMs": 247
+     }
+    ]
+   },
+   {
+    "name": "paraformer",
+    "cold": 1891.0,
+    "threadGapMs": 32.0,
+    "before": 342.8,
+    "after": 451.73,
+    "reads": [
+     {
+      "provider": "paraformer",
+      "text": "再开大雨",
+      "decodeMs": 93
+     },
+     {
+      "provider": "paraformer",
+      "text": "再开大雨",
+      "decodeMs": 86
+     },
+     {
+      "provider": "paraformer",
+      "text": "再开大雨",
+      "decodeMs": 86
+     },
+     {
+      "provider": "paraformer",
+      "text": "再开大雨",
+      "decodeMs": 82
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "name": "sensevoice",
+    "cold": 1828.0,
+    "threadGapMs": 32.0,
+    "before": 33.09,
+    "after": 332.5,
+    "reads": [
+     {
+      "provider": "sensevoice",
+      "text": "再开大一。",
+      "decodeMs": 251
+     },
+     {
+      "provider": "sensevoice",
+      "text": "再开大一。",
+      "decodeMs": 242
+     },
+     {
+      "provider": "sensevoice",
+      "text": "再开大一。",
+      "decodeMs": 248
+     },
+     {
+      "provider": "sensevoice",
+      "text": "再开大一。",
+      "decodeMs": 250
+     }
+    ]
+   },
+   {
+    "name": "paraformer",
+    "cold": 2000.0,
+    "threadGapMs": 32.0,
+    "before": 344.24,
+    "after": 452.5,
+    "reads": [
+     {
+      "provider": "paraformer",
+      "text": "再开大雨",
+      "decodeMs": 86
+     },
+     {
+      "provider": "paraformer",
+      "text": "再开大雨",
+      "decodeMs": 84
+     },
+     {
+      "provider": "paraformer",
+      "text": "再开大雨",
+      "decodeMs": 86
+     },
+     {
+      "provider": "paraformer",
+      "text": "再开大雨",
+      "decodeMs": 82
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "name": "sensevoice",
+    "cold": 1922.0,
+    "threadGapMs": 32.0,
+    "before": 33.18,
+    "after": 331.62,
+    "reads": [
+     {
+      "provider": "sensevoice",
+      "text": "再开大一。",
+      "decodeMs": 257
+     },
+     {
+      "provider": "sensevoice",
+      "text": "再开大一。",
+      "decodeMs": 251
+     },
+     {
+      "provider": "sensevoice",
+      "text": "再开大一。",
+      "decodeMs": 248
+     },
+     {
+      "provider": "sensevoice",
+      "text": "再开大一。",
+      "decodeMs": 254
+     }
+    ]
+   },
+   {
+    "name": "paraformer",
+    "cold": 1859.0,
+    "threadGapMs": 32.0,
+    "before": 343.31,
+    "after": 453.14,
+    "reads": [
+     {
+      "provider": "paraformer",
+      "text": "再开大雨",
+      "decodeMs": 85
+     },
+     {
+      "provider": "paraformer",
+      "text": "再开大雨",
+      "decodeMs": 84
+     },
+     {
+      "provider": "paraformer",
+      "text": "再开大雨",
+      "decodeMs": 83
+     },
+     {
+      "provider": "paraformer",
+      "text": "再开大雨",
+      "decodeMs": 83
+     }
+    ]
+   }
+  ]
+ ]
+}

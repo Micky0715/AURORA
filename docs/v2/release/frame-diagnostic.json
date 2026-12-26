@@ -1,0 +1,120 @@
+[
+ {
+  "case": "cinema-trace",
+  "browser": "162.0.8222.0",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.8142)",
+  "plugged": true,
+  "rangeMs": [
+   112000,
+   124000
+  ],
+  "timingSource": "natural rAF timestamps in ms, page performance clock",
+  "gapStart": 118869.4,
+  "gapEnd": 119051.2,
+  "maxGap": 181.8,
+  "callbackTime": 119063.1,
+  "callbackInterval": 181.5,
+  "clipTime": 100.23889999999899,
+  "slowTasks": [],
+  "longAnimationFrames": [
+   {
+    "startTime": 118882.29999999981,
+    "duration": 181.6000000005588,
+    "blocking": 0,
+    "renderStart": 119054.20000000019,
+    "styleAndLayoutStart": 119063.5,
+    "scriptCount": 1
+   }
+  ],
+  "visibilityChanges": [],
+  "preTraceGaps": [
+   {
+    "start": 58390.6,
+    "end": 58481.5,
+    "duration": 90.9,
+    "callbackInterval": 8.9,
+    "timeline": 41.38709999999968,
+    "tasks": []
+   },
+   {
+    "start": 58511.9,
+    "end": 60226.9,
+    "duration": 1715,
+    "callbackInterval": 1717.1,
+    "timeline": 41.517499999999686,
+    "tasks": []
+   }
+  ],
+  "synchronizedMarks": 2,
+  "anchorSpreadMs": 0.029999999329447746,
+  "gpuWork": [
+   {
+    "name": "gpu_info_collector::CollectDawnInfo",
+    "start": 118865.155,
+    "end": 119050.827,
+    "duration": 185.672,
+    "cpuMs": 97.116,
+    "overlapMs": 181.427
+   }
+  ]
+ },
+ {
+  "case": "plain-trace",
+  "browser": "162.0.8222.0",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.8142)",
+  "plugged": true,
+  "rangeMs": [
+   112000,
+   124000
+  ],
+  "timingSource": "natural rAF timestamps in ms, page performance clock",
+  "gapStart": 119727.3,
+  "gapEnd": 119957.6,
+  "maxGap": 230.3,
+  "callbackTime": 119958.2,
+  "callbackInterval": 230.1,
+  "clipTime": null,
+  "slowTasks": [],
+  "longAnimationFrames": [
+   {
+    "startTime": 119728.79999999981,
+    "duration": 229.6000000005588,
+    "blocking": 0,
+    "renderStart": 119958.10000000056,
+    "styleAndLayoutStart": 119958.29999999981,
+    "scriptCount": 0
+   }
+  ],
+  "visibilityChanges": [],
+  "preTraceGaps": [
+   {
+    "start": 100347.7,
+    "end": 101492.8,
+    "duration": 1145.1,
+    "callbackInterval": 4.4,
+    "timeline": null,
+    "tasks": []
+   },
+   {
+    "start": 101505,
+    "end": 102384,
+    "duration": 879,
+    "callbackInterval": 880.9,
+    "timeline": null,
+    "tasks": []
+   }
+  ],
+  "synchronizedMarks": 2,
+  "anchorSpreadMs": 0.023000000044703484,
+  "gpuWork": [
+   {
+    "name": "gpu_info_collector::CollectDawnInfo",
+    "start": 119727.714,
+    "end": 119956.046,
+    "duration": 228.332,
+    "cpuMs": 141.854,
+    "overlapMs": 228.332
+   }
+  ]
+ }
+]

@@ -1,0 +1,71 @@
+{
+ "name": "AURORA-Experience-2.0-45s.mp4",
+ "method": "normalized high-pass cross-correlation of decoded AAC vs original early transient or syllable; seek +/-90 ms, rate +/-0.9 percent. Negative is earlier than first matching 30 fps visual frame.",
+ "samples": 2160000,
+ "items": [
+  {
+   "event": "speech/welcome",
+   "label": "欢迎来到 AURORA。",
+   "seconds": 1.5333,
+   "webAudioDeltaMs": -7.7,
+   "waveDeltaMs": -1.625,
+   "similarity": 0.9993,
+   "slopePct": 0.15
+  },
+  {
+   "event": "speech/sportMode",
+   "label": "运动模式。",
+   "seconds": 29.2333,
+   "webAudioDeltaMs": -9.7,
+   "waveDeltaMs": -3.792,
+   "similarity": 0.9776,
+   "slopePct": 0.4
+  },
+  {
+   "event": "paddle",
+   "label": -1,
+   "seconds": 31.4667,
+   "webAudioDeltaMs": 11.6,
+   "waveDeltaMs": 17.562,
+   "similarity": 0.8408,
+   "slopePct": 0.15
+  },
+  {
+   "event": "paddle",
+   "label": 1,
+   "seconds": 36.2333,
+   "webAudioDeltaMs": -1.9,
+   "waveDeltaMs": 4.104,
+   "similarity": 0.687,
+   "slopePct": 0.0
+  },
+  {
+   "event": "paddle",
+   "label": -1,
+   "seconds": 38.4667,
+   "webAudioDeltaMs": -13.2,
+   "waveDeltaMs": -7.188,
+   "similarity": 0.5434,
+   "slopePct": 0.0
+  },
+  {
+   "event": "speech/handover",
+   "label": "接下来，交给你了。",
+   "seconds": 42.2,
+   "webAudioDeltaMs": -29.0,
+   "waveDeltaMs": -23.021,
+   "similarity": 0.9884,
+   "slopePct": 0.0
+  }
+ ],
+ "paddle": {
+  "n": 3,
+  "maxAbsWaveMs": 17.562,
+  "minCorrelation": 0.5434
+ },
+ "speech": {
+  "n": 3,
+  "maxAbsWaveMs": 23.021,
+  "minCorrelation": 0.9776
+ }
+}

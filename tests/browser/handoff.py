@@ -55,12 +55,30 @@ else:
   case(query,[state['assistant']['last']['ok'],state['assistant']['last']['message'],state['parts']['windowL'],state['drive']['external'],state['drive']['scenic'],state['drive']['active']])
   snap('suggest'+str(i),160);returnHome()
  assert mic()==0
- begin();click('#takeVoice');until('!t.transferred&&window.nRequests>0')
+ begin()
+ # Observe the live request, its own final transcript and actual interaction
+ # before triggering input. Screenshots can outlast the success toast.
+ ev("""()=>{const el=document.getElementById('speech');window.handoffSpeech=[];window.handoffText=[];
+    el.addEventListener('aurora-transcript',e=>handoffText.push(e.detail));
+    new MutationObserver(()=>{
+        const m=auroraMeasurement;
+        handoffSpeech.push([m.speech,m.parts.windowL,m.parts.windowR,document.getElementById('vTop').textContent,performance.now()]);
+    }).observe(el,{attributes:true,attributeFilter:['data-state']});
+ }""")
+ click('#takeVoice');until('!t.transferred&&window.nRequests>0')
  if 'replay' in flags:
-  until('m.speech==="LISTENING"');snap('listening',1150)
-  until('m.speech==="SUCCESS"||m.speech==="ERROR"')
-  case('prerecorded device activation',[mic(),get()['speech'],get()['assistant']['last']])
-  assert get()['speech']=='SUCCESS' and get()['parts']['windowL']==.5
+  until('handoffSpeech.some(e=>e[0]==="LISTENING")')
+  until('handoffSpeech.some(e=>["SUCCESS","ERROR","CANCELLED"].includes(e[0]))',40000)
+  m=get()
+  capture=ev('({states:handoffSpeech,text:handoffText,longTasks:_longTasks.slice(-50)})')
+  (d/'transcript.json').write_text(json.dumps(capture,ensure_ascii=False,indent=1),'utf8')
+  result=next(x for x in capture['states'] if x[0] in ('SUCCESS','ERROR','CANCELLED'))
+  assert mic()==1 and result[:3]==['SUCCESS',.5,0] and len(capture['text'])==1,capture
+  assert m['parts']['windowL']==.5 and m['parts']['windowR']==0 and m['drive']['active']
+  assert m['assistant']['last']['ok'] and not m['assistant']['busy']
+  print('listening to completion, ms',result[-1]-next(x[-1] for x in capture['states'] if x[0]=='LISTENING'),flush=True)
+  case('prerecorded device activation',[mic(),result,capture['text'],m['assistant']['last']])
+  snap('after-voice',10)
  else:
   until('m.speech==="ERROR"');case('refused mic',mic())
  returnHome()

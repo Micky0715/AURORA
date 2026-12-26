@@ -13,10 +13,11 @@ from browser import serve, root, input_device
 def check(arg, folder, temp, pw):
     host='msedge' if arg.edge else 'chrome'
     mode='cabin-'+str(round(100*arg.tempo)) if arg.cabin else 'denied' if arg.denied else 'fast' if arg.fast else 'nominal'
+    if arg.phrase:mode=arg.phrase
     name='check-'+host+'-'+mode
     args=['--use-fake-device-for-media-stream']
     if not arg.denied:
-        audio=input_device(temp)
+        audio=input_device(temp,arg.phrase or 'half')
         if arg.cabin:
             import road_speech as mix
             import hashlib
@@ -40,10 +41,12 @@ def check(arg, folder, temp, pw):
                 out.writeframes(bytes(25600)+pcm+bytes(32000*48))
         args+=['--use-fake-ui-for-media-stream','--use-file-for-fake-audio-capture='+audio]
     data=dict(kind=mode,browser=host,input='permissions rejected' if arg.denied else
-        'generated driver half.wav, Chromium file input',audioRate=None if arg.denied else 1.4 if arg.fast else 1)
+        'generated driver '+('voice/half.wav' if arg.fast else 'voice2/half.wav')+', Chromium file input',audioRate=None if arg.denied else 1.4 if arg.fast else 1)
     if arg.cabin:
         data.update(input='generated driver more.wav, Chromium file device, engine, wind and tyre mix',snrDb=4,
             pcmSha256=hashlib.sha256(pcm).hexdigest(),audioRate=arg.tempo)
+    if arg.phrase:
+        data.update(input='generated driver '+arg.phrase+'.wav, Chromium file input')
     # Match the production queue when the embedded showroom requests its assets.
     ThreadingHTTPServer.request_queue_size=64
     with ThreadingHTTPServer(('127.0.0.1',0),partial(serve.StaticFiles,directory=str(root/'dist'))) as http:
@@ -86,10 +89,11 @@ if(navigator.mediaDevices){
                 assert p.locator('#arm').get_attribute('aria-pressed')=='true'
             assert count()==0 and rows()==0
             snap('start')
-            arm(5 if arg.cabin else 0)
+            comparison={'rain':(10,'rain',.4),'heavier':(11,'rain',.72),'night':(7,'time',1)}.get(arg.phrase)
+            arm(comparison[0] if comparison else 5 if arg.cabin else 0)
             # A keyboard submission on its own must not be recorded as speech.
             p.keyboard.press('/')
-            car.fill('#sayText','把左边车窗打开一半' if arg.cabin else '把车换成黑色')
+            car.fill('#sayText','来点雨' if arg.phrase=='heavier' else '把左边车窗打开一半' if arg.cabin else '把车换成黑色')
             p.keyboard.press('Enter')
             car.wait_for_function('auroraMeasurement.speech==="SUCCESS"',timeout=18000)
             p.keyboard.press('Escape')
@@ -137,12 +141,34 @@ if(navigator.mediaDevices){
                 car.wait_for_function('auroraMeasurement.speech==="SUCCESS"&&auroraMeasurement.parts.windowL===.7',timeout=15000)
                 assert rows()==2 and count()==2
                 data.update(typedCancelBlocksTrue=True,typedClickApprove=True)
+            p.click('#groupPanel summary')
+            groups=p.locator('#groupRows tr')
+            assert groups.count()==1 and groups.first.is_visible()
+            snap('group')
             with p.expect_download(timeout=14000) as download:
                 p.click('#save')
             exp=json.loads(Path(download.value.path()).read_text('utf8'))
             trials=exp['rows']
-            assert exp['audioStored']==False
-            if arg.cabin:
+            assert len(exp['groups'])==1
+            group=exp['groups'][0]
+            assert group['attempts']==len(trials)
+            counted=[r for r in trials if r['matched'] is not None]
+            assert group['scored']==len(counted) and group['excluded']==len(trials)-len(counted)
+            for name_in_group,name_in_row in [('exact','exactText'),('intent','intentMatch'),('tools','toolMatch'),('arguments','argumentMatch'),('matched','matched')]:
+                assert group[name_in_group]==sum(r[name_in_row] is True for r in counted)
+            assert group['requestToResult']['n']==len(counted)
+            assert group['needsConfirmation']==sum(bool(r['proposal']) and not r['matched'] for r in counted)
+            assert group['input']==('unverified' if arg.denied else 'declared-recording')
+            assert groups.first.locator('td').nth(7).text_content()==(str(group['matched'])+'/'+str(len(counted)) if counted else '—')
+            data.update(groups=exp['groups'])
+            assert exp['audioStored']==False and exp['version']=='AURORA Experience 2.0'
+            if comparison:
+                prompt,k,target=comparison
+                assert len(trials)==2 and trials[0]['matched'] and trials[1]['matched']==False,trials
+                assert all(trials[0][s] for s in ['transcript','intentMatch','toolMatch','argumentMatch','toTranscriptMs'])
+                assert trials[0]['setting']['key']==k and abs(trials[0]['settingAfter']-target)<1e-6
+                assert trials[0]['after']==trials[0]['before'] and not trials[1]['toolMatch']
+            elif arg.cabin:
                 assert len(trials)==1 and trials[0]['before']==[.5,0]
                 assert trials[0]['after'] in ([.5,0],[.7,0]),trials
                 assert trials[0]['matched']==(trials[0]['after']==[.7,0])
@@ -155,10 +181,13 @@ if(navigator.mediaDevices){
                 assert trials[1]['matched']==False and trials[1]['target']==[1,0] and trials[1]['after']==[.5,0]
             data.update(trials=trials,micCalls=count(),tracks=car.evaluate('voiceTracks.map(a=>a.readyState)'))
             assert count()==len(trials) and all(s=='ended' for s in data['tracks'])
+            p.set_viewport_size(dict(width=390,height=844))
+            assert p.evaluate('document.documentElement.scrollWidth')<=390
+            snap('narrow-group')
             p.on('dialog',lambda dlg:dlg.accept())
             p.click('#clear')
             assert rows()==0 and p.locator('#save').is_disabled()
-            p.set_viewport_size(dict(width=390,height=844))
+            assert groups.count()==0 and not p.locator('#groupPanel').is_visible()
             p.wait_for_timeout(500)
             assert p.evaluate('document.documentElement.scrollWidth')<=390
             snap('narrow')
@@ -175,6 +204,7 @@ if __name__=='__main__':
     args.add_argument('--output',type=Path,default=Path(tempfile.gettempdir())/'AuroraResults')
     args.add_argument('--edge',action='store_true')
     group=args.add_mutually_exclusive_group()
+    group.add_argument('--phrase',choices=['rain','heavier','night'],help='Check a weather cue against actual vehicle settings')
     group.add_argument('--fast',metavar='FFMPEG')
     group.add_argument('--denied',action='store_true')
     group.add_argument('--cabin',metavar='FFMPEG',help='Observe the half-open to 70 percent continuation at +4 dB')

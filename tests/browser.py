@@ -22,12 +22,13 @@ import serve
 
 def arguments():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('suite', choices=['showroom','drive','controls','playback','handoff','voice','engines','conversation','benchmark'])
+    parser.add_argument('suite', choices=['showroom','drive','mechanisms','controls','playback','playlist','handoff','voice','engines','conversation','benchmark','road_controls','run_controls'])
     parser.add_argument('--edge', action='store_true')
     film = parser.add_mutually_exclusive_group()
     film.add_argument('--quick', action='store_true', help='45-second film')
     film.add_argument('--rain', action='store_true', help='30-second continuous wet tunnel run')
     parser.add_argument('--clean', action='store_true', help='hide all UI in the rain run')
+    parser.add_argument('--tiers', action='store_true', help='compare rain at all 3 settings without reloading, starting on High')
     parser.add_argument('--cycles', action='store_true', help='four further chapter sweeps after benchmark')
     parser.add_argument('--audit', action='store_true', help='temporary Vite renderer telemetry, needs npm ci')
     parser.add_argument('--quality', choices=['high','medium','low'], default='high')
@@ -48,7 +49,7 @@ def stage_audit(stage):
     assert source.count(point)==1
     probe=""" const log17:any[]=[];
  renderer.info.autoReset=false;let l17=0;
- window.lab={renderer,camera,controls,shot,choose,assistant,vehicle,log:log17};
+ window.lab={renderer,camera,controls,shot,choose,assistant,vehicle,log:log17,car,occluders,partAction,updateParts,positions,setSpread,drive};
  renderer.setAnimationLoop(now=>{
  if(l17)log17.push([now-l17,renderer.info.render.calls,renderer.info.render.triangles,renderer.info.memory.geometries,renderer.info.memory.textures,renderer.info.programs?.length]);
  l17=now;renderer.info.reset();"""
@@ -57,10 +58,10 @@ def stage_audit(stage):
     subprocess.run(['node','--input-type=module','-e',command],cwd=stage,check=True)
     return stage/'dist'
 
-def input_device(scratch):
+def input_device(scratch,clip='half'):
     """Pad the bundled generated driver utterance. No real input device is used."""
     path=scratch/'generated-replay.wav'
-    with wave.open(str(root/'public/assets/acoustics/voice2/half.wav'),'rb') as src:
+    with wave.open(str(root/'public/assets/acoustics/voice2'/(clip+'.wav')),'rb') as src:
         assert src.getnchannels()==1 and src.getsampwidth()==2
         rate=src.getframerate()
         with wave.open(str(path),'wb') as dst:
@@ -72,12 +73,12 @@ def input_device(scratch):
 
 def execute(args, pw, scratch, report):
     label=args.suite
-    audit=args.audit or label in ['showroom','drive','controls','voice']
+    audit=args.audit or label in ['showroom','drive','mechanisms','controls','voice']
     site=stage_audit(scratch) if audit else root/'dist'
     if not (site/'index.html').is_file():
         raise RuntimeError('Missing dist/index.html. Run npm run build or use the full release.')
     flags={'hd','idle','audit' if audit else 'prod',args.quality}
-    for name in ['quick','rain','clean','edge','cycles','missing']:
+    for name in ['quick','rain','clean','edge','cycles','missing','tiers']:
         if getattr(args,name):flags.add(name)
     browser_flags=['--use-fake-device-for-media-stream']
     if not args.denied and label in ('voice','handoff','engines'):
@@ -122,11 +123,40 @@ requestAnimationFrame(check)""")
                 p.wait_for_timeout(t)
                 p.screenshot(path=str(report/(label+'-'+name+'.png')))
             ready()
-            if label not in ('benchmark','playback'):snap('home')
+            if label not in ('benchmark','playback','playlist'):snap('home')
             env=dict(p=p,b=b,d=report,label=label,wait=wait,get=get,ready=ready,click=click,view=view,snap=snap,
                      errors=errors,flags=flags,json=json,time=time,adapter=adapter,baseline=baseline,gpu=gpu,preset=args.quality)
-            runpy.run_path(str(cases/(label+'.py')),init_globals=env)
-            assert not errors,errors
+            # Keep failure evidence even when a short-lived UI state expires
+            # between two Playwright calls. This observer only runs in a test.
+            if label not in ('benchmark','playback','playlist'):
+                p.evaluate("""()=>{
+                   const box=document.getElementById('speech'),trace=window.testEvents=[];
+                   function event(tag){
+                      const m=window.auroraMeasurement;
+                      trace.push([Math.round(performance.now()),tag,document.visibilityState,
+                          m.speech,m.tour.chapter,m.tour.now,m.audio.state,
+                          document.getElementById('vTop').textContent,document.getElementById('vDetail').textContent]);
+                      if(trace.length>80)trace.shift();
+                   }
+                   new MutationObserver(()=>event('speech')).observe(box,{attributes:true,attributeFilter:['data-state']});
+                   for(let n of ['visibilitychange','fullscreenchange','webglcontextlost','webglcontextrestored'])
+                     document.addEventListener(n,()=>event(n),true);
+                   window.addEventListener('blur',()=>event('blur'));
+                }""")
+            try:
+                runpy.run_path(str(cases/(label+'.py')),init_globals=env)
+                assert not errors,errors
+            except Exception:
+                print('Page errors:',errors,flush=True)
+                try:
+                    detail=p.evaluate("""()=>({last:window.auroraMeasurement,events:window.testEvents,
+                             pressLog:window.pressLog,focus:document.activeElement?.id,visibility:document.visibilityState,
+                             longTasks:window._longTasks.slice(-25),time:performance.now()})""")
+                    (report/'failure.json').write_text(json.dumps(detail,ensure_ascii=False,indent=1),'utf8')
+                    p.screenshot(path=str(report/'failure.jpg'),quality=86,timeout=7500)
+                except Exception as e:
+                    print('Could not capture browser failure',str(e)[:180],flush=True)
+                raise
         finally:
             b.close()
             server.shutdown()

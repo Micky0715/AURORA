@@ -1,5 +1,5 @@
 """Exercise installed recognition models using the 15 new driver cues.
-Not a human mic test. Usage: python tests/replay.py [path/to/ffmpeg]
+Not a human mic test. Usage: python tests/recordings-v2.py [path/to/ffmpeg]
 Then node tests/dialogue-v2.mjs --recordings
 """
 from pathlib import Path

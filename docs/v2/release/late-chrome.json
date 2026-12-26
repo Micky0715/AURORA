@@ -1,0 +1,248 @@
+{
+ "browser": "162.0.8222.0",
+ "phase": "Chrome, production, second half of the full film in an independent playlist",
+ "scope": "GPU, top-level and v8 task trace. Page and independent worker timers every 30ms. No external microphone or profiling of other applications.",
+ "windowMs": [
+  236108.89999999944,
+  261212.89999999944
+ ],
+ "markerErrorMs": 0.05099999997764826,
+ "longTraceEvents": [
+  {
+   "processType": "Browser",
+   "thread": "ThreadPoolForegroundWorker",
+   "task": "ThreadPool_RunTask",
+   "start": 246111.716,
+   "duration": 55.065,
+   "cpu": 18.951
+  },
+  {
+   "processType": "GPU Process",
+   "thread": "CrGpuMain",
+   "task": "ThreadControllerImpl::RunTask",
+   "start": 245797.161,
+   "duration": 40.019,
+   "cpu": 6.549
+  },
+  {
+   "processType": "GPU Process",
+   "thread": "CrGpuMain",
+   "task": "Scheduler::RunTask",
+   "start": 245797.238,
+   "duration": 39.936,
+   "cpu": 6.531
+  },
+  {
+   "processType": "GPU Process",
+   "thread": "CrGpuMain",
+   "task": "GpuChannel::ExecuteDeferredRequest",
+   "start": 245797.304,
+   "duration": 39.861,
+   "cpu": 6.52
+  },
+  {
+   "processType": "GPU Process",
+   "thread": "CrGpuMain",
+   "task": "WebGL",
+   "start": 245797.548,
+   "duration": 39.612,
+   "cpu": 6.474
+  },
+  {
+   "processType": "GPU Process",
+   "thread": "CrGpuMain",
+   "task": "CommandBuffer::Flush",
+   "start": 245797.55,
+   "duration": 39.609,
+   "cpu": 6.473
+  },
+  {
+   "processType": "GPU Process",
+   "thread": "CrGpuMain",
+   "task": "CommandBufferStub::OnAsyncFlush",
+   "start": 245797.552,
+   "duration": 39.606,
+   "cpu": 6.472
+  },
+  {
+   "processType": "GPU Process",
+   "thread": "CrGpuMain",
+   "task": "CommandBufferService:PutChanged",
+   "start": 245797.63,
+   "duration": 39.463,
+   "cpu": 6.449
+  },
+  {
+   "processType": "Renderer",
+   "thread": "CrRendererMain",
+   "task": "ThreadControllerImpl::RunTask",
+   "start": 245340.043,
+   "duration": 38.079,
+   "cpu": 32.683
+  },
+  {
+   "processType": "Renderer",
+   "thread": "CrRendererMain",
+   "task": "v8.callFunction",
+   "start": 245340.121,
+   "duration": 35.506,
+   "cpu": 30.99
+  },
+  {
+   "processType": "Renderer",
+   "thread": "CrRendererMain",
+   "task": "ThreadControllerImpl::RunTask",
+   "start": 245543.76,
+   "duration": 32.468,
+   "cpu": 31.916
+  },
+  {
+   "processType": "Renderer",
+   "thread": "CrRendererMain",
+   "task": "v8.callFunction",
+   "start": 245543.824,
+   "duration": 30.187,
+   "cpu": 29.648
+  },
+  {
+   "processType": "Renderer",
+   "thread": "CrRendererMain",
+   "task": "ThreadControllerImpl::RunTask",
+   "start": 251793.432,
+   "duration": 30.039,
+   "cpu": 27.914
+  },
+  {
+   "processType": "GPU Process",
+   "thread": "CrGpuMain",
+   "task": "ThreadControllerImpl::RunTask",
+   "start": 244971.553,
+   "duration": 29.073,
+   "cpu": 1.996
+  },
+  {
+   "processType": "Renderer",
+   "thread": "CrRendererMain",
+   "task": "ThreadControllerImpl::RunTask",
+   "start": 248805.364,
+   "duration": 29.071,
+   "cpu": 26.85
+  },
+  {
+   "processType": "GPU Process",
+   "thread": "CrGpuMain",
+   "task": "Scheduler::RunTask",
+   "start": 244971.557,
+   "duration": 29.065,
+   "cpu": 1.988
+  },
+  {
+   "processType": "Renderer",
+   "thread": "CrRendererMain",
+   "task": "ThreadControllerImpl::RunTask",
+   "start": 245600.91,
+   "duration": 29.059,
+   "cpu": 24.353
+  },
+  {
+   "processType": "GPU Process",
+   "thread": "CrGpuMain",
+   "task": "GpuChannel::ExecuteDeferredRequest",
+   "start": 244971.559,
+   "duration": 29.055,
+   "cpu": 1.981
+  },
+  {
+   "processType": "GPU Process",
+   "thread": "CrGpuMain",
+   "task": "WebGL",
+   "start": 244971.573,
+   "duration": 29.037,
+   "cpu": 1.964
+  },
+  {
+   "processType": "GPU Process",
+   "thread": "CrGpuMain",
+   "task": "CommandBuffer::Flush",
+   "start": 244971.575,
+   "duration": 29.034,
+   "cpu": 1.963
+  },
+  {
+   "processType": "GPU Process",
+   "thread": "CrGpuMain",
+   "task": "CommandBufferStub::OnAsyncFlush",
+   "start": 244971.576,
+   "duration": 29.032,
+   "cpu": 1.962
+  },
+  {
+   "processType": "GPU Process",
+   "thread": "CrGpuMain",
+   "task": "CommandBufferService:PutChanged",
+   "start": 244971.58,
+   "duration": 29.015,
+   "cpu": 1.95
+  },
+  {
+   "processType": "Renderer",
+   "thread": "CrRendererMain",
+   "task": "v8.callFunction",
+   "start": 251793.515,
+   "duration": 28.229,
+   "cpu": 26.119
+  },
+  {
+   "processType": "Renderer",
+   "thread": "CrRendererMain",
+   "task": "v8.callFunction",
+   "start": 248805.453,
+   "duration": 28.024,
+   "cpu": 25.808
+  },
+  {
+   "processType": "Renderer",
+   "thread": "CrRendererMain",
+   "task": "v8.callFunction",
+   "start": 245601.005,
+   "duration": 27.912,
+   "cpu": 23.222
+  }
+ ],
+ "availableMemoryMiB": [
+  1930,
+  3113
+ ],
+ "metrics": {
+  "duration": 150.064,
+  "end": 149.999,
+  "fps": 134.5,
+  "p50": 6.1,
+  "p95": 12.2,
+  "p99": 18.2,
+  "max": 54.5,
+  "frames": 20170,
+  "over33": 7,
+  "over100": 0,
+  "maxDrift": 0.044
+ },
+ "frameGapsOver90ms": [],
+ "activityProbeMaxRoundTripGapMs": 219,
+ "laf": [
+  [
+   245141.89999999944,
+   56.5,
+   0,
+   245174.7999999998,
+   245197.39999999944,
+   [
+    [
+     "FrameRequestCallback",
+     22.399999999441206
+    ]
+   ]
+  ]
+ ],
+ "intervals": [],
+ "workerGaps": []
+}

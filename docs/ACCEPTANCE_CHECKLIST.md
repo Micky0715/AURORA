@@ -82,3 +82,23 @@ Chrome 实际按 W、松油、切运动和手动、Q 降挡、E 升挡，核对�
 - [Edge 159 接管记录](v2/director/edge.json) 覆盖快览暂停、反向跳转、雨夜暂停、重播、退出、普通交接及推荐按钮。原先暂停时跳转会停在黑幕，改为展示新章节入口。点推荐词后，Esc 优先关闭语音栏，等语音栏收起再退出驾驶。按 W 接管可自动升挡。[驾驶](v2/director/takewheel.jpg)。
 - 首次驾驶舱慢帧针对实际展厅光源与手套变形材质增加预编译。对比 [第二轮](v2/director/quick2.json) 与 [第三轮](v2/director/quick3.json)，增加弯道与夜雨离屏预热后，本次没有重现首次降雨处的 327 ms 慢帧。采集负载不同，不以此断言所有设备均能消除卡顿。正式性能在独立报告。
 - [完整版每章控制回归](v2/director/chapters.json) 包括 12 次暂停、回跳到第一幕、每一幕独立退出，以及恢复自定义蓝色、右窗 37% 与相机，退出后一个音频上下文、零临时音源。
+
+## 12 · 发布验收
+
+|对象|状态|验收依据|
+|---|---|---|
+|门窗、驾驶和动力|UNIT_VERIFIED · RUNTIME_VERIFIED|[20 轮开关](v2/release/strokes.json) 和 [Edge 39 个驾驶检查点](v2/release/drive.json)。第二次独立的 20 轮采到 3,096 帧，固定网格及复位世界矩阵最大偏差均为 0。|
+|手动控制与语音接管|RUNTIME_VERIFIED|[播放器和接管修复](FUNCTIONAL_REPORT.md)。原先 Edge 首次开窗出现约 56 秒长任务。改后通过手动开窗和录音接管两条路径。|
+|第一人称影片|VISUAL_VERIFIED · AUDIO_VERIFIED|[实机画廊](experience.html) 含前后对比、关键姿态和实跑数据。[听审和解码](VIDEO_REVIEW.md) 包含三轮开发录像、三条正式影片和声画偏差，原始记录见 [采样汇总](v2/films/captures.json)。|
+|中文语音|UNIT_VERIFIED · RUNTIME_VERIFIED|[文字与录音](VOICE_INTERACTION.md) 分组，含 [真实浏览器中的 22 步文字会话](v2/release/conversation.json)。[备用模型预热及四组回归](v2/release/after-warmup.json) 和 [复测页分组计数](v2/release/voice-check.json) 通过。强噪声下有两条需点击确认，真人麦克风未完成。|
+|三种时长|RUNTIME_VERIFIED|[5 轮雨夜](v2/release/live30.json) · [3 轮快览](v2/release/live45.json) · [3 轮完整版](v2/release/live150.json)。每种最后都复核交回控制后返回展厅、无待办动作、无临时声音。Edge 也按同样轮数完成 [雨夜](v2/release/edge30.json)、[快览](v2/release/edge45.json) 和 [完整版](v2/release/edge150.json)。另有 [同页交替播放](v2/release/playlist.json)。|
+|性能|RUNTIME_VERIFIED|[性能报告](PERFORMANCE.md) 记录各轮 FPS 和帧时分布，保留实际长帧。[浏览器与空白页对照](v2/release/frame-diagnostic.json) 查到部分停顿与 GPU 信息采集重合。未达到稳定每帧 30 或 60 FPS 的保证。|
+|真人话筒、车型原厂声学与对外权利|BLOCKED|[原因与现场复测](KNOWN_ISSUES.md)。未将生成输入标为 LIVE_VOICE_VERIFIED。|
+
+[交付文件清单](CHANGES.md) · [构建核验](v2/release/build.json) · [测试命令和依赖](../tests/README.md) · [素材来源](ASSET_MANIFEST.md)
+
+### 公开演示前的准备
+
+- **IMPLEMENTED**　交付网页、分镜、录音交互入口、车辆和场景功能均在项目内。上表按实测范围进一步给出执行、画面或声音状态。
+- **BLOCKED**　没有真人使用现场麦克风，不能确认口音、收音距离、连续快句和扬声器回声。请用 [复测页](../Start-Voice-Check.cmd) 留存独立数据。演示者开口时，先确认已经在聆听。用文字交互可绕过会议室权限问题。
+- **NOT_IMPLEMENTED**　没有开放式道路或真实车辆控制接口。虚拟车的动力参数和声浪用于交互演示。另见[现场建议及限制](KNOWN_ISSUES.md)。

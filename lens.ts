@@ -11,6 +11,31 @@ export function drivingLens(gl:T.WebGLRenderer,rain:ReturnType<typeof wetGlass>)
  const depth=new T.DepthTexture(1,1,T.UnsignedIntType);
  const frame=new T.WebGLRenderTarget(1,1,{type,depthTexture:depth,samples:Math.min(4,gl.capabilities.maxSamples)});
  const glow=new T.WebGLRenderTarget(1,1,{type,depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});
+ // The rear-facing side-window monitor needs the same linear road shaders
+ // as the driver view. Drawing the road straight to the canvas would compile
+ // an extra display transform on every material at the first window command.
+ // Apply that transform once to a reused, small image instead.
+ const side=new T.WebGLRenderTarget(1,1,{type});
+ const sidePrint=new FullScreenQuad(new T.MeshBasicMaterial({
+  map:side.texture,depthTest:false,depthWrite:false,toneMapped:true
+ }));
+ const saveViewport=new T.Vector4(),saveScissor=new T.Vector4();
+ function renderSide(scene:T.Scene,camera:T.PerspectiveCamera,x:number,y:number,w:number,h:number){
+  const old=gl.getRenderTarget(),test=gl.getScissorTest();
+  gl.getViewport(saveViewport);gl.getScissor(saveScissor);
+  const width=quality.msaa===0?384:quality.msaa===2?480:576;
+  side.setSize(width,Math.round(width*.62));
+  try{
+   gl.setRenderTarget(side);
+   gl.render(scene,camera);
+   gl.setRenderTarget(old);
+   gl.setScissorTest(true);gl.setViewport(x,y,w,h);gl.setScissor(x,y,w,h);
+   sidePrint.render(gl);
+  }finally{
+   if(gl.getRenderTarget()!==old)gl.setRenderTarget(old);
+   gl.setScissorTest(test);gl.setViewport(saveViewport);gl.setScissor(saveScissor);
+  }
+ }
  const size=new T.Vector2();
  const uniforms={
   exposure:{value:1},rainMap:{value:null as null|T.Texture},wet:{value:0},simple:{value:0},chase:{value:0},cameraWorld:{value:new T.Matrix4()},sceneMap:{value:frame.texture},zMap:{value:depth},lightMap:{value:glow.texture},
@@ -165,7 +190,9 @@ export function drivingLens(gl:T.WebGLRenderer,rain:ReturnType<typeof wetGlass>)
    gl.setRenderTarget(null);
    const display=gl.compileAsync(preview,camera);
    gl.setRenderTarget(frame);
-   return Promise.all([display,gl.compileAsync(scene,camera),rain.warm(camera)]).finally(()=>plane.dispose());
+   const visible=new T.Group();
+   scene.traverseVisible(o=>{if((o as T.Mesh).isMesh&&o.layers.test(camera.layers))visible.children.push(o);});
+   return Promise.all([display,gl.compileAsync(visible,camera,scene),rain.warm(camera)]).finally(()=>plane.dispose());
   }catch(error){plane.dispose();throw error;}
   finally{gl.setRenderTarget(old)}
  }
@@ -202,5 +229,5 @@ export function drivingLens(gl:T.WebGLRenderer,rain:ReturnType<typeof wetGlass>)
   }finally{gl.setRenderTarget(old)}
   print.render(gl);
  }
- return {render,warm,stats:()=>({hdr,msaa:frame.samples,width:frame.width,height:frame.height,shutterDistance:uniforms.shift.value.length()})};
+ return {render,renderSide,warm,stats:()=>({hdr,msaa:frame.samples,width:frame.width,height:frame.height,shutterDistance:uniforms.shift.value.length()})};
 }

@@ -1,0 +1,14 @@
+{
+ "browser": "162.0.8222.0",
+ "errors": [],
+ "http": [],
+ "images": 86,
+ "buttons": 11,
+ "pairs": 10,
+ "cards": 32,
+ "keyboard": true,
+ "width": [
+  350,
+  1440
+ ]
+}

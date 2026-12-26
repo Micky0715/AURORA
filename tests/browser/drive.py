@@ -46,6 +46,11 @@ press('a');p.keyboard.down('a');snap('left',422);step('left',abs(drive()['wheel'
 p.keyboard.down('d');snap('right',435);step('right',abs(drive()['wheel'])>.15);p.keyboard.up('d')
 pausems(390)
 toggle();snap('settings')
+# In Experience 2.0 the first section is weather. The original seat inputs
+# are in a collapsed native details element, as they are for the user.
+if not ev("document.getElementById('personal').open"):
+ click('#personal > summary')
+p.locator('#driverFit').wait_for(state='visible')
 for fit in ['full','none','compact']:
  p.select_option('#driverFit',fit)
  toggle();pausems(420);snap(fit)
@@ -57,9 +62,19 @@ click('#feedback');click('#seatDefault')
 until("d.camera.horizontal===95&&d.camera.feedback")
 step('fit restored',True,drive()['camera'])
 for side in ['L','R']:
- click('#window'+side+'Quick');reach('window'+side,1)
- click('#window'+side+'Quick');reach('window'+side,0)
- step('quick-'+side)
+ selector='#window'+side+'Quick'
+ ev("""s=>{document.querySelector(s).addEventListener('click',()=>{window.pressAt=performance.now();
+ window.previewFrames=[];let previous=pressAt;
+ function observe(){
+    const t=performance.now();previewFrames.push(t-previous);previous=t;
+    if(t-pressAt<2300)requestAnimationFrame(observe);
+ }requestAnimationFrame(observe);},{capture:true,once:true})}""",selector)
+ click(selector);reach('window'+side,1)
+ timing=ev("()=>[performance.now()-pressAt,Math.max(...previewFrames),auroraMeasurement.drive.preview]")
+ assert timing[2] and len(ev("previewFrames"))>2,timing
+ snap('window'+side+'-preview',0)
+ click(selector);reach('window'+side,0)
+ step('quick-'+side,True,timing)
 click('#roadClose')
 for k in [1,-1,0]:
  press('b');until(f'd.pinned==={k}');step('pin'+str(k))

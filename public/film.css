@@ -94,10 +94,16 @@ body.resting #viewer canvas{cursor:default}
 
 /* The opening frame is live WebGL. Reserve the dock while the rear cameras compile. */
 body:has(#loading:not([hidden])) :is(#dock,.assembly,#experienceButton,#full){visibility:hidden}
-body:has(#loading:not([hidden])) canvas{pointer-events:none}
+body:has(#loading:not([hidden]):not(.preview)) canvas{pointer-events:none}
+body:has(#loading.preview:not([hidden])) canvas{cursor:grab}
+body:has(#loading.preview:not([hidden])) canvas:active{cursor:grabbing}
+#loading.preview{pointer-events:none}
 #loading:not([hidden]){width:max-content;max-width:min(80vw,380px);background:transparent;color:#dedee1;font-size:13px;font-weight:400;letter-spacing:1.9px;z-index:20;padding:19px 2px;border-radius:0;text-align:center}
-#loading:not([hidden]):not(.preview)::before{content:'AURORA';display:block;font:italic 900 clamp(27px,4vw,54px)/1 'Arial Black',Arial,sans-serif;color:#fff;letter-spacing:.08em;margin-bottom:24px}
-#loading.preview{top:auto;bottom:4vh;transform:translateX(-50%);background:#0a0b0db5;border-radius:6px;padding:12px 20px;letter-spacing:.1em}
+/* The arrival plate is a local capture of the initial WebGL camera.
+   It has no input surface and leaves when the first live frame lands. */
+#arrival{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:2;pointer-events:none;background:#0b0c0f;opacity:.94;transition:opacity .28s ease,visibility 0s .28s}
+#viewer:has(#loading.preview,#loading[hidden]) #arrival{opacity:0;visibility:hidden}
+#loading:not([hidden]){top:auto;bottom:4vh;transform:translateX(-50%);background:#0a0b0db5;border-radius:6px;padding:12px 20px;letter-spacing:.1em}
 
 
 #seatSettings .shiftPair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:7px 0 15px}

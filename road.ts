@@ -99,6 +99,9 @@ export function realign(asphalt:T.Mesh,bank:T.Mesh,litter:T.Mesh){
  const sites:number[]=[];
  for(let i=0;i<grove.length;i+=7){
   const q=near(grove[i],grove[i+2]),d=q.lateral;
+  // Keep the sightline to the portal warning and lay-by marker open.
+  if(d<0&&d>-10.6&&((q.s>tunnel.start-78&&q.s<tunnel.start-58)||
+     (q.s>tunnel.end+7&&q.s<tunnel.end+21)))continue;
   if(noPlants(q.s)||Math.abs(d)<(grove[i+3]?4.75:6.1)+(d<0?widen(q.s):0))continue;
   const rise=land(q,grove[i+1]);
   sites.push(q.x,rise,q.z,...grove.slice(i+3,i+7));

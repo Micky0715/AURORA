@@ -1,0 +1,99 @@
+[
+ {
+  "test": "no mic on handoff",
+  "outcome": "ok",
+  "detail": 0
+ },
+ {
+  "test": "replay quick",
+  "outcome": "ok",
+  "detail": 2
+ },
+ {
+  "test": "return via home",
+  "outcome": "ok",
+  "detail": null
+ },
+ {
+  "test": "雨小一点",
+  "outcome": "ok",
+  "detail": [
+   true,
+   "雨量 47%",
+   0,
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "test": "切换湿地模式",
+  "outcome": "ok",
+  "detail": [
+   true,
+   "湿地模式",
+   0,
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "test": "带我回展厅",
+  "outcome": "ok",
+  "detail": [
+   true,
+   "已熄火",
+   0,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "test": "prerecorded device activation",
+  "outcome": "ok",
+  "detail": [
+   1,
+   [
+    "SUCCESS",
+    0.5,
+    0,
+    "主驾车窗开度 50%",
+    84481.90000000037
+   ],
+   [
+    "有点闷，左边车窗开一半。"
+   ],
+   {
+    "ok": true,
+    "message": "主驾车窗开度 50%",
+    "unchanged": false,
+    "plan": {
+     "normalized": "主驾车窗开一半",
+     "groups": [
+      [
+       {
+        "tool": "set_window",
+        "arguments": {
+         "side": "driver",
+         "openRatio": 0.5
+        }
+       }
+      ]
+     ],
+     "message": ""
+    },
+    "finished": [
+     {
+      "tool": "set_window",
+      "arguments": {
+       "side": "driver",
+       "openRatio": 0.5
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -346,7 +346,7 @@ export class Soundstage {
   this.isCoasting=coasting>.25;
   const envelope=clamp((rpm-130)/720)*quiet*cut*(vehicle.revving?.32:1);
   const load=m.active?clamp(m.load+.45*boost):0;
-  const volume=envelope*(.54+.406*load+.08*aperture+.14*boost)*(1-.035*m.tunnel);
+  const volume=envelope*(.54+.406*load+.08*aperture+.14*boost)*(1-.012*m.tunnel);
   const pitch=clamp(rpm,tune[0],tune[4]);
   for(const [i,anchor] of tune.entries()){
    const edge=pitch<anchor?tune[i-1]:tune[i+1];

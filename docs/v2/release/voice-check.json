@@ -1,0 +1,1292 @@
+[
+ {
+  "inputCase": "车窗半开",
+  "command": "check",
+  "result": {
+   "kind": "nominal",
+   "browser": "chrome",
+   "input": "generated driver voice2/half.wav, Chromium file input",
+   "audioRate": 1,
+   "version": "162.0.8222.0",
+   "typedIgnored": true,
+   "noMicOnLoadOrArm": true,
+   "typedCancelBlocksTrue": true,
+   "typedClickApprove": true,
+   "groups": [
+    {
+     "pace": "预录输入",
+     "engine": "sensevoice",
+     "mode": "showroom",
+     "hold": false,
+     "input": "declared-recording",
+     "attempts": 2,
+     "scored": 2,
+     "excluded": 0,
+     "transcripts": 2,
+     "exact": 0,
+     "intent": 2,
+     "tools": 2,
+     "arguments": 1,
+     "matched": 1,
+     "needsConfirmation": 0,
+     "actionsWithoutMatch": 1,
+     "endpointToText": {
+      "n": 2,
+      "medianMs": 355.5,
+      "p95Ms": 366
+     },
+     "requestToResult": {
+      "n": 2,
+      "medianMs": 6500,
+      "p95Ms": 7421
+     },
+     "requestToSuccess": {
+      "n": 1,
+      "medianMs": 7421,
+      "p95Ms": 7421
+     }
+    }
+   ],
+   "trials": [
+    {
+     "time": "2026-12-26T15:48:12.657Z",
+     "prompt": "有点闷，把左边车窗打开一半",
+     "side": "driver",
+     "ratio": 0.5,
+     "pace": "预录输入",
+     "engine": "sensevoice",
+     "before": [
+      0,
+      0
+     ],
+     "target": [
+      0.5,
+      0
+     ],
+     "precondition": true,
+     "settingBefore": null,
+     "transcript": "有点闷，左边车窗开一半。",
+     "hold": false,
+     "listenDelayMs": 1384,
+     "endNoticeMs": 6265,
+     "toTranscriptMs": 5226,
+     "endToTranscriptMs": 345,
+     "listened": true,
+     "mode": "showroom",
+     "heard": "听到「有点闷，左边车窗开一半。」",
+     "after": [
+      0.5,
+      0
+     ],
+     "feedback": "主驾车窗开度 50%",
+     "state": "SUCCESS",
+     "proposal": null,
+     "actions": [
+      {
+       "tool": "set_window",
+       "arguments": {
+        "side": "driver",
+        "openRatio": 0.5
+       }
+      }
+     ],
+     "totalMs": 7421,
+     "expected": {
+      "tool": "set_window",
+      "arguments": {
+       "side": "driver",
+       "openRatio": 0.5
+      }
+     },
+     "planned": [
+      {
+       "tool": "set_window",
+       "arguments": {
+        "side": "driver",
+        "openRatio": 0.5
+       }
+      }
+     ],
+     "exactText": false,
+     "intentMatch": true,
+     "toolMatch": true,
+     "argumentMatch": true,
+     "matched": true,
+     "verdict": "符合"
+    },
+    {
+     "time": "2026-12-26T15:48:20.508Z",
+     "prompt": "打开主驾车窗",
+     "side": "driver",
+     "ratio": 1,
+     "pace": "预录输入",
+     "engine": "sensevoice",
+     "before": [
+      0.5,
+      0
+     ],
+     "target": [
+      1,
+      0
+     ],
+     "precondition": true,
+     "settingBefore": null,
+     "transcript": "有点闷，左边车窗开一半。",
+     "hold": false,
+     "listenDelayMs": 343,
+     "endNoticeMs": 5212,
+     "toTranscriptMs": 5235,
+     "endToTranscriptMs": 366,
+     "listened": true,
+     "mode": "showroom",
+     "heard": "听到「有点闷，左边车窗开一半。」",
+     "after": [
+      0.5,
+      0
+     ],
+     "feedback": "已处于目标状态",
+     "state": "SUCCESS",
+     "proposal": null,
+     "actions": [
+      {
+       "tool": "set_window",
+       "arguments": {
+        "side": "driver",
+        "openRatio": 0.5
+       }
+      }
+     ],
+     "totalMs": 5579,
+     "expected": {
+      "tool": "set_window",
+      "arguments": {
+       "side": "driver",
+       "openRatio": 1
+      }
+     },
+     "planned": [
+      {
+       "tool": "set_window",
+       "arguments": {
+        "side": "driver",
+        "openRatio": 0.5
+       }
+      }
+     ],
+     "exactText": false,
+     "intentMatch": true,
+     "toolMatch": true,
+     "argumentMatch": false,
+     "matched": false,
+     "verdict": "动作不符"
+    }
+   ],
+   "micCalls": 2,
+   "tracks": [
+    "ended",
+    "ended"
+   ],
+   "confirmedClear": true,
+   "layout390": true,
+   "errors": []
+  }
+ },
+ {
+  "inputCase": "开始降雨",
+  "command": "check --phrase rain",
+  "result": {
+   "kind": "rain",
+   "browser": "chrome",
+   "input": "generated driver rain.wav, Chromium file input",
+   "audioRate": 1,
+   "version": "162.0.8222.0",
+   "typedIgnored": true,
+   "noMicOnLoadOrArm": true,
+   "groups": [
+    {
+     "pace": "预录输入",
+     "engine": "sensevoice",
+     "mode": "showroom",
+     "hold": false,
+     "input": "declared-recording",
+     "attempts": 2,
+     "scored": 2,
+     "excluded": 0,
+     "transcripts": 2,
+     "exact": 1,
+     "intent": 1,
+     "tools": 1,
+     "arguments": 1,
+     "matched": 1,
+     "needsConfirmation": 0,
+     "actionsWithoutMatch": 1,
+     "endpointToText": {
+      "n": 2,
+      "medianMs": 238,
+      "p95Ms": 239
+     },
+     "requestToResult": {
+      "n": 2,
+      "medianMs": 4155,
+      "p95Ms": 4739
+     },
+     "requestToSuccess": {
+      "n": 1,
+      "medianMs": 4739,
+      "p95Ms": 4739
+     }
+    }
+   ],
+   "trials": [
+    {
+     "time": "2026-12-26T15:48:50.819Z",
+     "prompt": "来点雨",
+     "side": null,
+     "ratio": null,
+     "pace": "预录输入",
+     "engine": "sensevoice",
+     "before": [
+      0,
+      0
+     ],
+     "target": [
+      0,
+      0
+     ],
+     "precondition": true,
+     "setting": {
+      "key": "rain",
+      "value": 0.4,
+      "needs": null
+     },
+     "settingBefore": 0,
+     "transcript": "来点雨。",
+     "hold": false,
+     "listenDelayMs": 1294,
+     "endNoticeMs": 4499,
+     "toTranscriptMs": 3444,
+     "endToTranscriptMs": 239,
+     "listened": true,
+     "mode": "showroom",
+     "heard": "听到「来点雨。」",
+     "after": [
+      0,
+      0
+     ],
+     "feedback": "试驾预设 · 雨量 40%",
+     "state": "SUCCESS",
+     "proposal": null,
+     "actions": [
+      {
+       "tool": "set_rain",
+       "arguments": {
+        "intensity": 0.4
+       }
+      }
+     ],
+     "totalMs": 4739,
+     "expected": {
+      "tool": "set_rain",
+      "arguments": {
+       "intensity": 0.4
+      }
+     },
+     "planned": [
+      {
+       "tool": "set_rain",
+       "arguments": {
+        "intensity": 0.4
+       }
+      }
+     ],
+     "exactText": true,
+     "intentMatch": true,
+     "toolMatch": true,
+     "argumentMatch": true,
+     "settingAfter": 0.4,
+     "matched": true,
+     "verdict": "符合"
+    },
+    {
+     "time": "2026-12-26T15:48:56.003Z",
+     "prompt": "打开主驾车窗",
+     "side": "driver",
+     "ratio": 1,
+     "pace": "预录输入",
+     "engine": "sensevoice",
+     "before": [
+      0,
+      0
+     ],
+     "target": [
+      1,
+      0
+     ],
+     "precondition": true,
+     "settingBefore": null,
+     "transcript": "来点雨。",
+     "hold": false,
+     "listenDelayMs": 370,
+     "endNoticeMs": 3331,
+     "toTranscriptMs": 3198,
+     "endToTranscriptMs": 237,
+     "listened": true,
+     "mode": "showroom",
+     "heard": "听到「来点雨。」",
+     "after": [
+      0,
+      0
+     ],
+     "feedback": "试驾预设 · 雨量 40%",
+     "state": "SUCCESS",
+     "proposal": null,
+     "actions": [
+      {
+       "tool": "set_rain",
+       "arguments": {
+        "intensity": 0.4
+       }
+      }
+     ],
+     "totalMs": 3571,
+     "expected": {
+      "tool": "set_window",
+      "arguments": {
+       "side": "driver",
+       "openRatio": 1
+      }
+     },
+     "planned": [
+      {
+       "tool": "set_rain",
+       "arguments": {
+        "intensity": 0.4
+       }
+      }
+     ],
+     "exactText": false,
+     "intentMatch": false,
+     "toolMatch": false,
+     "argumentMatch": false,
+     "matched": false,
+     "verdict": "动作不符"
+    }
+   ],
+   "micCalls": 2,
+   "tracks": [
+    "ended",
+    "ended"
+   ],
+   "confirmedClear": true,
+   "layout390": true,
+   "errors": []
+  }
+ },
+ {
+  "inputCase": "增加雨量",
+  "command": "check --phrase heavier",
+  "result": {
+   "kind": "heavier",
+   "browser": "chrome",
+   "input": "generated driver heavier.wav, Chromium file input",
+   "audioRate": 1,
+   "version": "162.0.8222.0",
+   "typedIgnored": true,
+   "noMicOnLoadOrArm": true,
+   "groups": [
+    {
+     "pace": "预录输入",
+     "engine": "sensevoice",
+     "mode": "showroom",
+     "hold": false,
+     "input": "declared-recording",
+     "attempts": 2,
+     "scored": 2,
+     "excluded": 0,
+     "transcripts": 2,
+     "exact": 1,
+     "intent": 1,
+     "tools": 1,
+     "arguments": 1,
+     "matched": 1,
+     "needsConfirmation": 0,
+     "actionsWithoutMatch": 1,
+     "endpointToText": {
+      "n": 2,
+      "medianMs": 244.5,
+      "p95Ms": 247
+     },
+     "requestToResult": {
+      "n": 2,
+      "medianMs": 4253.5,
+      "p95Ms": 4837
+     },
+     "requestToSuccess": {
+      "n": 1,
+      "medianMs": 4837,
+      "p95Ms": 4837
+     }
+    }
+   ],
+   "trials": [
+    {
+     "time": "2026-12-26T15:49:21.689Z",
+     "prompt": "再大一点",
+     "side": null,
+     "ratio": null,
+     "pace": "预录输入",
+     "engine": "sensevoice",
+     "before": [
+      0,
+      0
+     ],
+     "target": [
+      0,
+      0
+     ],
+     "precondition": true,
+     "setting": {
+      "key": "rain",
+      "value": 0.72,
+      "needs": 0.4
+     },
+     "settingBefore": 0.4,
+     "transcript": "再大一点。",
+     "hold": false,
+     "listenDelayMs": 1258,
+     "endNoticeMs": 4588,
+     "toTranscriptMs": 3577,
+     "endToTranscriptMs": 247,
+     "listened": true,
+     "mode": "showroom",
+     "heard": "听到「再大一点。」",
+     "after": [
+      0,
+      0
+     ],
+     "feedback": "试驾预设 · 雨量 72%",
+     "state": "SUCCESS",
+     "proposal": null,
+     "actions": [
+      {
+       "tool": "set_rain",
+       "arguments": {
+        "intensity": 0.72
+       }
+      }
+     ],
+     "totalMs": 4837,
+     "expected": {
+      "tool": "set_rain",
+      "arguments": {
+       "intensity": 0.72
+      }
+     },
+     "planned": [
+      {
+       "tool": "set_rain",
+       "arguments": {
+        "intensity": 0.72
+       }
+      }
+     ],
+     "exactText": true,
+     "intentMatch": true,
+     "toolMatch": true,
+     "argumentMatch": true,
+     "settingAfter": 0.72,
+     "matched": true,
+     "verdict": "符合"
+    },
+    {
+     "time": "2026-12-26T15:49:26.988Z",
+     "prompt": "打开主驾车窗",
+     "side": "driver",
+     "ratio": 1,
+     "pace": "预录输入",
+     "engine": "sensevoice",
+     "before": [
+      0,
+      0
+     ],
+     "target": [
+      1,
+      0
+     ],
+     "precondition": true,
+     "settingBefore": null,
+     "transcript": "再大一点。",
+     "hold": false,
+     "listenDelayMs": 348,
+     "endNoticeMs": 3427,
+     "toTranscriptMs": 3321,
+     "endToTranscriptMs": 242,
+     "listened": true,
+     "mode": "showroom",
+     "heard": "听到「再大一点。」",
+     "after": [
+      0,
+      0
+     ],
+     "feedback": "试驾预设 · 雨量 100%",
+     "state": "SUCCESS",
+     "proposal": null,
+     "actions": [
+      {
+       "tool": "set_rain",
+       "arguments": {
+        "intensity": 1
+       }
+      }
+     ],
+     "totalMs": 3670,
+     "expected": {
+      "tool": "set_window",
+      "arguments": {
+       "side": "driver",
+       "openRatio": 1
+      }
+     },
+     "planned": [
+      {
+       "tool": "set_rain",
+       "arguments": {
+        "intensity": 1
+       }
+      }
+     ],
+     "exactText": false,
+     "intentMatch": false,
+     "toolMatch": false,
+     "argumentMatch": false,
+     "matched": false,
+     "verdict": "动作不符"
+    }
+   ],
+   "micCalls": 2,
+   "tracks": [
+    "ended",
+    "ended"
+   ],
+   "confirmedClear": true,
+   "layout390": true,
+   "errors": []
+  }
+ },
+ {
+  "inputCase": "夜间",
+  "command": "check --phrase night",
+  "result": {
+   "kind": "night",
+   "browser": "chrome",
+   "input": "generated driver night.wav, Chromium file input",
+   "audioRate": 1,
+   "version": "162.0.8222.0",
+   "typedIgnored": true,
+   "noMicOnLoadOrArm": true,
+   "groups": [
+    {
+     "pace": "预录输入",
+     "engine": "sensevoice",
+     "mode": "showroom",
+     "hold": false,
+     "input": "declared-recording",
+     "attempts": 2,
+     "scored": 2,
+     "excluded": 0,
+     "transcripts": 2,
+     "exact": 1,
+     "intent": 1,
+     "tools": 1,
+     "arguments": 1,
+     "matched": 1,
+     "needsConfirmation": 0,
+     "actionsWithoutMatch": 1,
+     "endpointToText": {
+      "n": 2,
+      "medianMs": 269.5,
+      "p95Ms": 290
+     },
+     "requestToResult": {
+      "n": 2,
+      "medianMs": 4751.5,
+      "p95Ms": 5267
+     },
+     "requestToSuccess": {
+      "n": 1,
+      "medianMs": 5267,
+      "p95Ms": 5267
+     }
+    }
+   ],
+   "trials": [
+    {
+     "time": "2026-12-26T15:49:53.820Z",
+     "prompt": "看看夜晚的样子",
+     "side": null,
+     "ratio": null,
+     "pace": "预录输入",
+     "engine": "sensevoice",
+     "before": [
+      0,
+      0
+     ],
+     "target": [
+      0,
+      0
+     ],
+     "precondition": true,
+     "setting": {
+      "key": "time",
+      "value": 1,
+      "needs": null
+     },
+     "settingBefore": 0,
+     "transcript": "看看夜晚的样子。",
+     "hold": false,
+     "listenDelayMs": 1266,
+     "endNoticeMs": 4975,
+     "toTranscriptMs": 3999,
+     "endToTranscriptMs": 290,
+     "listened": true,
+     "mode": "showroom",
+     "heard": "听到「看看夜晚的样子。」",
+     "after": [
+      0,
+      0
+     ],
+     "feedback": "试驾预设 · 夜间",
+     "state": "SUCCESS",
+     "proposal": null,
+     "actions": [
+      {
+       "tool": "set_time",
+       "arguments": {
+        "time": 1
+       }
+      }
+     ],
+     "totalMs": 5267,
+     "expected": {
+      "tool": "set_time",
+      "arguments": {
+       "time": 1
+      }
+     },
+     "planned": [
+      {
+       "tool": "set_time",
+       "arguments": {
+        "time": 1
+       }
+      }
+     ],
+     "exactText": true,
+     "intentMatch": true,
+     "toolMatch": true,
+     "argumentMatch": true,
+     "settingAfter": 1,
+     "matched": true,
+     "verdict": "符合"
+    },
+    {
+     "time": "2026-12-26T15:49:59.401Z",
+     "prompt": "打开主驾车窗",
+     "side": "driver",
+     "ratio": 1,
+     "pace": "预录输入",
+     "engine": "sensevoice",
+     "before": [
+      0,
+      0
+     ],
+     "target": [
+      1,
+      0
+     ],
+     "precondition": true,
+     "settingBefore": null,
+     "transcript": "看看夜晚的样子。",
+     "hold": false,
+     "listenDelayMs": 385,
+     "endNoticeMs": 3986,
+     "toTranscriptMs": 3850,
+     "endToTranscriptMs": 249,
+     "listened": true,
+     "mode": "showroom",
+     "heard": "听到「看看夜晚的样子。」",
+     "after": [
+      0,
+      0
+     ],
+     "feedback": "试驾预设 · 夜间",
+     "state": "SUCCESS",
+     "proposal": null,
+     "actions": [
+      {
+       "tool": "set_time",
+       "arguments": {
+        "time": 1
+       }
+      }
+     ],
+     "totalMs": 4236,
+     "expected": {
+      "tool": "set_window",
+      "arguments": {
+       "side": "driver",
+       "openRatio": 1
+      }
+     },
+     "planned": [
+      {
+       "tool": "set_time",
+       "arguments": {
+        "time": 1
+       }
+      }
+     ],
+     "exactText": false,
+     "intentMatch": false,
+     "toolMatch": false,
+     "argumentMatch": false,
+     "matched": false,
+     "verdict": "动作不符"
+    }
+   ],
+   "micCalls": 2,
+   "tracks": [
+    "ended",
+    "ended"
+   ],
+   "confirmedClear": true,
+   "layout390": true,
+   "errors": []
+  }
+ },
+ {
+  "inputCase": "拒绝权限",
+  "command": "check --denied",
+  "result": {
+   "kind": "denied",
+   "browser": "chrome",
+   "input": "permissions rejected",
+   "audioRate": null,
+   "version": "162.0.8222.0",
+   "typedIgnored": true,
+   "noMicOnLoadOrArm": true,
+   "groups": [
+    {
+     "pace": "自然语速",
+     "engine": "sensevoice",
+     "mode": "showroom",
+     "hold": false,
+     "input": "unverified",
+     "attempts": 1,
+     "scored": 0,
+     "excluded": 1,
+     "transcripts": 0,
+     "exact": 0,
+     "intent": 0,
+     "tools": 0,
+     "arguments": 0,
+     "matched": 0,
+     "needsConfirmation": 0,
+     "actionsWithoutMatch": 0,
+     "endpointToText": {
+      "n": 0,
+      "medianMs": null,
+      "p95Ms": null
+     },
+     "requestToResult": {
+      "n": 0,
+      "medianMs": null,
+      "p95Ms": null
+     },
+     "requestToSuccess": {
+      "n": 0,
+      "medianMs": null,
+      "p95Ms": null
+     }
+    }
+   ],
+   "trials": [
+    {
+     "time": "2026-12-26T15:50:25.989Z",
+     "prompt": "有点闷，把左边车窗打开一半",
+     "side": "driver",
+     "ratio": 0.5,
+     "pace": "自然语速",
+     "engine": "sensevoice",
+     "before": [
+      0,
+      0
+     ],
+     "target": [
+      0.5,
+      0
+     ],
+     "precondition": true,
+     "settingBefore": null,
+     "transcript": null,
+     "hold": false,
+     "listenDelayMs": null,
+     "endNoticeMs": null,
+     "toTranscriptMs": null,
+     "endToTranscriptMs": null,
+     "listened": false,
+     "mode": "showroom",
+     "heard": "",
+     "after": [
+      0,
+      0
+     ],
+     "feedback": "请在站点设置允许麦克风，或改用文字",
+     "state": "ERROR",
+     "proposal": null,
+     "actions": [],
+     "totalMs": 790,
+     "expected": {
+      "tool": "set_window",
+      "arguments": {
+       "side": "driver",
+       "openRatio": 0.5
+      }
+     },
+     "planned": [],
+     "exactText": null,
+     "intentMatch": null,
+     "toolMatch": null,
+     "argumentMatch": null,
+     "matched": null,
+     "verdict": "未开始聆听"
+    }
+   ],
+   "micCalls": 1,
+   "tracks": [],
+   "confirmedClear": true,
+   "layout390": true,
+   "errors": []
+  }
+ },
+ {
+  "inputCase": "车窗半开 1.4 倍",
+  "command": "check --edge --fast FFMPEG",
+  "result": {
+   "kind": "fast",
+   "browser": "msedge",
+   "input": "generated driver voice/half.wav, Chromium file input",
+   "audioRate": 1.4,
+   "version": "159.0.4402.78",
+   "typedIgnored": true,
+   "noMicOnLoadOrArm": true,
+   "groups": [
+    {
+     "pace": "预录输入",
+     "engine": "sensevoice",
+     "mode": "showroom",
+     "hold": false,
+     "input": "declared-recording",
+     "attempts": 2,
+     "scored": 2,
+     "excluded": 0,
+     "transcripts": 2,
+     "exact": 1,
+     "intent": 2,
+     "tools": 2,
+     "arguments": 1,
+     "matched": 1,
+     "needsConfirmation": 0,
+     "actionsWithoutMatch": 1,
+     "endpointToText": {
+      "n": 2,
+      "medianMs": 295,
+      "p95Ms": 306
+     },
+     "requestToResult": {
+      "n": 2,
+      "medianMs": 5826.5,
+      "p95Ms": 6786
+     },
+     "requestToSuccess": {
+      "n": 1,
+      "medianMs": 6786,
+      "p95Ms": 6786
+     }
+    }
+   ],
+   "trials": [
+    {
+     "time": "2026-12-26T15:50:52.757Z",
+     "prompt": "有点闷，把左边车窗打开一半",
+     "side": "driver",
+     "ratio": 0.5,
+     "pace": "预录输入",
+     "engine": "sensevoice",
+     "before": [
+      0,
+      0
+     ],
+     "target": [
+      0.5,
+      0
+     ],
+     "precondition": true,
+     "settingBefore": null,
+     "transcript": "有点闷，把左边车窗打开一半。",
+     "hold": false,
+     "listenDelayMs": 1420,
+     "endNoticeMs": 5650,
+     "toTranscriptMs": 4536,
+     "endToTranscriptMs": 306,
+     "listened": true,
+     "mode": "showroom",
+     "heard": "听到「有点闷，把左边车窗打开一半。」",
+     "after": [
+      0.5,
+      0
+     ],
+     "feedback": "主驾车窗开度 50%",
+     "state": "SUCCESS",
+     "proposal": null,
+     "actions": [
+      {
+       "tool": "set_window",
+       "arguments": {
+        "side": "driver",
+        "openRatio": 0.5
+       }
+      }
+     ],
+     "totalMs": 6786,
+     "expected": {
+      "tool": "set_window",
+      "arguments": {
+       "side": "driver",
+       "openRatio": 0.5
+      }
+     },
+     "planned": [
+      {
+       "tool": "set_window",
+       "arguments": {
+        "side": "driver",
+        "openRatio": 0.5
+       }
+      }
+     ],
+     "exactText": true,
+     "intentMatch": true,
+     "toolMatch": true,
+     "argumentMatch": true,
+     "matched": true,
+     "verdict": "符合"
+    },
+    {
+     "time": "2026-12-26T15:50:59.897Z",
+     "prompt": "打开主驾车窗",
+     "side": "driver",
+     "ratio": 1,
+     "pace": "预录输入",
+     "engine": "sensevoice",
+     "before": [
+      0.5,
+      0
+     ],
+     "target": [
+      1,
+      0
+     ],
+     "precondition": true,
+     "settingBefore": null,
+     "transcript": "有点闷，把左边车窗打开一半。",
+     "hold": false,
+     "listenDelayMs": 350,
+     "endNoticeMs": 4582,
+     "toTranscriptMs": 4516,
+     "endToTranscriptMs": 284,
+     "listened": true,
+     "mode": "showroom",
+     "heard": "听到「有点闷，把左边车窗打开一半。」",
+     "after": [
+      0.5,
+      0
+     ],
+     "feedback": "已处于目标状态",
+     "state": "SUCCESS",
+     "proposal": null,
+     "actions": [
+      {
+       "tool": "set_window",
+       "arguments": {
+        "side": "driver",
+        "openRatio": 0.5
+       }
+      }
+     ],
+     "totalMs": 4867,
+     "expected": {
+      "tool": "set_window",
+      "arguments": {
+       "side": "driver",
+       "openRatio": 1
+      }
+     },
+     "planned": [
+      {
+       "tool": "set_window",
+       "arguments": {
+        "side": "driver",
+        "openRatio": 0.5
+       }
+      }
+     ],
+     "exactText": false,
+     "intentMatch": true,
+     "toolMatch": true,
+     "argumentMatch": false,
+     "matched": false,
+     "verdict": "动作不符"
+    }
+   ],
+   "micCalls": 2,
+   "tracks": [
+    "ended",
+    "ended"
+   ],
+   "confirmedClear": true,
+   "layout390": true,
+   "errors": []
+  }
+ },
+ {
+  "inputCase": "开大一点 1.4 倍 +4 dB",
+  "command": "check --cabin FFMPEG --tempo 1.4",
+  "result": {
+   "kind": "cabin-140",
+   "browser": "chrome",
+   "input": "generated driver more.wav, Chromium file device, engine, wind and tyre mix",
+   "audioRate": 1.4,
+   "snrDb": 4,
+   "pcmSha256": "175d2720fc5852340de7dea2fd974a49ccceb5a65026128743e2b61ae61a653c",
+   "version": "162.0.8222.0",
+   "typedIgnored": true,
+   "noMicOnLoadOrArm": true,
+   "confirmedSeparatelyByClick": true,
+   "windowAfterConfirmation": 0.7,
+   "groups": [
+    {
+     "pace": "预录输入",
+     "engine": "sensevoice",
+     "mode": "showroom",
+     "hold": false,
+     "input": "declared-recording",
+     "attempts": 1,
+     "scored": 1,
+     "excluded": 0,
+     "transcripts": 1,
+     "exact": 0,
+     "intent": 0,
+     "tools": 0,
+     "arguments": 0,
+     "matched": 0,
+     "needsConfirmation": 1,
+     "actionsWithoutMatch": 0,
+     "endpointToText": {
+      "n": 1,
+      "medianMs": 584,
+      "p95Ms": 584
+     },
+     "requestToResult": {
+      "n": 1,
+      "medianMs": 4182,
+      "p95Ms": 4182
+     },
+     "requestToSuccess": {
+      "n": 0,
+      "medianMs": null,
+      "p95Ms": null
+     }
+    }
+   ],
+   "trials": [
+    {
+     "time": "2026-12-26T15:51:29.547Z",
+     "prompt": "再开大一点",
+     "side": "driver",
+     "ratio": 0.7,
+     "pace": "预录输入",
+     "engine": "sensevoice",
+     "before": [
+      0.5,
+      0
+     ],
+     "target": [
+      0.7,
+      0
+     ],
+     "precondition": true,
+     "settingBefore": null,
+     "transcript": "再开大一。",
+     "hold": false,
+     "listenDelayMs": 525,
+     "endNoticeMs": 3597,
+     "toTranscriptMs": 3656,
+     "endToTranscriptMs": 584,
+     "listened": true,
+     "mode": "showroom",
+     "heard": "sensevoice「再开大一。」 · 放慢复识「再开大一。」 · paraformer「再开大爷」",
+     "after": [
+      0.5,
+      0
+     ],
+     "feedback": "没听完整。主驾 50% → 70%？",
+     "state": "ERROR",
+     "proposal": {
+      "windowStep": "driver",
+      "from": 0.5,
+      "to": 0.7
+     },
+     "actions": [],
+     "totalMs": 4182,
+     "expected": {
+      "tool": "set_window",
+      "arguments": {
+       "side": "driver",
+       "openRatio": 0.7
+      }
+     },
+     "planned": [],
+     "exactText": false,
+     "intentMatch": false,
+     "toolMatch": false,
+     "argumentMatch": false,
+     "matched": false,
+     "verdict": "待确认"
+    }
+   ],
+   "micCalls": 1,
+   "tracks": [
+    "ended"
+   ],
+   "confirmedClear": true,
+   "layout390": true,
+   "errors": []
+  }
+ },
+ {
+  "inputCase": "开大一点 1.65 倍 +4 dB",
+  "command": "check --cabin FFMPEG --tempo 1.65",
+  "result": {
+   "kind": "cabin-165",
+   "browser": "chrome",
+   "input": "generated driver more.wav, Chromium file device, engine, wind and tyre mix",
+   "audioRate": 1.65,
+   "snrDb": 4,
+   "pcmSha256": "8e603a7d52184f3fe779cbeb480c207c576748d5182219c328c25e9cf8de032b",
+   "version": "162.0.8222.0",
+   "typedIgnored": true,
+   "noMicOnLoadOrArm": true,
+   "confirmedSeparatelyByClick": true,
+   "windowAfterConfirmation": 0.7,
+   "groups": [
+    {
+     "pace": "预录输入",
+     "engine": "sensevoice",
+     "mode": "showroom",
+     "hold": false,
+     "input": "declared-recording",
+     "attempts": 1,
+     "scored": 1,
+     "excluded": 0,
+     "transcripts": 1,
+     "exact": 0,
+     "intent": 0,
+     "tools": 0,
+     "arguments": 0,
+     "matched": 0,
+     "needsConfirmation": 1,
+     "actionsWithoutMatch": 0,
+     "endpointToText": {
+      "n": 1,
+      "medianMs": 638,
+      "p95Ms": 638
+     },
+     "requestToResult": {
+      "n": 1,
+      "medianMs": 4082,
+      "p95Ms": 4082
+     },
+     "requestToSuccess": {
+      "n": 0,
+      "medianMs": null,
+      "p95Ms": null
+     }
+    }
+   ],
+   "trials": [
+    {
+     "time": "2026-12-26T15:52:00.533Z",
+     "prompt": "再开大一点",
+     "side": "driver",
+     "ratio": 0.7,
+     "pace": "预录输入",
+     "engine": "sensevoice",
+     "before": [
+      0.5,
+      0
+     ],
+     "target": [
+      0.7,
+      0
+     ],
+     "precondition": true,
+     "settingBefore": null,
+     "transcript": "再开大一。",
+     "hold": false,
+     "listenDelayMs": 495,
+     "endNoticeMs": 3443,
+     "toTranscriptMs": 3586,
+     "endToTranscriptMs": 638,
+     "listened": true,
+     "mode": "showroom",
+     "heard": "sensevoice「再开大一。」 · 放慢复识「再开大一。」 · paraformer「再开大雨」",
+     "after": [
+      0.5,
+      0
+     ],
+     "feedback": "没听完整。主驾 50% → 70%？",
+     "state": "ERROR",
+     "proposal": {
+      "windowStep": "driver",
+      "from": 0.5,
+      "to": 0.7
+     },
+     "actions": [],
+     "totalMs": 4082,
+     "expected": {
+      "tool": "set_window",
+      "arguments": {
+       "side": "driver",
+       "openRatio": 0.7
+      }
+     },
+     "planned": [],
+     "exactText": false,
+     "intentMatch": false,
+     "toolMatch": false,
+     "argumentMatch": false,
+     "matched": false,
+     "verdict": "待确认"
+    }
+   ],
+   "micCalls": 1,
+   "tracks": [
+    "ended"
+   ],
+   "confirmedClear": true,
+   "layout390": true,
+   "errors": []
+  }
+ }
+]

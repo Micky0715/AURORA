@@ -114,7 +114,7 @@ for(const {expect,text,start,context,fail,record} of rows){
  const handled=fail?!result.ok&&same(v.data,before):result.ok&&same(result.finished,expect);
  const pass=handled&&intent&&tool&&args&&!v.data.pending&&feedback.length<=1;
  if(!pass)console.log(text,JSON.stringify(actual),result.message,feedback);
- results.push({text,record,start,context,expect,fail,actual,feedback,answer:result.message,intent,tool,args,pass,controllerWallMs:ms,scheduledTicks:ticks});
+ results.push({text,record,start,context,expect,fail,actual,finished:result.finished,feedback,answer:result.message,intent,tool,args,pass,controllerWallMs:ms,scheduledTicks:ticks});
 }
 const sum=(rs,k)=>rs.filter(r=>r[k]).length;
 function summarize(rs){

@@ -20,7 +20,6 @@ const body=document.body;
 const mm=(t:number)=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const ramp=(t:number,from:number,to:number)=>ease((t-from)/(to-from));
 const pulse=(t:number,a:number,b:number,c:number,d:number)=>ramp(t,a,b)*(1-ramp(t,c,d));
-const icon=(play:boolean)=>play?'<path d="M6 4v16l14-8z" fill="currentColor"/>':'<path d="M8 6v12M16 6v12" stroke-width="4"/>';
 const counter=(i:number)=>String(i+1).padStart(2,'0');
 
 function verify(c:Chapter,v:Vehicle,quick:boolean,d:Hooks['drive']){
@@ -49,6 +48,7 @@ export function exhibition(h:Hooks){
  const end=$('handoff'),options=$('cutList');
  const volume=$('tourVolume') as HTMLInputElement;
  const screenButton=btn('tourFullscreen');
+ const playButton=btn('tourPlay'),glyph=playButton.querySelector('path')!;
  function screenState(){
   const enabled=!!document.fullscreenElement;
   screenButton.hidden=!document.fullscreenEnabled&&!enabled;
@@ -88,9 +88,18 @@ export function exhibition(h:Hooks){
  function controls(){
    if(!active)return;
    body.classList.add('filmControls');idle=0;
-   $('tourPlay').setAttribute('aria-label',paused?'继续展示':'暂停展示');
-   $('tourPlay').querySelector('svg')!.innerHTML=icon(paused);
-   press($('tourMute'),audio.muted);$('tourMute').textContent=audio.muted?'取消静音':'静音';
+   // focusin can run between pointerdown on the triangle and pointerup.
+   // Replacing that path would detach the original hit target and lose click.
+   const label=paused?'继续展示':'暂停展示';
+   if(playButton.getAttribute('aria-label')!==label){
+     playButton.setAttribute('aria-label',label);
+     glyph.setAttribute('d',paused?'M6 4v16l14-8z':'M8 6v12M16 6v12');
+     if(paused){glyph.removeAttribute('stroke-width');glyph.setAttribute('fill','currentColor');}
+     else{glyph.removeAttribute('fill');glyph.setAttribute('stroke-width','4');}
+   }
+   const mute=$('tourMute'),muteLabel=audio.muted?'取消静音':'静音';
+   press(mute,audio.muted);
+   if(mute.textContent!==muteLabel)mute.textContent=muteLabel;
    press($('tourMusic'),audio.musicEnabled);press($('tourLoop'),loop);
    volume.value=String(Math.round(audio.settings.master*100));screenState();
  }
@@ -374,9 +383,21 @@ export function exhibition(h:Hooks){
     if(!active||signal.aborted)return;
     if(!init.ok){failure('初始化',init.message);return;}
     chapter(i);now=sheet[index].start;h.refresh();
-    if(i===0){played=[];chapterMarks=[sheet[0].id];}
+    if(i===0){lastSuccess='';played=[];chapterMarks=[sheet[0].id];}
     sceneLock=first||clean||wasPaused?-1:now;
     audio.silenceEffects();
+    if(solo&&drive.active&&(first||repeat)){
+     // Fullscreen resizes the framebuffer. Rehearse the actual starting
+     // camera, shadow, wet lens and mirrors behind the curtain while time,
+     // powertrain and soundtrack are held at zero. Avoid skipping the
+     // first metres of this continuous take on a cold GPU.
+     cameraTrack(sheet[index]);
+     for(let frames=0;frames<5;frames++){
+      await new Promise<void>(done=>requestAnimationFrame(()=>done()));
+      if(!active||signal.aborted)return;
+      if(frames<4)h.refresh();
+     }
+    }
     if(!solo&&now<(quick?32.65:87.72))audio.score(quick?45:90,now);
     preparing=false;tick(0);
     if(wasPaused){
@@ -451,7 +472,7 @@ export function exhibition(h:Hooks){
  $('cutQuick').onclick=()=>start(true);
  $('cutRain').onclick=()=>start(false,true);
  document.addEventListener('pointerdown',e=>{if(!(e.target as Element).closest('#experienceButton'))closeOptions();});
- $('tourPlay').onclick=()=>freeze(!paused);
+ playButton.onclick=()=>freeze(!paused);
  $('tourNext').onclick=()=>cut(1);$('tourPrev').onclick=()=>cut(-1);
  $('tourExit').onclick=leave;$('tourMute').onclick=toggleAudio;
  $('tourLoop').onclick=()=>{loop=!loop;controls();};

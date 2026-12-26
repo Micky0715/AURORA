@@ -1,6 +1,7 @@
 import {Conditions} from './conditions';
-import {dayCycle,finishBore,roadLight,duskSky,applyLandscape,embers,roadIllumination} from './night';
+import {dayCycle,shapeHeadlamps,finishCliff,finishBore,roadLight,duskSky,applyLandscape,embers,roadIllumination} from './night';
 import {cabinNight} from './trim';
+import {groveDraws,sparseCanopy} from './groves';
 import {realign,noPlants,hardShoulder} from './road';
 import {infrastructure} from './infrastructure';
 import {wrap,zone,tunnel,bridge,bay,height,section,grade,bankAngle} from './road-layout';
@@ -21,6 +22,7 @@ import {wiperRig} from './wipers';
 import {drivingLens} from './lens';
 import {hillsideStands} from './woodland';
 import {gloveRig} from './gauntlet';
+import {columnAngle} from './grip';
 import {HDRLoader} from 'three/addons/loaders/HDRLoader.js';
 import * as T from 'three';
 const V=T.Vector3;
@@ -33,7 +35,11 @@ function circuit(track:T.Group,biome:T.Group){
  const asphalt=track.children.find(o=>o.userData.line) as T.Mesh;
  const bank=mesh('Verge'),litter=mesh('Litter');
  const {sites,pose,length,station,alignForest}=realign(asphalt,bank,litter);
- const loader=new T.TextureLoader();
+ // Keep the map batch local to the course. A shader can link before its
+ // textures have even decoded. Rehearsing that version only warms empty slots.
+ const manager=new T.LoadingManager();
+ const loaded=new Promise<void>(resolve=>{manager.onLoad=()=>resolve();});
+ const loader=new T.TextureLoader(manager);
  function tex(id:string,color=false,repeat=1){
    const a=loader.load('./assets/lake/'+id+'.jpg');
    if(color)a.colorSpace=T.SRGBColorSpace;
@@ -41,7 +47,7 @@ function circuit(track:T.Group,biome:T.Group){
    a.repeat.setScalar(repeat);a.flipY=false;return a;
  }
  const works=infrastructure(track,pose,length,tex);
- finishBore(works.lining);
+ finishBore(works.lining);finishCliff(works.cutStone);
  const paint=new T.MeshStandardMaterial({map:tex('asphalt_02Diffuse',true),normalMap:tex('asphalt_02nor_gl'),roughnessMap:tex('asphalt_02Rough'),roughness:.856,normalScale:new T.Vector2(.65,.65),color:0xb9b8b6,side:T.DoubleSide});
  paint.onBeforeCompile=s=>{
   s.vertexShader='varying vec2 street;\n'+s.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\nstreet=uv;');
@@ -140,9 +146,28 @@ function circuit(track:T.Group,biome:T.Group){
  const reflectionVP=new T.Matrix4();
  const projection={value:reflectionVP},reflected={value:mirror.texture};
  const water=mesh('Como');
+ // Query the lake only after the near opaque occluders have filled depth.
+ // Never synchronously read pixels. If no result is ready, use the last
+ // one and keep a low-rate refresh in case the driver turns their head.
+ water.renderOrder=18;
+ let test:WebGLQuery|null=null,live=false,issued=false,visibleLake=true;
+ let measured=-100;
+ const token=WebGL2RenderingContext.ANY_SAMPLES_PASSED;
+ water.onBeforeRender=(renderer,scene,eye)=>{
+  if(eye.layers.mask!==1||issued||performance.now()-measured<46)return;
+  const gl=renderer.getContext() as WebGL2RenderingContext;
+  if(!test)test=gl.createQuery();
+  if(!test)return;
+  gl.beginQuery(token,test);live=true;
+ };
+ water.onAfterRender=renderer=>{
+  if(!live)return;
+  const gl=renderer.getContext() as WebGL2RenderingContext;
+  gl.endQuery(token);live=false;issued=true;measured=performance.now();
+ };
  water.material=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{time,sun:{value:lightDir},reflected,project:projection},
  vertexShader:`varying vec3 pt;varying vec3 ray;varying vec4 hit;uniform mat4 project;
- void main(){pt=position;vec4 w=modelMatrix*vec4(position,1.);ray=(w.xyz-cameraPosition)*mat3(modelMatrix);hit=project*w;gl_Position=projectionMatrix*viewMatrix*w;}`,
+ void main(){pt=position;vec4 w=modelMatrix*vec4(position,1.);ray=(w.xyz-cameraPosition)*mat3(modelMatrix);hit=project*vec4(position,1.);gl_Position=projectionMatrix*viewMatrix*w;}`,
  fragmentShader:`varying vec3 pt;varying vec3 ray;varying vec4 hit;uniform vec3 sun;uniform float time;uniform sampler2D reflected;
  float hash(vec2 p){vec3 q=fract(p.xyx*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
  float noise(vec2 x){vec2 i=floor(x),a=fract(x);a=a*a*(3.-2.*a);return mix(mix(hash(i),hash(i+vec2(1,0)),a.x),mix(hash(i+vec2(0,1)),hash(i+1.),a.x),a.y);}
@@ -319,6 +344,14 @@ function circuit(track:T.Group,biome:T.Group){
    diffuseColor.rgb=mix(diffuseColor.rgb*(.62+leaf*.77),vec3(.084,.046,.022)*(.76+.23*sin(u.x*79.+u.y*63.+u.z)),bark);`);
  };
  const near=species.slice(0,3).map(g=>group(g,cover,400,true));
+ const lightCrown=sparseCanopy(crown);
+ const distribute=[
+  groveDraws(track,wood,11,false,proto('BoughMid'),53,proto('BoughMid')),
+  groveDraws(track,leaf,11,true,lightCrown,53,sparseCanopy(lightCrown)),
+  groveDraws(track,undergrowth,16,true,lightCrown,29),
+  ...near.map((o,i)=>groveDraws(track,o,20,true,proto(['AbiesMid','FagusMid','PopulusMid'][i]),34)),
+  ...grass.map(o=>groveDraws(track,o,164,true))
+ ];
  const shade=(s:number,pine:boolean)=>pine?earth.setHSL(.218+s*.036,.28,.21+s*.16,T.SRGBColorSpace):earth.setHSL(.031+.095*s,.49+s*.33,.32+.23*s,T.SRGBColorSpace);
  // Long views across the lake need an irregular treeline right down to
  // the shore. Retain the Blender grove's actual shoreline coordinates.
@@ -330,7 +363,7 @@ function circuit(track:T.Group,biome:T.Group){
   }
  }
  const distantBlend=new T.Vector2(86,148);
- const far=hillsideStands(track,[...seeds,...shore],lightDir,distantBlend);
+ const far=hillsideStands(track,[...seeds,...shore,...works.outcrop],lightDir,distantBlend,loader);
 
  function thicken(p:T.Vector3){
   for(const m of near)m.count=0;
@@ -419,7 +452,7 @@ function circuit(track:T.Group,biome:T.Group){
      undergrowth.setMatrixAt(undergrowth.count++,object.matrix);
    }
    // A pair of overhanging trees frames the first cove.
-   for(const metre of [3,28,43,67,94,137,162,202,245,405,421,517,588,701,748,838,916,999,1078,1188,1270,1319,1402,1550,1594,1651]){
+   for(const metre of [3,28,43,67,94,137,162,202,245,405,421,517,588,701,748,838,916,1008,1078,1188,1270,1319,1402,1550,1594,1651]){
     if(noPlants(metre)||bay(metre)>.0)continue;
     const q=pose(metre,-5.92,-.45);if(q.p.distanceToSquared(p)>renderQuality.trees**2)continue;
     object.position.copy(q.p);object.scale.set(4.1,3.3+.45*Math.sin(metre),4.1);object.rotation.y=q.yaw+1.4+.23*Math.sin(metre);
@@ -437,7 +470,8 @@ function circuit(track:T.Group,biome:T.Group){
      object.updateMatrix();o.setMatrixAt(o.count++,object.matrix);
     }
    }
-   for(const m of [wood,leaf,undergrowth,stones,...ferns,posts,caps,marks]){m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}
+   for(const refresh of distribute)refresh(p);
+   for(const m of [stones,...ferns,posts,caps,marks]){m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}
  }
  const stands={update,stats:()=>({count,grass:grass.map(g=>g.count),trees:wood.count,near:near.map(a=>a.count),far:far.reduce((n,a)=>n+a.count,0),passes})};
  const skyline=new T.Group();
@@ -462,11 +496,15 @@ function circuit(track:T.Group,biome:T.Group){
   gl_FragColor=vec4(vec3(1.,.655,.258),.48*pow(max(0.,1.-d*2.),3.)+.39*exp(-d*25.)+.81*(1.-smoothstep(.015,.022,d)));}`
  }));
  aureole.position.copy(lightDir).multiplyScalar(180);aureole.lookAt(0,0,0);skyline.add(aureole);
- sky.name='Sky';sky.renderOrder=-10;skyline.add(sky);
+ // Let the opaque car and road fill depth first. On the cockpit camera
+ // most mountain and sky pixels would otherwise be overwritten immediately.
+ ridges.forEach((r,i)=>r.renderOrder=22+i);
+ sky.name='Sky';sky.renderOrder=29;skyline.add(sky);
  duskSky(sky.material);
  applyLandscape(water.material as T.ShaderMaterial,ridges,far);
  const shorelinePins=embers(track,pose,length);
- const wetView=wetReflection([sky,...ridges,...far,wood,leaf,posts,marks,shorelinePins,...works.strata]);
+ shapeHeadlamps(track);
+ const wetView=wetReflection(track,[sky,...ridges,...far,wood,leaf,posts,marks,shorelinePins,...works.strata]);
  function trimLight(sun:number){
   (litter.material as T.MeshStandardMaterial).emissive.setRGB(.081*sun,.023*sun,.002*sun);
   leaves.emissive.setHex(0x200f03).multiplyScalar(sun);
@@ -487,11 +525,27 @@ function circuit(track:T.Group,biome:T.Group){
  for(const o of [sky,...ridges,...far,wood,leaf])o.layers.enable(6);
  mirrorEye.layers.set(6);
  let passes=0;
- let refreshAt=-1;
- function reflect(renderer:T.WebGLRenderer,scene:T.Scene,eye:T.PerspectiveCamera){
+ let refreshAt=-1,insideRock=false;
+ const outside=[...ridges,...far,bank,sky,water,shoreline,litter,drifts];
+ function enclosure(depth:number){
+  // Even the longest outer-to-inner chord of this bend is shorter than
+  // 160 metres. Exclude only the distant terrain, never the road or trim.
+  const hidden=depth>162;
+  if(hidden===insideRock)return;
+  insideRock=hidden;
+  for(const o of outside)o.visible=!hidden;
+  if(!hidden)refreshAt=-1;
+ }
+ function reflect(renderer:T.WebGLRenderer,scene:T.Scene,eye:T.PerspectiveCamera,roadDrawn=false,force=false){
   const now=performance.now();
   if(mirror.width!==renderQuality.water){mirror.setSize(renderQuality.water,Math.round(renderQuality.water*.5625));refreshAt=-1;}
-  if(now<refreshAt)return;
+  const gl=renderer.getContext() as WebGL2RenderingContext;
+  if(test&&issued&&gl.getQueryParameter(test,gl.QUERY_RESULT_AVAILABLE)){
+   const on=!!gl.getQueryParameter(test,gl.QUERY_RESULT);
+   if(on&&!visibleLake)refreshAt=-1;
+   visibleLake=on;issued=false;
+  }
+  if(!force&&(now<refreshAt||refreshAt>0&&(!visibleLake&&now<refreshAt+128||roadDrawn&&now<refreshAt+16)))return;
   refreshAt=now+renderQuality.rate;
   const target=renderer.getRenderTarget(),refresh=renderer.shadowMap.autoUpdate,dirty=renderer.shadowMap.needsUpdate;
   const plane=new V(0,1,0).applyQuaternion(track.quaternion);
@@ -502,7 +556,10 @@ function circuit(track:T.Group,biome:T.Group){
   mirrorEye.up.copy(up);mirrorEye.lookAt(ahead.add(mirrorEye.position));
   mirrorEye.projectionMatrix.copy(eye.projectionMatrix);
   mirrorEye.projectionMatrixInverse.copy(eye.projectionMatrixInverse);mirrorEye.updateMatrixWorld();
-  reflectionVP.multiplyMatrices(mirrorEye.projectionMatrix,mirrorEye.matrixWorldInverse);
+  // Keep the reflected image anchored to the sampled world, even on a
+  // frame where only the car-relative transform has moved.
+  water.updateWorldMatrix(true,false);
+  reflectionVP.multiplyMatrices(mirrorEye.projectionMatrix,mirrorEye.matrixWorldInverse).multiply(water.matrixWorld);
   renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=false;
   try{renderer.setRenderTarget(mirror);renderer.clear();renderer.render(scene,mirrorEye);passes++}
   finally{renderer.setRenderTarget(target);renderer.shadowMap.autoUpdate=refresh;renderer.shadowMap.needsUpdate=dirty}
@@ -551,18 +608,25 @@ function circuit(track:T.Group,biome:T.Group){
    const now=performance.now(),target=gl.getRenderTarget(),refresh=gl.shadowMap.autoUpdate,dirty=gl.shadowMap.needsUpdate;
    gl.shadowMap.autoUpdate=false;gl.shadowMap.needsUpdate=false;
    try{
-    for(const v of views){
+    // Draw a newly visible mirror immediately. Thereafter service the
+    // oldest visible insert first so they do not spike on the same frame.
+    let painted=false;
+    const queue=[...views].sort((a,b)=>a.last-b.last);
+    for(const v of queue){
      v.surface.updateWorldMatrix(true,false);
      if(!frustum.intersectsObject(v.surface)){v.last=-1;continue}
      if(v.last>=0&&now-v.last<renderQuality.mirrors&&travel!==0)continue;
      if(v.last>=0&&travel===0&&now-v.last<50)continue;
-     if(lastLake<0||lakeSky!==sky.material.uniforms.loaded.value||
-        (now-lastLake>=Math.max(145,renderQuality.mirrors*5)&&Math.abs(lakeTravel-travel)>.85)){
+     if(v.last>=0&&painted)continue;
+     painted=true;
+     if(!insideRock&&(lastLake<0||lakeSky!==sky.material.uniforms.loaded.value||
+        (now-lastLake>=Math.max(145,renderQuality.mirrors*5)&&Math.abs(lakeTravel-travel)>.85))){
        const normal=new V(0,1,0).applyQuaternion(track.quaternion);
        rearSky.position.set(0,1.08,-.19);rearSky.position.addScaledVector(normal,-2*(rearSky.position.dot(normal)-track.position.dot(normal)+1.5));
        rearSky.up.set(0,1,0).reflect(normal);
        rearSky.lookAt(new V(0,-.11,-1).reflect(normal).add(rearSky.position));rearSky.updateMatrixWorld();
-       rearVP.multiplyMatrices(rearSky.projectionMatrix,rearSky.matrixWorldInverse);
+       water.updateWorldMatrix(true,false);
+       rearVP.multiplyMatrices(rearSky.projectionMatrix,rearSky.matrixWorldInverse).multiply(water.matrixWorld);
        gl.setRenderTarget(rearLake);gl.clear();gl.render(world,rearSky);
        lastLake=now;lakeTravel=travel;lakeSky=sky.material.uniforms.loaded.value;
      }
@@ -584,7 +648,7 @@ function circuit(track:T.Group,biome:T.Group){
  function warmViews(renderer:T.WebGLRenderer,world:T.Scene){
   const target=renderer.getRenderTarget(),subset=new T.Group();
   const eye=new T.PerspectiveCamera();
-  eye.layers.set(6);eye.layers.enable(7);
+  eye.layers.set(7);
   for(const group of [track,skyline])group.traverse(o=>{
    if((o as T.Mesh).isMesh&&o.layers.test(eye.layers))subset.children.push(o);
   });
@@ -593,7 +657,7 @@ function circuit(track:T.Group,biome:T.Group){
    return renderer.compileAsync(subset,eye,world);
   }finally{renderer.setRenderTarget(target);}
  }
- return {track,skyline,wetView,aureole,trimLight,pose,length,works,stands,survey:{sites,seeds,nearSites,station},reflect,rearViews,warmViews,skyMaterial:sky.material};
+ return {loaded,track,skyline,wetView,aureole,trimLight,pose,length,works,stands,enclosure,survey:{sites,seeds,nearSites,station},reflect,rearViews,warmViews,skyMaterial:sky.material};
 }
 
 export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.WebGLRenderer,route:T.Group,biome:T.Group,instrument:T.BufferGeometry,carMeshes:T.Mesh[],grip:T.Group,vehicle:Vehicle,audio:Soundstage,dispatch:(a:Action)=>unknown,enter:(active:boolean)=>void){
@@ -648,8 +712,23 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
  const rainfall=wetGlass(renderer,water,carMeshes);
  const lens=drivingLens(renderer,rainfall);
  let angularSpeed=0,roadAngle=0;
+ const runningGear:T.Object3D[]=[],culled:T.Object3D[]=[];
+ scene.traverse(o=>{
+  if(['rim','brakes'].includes(o.userData.assembly)||carMeshes.includes(o as T.Mesh)&&/^(wheel|brakes|rim)_/.test(o.name))runningGear.push(o);
+ });
  function draw(){
-  lens.render(scene,camera,sunVector.subVectors(daylight.position,daylight.target.position).normalize(),paused?0:speed,paused?0:angularSpeed,external,climate.exposure);
+  // The cabin and closed arches occlude the running gear. Do not submit
+  // the detailed rotor and spokes in this one pass, including its shadows.
+  // Spin is still updated and the inset, open-door and exterior keep it.
+  if(!priming&&!external&&!scenic&&!vehicle.positions.doorL&&!vehicle.positions.doorR){
+   for(const o of runningGear)if(o.visible){o.visible=false;culled.push(o);}
+  }
+  try{
+   lens.render(scene,camera,sunVector.subVectors(daylight.position,daylight.target.position).normalize(),paused?0:speed,paused?0:angularSpeed,external,climate.exposure);
+  }finally{
+   for(const o of culled)o.visible=true;
+   culled.length=0;
+  }
  }
  const surface=document.querySelector('canvas')!;
  let lookX=0,lookY=0,autoYaw=0,autoUntil=0,side=1,previewUntil=0;
@@ -711,10 +790,8 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
    const shadows=renderer.shadowMap,refresh=shadows.autoUpdate,dirty=shadows.needsUpdate;
    shadows.autoUpdate=false;shadows.needsUpdate=false;
    try{
-    renderer.setScissorTest(true);renderer.setViewport(x,y,w,h);renderer.setScissor(x,y,w,h);
-    renderer.render(scene,preview);
+    lens.renderSide(scene,preview,x,y,w,h);
    }finally{
-    renderer.setScissorTest(false);renderer.setViewport(0,0,width,height);
     shadows.autoUpdate=refresh;shadows.needsUpdate=dirty;
    }
  }
@@ -743,7 +820,7 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
  driveGroup.add(sill);
  driveGroup.add(sun,daylight,daylight.target,skylight);
  // Integrate scattering at depth-tested slices. Shadow comparisons use the live sun map.
- for(const source of [sun,daylight]){source.layers.enable(6);source.layers.enable(7);source.layers.enable(9);}
+ for(const source of [sun,daylight]){source.layers.enable(6);source.layers.enable(7);source.layers.enable(8);source.layers.enable(9);}
  const invView=new T.Matrix4(),invP=new T.Matrix4(),sunVector=new V();
  const shafts=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,
   uniforms:{zMap:{value:null},sunVP:{value:daylight.shadow.matrix},invView:{value:invView},invP:{value:invP},source:{value:sunVector}},
@@ -830,7 +907,7 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
    speed=travel=heading=steer=guided=0;offset=-1.53;gear=1;rpm=900;pause(false);atmosphere();
  }
  const indoor=scene.environment;
- let outdoor:T.Texture|null=null;
+ let outdoor:T.Texture|null=null,skyReady:Promise<void>|undefined;
  function buildRoad(){
   if(!course){
     course=circuit(route,biome);
@@ -844,7 +921,7 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
     const initial=generator.fromScene(probe,.03);outdoor=initial.texture;
     generator.dispose();
     const skyMaterial=course.skyMaterial;
-    new HDRLoader().loadAsync('./assets/kloppenheim_03_puresky_2k.hdr').then(hdr=>{
+    skyReady=new HDRLoader().loadAsync('./assets/kloppenheim_03_puresky_2k.hdr').then(hdr=>{
      hdr.wrapS=T.RepeatWrapping;
      skyMaterial.uniforms.dome.value=hdr;skyMaterial.uniforms.loaded.value=1;
      const pm=new T.PMREMGenerator(renderer);
@@ -864,21 +941,21 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
   // audio, or moving the visitor's camera. Three snapshots the variants before
   // returning a promise. The showroom can keep rendering while the GPU works.
   const lights=scene.children.filter((o):o is T.DirectionalLight=>o instanceof T.DirectionalLight&&o.castShadow);
-  const before=scene.environment,atmosphere=scene.fog;
+  const before=scene.environment,atmosphere=scene.fog,hasDisplay=display.visible;
   try{
-   driveGroup.visible=true;
+   driveGroup.visible=display.visible=true;
    scene.fog=fog;scene.environment=outdoor;
    lights.forEach(o=>o.castShadow=false);rear?.enable(true);
-   warming=Promise.all([course.warmViews(renderer,scene),course.wetView.warm(renderer,scene),lens.warm(scene,camera),renderer.compileAsync(scene,camera)]).catch(()=>undefined);
+   warming=Promise.all([course.warmViews(renderer,scene),course.wetView.warm(renderer,scene),lens.warm(scene,camera)]).catch(()=>undefined);
   }finally{
-   driveGroup.visible=false;
+   driveGroup.visible=false;display.visible=hasDisplay;
    scene.fog=atmosphere;scene.environment=before;
    lights.forEach(o=>o.castShadow=true);rear?.enable(false);
   }
   return warming;
  }
  let priming=false;
- async function prime(){
+ async function prime(beforeRehearsal?:()=>void){
   // Warm a real depth/bloom pass, the planar reflections and the side view.
   // The temporary target is never displayed. Restore the showroom before
   // handing controls to the visitor. No microphone or speaker is opened.
@@ -888,7 +965,8 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
   // Indoor light counts, fog and the shadowed key differ from the road.
   // Include both morph variants. Warming only the gauge left a first-use stall.
   const indoorHands=renderer.compileAsync(hands.rig,camera,scene);
-  await Promise.all([indoorPanel,indoorHands,warm()]);
+  await Promise.all([indoorPanel,indoorHands,warm(),course.loaded,skyReady]);
+  beforeRehearsal?.();
   const old=renderer.getRenderTarget(),auto=renderer.shadowMap.autoUpdate;
   const scratch=new T.WebGLRenderTarget(32,32,{depthBuffer:true});
   const settings={...vehicle.road};
@@ -900,13 +978,19 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
    renderer.initTexture(panel.map);
    renderer.setRenderTarget(scratch);
    renderer.shadowMap.autoUpdate=true;
-   toggle(true);pause(true);pin(-1);
+   toggle(true);pause(true);pin(-1);display.visible=true;
    update(0,0,0,0);draw();inset(renderer,0,0);
+   pin(1);inset(renderer,0,0);
    // A stationary dry camera never sees the first bend, the wet glass map
    // or the highway at night. Exercise both real render paths offscreen.
    pin(0);place(18,14,2);
    update(0,0,0,0);draw();
+   // The first frame after the water pass and a subsequent cockpit-only
+   // frame also exercise distinct cached shadow programs in Three r187.
+   course.reflect(renderer,scene,camera,false,true);
+   draw();draw();
    Object.assign(vehicle.road,{time:1,rain:.72});
+   rear?.enable(true); // Force the reverse bridge view even during the mirror throttle.
    place(1004,24,4,-1.53,.81);
    update(0,0,1,0);draw();
   }finally{
@@ -915,7 +999,7 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
    renderer.shadowMap.autoUpdate=auto;
    scratch.dispose();
    if(active)toggle(false);
-   priming=false;
+   display.visible=false;priming=false;
   }
  }
  function toggle(value:boolean,destination?:GainNode){
@@ -1036,8 +1120,9 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
   const curve=pose(travel+7).yaw-yaw;
   const assist=clamp(Math.atan2(Math.sin(curve),Math.cos(curve))*3.45,-.47,.47);
   if(!paused)guided=T.MathUtils.damp(guided,steer*.84+assist*Math.min(1,speed*.17)*(1-Math.abs(steer)),10,dt);
-  hands.finger(sim.finger,sim.reach,sim.pull);
-  hands.pose(-guided*.926,scenic||external,seating.preferences.driver);
+  const rimAngle=columnAngle(guided);
+  hands.finger(sim.finger,sim.reach,sim.pull,rimAngle);
+  hands.pose(rimAngle,scenic||external,seating.preferences.driver);
   previewUntil=Math.max(0,previewUntil-dt);autoUntil=Math.max(0,autoUntil-dt);if(speed>.15)autoUntil=0;
   autoYaw=T.MathUtils.damp(autoYaw,autoUntil>0?side*1.45-lookX:0,7,dt);
   const roadCamera=external?'chase':scenic?'scenic':'inside';
@@ -1051,8 +1136,17 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
   if(shoulder&&!external&&!scenic)seating.insert(camera,shoulder,sim.pull,hands.angle);
   if(directRoad)directRoad();
   roadGloss.update(external,travel,dt>0&&!paused);
-  course.wetView.render(renderer,scene,camera,climate.wet,paused?0:dt,priming);
-  course.reflect(renderer,scene,camera);rear?.update(camera,scenic||external,travel);
+  // All auxiliary eyes share the same transforms. Refresh the full graph
+  // once, then restore Three's normal behaviour for the final cockpit pass.
+  course.enclosure(bore.depth);
+  const auto=scene.matrixWorldAutoUpdate;
+  scene.updateMatrixWorld();
+  scene.matrixWorldAutoUpdate=false;
+  try{
+   const roadDrawn=course.wetView.render(renderer,scene,camera,climate.wet,paused?0:dt,priming);
+   if(bore.depth<58||priming)course.reflect(renderer,scene,camera,!!roadDrawn&&!priming);
+   rear?.update(camera,scenic||external,travel);
+  }finally{scene.matrixWorldAutoUpdate=auto;}
   optics.beam.value.copy(solarDirection).applyQuaternion(track.quaternion).normalize().multiplyScalar(1-.41*climate.dark-.32*climate.rainIntensity);
   optics.drivingGlass.value=external||scenic?0:1;
   optics.lampBrake.value=T.MathUtils.damp(optics.lampBrake.value,brake,18,dt);

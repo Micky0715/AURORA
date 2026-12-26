@@ -1,0 +1,256 @@
+[
+ [
+  "entry",
+  true,
+  [
+   3.14,
+   true
+  ]
+ ],
+ [
+  "mirror-update",
+  true,
+  [
+   126,
+   124,
+   0
+  ]
+ ],
+ [
+  "look",
+  true,
+  0.8400000286102295
+ ],
+ [
+  "right mirror",
+  true,
+  [
+   239,
+   182,
+   94
+  ]
+ ],
+ [
+  "centre",
+  true,
+  ""
+ ],
+ [
+  "left",
+  true,
+  ""
+ ],
+ [
+  "right",
+  true,
+  ""
+ ],
+ [
+  "full",
+  true,
+  18
+ ],
+ [
+  "none",
+  true,
+  0
+ ],
+ [
+  "compact",
+  true,
+  18
+ ],
+ [
+  "fit restored",
+  true,
+  {
+   "position": [
+    0.342,
+    0.9600457649505065,
+    -0.11399999999999999
+   ],
+   "vfov": 63.08828455525376,
+   "height": -0.004,
+   "forward": 0.034,
+   "pitch": -0.158824961931484,
+   "horizontal": 95,
+   "driver": "compact",
+   "feedback": true
+  }
+ ],
+ [
+  "quick-L",
+  true,
+  [
+   1567.3999999999069,
+   132.59999999962747,
+   true
+  ]
+ ],
+ [
+  "quick-R",
+  true,
+  [
+   1521.6999999997206,
+   42.299999999813735,
+   true
+  ]
+ ],
+ [
+  "pin1",
+  true,
+  ""
+ ],
+ [
+  "pin-1",
+  true,
+  ""
+ ],
+ [
+  "pin0",
+  true,
+  ""
+ ],
+ [
+  "scenic",
+  true,
+  ""
+ ],
+ [
+  "touch-gas",
+  true,
+  2.933562122224125
+ ],
+ [
+  "touch-brake",
+  true,
+  0
+ ],
+ [
+  "restart",
+  true,
+  ""
+ ],
+ [
+  "quality medium",
+  true,
+  {
+   "hdr": true,
+   "msaa": 2,
+   "width": 1702,
+   "height": 958,
+   "shutterDistance": 0
+  }
+ ],
+ [
+  "quality low",
+  true,
+  {
+   "hdr": true,
+   "msaa": 0,
+   "width": 1306,
+   "height": 735,
+   "shutterDistance": 0
+  }
+ ],
+ [
+  "quality high",
+  true,
+  {
+   "hdr": true,
+   "msaa": 4,
+   "width": 1920,
+   "height": 1080,
+   "shutterDistance": 0
+  }
+ ],
+ [
+  "movement",
+  true,
+  [
+   38.17709756665857,
+   161.3934081176109,
+   5,
+   1
+  ]
+ ],
+ [
+  "probe",
+  true,
+  {
+   "faces": 115,
+   "cycles": 19,
+   "active": true
+  }
+ ],
+ [
+  "coast",
+  true,
+  ""
+ ],
+ [
+  "pause",
+  true,
+  ""
+ ],
+ [
+  "打开两边的车门",
+  true,
+  "车辆正在行驶，请先停车"
+ ],
+ [
+  "lock",
+  true,
+  ""
+ ],
+ [
+  "主驾车窗开一半",
+  true,
+  "主驾车窗开度 50%"
+ ],
+ [
+  "再开大一点",
+  true,
+  "主驾车窗开度 70%"
+ ],
+ [
+  "另一边也一样",
+  true,
+  "副驾车窗开度 70%"
+ ],
+ [
+  "brake",
+  true,
+  ""
+ ],
+ [
+  "车窗全部关上",
+  true,
+  "两侧车窗已关闭"
+ ],
+ [
+  "把副驾车窗打开一半",
+  true,
+  "副驾车窗开度 50%"
+ ],
+ [
+  "arrow gas",
+  true,
+  ""
+ ],
+ [
+  "space brake",
+  true,
+  ""
+ ],
+ [
+  "home",
+  true,
+  "front"
+ ],
+ [
+  "GL",
+  true,
+  ""
+ ]
+]

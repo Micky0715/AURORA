@@ -102,10 +102,75 @@ press('x');until('d.scenic');press('x');until('!d.scenic&&!d.external')
 p.keyboard.down('s');until('d.speed===0');p.keyboard.up('s')
 result['returnMs']=leave()
 memory('return')
+def rainy():
+ # The same 30 second drive used by the release. No rAF substitution or frame capture.
+ ev("""()=>{window.samples=[];window.edge=null;window.wetCuts={};let last=0,lastState='',idx=0,frame=0;
+ const read=ts=>{
+    const m=auroraMeasurement,t=m.tour,v=m.vehicle,d=m.drive;
+    if(t.error){window.edge=t.error;return;}
+    const base=window.wetCuts;
+    if(t.running&&!t.preparing){
+     if(!base.first){base.first=performance.now();base.firstTick=ts;}
+     if(last){
+       const f=window.lab?.log?.at(-1)||[];
+       samples.push([t.now,ts-last,...f.slice(1),v.speed,d.travel,v.rpm,v.gear,d.climate.time,d.climate.rainIntensity,
+        d.climate.rain,d.climate.wet,d.climate.tunnel,d.rain.position,d.rain.cycles,d.rain.hits,d.rain.erased,
+        d.rain.count,m.audio.peak,d.finger.load,d.powertrain.blip,m.audio.zone.gain,d.external]);
+     }
+     const state=d.section;
+     if(state!==lastState){base['section-'+idx++]=[state,t.now,d.travel];lastState=state;}
+     last=ts;
+    }
+    if(t.transferred){base.finish=performance.now();base.finishTick=ts;window.edge='ok';return}
+    requestAnimationFrame(read);
+ };
+ window._longTasks.splice(0);
+ if(window.lab)lab.log.splice(0);
+ document.getElementById('cutRain').addEventListener('click',()=>{window.wetCuts.click=performance.now();requestAnimationFrame(read)},{once:true})
+ }""")
+ click('#pickCut')
+ if not p.locator('#cleanCapture').is_checked():click('#cleanCapture')
+ click('#cutRain')
+ samples=[]
+ for when in [2,10,18,22,28]:
+  until('m.tour.now>'+str(when)+'||!!window.edge',18500)
+  samples.append([get()['tour']['now'],gpu()])
+ until('!!window.edge',11500)
+ meta=ev('()=>({edge:window.edge,times:wetCuts,data:samples,tasks:_longTasks,final:auroraMeasurement})')
+ meta['gpu']=samples
+ cut=meta['times']
+ meta['clickToFirstMs']=round(cut['first']-cut['click'],2)
+ data=meta.pop('data')
+ result['rain']=meta
+ meta['fields']=['t','dt']+(['calls','triangles','geometries','textures','programs'] if 'audit' in flags else [])+['speed','distance','rpm','gear','time','rainIntensity','rain','wet','tunnel','blade','cycles','hits','erased','count','peak','pull','blip','reflection','external']
+ for item in data:assert len(item)==len(meta['fields'])
+ col=meta['fields'].index
+ def span(name,start,end):
+  rows=[r for r in data if start<=r[0]<end]
+  ms=sorted(r[1] for r in rows)
+  def quant(n):return round(ms[int(n*(len(ms)-1))],3)
+  rec=dict(frames=len(ms),ms=round(sum(ms),3),fps=round(len(ms)*1000/sum(ms),2),p50=quant(.5),p95=quant(.95),p99=quant(.99),max=quant(1),over33=sum(x>33.433 for x in ms),over50=sum(x>50 for x in ms))
+  if 'audit' in flags:
+   for stat in ['calls','triangles','geometries','textures','programs']:
+    vals=[r[col(stat)] for r in rows];rec[stat]=median(vals);rec[stat+'Max']=max(vals)
+  result['sections'][name]=rec
+  print(name,rec['frames'],rec['fps'],rec['p95'],rec['p99'],rec['max'],rec.get('calls'),flush=True)
+ span('rainAll',0,30.1);span('approach',0,5.9);span('shelter',6.25,19.4);span('exit',19.7,24);span('parked',27,30.1)
+ meta['frames']=[[round(x,5) if isinstance(x,float) else x for x in r] for r in data]
+ save()
+ assert meta['edge']=='ok' and meta['final']['vehicle']['speed']==0 and meta['final']['tour']['clean']
+ assert not any(r[col('external')] for r in data)
+ assert max(r[col('rain')] for r in data)>.7 and max(r[col('tunnel')] for r in data)>.99
+ assert max(r[col('pull')] for r in data)>.95 and max(r[col('blip')] for r in data)>.2
+ assert max(r[col('erased')] for r in data)>20 and len({r[col('hits')] for r in data if 7<r[0]<19})==1
+ assert meta['final']['audio']['contexts']==1
+ memory('rain')
+ click('#takeHome');ready();memory('restored')
+if 'rain' in flags:rainy()
 if 'cycles' in flags:
  for i in range(1,5):
   press('Shift+t');until('m.tour.running&&m.tour.now>.3')
-  for k in range(1,8):
+  for k in range(1,10):
    press('ArrowRight')
    until('m.tour.index==='+str(k)+'&&!m.tour.preparing')
   p.wait_for_timeout(170)
@@ -115,4 +180,21 @@ if 'cycles' in flags:
   memory('cycle'+str(i))
   result['stats'][str(i)]=get()['audio']
   save()
+if 'tiers' in flags:
+ # Preserve the High report, including timing of startup, manual and repeated
+ # transitions. Change only quality and take the continuous drive again.
+ assert 'rain' in flags and preset=='high'
+ for q in ['medium','low']:
+  click('[data-menu=tools]')
+  if not ev('document.querySelector("#mixSettings").open'):click('#mixSettings > summary')
+  p.select_option('#mixSettings [data-quality]',q)
+  click('#closeTools')
+  until(f"m.quality==='{q}'&&m.samples===8")
+  label='benchmark-'+q
+  result={'browser':b.version,'flags':sorted((flags-{'high'})|{q}),'adapter':adapter,
+          'baselineGPU':baseline,'sections':{},'stats':{},'memory':{},
+          'note':'Same session. Quality selector changed in the showroom after testing High.'}
+  memory('preset')
+  rainy()
+  assert result['rain']['final']['quality']==q
 print("verified",get()['view'],len(errors))

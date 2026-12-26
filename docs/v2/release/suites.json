@@ -1,0 +1,114 @@
+[
+ {
+  "suite": "showroom",
+  "result": "pass",
+  "wallSeconds": 164.06,
+  "browser": "162.0.8222.0 ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.8142) ['audit', 'hd', 'high', 'idle']",
+  "file": "showroom.json"
+ },
+ {
+  "suite": "road_controls",
+  "result": "pass",
+  "wallSeconds": 89.09,
+  "browser": "162.0.8222.0 ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.8142) ['hd', 'high', 'idle', 'prod']",
+  "file": "road.json"
+ },
+ {
+  "suite": "mechanisms",
+  "result": "pass",
+  "wallSeconds": 119.41,
+  "browser": "162.0.8222.0 ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.8142) ['audit', 'hd', 'high', 'idle']",
+  "file": "strokes.json"
+ },
+ {
+  "suite": "conversation",
+  "result": "pass",
+  "wallSeconds": 73.86,
+  "browser": "162.0.8222.0 ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.8142) ['hd', 'high', 'idle', 'prod']",
+  "file": "conversation.json"
+ },
+ {
+  "suite": "engines",
+  "result": "pass",
+  "wallSeconds": 104.66,
+  "browser": "162.0.8222.0 ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.8142) ['hd', 'high', 'idle', 'prod', 'replay']",
+  "file": "engines.json"
+ },
+ {
+  "suite": "voice --denied",
+  "result": "pass",
+  "wallSeconds": 83.27,
+  "browser": "162.0.8222.0 ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.8142) ['audit', 'hd', 'high', 'idle']",
+  "file": "denied.json"
+ },
+ {
+  "suite": "voice",
+  "result": "pass",
+  "wallSeconds": 76.36,
+  "browser": "162.0.8222.0 ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.8142) ['audit', 'hd', 'high', 'idle', 'replay']",
+  "file": "voice.json"
+ },
+ {
+  "suite": "handoff --missing",
+  "result": "pass",
+  "wallSeconds": 103.67,
+  "browser": "162.0.8222.0 ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.8142) ['hd', 'high', 'idle', 'missing', 'prod', 'replay']",
+  "file": "captions.json"
+ },
+ {
+  "suite": "handoff --edge",
+  "result": "pass",
+  "wallSeconds": 96.27,
+  "browser": "159.0.4402.78 ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.8142) ['edge', 'hd', 'high', 'idle', 'prod', 'replay']",
+  "file": "handoff.json"
+ },
+ {
+  "suite": "controls --quick",
+  "result": "pass",
+  "wallSeconds": 105.52,
+  "browser": "162.0.8222.0 ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.8142) ['audit', 'hd', 'high', 'idle', 'quick']",
+  "file": "controls45.json"
+ },
+ {
+  "suite": "controls",
+  "result": "pass",
+  "wallSeconds": 160.99,
+  "browser": "162.0.8222.0 ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.8142) ['audit', 'hd', 'high', 'idle']",
+  "file": "controls150.json"
+ },
+ {
+  "suite": "run_controls",
+  "result": "pass",
+  "wallSeconds": 72.06,
+  "browser": "162.0.8222.0 ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.8142) ['hd', 'high', 'idle', 'prod']",
+  "file": "controls30.json"
+ },
+ {
+  "suite": "drive --edge",
+  "result": "pass",
+  "wallSeconds": 131.19,
+  "browser": "159.0.4402.78 ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.8142) ['audit', 'edge', 'hd', 'high', 'idle']",
+  "file": "drive.json"
+ },
+ {
+  "suite": "playback --rain --clean",
+  "result": "pass",
+  "wallSeconds": 193.7,
+  "browser": "162.0.8222.0 ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.8142) ['clean', 'hd', 'high', 'idle', 'prod', 'rain']",
+  "file": "live30.json"
+ },
+ {
+  "suite": "playback --quick",
+  "result": "pass",
+  "wallSeconds": 181.67,
+  "browser": "162.0.8222.0 ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.8142) ['hd', 'high', 'idle', 'prod', 'quick']",
+  "file": "live45.json"
+ },
+ {
+  "suite": "playback",
+  "result": "pass",
+  "wallSeconds": 492.5,
+  "browser": "162.0.8222.0 ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.8142) ['hd', 'high', 'idle', 'prod']",
+  "file": "live150.json"
+ }
+]

@@ -94,9 +94,9 @@ async function setup(){
  const studio=new T.Scene();
  studio.background=new T.Color(.105,.115,.14);
  const loader=new GLTFLoader();
- const [{scene:car},{scene:kit},{scene:gallery},{scene:route},{scene:finish},{scene:biome},{scene:meadow},{scene:grip}]=await Promise.all(
-   ['Berlinetta','Atelier','Gallery','Bosco','Silk','Grove','Meadow','Corsa'].map(name=>loader.loadAsync('./assets/'+name+'.glb')));
- biome.add(meadow);
+ const [{scene:car},{scene:kit},{scene:gallery},{scene:route},{scene:finish},{scene:biome},{scene:meadow},{scene:grip},{scene:arbor}]=await Promise.all(
+   ['Berlinetta','Atelier','Gallery','Bosco','Silk','Grove','Meadow','Corsa','Arboretum'].map(name=>loader.loadAsync('./assets/'+name+'.glb')));
+ biome.add(meadow,arbor);
  const geo=(name:string)=>(gallery.getObjectByName(name) as T.Mesh).geometry;
  const flat=(name:string)=>geo(name).clone().rotateX(Math.PI/2);
  const cavity=await cavityRequest;
@@ -727,9 +727,10 @@ camera.fov=T.MathUtils.lerp(oldFov,fov,u);camera.updateProjectionMatrix();
   if(hit?.object.userData.part==='glass'&&Math.abs(hit.point.z)>1.55&&!spread)return hit.point.z>0?'lights':'tail';
   return hit?.object.userData.part;
  }
- let gesture:PointerEvent|null=null;
- canvas.onpointerdown=e=>{gesture=e.isPrimary&&e.button===0?e:null};
+ let gesture:PointerEvent|null=null,pickingReady=false;
+ canvas.onpointerdown=e=>{gesture=pickingReady&&e.isPrimary&&e.button===0?e:null};
  canvas.onpointermove=e=>{
+  if(!pickingReady)return;
   if(gesture&&Math.hypot(gesture.clientX-e.clientX,gesture.clientY-e.clientY)>6)gesture=null;
   if(!e.buttons&&!drive.active)canvas.style.cursor=(spread?!!pick(e):keys.includes(pick(e)))?'pointer':'grab';
  };
@@ -863,11 +864,36 @@ camera.fov=T.MathUtils.lerp(oldFov,fov,u);camera.updateProjectionMatrix();
  frame();updateParts();windows.begin(true);
  renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
  renderer.render(scene,camera);
- $('loading').textContent='准备试驾与音效…';
+ // Keep orbit/zoom live during asynchronous road compilation. Picking
+ // and commands remain locked until the offscreen rehearsal has restored
+ // the scene. Save the last visitor pose across that synchronous swap.
+ const orbitEye=camera.position.clone(),orbitTarget=controls.target.clone();
+ let previewFrame=0,rehearsing=false;
+ const preview=()=>{
+  if(previewFrame)return;
+  previewFrame=requestAnimationFrame(()=>{
+   previewFrame=0;
+   frame();windows.begin(true);renderer.render(scene,camera);
+  });
+ };
+ const inspectNow=()=>{
+  if(rehearsing||drive.active)return;
+  orbitEye.copy(camera.position);orbitTarget.copy(controls.target);
+  preview();
+ };
+ controls.addEventListener('change',inspectNow);
+ $('loading').textContent='可拖动查看　·　正在准备试驾与音效';
  $('loading').classList.add('preview');
  performance.mark('aurora-preview');
  await new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
- try{await Promise.all([drive.prime(),tour.ready,audio.ready])}catch(error){console.warn('Road warm-up deferred',error)}
+ try{await Promise.all([drive.prime(()=>{rehearsing=true;}).finally(()=>{
+    camera.position.copy(orbitEye);controls.target.copy(orbitTarget);controls.update();frame();
+    rehearsing=false;
+   }),tour.ready,audio.ready]);
+ }catch(error){console.warn('Road warm-up deferred',error)}
+ controls.removeEventListener('change',inspectNow);
+ if(previewFrame)cancelAnimationFrame(previewFrame);
+ camera.position.copy(orbitEye);controls.target.copy(orbitTarget);controls.update();frame();
  let last=performance.now();
  let lastInput=last,rest=0,arc=0,decelerate=0;
  const wake=()=>{
@@ -992,7 +1018,7 @@ camera.fov=T.MathUtils.lerp(oldFov,fov,u);camera.updateProjectionMatrix();
   if(drive.active)drive.draw();else renderer.render(scene,camera);
   if(drive.active)drive.inset(renderer,positions.windowL,positions.windowR);
  });
- $('loading').hidden=true;performance.mark('aurora-controls');
+ pickingReady=true;$('loading').hidden=true;performance.mark('aurora-controls');
  window.removeEventListener('keydown',protectKeys,true);
  for(const node of document.querySelectorAll<HTMLElement>('header,#dock,.assembly'))node.inert=false;
  ($('startTour') as HTMLButtonElement).disabled=false;

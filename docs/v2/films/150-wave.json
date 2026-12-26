@@ -1,0 +1,251 @@
+{
+ "name": "AURORA-Experience-2.0-150s.mp4",
+ "method": "normalized high-pass cross-correlation of decoded AAC vs original early transient or syllable; seek +/-90 ms, rate +/-0.9 percent. Negative is earlier than first matching 30 fps visual frame.",
+ "samples": 7200000,
+ "items": [
+  {
+   "event": "speech/welcome",
+   "label": "欢迎来到 AURORA。",
+   "seconds": 3.9667,
+   "webAudioDeltaMs": -6.5,
+   "waveDeltaMs": -0.417,
+   "similarity": 0.9979,
+   "slopePct": 0.1
+  },
+  {
+   "event": "speech/black",
+   "label": "换成曜石黑。",
+   "seconds": 7.2667,
+   "webAudioDeltaMs": -27.5,
+   "waveDeltaMs": -18.812,
+   "similarity": 0.9946,
+   "slopePct": 0.2
+  },
+  {
+   "event": "speech/painted",
+   "label": "曜石黑，怎么样？",
+   "seconds": 9.1,
+   "webAudioDeltaMs": -17.8,
+   "waveDeltaMs": -11.771,
+   "similarity": 0.9986,
+   "slopePct": 0.05
+  },
+  {
+   "event": "speech/doors",
+   "label": "打开两边的车门。",
+   "seconds": 17.1667,
+   "webAudioDeltaMs": -7.4,
+   "waveDeltaMs": 0.979,
+   "similarity": 0.9973,
+   "slopePct": 0.3
+  },
+  {
+   "event": "speech/panes",
+   "label": "车窗也打开一半。",
+   "seconds": 20.9667,
+   "webAudioDeltaMs": -15.1,
+   "waveDeltaMs": -9.125,
+   "similarity": 0.9982,
+   "slopePct": 0.0
+  },
+  {
+   "event": "speech/engineering",
+   "label": "让我看看里面的结构。",
+   "seconds": 33.1333,
+   "webAudioDeltaMs": -25.7,
+   "waveDeltaMs": -19.583,
+   "similarity": 0.9938,
+   "slopePct": 0.2
+  },
+  {
+   "event": "speech/look",
+   "label": "带你看看里面。",
+   "seconds": 35.6,
+   "webAudioDeltaMs": -39.2,
+   "waveDeltaMs": -33.229,
+   "similarity": 0.9909,
+   "slopePct": 0.15
+  },
+  {
+   "event": "speech/enter",
+   "label": "我想坐进去。",
+   "seconds": 46.2,
+   "webAudioDeltaMs": -27.1,
+   "waveDeltaMs": -18.396,
+   "similarity": 0.9854,
+   "slopePct": 0.05
+  },
+  {
+   "event": "speech/start",
+   "label": "启动发动机。",
+   "seconds": 57.0667,
+   "webAudioDeltaMs": -30.2,
+   "waveDeltaMs": -24.188,
+   "similarity": 0.9898,
+   "slopePct": 0.1
+  },
+  {
+   "event": "speech/rev",
+   "label": "听听它的声音。",
+   "seconds": 60.5333,
+   "webAudioDeltaMs": -19.3,
+   "waveDeltaMs": -13.188,
+   "similarity": 0.9835,
+   "slopePct": 0.2
+  },
+  {
+   "event": "speech/drive",
+   "label": "AURORA，带我出去兜兜风。",
+   "seconds": 65.0667,
+   "webAudioDeltaMs": -13.6,
+   "waveDeltaMs": -7.521,
+   "similarity": 0.9958,
+   "slopePct": -0.05
+  },
+  {
+   "event": "speech/depart",
+   "label": "那就出发吧。",
+   "seconds": 68.0,
+   "webAudioDeltaMs": -14.2,
+   "waveDeltaMs": -2.854,
+   "similarity": 0.9039,
+   "slopePct": 0.65
+  },
+  {
+   "event": "speech/half",
+   "label": "有点闷，左边车窗开一半。",
+   "seconds": 71.1667,
+   "webAudioDeltaMs": 1.3,
+   "waveDeltaMs": 7.229,
+   "similarity": 0.9863,
+   "slopePct": -0.15
+  },
+  {
+   "event": "speech/more",
+   "label": "再开大一点。",
+   "seconds": 75.6333,
+   "webAudioDeltaMs": -21.6,
+   "waveDeltaMs": -15.562,
+   "similarity": 0.993,
+   "slopePct": 0.05
+  },
+  {
+   "event": "speech/match",
+   "label": "右边也一样。",
+   "seconds": 78.6667,
+   "webAudioDeltaMs": -16.2,
+   "waveDeltaMs": -10.167,
+   "similarity": 0.9907,
+   "slopePct": 0.05
+  },
+  {
+   "event": "speech/sport",
+   "label": "把车窗关上，切换运动模式。",
+   "seconds": 82.0667,
+   "webAudioDeltaMs": -8.7,
+   "waveDeltaMs": 2.688,
+   "similarity": 0.9793,
+   "slopePct": 0.5
+  },
+  {
+   "event": "speech/sportMode",
+   "label": "运动模式。",
+   "seconds": 85.2333,
+   "webAudioDeltaMs": -26.2,
+   "waveDeltaMs": -17.5,
+   "similarity": 0.9774,
+   "slopePct": -0.15
+  },
+  {
+   "event": "paddle",
+   "label": -1,
+   "seconds": 86.5333,
+   "webAudioDeltaMs": -20.3,
+   "waveDeltaMs": -14.292,
+   "similarity": 0.9127,
+   "slopePct": -0.05
+  },
+  {
+   "event": "speech/night",
+   "label": "看看夜晚的样子。",
+   "seconds": 95.8333,
+   "webAudioDeltaMs": -15.2,
+   "waveDeltaMs": -9.229,
+   "similarity": 0.978,
+   "slopePct": 0.05
+  },
+  {
+   "event": "speech/rain",
+   "label": "来点雨。",
+   "seconds": 107.1667,
+   "webAudioDeltaMs": -26.3,
+   "waveDeltaMs": -20.583,
+   "similarity": 0.9872,
+   "slopePct": 0.3
+  },
+  {
+   "event": "speech/ok",
+   "label": "好。",
+   "seconds": 108.6333,
+   "webAudioDeltaMs": -26.9,
+   "waveDeltaMs": -20.875,
+   "similarity": 0.9933,
+   "slopePct": 0.1
+  },
+  {
+   "event": "speech/heavier",
+   "label": "再大一点。",
+   "seconds": 112.7333,
+   "webAudioDeltaMs": -20.4,
+   "waveDeltaMs": -14.354,
+   "similarity": 0.9899,
+   "slopePct": 0.05
+  },
+  {
+   "event": "paddle",
+   "label": 1,
+   "seconds": 127.7333,
+   "webAudioDeltaMs": 8.6,
+   "waveDeltaMs": 14.604,
+   "similarity": 0.7462,
+   "slopePct": -0.05
+  },
+  {
+   "event": "paddle",
+   "label": -1,
+   "seconds": 133.0,
+   "webAudioDeltaMs": 1.5,
+   "waveDeltaMs": 7.458,
+   "similarity": 0.5677,
+   "slopePct": -0.05
+  },
+  {
+   "event": "paddle",
+   "label": -1,
+   "seconds": 135.9667,
+   "webAudioDeltaMs": 4.7,
+   "waveDeltaMs": 10.729,
+   "similarity": 0.5426,
+   "slopePct": 0.25
+  },
+  {
+   "event": "speech/handover",
+   "label": "接下来，交给你了。",
+   "seconds": 145.0667,
+   "webAudioDeltaMs": -28.3,
+   "waveDeltaMs": -22.375,
+   "similarity": 0.9866,
+   "slopePct": 0.0
+  }
+ ],
+ "paddle": {
+  "n": 4,
+  "maxAbsWaveMs": 14.604,
+  "minCorrelation": 0.5426
+ },
+ "speech": {
+  "n": 22,
+  "maxAbsWaveMs": 33.229,
+  "minCorrelation": 0.9039
+ }
+}

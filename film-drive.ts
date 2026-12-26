@@ -16,13 +16,14 @@ export function cockpitTake(d:Drive,t:number){
  const wet=pulse(t,108.65,111.71,113.42,116.67);
  const portal=pulse(t,116.67,119.5,122.62,125.5);
  const finger=pulse(t,125.68,127.13,128.68,130.74);
+ const release=pulse(t,131.88,132.86,133.34,134.8);
  const out=pulse(t,135.85,137.38,138.62,141.22);
  const stop=rise(t,141.23,144.47);
- const pan=-.208*sun+.878*left-.83*right-.734*sky-.072*wet-.034*portal-.162*stop;
+ const pan=-.208*sun+.878*left-.83*right-.734*sky-.072*wet-.034*portal+.049*finger-.028*release-.162*stop;
  const lift=.019+.038*sun+.029*left+.046*right-.146*cluster-.034*after+.058*sky+
-   .096*wet+.06*portal-.09*finger+.024*out+.021*stop;
+   .096*wet+.06*portal-.143*finger-.038*release+.024*out+.021*stop;
  const zoom=3.6*sun+1.7*left+1.31*right+17.8*cluster+6.4*after+2.7*sky+
-   18.6*wet+9.1*portal+7.8*finger+4.7*out+2.08*stop;
+   18.6*wet+9.1*portal+12.2*finger+3.8*release+4.7*out+2.08*stop;
  const insert=t>=85.94&&t<87.26?-1:0;
  d.follow(t);
  d.detail(zoom,lift,pan,insert);

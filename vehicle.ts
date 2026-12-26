@@ -154,7 +154,7 @@ export class Vehicle {
   for(const task of [...this.pending])task.resolve(abortReply());
   for(const k of [...this.strokes.keys()])this.setPart(k,this.positions[k],true);
  }
- private follow(channels:string[],options:Options,step:Running['step'],stop=()=>{},limit=5000):Promise<Reply>{
+ private follow(channels:string[],options:Options,step:Running['step'],stop=()=>{},limit=5000,stale?:()=>boolean):Promise<Reply>{
   if(step(0)>=1){options.progress?.(1);return Promise.resolve(pass());}
   return new Promise(resolve=>{
    const abort=()=>task.resolve(abortReply());
@@ -165,7 +165,10 @@ export class Vehicle {
     resolve(result);
    }};
    const iterate=task.step;
-   task.step=dt=>{const progress=iterate(dt);options.progress?.(Math.min(1,Math.max(0,progress)));return progress;};
+   task.step=dt=>{
+    if(stale?.()){task.resolve(abortReply());return 0;}
+    const progress=iterate(dt);options.progress?.(Math.min(1,Math.max(0,progress)));return progress;
+   };
    this.pending.add(task);
    options.signal?.addEventListener('abort',abort,{once:true});
    if(options.signal?.aborted)abort();
@@ -176,14 +179,19 @@ export class Vehicle {
   if(channels.every(k=>this.positions[k]===dest[k]&&this.targets[k]===dest[k]))return Promise.resolve(pass(true));
   // Overwriting the left window must not freeze its right sibling half
   // open. Cancel the old combined promise. Independent strokes keep moving.
-  this.replacing=channels;
-  try{this.cut(channels);}finally{this.replacing=undefined;}
+  // Matching requests share the physical stroke. A follower (e.g. tail
+  // while headlights are already rising) has its own completion signal
+  // but does not stop or re-start the original owner's motor on abort.
+  const owned=channels.filter(k=>o.snap||this.targets[k]!==dest[k]);
+  this.replacing=owned;
+  try{if(owned.length)this.cut(owned);}finally{this.replacing=undefined;}
   const from={...this.positions};
-  for(const k of channels)this.setPart(k,dest[k]!,o.snap);
+  for(const k of owned)this.setPart(k,dest[k]!,o.snap);
   return this.follow(channels,o,()=>Math.min(...channels.map(k=>{
    const to=dest[k]!;
    return this.positions[k]===to?1:Math.min(.999,1-Math.abs(to-this.positions[k])/(Math.abs(to-from[k])||1));
-  })),()=>{for(const k of channels)if(!this.replacing||this.replacing.includes(k))this.setPart(k,this.positions[k],true);});
+  })),()=>{for(const k of owned)if(!this.replacing||this.replacing.includes(k))this.setPart(k,this.positions[k],true);},
+   5000,owned.length===channels.length?undefined:()=>channels.some(k=>this.targets[k]!==dest[k]));
  }
  async execute(a:Action,o:Options={}):Promise<Reply>{
   if(o.signal?.aborted)return abortReply();

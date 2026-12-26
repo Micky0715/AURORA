@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雨夜隧道 · AURORA EXPERIENCE 2.0</title>
+<style>
+:root{color-scheme:dark;--fg:#f7f7f8;--low:#acafb7;--line:#303137;--red:#ff4b42;background:#0c0d10;color:var(--fg);font:15px/1.72 system-ui,"Microsoft YaHei",sans-serif;scroll-padding-top:83px}
+*{box-sizing:border-box}body,h1,h2,h3,p,dl,dd,figure{margin:0}a,button{color:inherit;text-decoration:none}button{border:none;background:transparent;cursor:pointer;padding:0;font:inherit;text-align:inherit}button:hover,a:hover{color:white;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:5px}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}header{position:sticky;z-index:5;top:0;background:#0c0d10f5;border-bottom:1px solid var(--line)}
+header>div,main,footer{max-width:1730px;margin:auto;padding:0 clamp(18px,4.1vw,76px)}
+header>div,nav,.flex,.steps,.cstrip,.info{display:flex;align-items:center}header>div,.flex,.info{justify-content:space-between;gap:14px}header>div{min-height:69px}.brand{font:italic 900 21px Arial;letter-spacing:.08em}.brand i,.jumper,.counter{color:var(--red)}.brand small{display:inline;font:500 11px Arial;letter-spacing:.18em;margin-left:18px;color:#aaaeb6}
+nav{gap:clamp(19px,3.5vw,56px);font-size:14px;color:#c6c8ce}.kicker,.counter{font:700 12px/1.4 "Segoe UI",Arial;letter-spacing:.2em}.kicker{color:#c8c9ce}.kicker:before{content:'';display:inline-block;width:34px;height:2px;background:var(--red);vertical-align:middle;margin-right:12px}.faint,footer{color:var(--low);font-size:13px}
+h1,h2{line-height:1.14}h1{font:italic 900 clamp(35px,4.55vw,78px)/1 Arial;letter-spacing:-.052em;margin:9px 0 0}h1 em{color:var(--red)}.headline{align-items:end;margin:34px 0 24px}.headline .faint{max-width:31em}.box{border-top:1px solid var(--line);margin-top:56px;padding-top:32px}.box h2{margin:7px 0 18px;font-size:clamp(25px,2.45vw,39px);letter-spacing:-.04em}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,26%);align-items:start;gap:clamp(20px,2.8vw,46px)}
+img{max-width:100%;display:block}#stage,#before,#after{width:100%;height:100%;object-fit:contain}#canvas,.twoup{display:block;aspect-ratio:16/9;background:#07080a;position:relative;overflow:hidden;isolation:isolate}.info{font-variant-numeric:tabular-nums;flex-wrap:wrap;margin-top:10px}.info b{font-size:16px}.info span{color:#a3a6af;font-size:12px;letter-spacing:.01em}.ruler{display:flex;align-items:center;gap:13px;margin:9px 0 0}.ruler input{width:100%;margin:auto;accent-color:var(--red);height:33px;cursor:ew-resize}
+.ruler button,.open{border:1px solid #44464c;border-radius:28px;padding:5px 15px;white-space:nowrap}.ruler button{font:600 20px Arial;border-radius:50%;width:36px;height:36px;padding:0;flex:0 0 auto;text-align:center}.open{font-size:13px}.open:hover,.ruler button:hover{background:#2c2e36;text-decoration:none}.ruler button:disabled{opacity:.4;cursor:default}
+.panel{border-top:2px solid #ec4036;padding-top:15px}.panel h3{font-size:clamp(21px,1.89vw,32px);line-height:1.3;margin:8px 0}.panel>p{font-size:14px;color:#cccfd4;margin-bottom:10px;min-height:3.44em}.panel .status{font-size:12px;color:var(--low);font-weight:600;letter-spacing:.12em}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin:11px 0 15px}dl>div{border-top:1px solid var(--line);padding:9px 0 7px}dt{font-size:12px;color:var(--low)}dd{font:italic 700 clamp(18px,1.62vw,29px)/1.3 "Segoe UI",Arial;letter-spacing:-.04em;white-space:nowrap;font-variant-numeric:tabular-nums}dd span{font:500 11px "Segoe UI";letter-spacing:.03em;color:var(--low);margin-left:5px}
+dd strong{font-weight:700}.meters{display:grid;gap:7px}.meters div{display:grid;grid-template-columns:54px 1fr 46px;gap:9px;align-items:center;font-size:13px;color:#c5c7cd}.meters b{text-align:right;font:500 14px "Segoe UI";font-variant-numeric:tabular-nums}.meters i{height:3px;background:#2c2d34}.meters u{display:block;background:#a5b3c7;height:100%}.meters .engine u{background:var(--red)}.sub{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;color:#aeb1bb;font-size:12px}.sub a,.box p a,footer a{color:#eee;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#737680}
+.steps,.cstrip{gap:6px;flex-wrap:wrap}.steps{margin-top:14px}.steps button,.cstrip button{font-size:13px;border:1px solid #35373d;padding:6px 13px;border-radius:30px;color:#c8c9d0}.steps button:hover,.cstrip button:hover,.steps [aria-current=true],.cstrip [aria-current=true]{color:#090a0c;background:#ececef;text-decoration:none}
+section .flex{flex-wrap:wrap}.twoup{user-select:none}.twoup img{pointer-events:none;position:absolute;inset:0}.twoup #before{clip-path:inset(0 calc(100% - var(--slice)) 0 0)}.twoup input{position:absolute;inset:0;margin:0;opacity:0;width:100%;height:100%;cursor:ew-resize}.twoup:focus-within{outline:2px solid #ec4036;outline-offset:3px}
+.twoup:after{content:'↔';pointer-events:none;position:absolute;left:var(--slice);height:100%;width:1px;display:flex;align-items:center;justify-content:center;font:900 26px Arial;top:0;color:#111;background:linear-gradient(0deg,#ffffff99,#fff,#ffffff99)}.twoup:before{content:'';position:absolute;background:white;width:39px;height:39px;top:50%;left:var(--slice);transform:translate(-50%,-50%);border-radius:50%;z-index:1;pointer-events:none;box-shadow:0 2px 12px #0009}.twoup:after{z-index:2}
+.cstrip{margin-bottom:19px}.caption{border-top:1px solid var(--line)}.caption h3{font-size:24px;margin:15px 0 7px}.caption p{margin:10px 0 19px;color:#c4c6ce}.caption .flex{justify-content:start}.light{color:#bfc1c8;font-size:14px;max-width:65ch}.catalog{margin-top:23px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 17px}.catalog button{display:block;width:100%;color:#fff}.catalog img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#07080a}.catalog b{display:block;font-size:15px;line-height:1.5;margin-top:12px}.catalog i{font:italic bold 13px Arial;color:var(--red);margin-right:9px}.catalog span{display:block;color:var(--low);font-size:12px;margin-top:4px}.catalog button:hover img{outline:1px solid #aaa}
+dialog{background:#111216;border:1px solid var(--line);color:var(--fg);padding:0;max-width:min(96vw,1800px);max-height:96vh}dialog::backdrop{background:#000e}dialog img{width:auto;max-height:78vh;margin:auto;object-fit:contain}dialog .flex{padding:14px 18px;flex-wrap:wrap}dialog button{margin-left:14px}dialog a{color:#e3e4e9;font-size:14px}footer{margin:56px auto 24px}footer div{border-top:1px solid var(--line);padding:18px 0}
+@media(max-width:1120px){.grid{grid-template-columns:minmax(0,1fr) minmax(258px,28%);gap:19px}.catalog{grid-template-columns:repeat(3,minmax(0,1fr))}.brand small{display:none}.headline .faint{max-width:23em}dd{font-size:21px}.sub{margin-top:9px}.panel p{font-size:13px}}
+@media(max-width:890px){.grid{grid-template-columns:minmax(0,1fr)}.headline{display:block}.headline .faint{margin-top:12px;max-width:none}.catalog{grid-template-columns:repeat(2,minmax(0,1fr))}.panel p{min-height:0}.panel{margin-top:5px}dl{grid-template-columns:repeat(4,minmax(0,1fr))}.box{margin-top:34px;padding-top:23px}.caption h3{margin-top:8px}.steps{gap:6px}}
+@media(max-width:630px){header>div{flex-direction:column;align-items:start;padding-block:10px;gap:8px}nav{width:100%;justify-content:space-between;gap:9px;font-size:13px}.brand small{display:inline;margin-left:10px;font-size:10px}.brand{font-size:18px}.headline{margin:20px 0}.headline .faint{font-size:12px}.catalog{gap:19px 11px}.catalog b{font-size:14px}.catalog span{font-size:11px}dl{grid-template-columns:repeat(2,minmax(0,1fr))}.info{gap:6px}.info span{font-size:11px}.ruler button{width:32px;height:32px}.ruler{gap:10px}.steps button,.cstrip button{font-size:12px;padding:5px 10px}.panel{padding-top:12px}dialog .flex{font-size:14px}.box{scroll-margin-top:7px}}
+</style></head>
+<body>
+<header><div><a class="brand" href="../开始使用.html">AURORA <i>///</i><small>EXPERIENCE　2.0</small></a>
+<nav><a href="#run">雨夜隧道</a><a href="#pairs">精修对照</a><a href="#frames">实机截图</a><a href="../开始使用.html#compare">成片记录 ↗</a></nav></div></header>
+<main>
+<section id="run">
+<div class="flex headline"><div><div class="kicker">01　/　RAINY NIGHT TUNNEL RUN</div><h1>雨夜隧道<em>.</em></h1></div><p class="faint">拖动时间轴，或点下方的动作。画面取自 30 秒版的浏览器原帧，数值来自同一帧的驾驶状态。最后一张为影片结束后的网页交接。</p></div>
+<div class="grid"><div>
+<a id="canvas" target="_blank" rel="noopener" title="打开原图"><img id="stage" alt="主驾驶位雨夜行车"></a>
+<div class="info"><b id="stamp"></b><span id="sample"></span><a id="full" target="_blank" class="open" rel="noopener">原图 ↗</a></div>
+<div class="ruler"><button id="back" aria-label="上一张">‹</button><input id="slide" type="range" min="0" max="900" step="1" aria-label="雨夜位置，吸附至邻近采样帧"><button id="next" aria-label="下一张">›</button></div>
+<div class="steps" id="keys"></div>
+</div><div class="panel">
+<div class="status">SPORT　 /　 手动　 /　 自动雨刮</div>
+<h3 id="cue"></h3><p id="why"></p>
+<dl><div><dt>车速</dt><dd><strong id="speed"></strong><span>km/h</span></dd></div>
+<div><dt>挡位　/　转速</dt><dd><strong id="gear"></strong><span>rpm</span></dd></div>
+<div><dt>路线里程</dt><dd><strong id="travel"></strong><span>m</span></dd></div>
+<div><dt>前挡现存水滴</dt><dd><strong id="drops"></strong><span>个</span></dd></div>
+</dl>
+<div class="meters" id="meters"></div>
+<div class="sub" id="counter"></div>
+<div class="sub">图像按事件密集取样，降挡前后可逐张观察。水滴为仿真对象计数，隧道数值表示声场混合系数。<a href="v2/finishing/tunnel.json" target="_blank">原始取样 ↗</a></div>
+</div></div>
+</section>
+<section class="box" id="pairs"><div class="kicker">02　/　BEFORE &amp; AFTER</div><h2>精修对照</h2><div class="cstrip" id="pairsList"></div>
+<div class="grid"><div><figure class="twoup" style="--slice:50%"><img id="after" alt="调整后"><img id="before" alt="调整前"><input id="divider" type="range" min="0" max="100" value="50" aria-label="左侧为早期画面，右侧为调整后"></figure><div class="info"><span>左侧　/　调整前</span><span>↔　拖动分界线</span><span>调整后　/　右侧</span></div></div>
+<div class="caption"><h3 id="subject"></h3><p id="note"></p><div class="flex"><a class="open" id="sourceA" target="_blank" rel="noopener">早期原图 ↗</a><a class="open" id="sourceB" target="_blank" rel="noopener">复查原图 ↗</a></div><div class="sub">前后画面来自不同测试轮次。路段、车速或灯光相位可能有微小差异。图片保留原画幅。<a href="../开始使用.html#accept">查看分项记录</a></div></div></div>
+</section>
+<section class="box" id="frames"><div class="kicker">03　/　CONTACT SHEET</div><h2>实机截图</h2><p class="light">按验收项排列。点开大图后用左右方向键翻页，Esc 关闭。片中时码以对应版本的开场为零点。动作连续性请结合有声成片和独立运行记录检查。</p><div class="catalog" id="catalog"></div></section>
+</main>
+<footer><div>Chrome 162　/　WebGL 2　/　实机审看资料　　<a href="../开始使用.html">返回体验指南</a>　　<a href="../开始使用.html#assets">素材来源与署名</a></div></footer>
+<dialog id="zoom"><img id="large" alt=""><div class="flex"><b id="subtitle"></b><div><a id="raw" target="_blank" rel="noopener">原图 ↗</a><button id="prevShot">上一张</button><button id="nextShot">下一张</button><button id="close">关闭 ✕</button></div></div></dialog>
+<script>
+
+
+const shots=[[0,77.4,4040,4,942,0,0,0,0,0,0,0,2079,0,73,0,"cut30-0000.jpg"],[8,77.1,4023,4,947.71,0,0,0,64,0,303,469,1870,0,75,0,"cut30-0008.jpg"],[20,78.2,4075,4,956.33,0,0,0,54,0,755,738,2045,0,77,0,"cut30-0020.jpg"],[30,79.1,4124,4,963.61,0,0,0,0,1,1122,866,2277,0,79,0,"cut30-0030.jpg"],[52,81.2,4234,4,979.95,0,0,0,24,1,1960,1232,2753,0,82,0,"cut30-0052.jpg"],[60,82.0,4275,4,985.99,0,0,0,3,2,2280,1318,2754,0,82,0,"cut30-0060.jpg"],[73,83.3,4341,4,995.94,0,0,0,98,2,2766,1539,2835,0,84,0,"cut30-0073.jpg"],[90,84.9,4425,4,1009.17,0,0,0,9,3,3442,1769,2998,0,85,0,"cut30-0090.jpg"],[110,86.5,4513,4,1025.05,0,0,0,19,3,4238,2182,3056,0,86,0,"cut30-0110.jpg"],[120,87.2,4550,4,1033.1,0,0,0,21,4,4632,2269,3171,4,87,0,"cut30-0120.jpg"],[142,88.3,4609,4,1050.99,0,0,0,0,4,5523,2692,3225,15,88,0,"cut30-0142.jpg"],[149,88.5,4620,4,1056.72,0,0,0,0,5,5652,2692,3174,24,88,0,"cut30-0149.jpg"],[150,88.6,4622,4,1057.54,0,0,0,0,5,5652,2692,3141,27,88,0,"cut30-0150.jpg"],[153,88.7,4627,4,1060.0,0,0,0,0,5,5652,2692,3041,36,86,0,"cut30-0153.jpg"],[180,90.3,4710,4,1082.35,0,0,0,0,5,5652,2692,2173,100,42,0,"cut30-0180.jpg"],[181,90.4,4714,4,1083.19,0,0,0,0,5,5652,2692,2142,100,40,0,"cut30-0181.jpg"],[208,92.3,4814,4,1106.02,0,0,0,0,5,5652,2692,1681,100,5,0,"cut30-0208.jpg"],[210,92.4,4820,4,1107.73,0,0,0,0,5,5652,2692,1657,100,5,0,"cut30-0210.jpg"],[238,93.2,4870,4,1131.85,0,0,0,0,5,5652,2692,1366,100,5,0,"cut30-0238.jpg"],[240,93.1,4866,4,1133.57,0,0,0,0,5,5652,2692,1345,100,5,0,"cut30-0240.jpg"],[270,91.4,4776,4,1159.21,0,0,0,0,5,5652,2692,1071,100,5,0,"cut30-0270.jpg"],[300,89.4,4672,4,1184.3,0,0,0,0,5,5652,2692,854,100,5,0,"cut30-0300.jpg"],[304,89.1,4660,4,1187.61,0,0,0,0,5,5652,2692,830,100,5,0,"cut30-0304.jpg"],[316,88.6,4632,4,1197.48,0,0,0,0,5,5652,2692,760,100,5,0,"cut30-0316.jpg"],[318,88.6,4627,4,1199.12,1,0,20,0,5,5652,2692,751,100,5,0,"cut30-0318.jpg"],[320,88.5,4623,4,1200.76,1,0,94,0,5,5652,2692,735,100,5,0,"cut30-0320.jpg"],[321,88.5,4622,4,1201.58,1,27,100,0,5,5652,2692,723,100,5,0,"cut30-0321.jpg"],[322,88.5,4629,4,1202.4,1,80,100,0,5,5652,2692,721,100,5,4,"cut30-0322.jpg"],[323,88.4,4891,4,1203.22,1,100,100,0,5,5652,2692,717,100,5,90,"cut30-0323.jpg"],[324,88.3,5411,4,1204.04,1,100,100,0,5,5652,2692,712,100,5,100,"cut30-0324.jpg"],[325,88.2,5840,3,1204.86,1,100,100,0,5,5652,2692,708,100,5,84,"cut30-0325.jpg"],[326,88.1,5903,3,1205.67,1,100,100,0,5,5652,2692,701,100,5,23,"cut30-0326.jpg"],[327,88.0,5860,3,1206.49,1,93,100,0,5,5652,2692,695,100,5,0,"cut30-0327.jpg"],[330,88.0,5843,3,1208.93,1,0,80,0,5,5652,2692,670,100,5,0,"cut30-0330.jpg"],[334,88.1,5849,3,1212.19,0,0,0,0,5,5652,2692,644,100,5,0,"cut30-0334.jpg"],[341,88.4,5866,3,1217.92,0,0,0,0,5,5652,2692,597,100,5,0,"cut30-0341.jpg"],[360,89.1,5909,3,1233.53,0,0,0,0,5,5652,2692,478,100,5,0,"cut30-0360.jpg"],[390,90.6,5997,3,1258.38,0,0,0,0,5,5652,2692,338,100,5,0,"cut30-0390.jpg"],[395,91.8,6071,3,1262.6,0,0,0,0,5,5652,2692,316,100,5,0,"cut30-0395.jpg"],[420,100.6,6635,3,1284.81,0,0,0,0,5,5652,2692,216,100,5,0,"cut30-0420.jpg"],[435,106.6,7034,3,1299.19,0,0,0,0,5,5652,2692,164,100,5,0,"cut30-0435.jpg"],[450,112.1,7406,3,1314.39,0,0,0,0,5,5652,2692,113,100,5,0,"cut30-0450.jpg"],[451,112.4,7429,3,1315.43,0,0,0,0,5,5652,2692,110,100,5,0,"cut30-0451.jpg"],[470,117.1,7759,3,1335.67,0,0,0,0,5,5652,2692,25,100,5,0,"cut30-0470.jpg"],[479,118.2,7845,3,1345.48,-1,27,100,0,5,5652,2692,0,100,5,0,"cut30-0479.jpg"],[480,118.4,7827,3,1346.57,-1,80,100,0,5,5652,2692,0,100,5,0,"cut30-0480.jpg"],[481,118.3,7697,3,1347.67,-1,100,100,0,5,5652,2692,0,100,5,0,"cut30-0481.jpg"],[482,118.1,7334,3,1348.76,-1,100,100,0,5,5652,2692,0,100,5,0,"cut30-0482.jpg"],[483,117.9,6839,4,1349.85,-1,100,100,0,5,5652,2692,0,100,5,0,"cut30-0483.jpg"],[486,118.1,6176,4,1353.13,-1,58,100,0,5,5652,2692,0,100,5,0,"cut30-0486.jpg"],[490,119.0,6208,4,1357.52,-1,0,25,0,5,5652,2692,0,100,5,0,"cut30-0490.jpg"],[510,124.5,6480,4,1380.06,0,0,0,0,5,5652,2692,0,100,5,0,"cut30-0510.jpg"],[520,127.4,6631,4,1391.72,0,0,0,0,5,5652,2692,0,100,5,0,"cut30-0520.jpg"],[531,130.4,6790,4,1404.86,0,0,0,0,5,5652,2692,0,100,5,0,"cut30-0531.jpg"],[540,132.7,6909,4,1415.82,0,0,0,0,5,5652,2692,0,100,5,0,"cut30-0540.jpg"],[551,134.9,7030,4,1429.45,0,0,0,0,5,5652,2692,0,100,5,0,"cut30-0551.jpg"],[569,136.8,7132,4,1452.13,-1,80,100,0,5,5652,2692,0,100,5,0,"cut30-0569.jpg"],[570,136.7,7033,4,1453.4,-1,100,100,0,5,5652,2692,0,100,5,0,"cut30-0570.jpg"],[572,136.3,6342,5,1455.92,-1,100,100,0,5,5652,2692,0,100,5,0,"cut30-0572.jpg"],[574,136.2,5834,5,1458.45,-1,93,100,0,5,5652,2692,0,100,5,0,"cut30-0574.jpg"],[576,136.4,5797,5,1460.97,-1,18,97,0,5,5652,2692,0,100,5,0,"cut30-0576.jpg"],[580,137.0,5819,5,1466.03,-1,0,5,0,5,5652,2692,0,100,7,0,"cut30-0580.jpg"],[595,139.2,5908,5,1485.22,0,0,0,0,5,5652,2692,0,100,44,0,"cut30-0595.jpg"],[600,139.8,5933,5,1491.68,0,0,0,0,5,5652,2692,0,99,61,0,"cut30-0600.jpg"],[601,139.9,5938,5,1492.97,0,0,0,0,5,5652,2692,0,97,64,0,"cut30-0601.jpg"],[609,140.0,5955,5,1503.35,0,0,0,0,5,5652,2692,0,54,85,0,"cut30-0609.jpg"],[612,139.3,5935,5,1507.23,0,0,0,0,5,5652,2692,0,35,89,0,"cut30-0612.jpg"],[615,138.2,5897,5,1511.09,0,0,0,1,5,5654,2692,4,22,91,0,"cut30-0615.jpg"],[620,135.8,5804,5,1517.43,0,0,0,21,5,5855,2700,253,15,91,0,"cut30-0620.jpg"],[630,130.3,5574,5,1529.75,0,0,0,92,5,6348,2828,758,7,91,0,"cut30-0630.jpg"],[635,127.5,5456,5,1535.72,0,0,0,99,5,6605,2848,1040,3,91,0,"cut30-0635.jpg"],[654,120.0,5124,5,1557.43,0,0,0,0,6,7503,3230,1707,0,91,0,"cut30-0654.jpg"],[660,116.9,5004,5,1564.0,0,0,0,30,6,7786,3294,1926,0,91,0,"cut30-0660.jpg"],[678,103.9,4471,5,1582.38,0,0,0,7,6,8586,3765,2147,0,91,0,"cut30-0678.jpg"],[690,92.8,4007,5,1593.27,0,0,0,65,7,9114,3933,2377,0,91,0,"cut30-0690.jpg"],[720,60.3,2636,5,1614.61,0,0,0,82,8,10247,4421,2627,0,91,0,"cut30-0720.jpg"],[750,27.9,1251,5,1626.76,0,0,0,65,9,11170,4800,2690,0,91,0,"cut30-0750.jpg"],[751,26.9,1209,5,1627.01,0,0,0,74,9,11196,4828,2673,0,91,0,"cut30-0751.jpg"],[780,4.0,954,5,1630.89,0,0,0,10,10,11924,5091,2715,0,91,0,"cut30-0780.jpg"],[790,0.0,966,1,1631.04,0,0,0,90,10,12149,5279,2636,0,91,0,"cut30-0790.jpg"],[810,0.0,924,1,1631.04,0,0,0,0,10,12589,5431,2650,0,91,0,"cut30-0810.jpg"],[835,0.0,952,1,1631.04,0,0,0,89,11,13154,5640,2634,0,91,0,"cut30-0835.jpg"],[840,0.0,970,1,1631.04,0,0,0,49,11,13268,5684,2620,0,91,0,"cut30-0840.jpg"],[870,0.0,948,1,1631.04,0,0,0,100,12,13897,5951,2633,0,91,0,"cut30-0870.jpg"],[899,0.0,932,1,1631.04,0,0,0,50,13,14515,6163,2703,0,91,0,"cut30-0899.jpg"],[900,0.0,926,1,1631.04,0,0,0,60,13,14539,6182,2691,0,91,0,"cut30-0900.jpg"]]
+const review={"pairs":[["归属","开门时留在车身上的零件","doors/oldP0-left.png","doors/railP0-left.png","对照门洞上框与门槛。原材质批次混入固定零件，另有窗边密封条留在车身。两轮调整将它们分别归回正确的父级。"],["手套","减少前臂遮挡","driver/baseDriver-compact.png","driver/corsa3-compact.png","对比精简驾驶员。保留黑红织物与袖口连接，调整腕部轮廓、孔纹和握持区。手指有独立伸展和施力形态，原手套没有逐指骨架。"],["方向盘","拨片出现在视野中","director/full1-8876.jpg","director/controls2-finger8654.jpg","早期镜头在入弯后才升挡，右手被轮圈遮住。提前到弯前，按实际角度调整手指特写的取景。两幅画面对应相同操作的不同编排。"],["弯道","让树干离开车道","route/route1-311.jpg","route/route2-311.jpg","改线后仍使用旧植被坐标，树干穿入路面。根据坡面重新安置根部，留出车道和护栏。"],["洞顶","把树冠移出隧道","route/route1-1304.jpg","route/route2-1304.jpg","沿洞身设置植被避让带，修复洞内透出的枝叶。此处是早期晴天几何检查。"],["远岸","从桥上看远山","finishing/cove1-595.jpg","finishing/preview2-595.jpg","湖面远端出现一块缺少细节的平坡。重新取样山体的实际坡面，在岸线以上分布不同树种。注意右侧车窗内的轮廓。"],["桥灯","控制近光的照射高度","finishing/cove1-682.jpg","finishing/preview2-682.jpg","实测准备入夜，桥塔底部出现大块溢白。调整前灯切线和角度，让前照灯主要照向标线和护栏。"],["标志","移开隧道标志前的遮挡","finishing/cove1-978.jpg","finishing/preview2-978.jpg","看前方右侧标志。调整高度和净空后，图案从灌木和路边立柱后显露出来。"],["湿路","清除带和局部反射","rain/rain3-1008.jpg","rain/rain4-1008.jpg","比较湿沥青颗粒与入口光斑。按前挡玻璃孔边重新拟合支点，同时修正雨幕方向和积水的亮度。"],["隧道","左拨片与顶灯的相位","finishing/raincut1-1060.jpg","finishing/cut30-0325.jpg","首轮点击在约 10.51 秒。把拨片时机向后移约 0.23 秒，让黑红手套在顶灯下完成施力。比较左侧手套、墙面接缝和仪表读数。"]],"gallery":[["开门前","150 秒版　18.77 s","150-0563"],["左右车门打开","150 秒版　20.17 s","150-0605"],["玻璃停在一半","150 秒版　23.60 s","150-0708"],["侧窗全开","150 秒版　25.00 s","150-0750"],["部件联动 · 前侧","双门、前后盖、灯与左右窗","doors/open-all.jpg"],["部件联动 · 后侧","左右窗 50% / 70%，右转向","doors/rear-all.jpg"],["部件复原","所有活动量回到 0","doors/restored.jpg"],["机械拆解","150 秒版　39.00 s","150-1170"],["精简手套","150 秒版　54.23 s","150-1627"],["拨片 · 接近前","150 秒版　86.23 s","150-2587"],["拨片 · 右手拉动","150 秒版　86.57 s","150-2597"],["运动模式仪表","150 秒版　88.00 s","150-2640"],["白天湖畔","150 秒版　68.00 s","150-2040"],["跨湖桥上的黄昏","150 秒版　101.50 s","150-3045"],["夜间公路","150 秒版　106.50 s","150-3195"],["玻璃雨滴近景","雨刮扫描前，定点试验","rain/rain4-before.jpg"],["雨刮扫过","定点试验，扫过带变清","rain/rain4-middle.jpg"],["刮扫后","定点试验，边缘仍有残滴","rain/rain4-after.jpg"],["湿沥青上的光","30 秒版　0.00 s","30-0000"],["雨夜进洞前","30 秒版　3.67 s","30-0110"],["进入隧道","30 秒版　4.97 s","30-0149"],["洞内手套扫光","30 秒版　7.93 s","30-0238"],["左拨片降挡","30 秒版　10.83 s","30-0325"],["补油后的加速","30 秒版　15.03 s","30-0451"],["右拨片升挡","30 秒版　16.10 s","30-0483"],["出口前换入五挡","30 秒版　19.07 s","30-0572"],["驶出隧道","30 秒版　20.50 s","30-0615"],["雨滴重新附着","30 秒版　21.17 s","30-0635"],["雨夜减速","30 秒版　22.60 s","30-0678"],["停车怠速","30 秒版　27.00 s","30-0810"],["交接语","150 秒版　148.00 s","150-4440"],["等待接管","150 秒结束后的网页","150-4500"]],"sections":[[0,"湖岸雨夜","左、右都是实际窗片。雨刮扫过的区域清掉大滴，视野边缘仍留有水。"],[73,"接近洞口","反光标线和路灯高光随车移动。临近洞口时，声场先于遮雨发生变化。"],[149,"穿过入口","新滴撞击数停在 5,652，前挡上的原有水滴仍在滑落。用下一张查看变化。"],[181,"驶入灯下","此处顶棚完全遮雨。沥青的潮湿程度逐渐降低，雨刮已经归位。"],[318,"左手施力","手指先伸向固定柱左侧拨片。在点击后，发动机补油，离合开始转接。"],[325,"四挡降到三挡","对照第 322 至 326 帧。补油时转速先升，速度保持在约 88 km/h，挡位随后切换。"],[334,"加速","左拨片已经回位。转速随负载攀升，前挡残滴继续减少。"],[479,"升到四挡","留意右侧手套和仪表。右手拉动时，转速从接近 7,850 rpm 落到约 6,180 rpm。"],[490,"加速驶向出口","隧道末段的路面重新变湿。隧道反射声继续随里程变化。"],[569,"再次升挡","右手再次拉动。五挡接合后转速降低，速度继续爬升。"],[580,"靠近出口","车轮先接触洞口湿路。顶棚仍挡住直接落在玻璃上的雨。"],[615,"重回雨夜","出洞首帧，雨滴重新附着。再往后看，雨刮再次扫过前挡。"],[678,"驶向停车带","减速，向湖边停车带靠拢。后视镜与窗外照明继续更新。"],[790,"怠速等待","车辆已停稳。雨滴继续累积，雨刮仍按自动策略动作。"],[900,"交回控制","这张来自第 30 秒结束后的网页，未计入 900 帧的纯净成片。只有主动选择语音体验才会请求麦克风。"]]}
+
+const $=id=>document.getElementById(id)
+const link=src=>'v2/'+(/^\d+-\d+$/.test(src)?'finishing/cut'+src+'.jpg':src)
+const set=(id,t)=>$(id).textContent=t
+function btn(root,label,fn){
+ const b=document.createElement('button')
+ b.type='button';b.textContent=label;b.onclick=fn
+ $(root).append(b);return b
+}
+function mark(root,k){
+ Array.from($(root).children).forEach((b,i)=>b.setAttribute('aria-current',i===k?'true':'false'))
+}
+const {pairs,gallery,sections}=review
+let pos=0
+const meters=['左拨片','补油','雨刮','路湿','隧道']
+meters.forEach((title,k)=>{
+ const row=document.createElement('div')
+ if(k<2) row.className='engine'
+ row.innerHTML='<span>'+title+'</span><i><u></u></i><b></b>';$('meters').append(row)
+})
+let entries=[[0,'起步'],[73,'雨刮'],[149,'入洞'],[238,'顶灯'],[325,'四降三'],[483,'三升四'],[572,'四升五'],[615,'出洞'],[635,'重新受雨'],[810,'停车'],[900,'交接']]
+entries.forEach(([i,title])=>btn('keys',title,()=>scan(i,true)))
+function scan(n,snap=false){
+ const which=shots.reduce((old,x,i)=>Math.abs(x[0]-n)<Math.abs(shots[old][0]-n)?i:old,0)
+ if(!Number.isFinite(n))return
+ const [frame,speed,rpm,gear,travel,hand,pull,reach,blade,cycles,hits,cleared,drops,tunnel,wet,blip,file]=shots[which]
+ if(snap)$('slide').value=frame
+ pos=which
+ let src='v2/finishing/'+file
+ $('full').href=$('canvas').href=$('stage').src=src
+ const [,title,explain]=sections.filter(r=>r[0]<=frame).at(-1)
+ set('cue',title);set('why',explain);$('stage').alt=title+'　/　驾驶员视角'
+ set('speed',speed.toFixed(1));set('gear','M'+gear+' / '+rpm);set('travel',travel.toFixed(1));set('drops',drops.toLocaleString('zh-CN'))
+ set('stamp',(frame/30).toFixed(2).padStart(5,'0')+' s　/　30 s')
+ set('sample','帧号 '+String(frame).padStart(3,'0')+'　·　图 '+(which+1)+' / '+shots.length)
+ $('slide').setAttribute('aria-valuetext',$('stamp').textContent+' '+title)
+ const lines=[pull,blip,blade,wet,tunnel]
+ for(let j=0;j<lines.length;j++){
+   let line=$('meters').children[j]
+   if(!j)line.firstChild.textContent=hand===1?'左拨片':hand===-1?'右拨片':'拨片'
+   line.querySelector('u').style.width=lines[j]+'%'
+   line.lastChild.textContent=lines[j]+'%'
+ }
+ set('counter','累计撞击 '+hits.toLocaleString('zh-CN')+'　/　刮除 '+cleared.toLocaleString('zh-CN')+'　/　往复 '+cycles+' 次')
+ $('back').disabled=pos===0;$('next').disabled=pos===shots.length-1
+ mark('keys',entries.filter(x=>x[0]<=frame).length-1)
+}
+function step(n){scan(shots[Math.min(shots.length-1,Math.max(pos+n,0))][0],true)}
+$('back').onclick=()=>step(-1);$('next').onclick=()=>step(1)
+$('slide').oninput=e=>scan(Number(e.target.value))
+$('slide').onchange=()=>scan(shots[pos][0],true)
+$('slide').onkeydown=e=>{
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+  e.preventDefault();step(e.key==='ArrowLeft'?-1:1)
+ }
+}
+scan(325,true)
+function line(){document.querySelector('.twoup').style.setProperty('--slice',$('divider').value+'%')}
+function compare(i){
+ const [key,title,before,after,why]=pairs[i]
+ $('sourceA').href=$('before').src=link(before)
+ $('sourceB').href=$('after').src=link(after)
+ set('subject',title);set('note',why);$('before').alt=key+'调整前';$('after').alt=key+'调整后'
+ $('divider').value=50;line();mark('pairsList',i)
+}
+pairs.forEach(([title],i)=>btn('pairsList',title,()=>compare(i)))
+$('divider').oninput=line;compare(0)
+let current=0
+const zoom=$('zoom')
+function show(i){
+ current=(gallery.length+i)%gallery.length
+ const [name,hint,path]=gallery[current]
+ $('raw').href=$('large').src=link(path);$('large').alt=name
+ set('subtitle',String(current+1).padStart(2,'0')+'　'+name+'　/　'+hint)
+ if(!zoom.open)zoom.showModal()
+}
+gallery.forEach(([name,hint,file],i)=>{
+ const b=btn('catalog','',()=>show(i))
+ const im=document.createElement('img');im.alt=name;im.loading='lazy';im.src=link(file);b.append(im)
+ const title=document.createElement('b'),sub=document.createElement('span'),index=document.createElement('i')
+ sub.textContent=hint;index.textContent=String(i+1).padStart(2,'0');title.append(index,name);b.append(title,sub)
+})
+$('close').onclick=()=>zoom.close()
+$('nextShot').onclick=()=>show(current+1);$('prevShot').onclick=()=>show(current-1)
+zoom.onkeydown=e=>{
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(current+(e.key==='ArrowLeft'?-1:1))}
+}
+zoom.onclick=e=>{if(e.target===zoom)zoom.close()}
+</script>
+</body></html>

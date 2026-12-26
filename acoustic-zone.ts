@@ -14,7 +14,7 @@ export class AcousticZone {
   this.send=ctx.createGain();this.send.gain.value=0;
   this.tyres=ctx.createGain();this.tyres.gain.value=0;
   this.filter=ctx.createBiquadFilter();this.filter.Q.value=-2.7;
-  const low=ctx.createBiquadFilter();low.type='highpass';low.frequency.value=85;
+  const low=ctx.createBiquadFilter();low.type='highpass';low.frequency.value=102;
   this.returnBus=ctx.createGain();this.returnBus.gain.value=.8;
   engine.connect(this.send);
   this.send.connect(low);
@@ -46,7 +46,7 @@ export class AcousticZone {
   for(let i=0;i<2;i++){
    const x=decoded.getChannelData(i),y=b.getChannelData(i);
    let energy=0;for(const v of x)energy+=v*v;
-   const gain=.98/Math.sqrt(Math.max(.001,energy));
+   const gain=.9/Math.sqrt(Math.max(.001,energy));
    for(let j=0;j<x.length;j++)y[j]=x[j]*gain;
   }
   this.late.buffer=b;

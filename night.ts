@@ -18,6 +18,65 @@ const schedule=`
  float sCurve(float k){return k*k*(3.-2.*k);}
 `;
 
+// Retain screen-sized detail across the water even beyond the close
+// driving fog. Only the crest of the escarpment uses this aerial palette.
+export function finishCliff(material:T.MeshStandardMaterial){
+ material.customProgramCacheKey=()=>'lacustrine';
+ material.onBeforeCompile=s=>{
+  s.uniforms.dayCycle=dayCycle;
+  s.vertexShader='varying vec3 rockPoint;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nrockPoint=position;');
+  s.fragmentShader=daylight+'varying vec3 rockPoint;\n'+s.fragmentShader.replace('#include <fog_fragment>',`
+    #ifdef USE_FOG
+     vec2 stoneUV=rockPoint.xz+rockPoint.y*vec2(.799,-.286);
+     vec3 chip=texture2D(map,stoneUV*vec2(.186,.107)).rgb;
+     vec3 patchRock=texture2D(map,stoneUV*vec2(.048,.026)).rgb;
+     float stain=smoothstep(.037,.195,chip.g+.64*patchRock.g);
+     float crest=clamp(.63+min(1.,chip.g*2.38)+.187*normal.y,.52,1.44);
+     vec3 pine=mix(vec3(.027,.038,.041),vec3(.185,.116,.071),stain)*crest;
+     vec3 rock=mix(gl_FragColor.rgb*.64,pine,.58);
+     float air=smoothstep(24.,715.,vFogDepth);
+     vec3 horizon=mix(vec3(.225,.287,.357),vec3(.345,.225,.326),dayCycle.x);
+     vec3 c=mix(rock,horizon,.18+.51*air);
+     c=mix(c,vec3(.163,.184,.211),dayCycle.z*.31);
+     c=mix(c,c*vec3(.026,.046,.097)+vec3(.001,.002,.004),dayCycle.y);
+     gl_FragColor.rgb=mix(gl_FragColor.rgb,c,smoothstep(23.,168.,vFogDepth));
+    #endif
+  `);
+ };
+}
+
+// Spotlights in the road scene are the two headlamps. Keep the beam
+// shallow above the horizon and allow a little more reach on the verge.
+// Evaluate slopes in the vehicle basis to avoid two projected maps on
+// every car and showroom program, on 16-sampler hardware.
+export function shapeHeadlamps(track:T.Group){
+ const conditioned=new Set<T.Material>();
+ const source=T.ShaderChunk.lights_pars_begin;
+ const unshaped='float spotAttenuation = getSpotAttenuation( spotLight.coneCos, spotLight.penumbraCos, angleCos );';
+ if(!source.includes(unshaped))throw new Error('Unexpected spotlight model');
+ const photometry=source.replace(unshaped,unshaped+`
+    float beamUp=-dot(light.direction,viewMatrix[1].xyz);
+    float beamRight=dot(light.direction,viewMatrix[0].xyz);
+    float highBeam=step(80.,spotLight.distance);
+    float shoulder=.026*smoothstep(-.022,.19,beamRight);
+    float cutoff=mix(-.002,.088,highBeam)+shoulder;
+    float width=mix(.028,.058,highBeam);
+    float flare=smoothstep(cutoff-width,cutoff+width,beamUp);
+    spotAttenuation*=1.-(1.-mix(.042,.109,highBeam))*flare;
+ `);
+ track.traverse(node=>{
+  const mat=(node as T.Mesh).material as T.Material;
+  if(!(mat instanceof T.MeshStandardMaterial||mat instanceof T.MeshLambertMaterial)||conditioned.has(mat))return;
+  conditioned.add(mat);
+  const prepare=mat.onBeforeCompile.bind(mat),key=mat.customProgramCacheKey();
+  mat.customProgramCacheKey=()=>key+'-cutoff';
+  mat.onBeforeCompile=(s,r)=>{
+   prepare(s,r);
+   s.fragmentShader=s.fragmentShader.replace('#include <lights_pars_begin>',photometry);
+  };
+ });
+}
+
 export function finishBore(lining:T.MeshStandardMaterial){
  lining.customProgramCacheKey=()=>'limestone';
  lining.onBeforeCompile=s=>{
@@ -39,14 +98,25 @@ export function finishBore(lining:T.MeshStandardMaterial){
     float stain=texture2D(map,vec2(.091*chain,.035*chain+.079*wallHeight)).r;
     float lap=abs(fract((chain-tunnelIn)/6.+.5)-.5);
     float inset=1.-smoothstep(.0007,.007+fwidth(lap),lap);
+    // Stagger panel staining on the two walls. Preserve a visible drip
+    // line below the vault without projecting it onto the lamp housings.
+    float sideSeed=step(0.,vault.y)*53.39;
+    float leakage=texture2D(map,vec2(.057*(chain+sideSeed),.092*wallHeight+.16)).g;
+    float streak=texture2D(map,vec2(chain*.641+.137*sideSeed,.053*wallHeight+.42)).r;
+    float wash=smoothstep(.117,.42,leakage*.86+streak*.31);
+    float tide=abs(wallHeight-2.19+.127*(stain-.17));
+    float drip=1.-smoothstep(.0,.089+.71*wash,tide);
     vec3 washed=diffuseColor.rgb;
     vec3 tile=mix(washed,vec3(.277,.295,.295),.76)*grout;
     vec3 rock=washed*mix(vec3(.558,.583,.662),vec3(.235,.243,.247),dirtyTop);
-    vec3 side=mix(tile,rock,angleUp);
+    vec3 side=mix(tile,rock,angleUp)*(1.-.52*drip-.165*wash);
+    side*=1.-.19*smoothstep(2.27,3.94,wallHeight)*wash;
+    float glassEdge=1.-smoothstep(.009,.045,abs(wallHeight-1.965));
+    side*=1.-.39*glassEdge;
     side*=1.-.516*inset;
     side*=.74+1.08*stain;
     float band=(1.-smoothstep(.106,.122,abs(wallHeight-1.24)));
-    side=mix(side,vec3(.414,.184,.029)*grout,band*.91);
+    side=mix(side,vec3(.342,.139,.036)*grout*(1.-.32*wash),band*.884);
     float stripe=1.-smoothstep(.016,.04,abs(wallHeight-1.043));
     side=mix(side,vec3(.29,.132,.051),stripe);
     float soot=smoothstep(.23,.68,wallHeight);
@@ -58,13 +128,15 @@ export function finishBore(lining:T.MeshStandardMaterial){
     // Fluorescent arrays, evaluated in longitudinal surface coordinates.
     float gap=poolGap(chain);
     float ds=max(0.,abs(gap)-1.83);
-    float wallLight=exp(-.048*ds*ds);
+    float wallLight=exp(-.069*ds*ds);
     float radius=distance(vault.yz*vec2(sign(vault.y),1.),vec2(2.28,6.03));
     float crown=1./(1.+ds*ds*.62+radius*radius*1.59);
     float recess=.86+.08*cos(chain*.56)+.06*sin(chain*1.19);
     vec3 reflectance=diffuseColor.rgb;
     vec3 led=vec3(.992,.867,.721);
-    vec3 diffusePool=led*reflectance*(.12+.45*wallLight+5.15*crown)*recess;
+    float spill=.5+.5*cos(1.7*chain+.36);
+    float mould=1.-.35*exp(-4.8*abs(abs(vault.y)-3.53))*angleUp;
+    vec3 diffusePool=led*reflectance*(.107+(.396+.109*spill)*wallLight+5.47*crown)*recess*mould;
     outgoingLight*=1.-.38*portal;
     outgoingLight+=diffusePool+led*pow(crown,3.)*.64;
     #include <opaque_fragment>`);
@@ -186,8 +258,8 @@ export function embers(track:T.Group,pose:PoseAt,length:number){
     float r=length(view.xyz);
     float isFar=step(.5,sizeClass.y)*(1.-step(1.5,sizeClass.y));
     float enabled=sizeClass.y>1.5?1.:dayCycle.w;
-    if(isFar>.5)enabled*=smoothstep(125.,225.,r)*(1.-.51*dayCycle.z);
-    float wide=clamp(878./max(1.,r),5.,76.);
+    if(isFar>.5)enabled*=smoothstep(125.,225.,r)*(1.-.57*dayCycle.z);
+    float wide=clamp((878.+238.*dayCycle.z)/max(1.,r),5.,92.);
     float cluster=clamp(2042./max(1.,r),4.,8.);
     gl_PointSize=mix(wide,cluster,isFar)*sizeClass.x;
     lampCol=luminance*enabled;
@@ -198,7 +270,7 @@ export function embers(track:T.Group,pose:PoseAt,length:number){
    void main(){
     float r=2.*length(gl_PointCoord-.5);
     if(r>1.)discard;
-    float halo=exp(-4.1*r)*(1.-r)*(.117+.13*dayCycle.z);
+    float halo=exp(-3.74*r)*(1.-r)*(.117+.201*dayCycle.z);
     float core=exp(-r*r*35.);
     gl_FragColor=vec4(lampCol*(halo+core*mix(.922,.47,road)),1.);
     #include <tonemapping_fragment>
@@ -256,11 +328,15 @@ export function roadIllumination(l:Lights,pose:PoseAt,works:ReturnType<typeof in
   sun.intensity=(1.57-.29*shade-.17*gold)*day*duskHaze+.117*night*(1-bore)+.183*bore;
   sun.groundColor.setRGB(.28+.34*gold,.19+.13*gold,.14+.18*(1-gold)).multiplyScalar(1-.72*dark);
   daylight.intensity=(7.62-.68*shade)*factor;
+  // Keep the program and texture bound for a smooth exit to daylight.
+  // With zero solar energy there is no sun shadow or shaft contribution.
+  daylight.shadow.autoUpdate=factor>0;
+  aureole.visible=factor>0;
   daylight.color.setRGB(1,.733+.042*shade-.35*dawn,.485+.071*shade-.287*dawn);
   scene.environmentIntensity=((external?1.21:.73)-.22*shade-.085*gold)*day*(1-.47*cloud)+.046*night*(1-bore)+.088*bore;
   works.roadLamp.color.setRGB(.691+7.21*twilight,.673+5.042*twilight,.592+2.259*twilight);
   works.boreLamp.color.setRGB(5.26,4.79,4.16);
-  works.reflectors.color.setRGB(.82+.61*dark,.705+.47*dark,.428+.15*dark);
+  works.reflectors.color.setRGB(.72+.214*dark,.616+.137*dark,.32+.107*dark);
   works.marks.color.setRGB(.95-.52*night,.95-.54*night,.95-.57*night);
   // Two short-range cabin lights and a single fading road pool take the
   // place of hundreds of overlapping, shadow-casting bulbs on the highway.
@@ -270,15 +346,17 @@ export function roadIllumination(l:Lights,pose:PoseAt,works:ReturnType<typeof in
   const sign=pole%2===0?-1:1;
   const roadEnergy=zoneLight*(1-ease(3.,13.47,Math.abs(delta)));
   const shadeBand=1-ease(.74,5.97,Math.abs(gap));
-  const wave=bore*(.133+.867*shadeBand)+roadEnergy*.503;
+  const wave=bore*(.198+.802*shadeBand)+roadEnergy*.503;
   const phase=bore*gap/6.+(1-bore)*delta/13.5;
   stroke=wave;
   skylight.position.set(.305+.156*wave*(bore>.5?.74:sign),1.14+.089*dark,.002-.685*phase*dark);
   skylight.color.setRGB(.56+.44*gold,.68,.93-.55*gold).lerp(dimSky,dark).lerp(backlight,Math.min(1,wave*2));
-  skylight.intensity=(1.09-.42*shade)*day*(1-.21*cloud)+.118*dark+.978*wave;
+  skylight.intensity=(1.09-.42*shade)*day*(1-.21*cloud)+.143*dark+.977*wave;
+  // Warm indirect bounce from the tile and cool fill from the cluster.
+  // Maintain the twelve-metre travelling key even between the strips.
   const warmth=Math.max(0,Math.cos(yaw+heading+.34));
-  sill.intensity=(.12+.243*warmth*(1-.78*shade))*day+.075*dark+.091*wave;
-  sill.color.setRGB(.73+.27*warmth,.72,.83-.41*warmth).lerp(dimSky,dark).lerp(backlight,wave*.73);
+  sill.intensity=(.12+.243*warmth*(1-.78*shade))*day+.117*dark+.081*bore+.076*wave;
+  sill.color.setRGB(.73+.27*warmth,.72,.83-.41*warmth).lerp(dimSky,dark).lerp(backlight,wave*.57+bore*.225);
   sill.position.x=.333+.14*Math.sin(yaw+heading+.34);
   for(const [i,light] of roadBounce.entries()){
    const index=pole+i,at=507+highwayPitch*index;

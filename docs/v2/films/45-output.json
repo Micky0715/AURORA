@@ -1,0 +1,100 @@
+{
+ "name": "AURORA-Experience-2.0-45s.mp4",
+ "bytes": 99066002,
+ "sha256": "0f3686f5bd884d1355e50bac50375771ec170e1f34c6ff55f3b508e14b8e2608",
+ "duration": "00:00:45.00",
+ "round": 3,
+ "fps": 30,
+ "frames": 1350,
+ "webGL": "Chrome / 1920x1080 at 30 fps by stepping RAF for capture",
+ "display": "H.264 High @4.1 4:2:0 BT.709",
+ "audio": "In-app real-time Web Audio capture, clock-corrected. AAC-LC stereo 48 kHz",
+ "inputLUFS": -19.7,
+ "inputPeakDbTP": -4.6,
+ "audioGainDb": 3.6,
+ "integratedLUFS": -16.1,
+ "truePeakDbTP": -1.9,
+ "decode": "all frames, ffmpeg -xerror",
+ "ch": [
+  "wake",
+  "design",
+  "interaction",
+  "assembly",
+  "enter",
+  "ignition",
+  "drive",
+  "performance",
+  "tunnel",
+  "turn"
+ ],
+ "maxSpread": 1,
+ "maxParts": {
+  "doorL": 1,
+  "doorR": 1,
+  "windowL": 1,
+  "windowR": 1,
+  "front": 1,
+  "engine": 1,
+  "lights": 1,
+  "day": 1,
+  "tail": 1,
+  "signalL": 1,
+  "signalR": 1
+ },
+ "conflicts": 0,
+ "holds": 0,
+ "lastSpeed": 0,
+ "lastMetres": 1629.15,
+ "clean": false,
+ "uiVisibleFrames": 0,
+ "cues": [
+  {
+   "line": "欢迎来到 AURORA。",
+   "time": 1.5333,
+   "id": "speech/welcome",
+   "cue": 1.5392,
+   "deltaMs": -7.7
+  },
+  {
+   "line": "运动模式。",
+   "time": 29.2333,
+   "id": "speech/sportMode",
+   "cue": 29.2301,
+   "deltaMs": -9.7
+  },
+  {
+   "line": "接下来，交给你了。",
+   "time": 42.2,
+   "id": "speech/handover",
+   "cue": 42.1811,
+   "deltaMs": -29.0
+  }
+ ],
+ "clicks": [
+  {
+   "line": -1,
+   "time": 31.4667,
+   "id": "paddle",
+   "cue": 31.4901,
+   "deltaMs": 11.6
+  },
+  {
+   "line": 1,
+   "time": 36.2333,
+   "id": "paddle",
+   "cue": 36.2416,
+   "deltaMs": -1.9
+  },
+  {
+   "line": -1,
+   "time": 38.4667,
+   "id": "paddle",
+   "cue": 38.4656,
+   "deltaMs": -13.2
+  }
+ ],
+ "maxDeltaMs": 29.0,
+ "musicStarts": 1,
+ "peakClockResidualMs": 24.96,
+ "mixSha256": "b3665c07eae4a33caff64aa83961d67a58c9a49266d0132a10b9dc42515392ad"
+}

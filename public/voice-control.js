@@ -136,6 +136,9 @@ export function bindVoice({assistant,audio,open,blocked}) {
    const id=revision;
    pending=true;
    show('UNDERSTANDING','正在理解',raw);
+   // A fast action can reach EXECUTING before a MutationObserver sees
+   // UNDERSTANDING. Mark receipt synchronously, only for actual ASR input.
+   if(source==='microphone')bar.dispatchEvent(new CustomEvent('aurora-transcript',{detail:raw}));
    // Begin the action in the same task as the final transcript.
    if(id!==revision||blocked())return;
    pending=false;

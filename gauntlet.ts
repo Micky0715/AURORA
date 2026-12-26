@@ -1,5 +1,7 @@
 import * as T from 'three';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {pores,handPresence} from './trim';
+import {padCorrection} from './grip';
 
 // Grain follows the leather as the steering column turns. A second, woven
 // response belongs to the sleeve. Filter fine detail in the small mirror view.
@@ -56,19 +58,37 @@ export function gloveRig(model:T.Group,parent:T.Object3D){
  const pads=textile(0x25252a,.49);
  const thread=textile(0x88807d,.76,true);
  const sleeves:T.Mesh[]=[],fingers:T.Mesh[]=[];
- for(const hand of [1,-1]){
-  for(const part of model.children){
+ // The welt and piping pieces are authored separately in Blender.
+ // Batch only rigid pieces with the same original surface. Keep skin,
+ // sleeve and both moving layers of the index finger independent.
+ const batches=new Map<T.Material,T.Mesh[]>();
+ const variants:{id:string,geometry:T.BufferGeometry,m:T.Material,part:T.Mesh}[]=[];
+ for(const part of model.children){
    if(!(part instanceof T.Mesh))continue;
    const id=part.name;
    const sleeve=id==='Sleeve';
    const m=sleeve?fabric:id==='Palm'||id==='Index'?hide:id.startsWith('Ruby')?ruby:
      id==='Stitch'||id.startsWith('Silver')?pearl:id==='Thread'?thread:id==='Armor'||id==='Knuckle'?pads:trim;
-   const o=new T.Mesh(sleeve?part.geometry.clone():part.geometry,m);
+   if(sleeve||id==='Palm'||id==='Index'||id==='RubyIndex')variants.push({id,geometry:part.geometry,m,part});
+   else{
+    if(!batches.has(m))batches.set(m,[]);
+    batches.get(m)!.push(part);
+   }
+ }
+ for(const [m,pieces] of batches){
+  const part=pieces[0],id=pieces.map(p=>p.name).join('+');
+  const geometry=pieces.length===1?part.geometry:mergeGeometries(pieces.map(o=>o.geometry));
+  variants.push({id,geometry,m,part});
+ }
+ for(const hand of [1,-1]){
+  for(const {id,geometry,m,part} of variants){
+   const sleeve=id==='Sleeve';
+   const o=new T.Mesh(sleeve?geometry.clone():geometry,m);
    o.name=id+(hand===1?'L':'R');o.scale.x=hand;o.receiveShadow=true;o.castShadow=id==='Palm'||id==='Index';o.frustumCulled=false;
-   if(id==='Index'){
+   if(id==='Index'||id==='RubyIndex'){
     // GLTFLoader assigns Blender's target names to the source Mesh, not BufferGeometry.
     o.morphTargetDictionary={...part.morphTargetDictionary};
-    if(o.morphTargetDictionary?.Pull==null)throw Error('Missing authored index pose');
+    if(o.morphTargetDictionary?.Pull==null||o.morphTargetDictionary.Pad==null)throw Error('Missing authored index pose');
     fingers.push(o);
    }
    if(sleeve){
@@ -78,14 +98,17 @@ export function gloveRig(model:T.Group,parent:T.Object3D){
    }else hub.add(o);
   }
  }
- let reach=0,load=0,active=0;
- function finger(side:number,extension:number,pull:number){
+ const sections=variants.length*2;
+ let reach=0,load=0,active=0,fitPad=0;
+ function finger(side:number,extension:number,pull:number,angle=hub.rotation.z){
+   fitPad=padCorrection(side,angle,extension,pull);
   reach=extension;load=pull;active=side;
   for(const f of fingers){
     const amount=f.scale.x===side?1:0;
     const d=f.morphTargetDictionary!,w=f.morphTargetInfluences!;
     w[d.Reach]=amount*Math.max(0,extension-pull);
     w[d.Pull]=amount*pull;
+    w[d.Pad]=amount*fitPad;
   }
  }
  function pose(angle:number,scenic:boolean,fit:'compact'|'full'|'none'='compact'){
@@ -106,5 +129,5 @@ export function gloveRig(model:T.Group,parent:T.Object3D){
     p.needsUpdate=n.needsUpdate=true;
    }
  }
- return {rig,pose,finger,stats:()=>({active,reach,load,fit:rig.userData.fit}),get visible(){return rig.visible?hub.children.length:0},get angle(){return hub.rotation.z}};
+ return {rig,pose,finger,stats:()=>({active,reach,load,pad:fitPad,fit:rig.userData.fit}),get visible(){return rig.visible?sections:0},get angle(){return hub.rotation.z}};
 }

@@ -18,7 +18,8 @@ MODELS = ('sensevoice', 'paraformer')
 lock = Lock()
 instances = {}
 _warm_lock = Lock()
-_preparing = False
+_load_locks = {name: Lock() for name in MODELS}
+_preparing = set()
 
 
 def available():
@@ -29,9 +30,15 @@ def available():
 
 
 def load(name):
-    if name not in available():
+    if name not in _load_locks:
         raise ValueError('Model unavailable')
-    if name not in instances:
+    # Loading one engine must not hold up a decode on the other. Only one
+    # initializer may publish each model, even if two tabs start together.
+    with _load_locks[name]:
+        if name in instances:
+            return instances[name]
+        if name not in available():
+            raise ValueError('Model unavailable')
         folder = ROOT/'models'/name
         weights = str(folder/'model.int8.onnx')
         options = dict(tokens=str(folder/'tokens.txt'), num_threads=3, provider='cpu')
@@ -41,39 +48,38 @@ def load(name):
         else:
             engine = sherpa_onnx.OfflineRecognizer.from_paraformer(paraformer=weights, **options)
         instances[name] = engine
-    return instances[name]
+        return engine
 
 
-def prepare_live():
-    """Load weights once during model/texture loading. No mic or clip I/O."""
-    global _preparing
-    if 'sensevoice' not in available():
-        return
+def prepare_live(name='sensevoice'):
+    """Warm a local engine in the background. No microphone or audio I/O."""
     with _warm_lock:
-        if _preparing or 'sensevoice' in instances:
+        if name in instances or name in _preparing or name not in available():
             return
-        _preparing = True
+        _preparing.add(name)
 
     def run():
-        global _preparing
         try:
-            with lock:
-                load('sensevoice')
+            load(name)
         except Exception as error:
             print('Optional ASR warm-up:', type(error).__name__, flush=True)
         finally:
             with _warm_lock:
-                _preparing = False
+                _preparing.discard(name)
 
-    Thread(target=run, name='speech-engine', daemon=True).start()
+    try:
+        Thread(target=run, name='speech-engine-'+name, daemon=True).start()
+    except RuntimeError:
+        with _warm_lock:
+            _preparing.discard(name)
 
 
 def recognize(name, pcm):
     samples = array.array('h', pcm)
     if sys.byteorder != 'little':
         samples.byteswap()
+    engine = load(name)
     with lock:
-        engine = load(name)
         start = time.perf_counter()
         stream = engine.create_stream()
         stream.accept_waveform(16000, [s / 32768.0 for s in samples])

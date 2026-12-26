@@ -9,7 +9,7 @@ const waypoints=[
  [101,23.2],[107,19.15],[111,18.7],[117,21.4],[122,24.5],[125,25.9],[128,24.6],
  [130,24.85],[133,32.5],[136,37.8],[137.5,39],[139,33.7],[143.6,0]
 ];
-export const marks={lock:85.61,up:86.37,down:127.36,exitUp:132.86,summit:135.83};
+export const marks={lock:85.61,up:86.37,down:127.59,exitUp:132.86,summit:135.83};
 export function targetSpeed(now:number){
  for(let i=1;i<waypoints.length;i++){
   const [t,v]=waypoints[i], [t0,v0]=waypoints[i-1];

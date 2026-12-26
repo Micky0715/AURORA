@@ -51,7 +51,8 @@ def score(records,review=False):
     # actions in a throwaway folder. Never replace the user's original reports.
     with tempfile.TemporaryDirectory(prefix='aurora-validation-') as out:
         w=Path(out)
-        for name in ['tests/mandarin.mjs','public/asr/check-reading.js','vehicle.ts','assistant.ts','language.ts','package.json']:
+        for name in ['tests/mandarin.mjs','public/asr/check-reading.js','vehicle.ts','assistant.ts','language.ts',
+                     'road-language.ts','road-state.ts','package.json']:
             (w/name).parent.mkdir(parents=True,exist_ok=True)
             shutil.copy2(root/name,w/name)
         logs=w/'docs'
@@ -75,7 +76,9 @@ if __name__=='__main__':
     folder=Path(tempfile.mkdtemp(prefix='road-speech-',dir=dest))
     print('Evidence',folder,flush=True)
     assets=root/'public/assets/acoustics'
-    lines=dict(re.findall(r"(\w+):\['driver','([^']+)'",(root/'dialogue.ts').read_text('utf8')))
+    # These five probes use the preserved voice/ assets. Do not compare a V17
+    # full-open request to the voice2/ half-open script with the same key.
+    lines=dict(re.findall(r"(\w+):\['driver','([^']+)'",(root/'tests/dialogue-v17.txt').read_text('utf-8-sig')))
     speakers=['half','quick','more','match','panes']
     engines=recognition.available()
     assert set(engines)=={'sensevoice','paraformer'},engines

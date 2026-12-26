@@ -26,6 +26,32 @@ for(let i=0;i<12;i++){
  expect('lights',1);expect('tail',0);
  assert.equal(v.data.pending,0);
 }
+for(const order of [true,false]){
+ v.resetParts();events.length=0;
+ const a=order?light(true):tail(true);
+ elapse(120);
+ const b=order?tail(true):light(true);
+ elapse(500);
+ assert((await a).ok&&(await b).ok);
+ assert.equal(events.filter(([e,k])=>e==='move'&&k==='tail').length,1);
+ assert.equal(events.filter(([e,k])=>e==='interrupt'&&k==='tail').length,0);
+ expect('tail',1);expect('lights',1);
+}
+for(const cancelFirst of [true,false]){
+ v.resetParts();
+ const controls=[new AbortController(),new AbortController()];
+ const pair=controls.map(c=>v.execute(action('set_window',{side:'driver',openRatio:1}),{signal:c.signal}));
+ elapse(225);controls[cancelFirst?0:1].abort();
+ elapse(50);
+ if(cancelFirst)assert.equal(v.data.pending,0);
+ elapse(1540);
+ const [a,b]=await Promise.all(pair);
+ if(cancelFirst){assert(a.cancelled&&b.cancelled);assert(v.positions.windowL<.4);}
+ else{assert(a.ok&&b.cancelled);expect('windowL',1);}
+ assert.equal(v.data.pending,0);
+}
+v.resetParts();
+console.log('PASS co-directed tail/headlight, window ownership and independent cancellation');
 const pause=move('both',.85);
 elapse(270);
 const partial=[v.positions.windowL,v.positions.windowR];

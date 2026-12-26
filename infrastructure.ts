@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {bridge,turnout,tunnel,bay,grade,zone,wrap,along} from './road-layout';
+import {portalCollars,ventilation,fanStations} from './vault';
 import type {PoseAt} from './road';
 import {ease} from './powertrain';
 
@@ -21,8 +22,8 @@ export function infrastructure(track:T.Group,pose:PoseAt,length:number,tex:Textu
  const cutStone=grey(0xaea399,.03,.91);
  cutStone.map=tex('rock_face_03_Diffuse',true);cutStone.normalMap=tex('rock_face_03_nor_gl');cutStone.roughnessMap=tex('rock_face_03_Rough');
  const arch=grey(0x939395,.095,.813);
- const offWhite=grey(0xd8dadc,.48,.35);
- const amber=grey(0xe7a438,.1,.51),ceramic=grey(0xe2e2dc,.1,.69);
+ const offWhite=grey(0xb7b9bc,.17,.604);
+ const amber=grey(0xe7a438,.1,.51);
  const red=grey(0x8c1b0d),rubber=grey(0x272625,.084,.77);
  const roadLamp=new T.MeshBasicMaterial({color:0xebe4d5});
  const boreLamp=new T.MeshBasicMaterial({color:new T.Color(4.36,3.91,3.51)});
@@ -31,7 +32,9 @@ export function infrastructure(track:T.Group,pose:PoseAt,length:number,tex:Textu
  const arr=new Map<T.Material,T.Matrix4[]>(),box=new T.BoxGeometry();
  const part=new T.Object3D();
  const count:{[key:string]:number}={};
- const strata:T.Mesh[]=[];
+ const strata:T.Mesh[]=[],outcrop:number[]=[];
+ let state=77259;
+ const grain=()=>((state=Math.imul(state,1664525)+1013904223>>>0)/4294967296);
  function add<TM extends T.Mesh>(mesh:TM,name:string,shadow=true,reflected=false){
   mesh.name=name;mesh.layers.enable(7);if(reflected){mesh.layers.enable(6);mesh.layers.enable(8);}
   mesh.receiveShadow=mesh.castShadow=shadow;track.add(mesh);strata.push(mesh);
@@ -60,6 +63,12 @@ export function infrastructure(track:T.Group,pose:PoseAt,length:number,tex:Textu
    const row=cross(s);
    for(let j=0;j<row.length;j++){
     const [x,h,v=j]=row[j],w=pose(s,x,h).p;
+    // Seed the far LOD on triangles of the shell itself. An earlier cut
+    // exposed a completely bare skyline along the far bank of the lake.
+    if(m===cutStone&&h>3.4&&s>tunnel.start+16&&s<tunnel.end-18&&grain()<(row.length>10?.126:.47)){
+     const scale=.318+.43*grain()+.135*Math.sin(.114*s);
+     outcrop.push(w.x,w.y-.074,w.z,scale,grain()*6.28,.753*grain()+.103);
+    }
     positions.push(w.x,w.y,w.z);texcoords.push(s/tile,v/tile);road.push(s,x,h);
     if(i&&j){const k=i*row.length+j,l=k-row.length;
       idx.push(l-1,k-1,k,l-1,k,l);
@@ -157,7 +166,8 @@ export function infrastructure(track:T.Group,pose:PoseAt,length:number,tex:Textu
   }
   // Recessed emergency cabinets, small marker plates and evacuation strips.
   for(let s=mouth+6;s<exit;s+=lampPitch){
-   block(reflectors,s,side*4.318,.234,.161,.13,.159);
+   block(iron,s,side*4.318,.223,.152,.112,.234);
+   block(reflectors,s,side*4.318,.239,.104,.058,.25);
    block(amber,s,side*5.84,1.072,.1,.18,.32);
    if((s-mouth-6)%60===24){
     block(iron,s,side*5.613,1.305,.11,2.1,1.236);
@@ -172,22 +182,32 @@ export function infrastructure(track:T.Group,pose:PoseAt,length:number,tex:Textu
    for(const j of [-1.32,1.32])block(metal,s+j,side*2.785,6.07,1.6,.078,.077);
   }
  }
- // Radially extruded portal collars, wing walls, expansion joints.
+ // Overhead mechanical plant with two cradles per bank of jet fans.
+ add(ventilation(pose),'Jet fans',false);
+ for(const s of fanStations)for(const end of [-1,1]){
+  block(iron,s+.96*end,0,5.196,2.84,.089,.155);
+  for(const side of [-1,1]){
+   block(metal,s+.96*end,1.346*side,5.98,.063,1.52,.114);
+   block(iron,s+.96*end,.74*side,6.35,1.22,.084,.168);
+  }
+ }
+ // Continuous limestone returns, reveals, drip mouldings and wing walls.
+ add(portalCollars(pose,concrete),'Portal collars',true,true);
  for(const [s,sign] of [[mouth,-1],[exit,1]]){
   for(const side of [-1,1]){
-   block(arch,s+sign*.28,side*6.76,.57,1.36,3.18,1.49);
-   block(iron,s+sign*.81,side*6.53,1.02,.74,2.145,.67);
+   block(iron,s+sign*.38,side*6.76,.49,1.09,2.118,1.15);
+   block(iron,s+sign*.862,side*6.79,.998,.742,2.069,.604);
    for(let i=0;i<5;i++){
-    block(amber,s+sign*1.18,side*6.53,.131+i*.416,.631,.163,.062);
+    block(amber,s+sign*1.18,side*6.79,.203+i*.386,.582,.114,.062);
    }
    bar(concrete,pose(s,side*7.16,1.89).p,pose(s+sign*7.95,side*9.345,.67).p,1.4,4.72);
   }
-  for(let i=0;i<36;i++){
-   const a=i/36*Math.PI,b=(i+1)/36*Math.PI;
-   const end=(a:number,offset:number,r:number)=>pose(s+sign*offset,(6.08+r)*Math.cos(a),1.58+(5.11+r)*Math.sin(a)).p;
-   bar(arch,end(a,.27,.755),end(b,.27,.755),1.76,1.73);
-   bar(ceramic,end(a,.665,.118),end(b,.665,.118),.28,.31);
-   if(i>=2&&i<34&&i%2===0)bar(roadLamp,end(a,1.173,.59),end(b,1.173,.59),.11,.093);
+  // Small vertical retroreflective wayfinding strips at both springers.
+  for(const side of [-1,1])for(const i of [0,1,2]){
+   const a=.158+i*.077;
+   const w=(6.1+.733)*Math.cos(a),h=1.58+(5.11+.733)*Math.sin(a);
+   block(iron,s+sign*.978,side*w,h,.47,.24,.093,side*a);
+   block(reflectors,s+sign*1.033,side*w,h,.36,.083,.033,side*a);
   }
  }
  // Keep the profiled rock shell on the outside of the collar at all stations.
@@ -227,7 +247,7 @@ export function infrastructure(track:T.Group,pose:PoseAt,length:number,tex:Textu
  const marks=new T.MeshBasicMaterial({map:signAtlas(),side:T.DoubleSide});
  const pp:number[]=[],uv:number[]=[],index:number[]=[];
  function sign(s:number,x:number,h:number,w:number,y:number,slot:number,stand=true){
-  if(stand)block(metal,s,x,h*.5,.058,h,.058);
+  if(stand)block(metal,s+.054,x,(h-y*.34)*.5,.058,h-y*.34,.058);
   const base=pp.length/3;
   for(let j=0;j<4;j++){
    const r=pose(s,x+(j%2?-.5:.5)*w,h+(j>=2?.5:-.5)*y);
@@ -235,8 +255,9 @@ export function infrastructure(track:T.Group,pose:PoseAt,length:number,tex:Textu
   }
   index.push(base,base+1,base+2,base+1,base+3,base+2);
  }
- for(const [s,slot] of [[48,1],[218,0],[282,1],[382,0],[814,1],[911,1],[mouth-62,2],[exit+15,3],[1626,3]]){
-  sign(s,-5.23-(4.3*bay(s)),1.72,.89,.91,slot);
+ for(const [s,slot] of [[48,1],[218,0],[282,1],[382,0],[814,1],[911,1],[mouth-68,2],[exit+15,3],[1626,3]]){
+  const warning=slot===2;
+  sign(s,(warning?-4.83:-5.23)-(4.3*bay(s)),warning?1.998:1.72,warning?1.076:.89,warning?1.134:.91,slot);
  }
  for(const [s,k]of [[100,1],[320,1],[434,0],[960,1]]){
   for(let i=-2;i<=2;i++)sign(s+i*12,k?5.08:-5.14,1.18,.61,.74,k);
@@ -254,7 +275,7 @@ export function infrastructure(track:T.Group,pose:PoseAt,length:number,tex:Textu
   inst.computeBoundingSphere();
   add(inst,'Fittings '+group++,!(mat instanceof T.MeshBasicMaterial),mat!==rubber);
  }
- return {count,stone:cutStone.map,roadLamp,boreLamp,marks,reflectors,lining,concrete,metal,iron,arch,strata};
+ return {count,outcrop,cutStone,stone:cutStone.map,roadLamp,boreLamp,marks,reflectors,lining,concrete,metal,iron,arch,strata};
 }
 
 function signAtlas(){

@@ -1,0 +1,78 @@
+{
+ "preferred": [
+  "msedge.exe",
+  "chrome.exe"
+ ],
+ "chromeExplicit": [
+  "chrome.exe",
+  "msedge.exe"
+ ],
+ "checks": [
+  {
+   "test": "default",
+   "invocations": [
+    [
+     "msedge.exe",
+     "http://127.0.0.1:4210/"
+    ]
+   ],
+   "systemFallback": []
+  },
+  {
+   "test": "explicit",
+   "invocations": [
+    [
+     "chrome.exe",
+     "http://127.0.0.1:4210/"
+    ]
+   ],
+   "systemFallback": []
+  },
+  {
+   "test": "voice",
+   "invocations": [
+    [
+     "msedge.exe",
+     "http://127.0.0.1:4210/voice-check.html"
+    ]
+   ],
+   "systemFallback": []
+  },
+  {
+   "test": "console",
+   "invocations": [],
+   "systemFallback": []
+  },
+  {
+   "test": "failover",
+   "invocations": [
+    [
+     "msedge.exe",
+     "http://127.0.0.1:4210/"
+    ],
+    [
+     "chrome.exe",
+     "http://127.0.0.1:4210/"
+    ]
+   ],
+   "systemFallback": []
+  },
+  {
+   "test": "system",
+   "invocations": [
+    [
+     "msedge.exe",
+     "http://127.0.0.1:4210/"
+    ],
+    [
+     "chrome.exe",
+     "http://127.0.0.1:4210/"
+    ]
+   ],
+   "systemFallback": [
+    "http://127.0.0.1:4210/"
+   ]
+  }
+ ],
+ "scope": "Windows browser candidate discovery from local install paths. Process launch intercepted for branch checks. Actual app sessions tested separately."
+}

@@ -1,0 +1,39 @@
+{
+ "name": "AURORA-Experience-2.0-Tunnel-30s.mp4",
+ "method": "normalized high-pass cross-correlation of decoded AAC vs original early transient or syllable; seek +/-90 ms, rate +/-0.9 percent. Negative is earlier than first matching 30 fps visual frame.",
+ "samples": 1440000,
+ "items": [
+  {
+   "event": "paddle",
+   "label": 1,
+   "seconds": 10.7333,
+   "webAudioDeltaMs": 3.9,
+   "waveDeltaMs": 9.938,
+   "similarity": 0.7822,
+   "slopePct": -0.05
+  },
+  {
+   "event": "paddle",
+   "label": -1,
+   "seconds": 16.0,
+   "webAudioDeltaMs": 5.4,
+   "waveDeltaMs": 11.396,
+   "similarity": 0.5028,
+   "slopePct": -0.05
+  },
+  {
+   "event": "paddle",
+   "label": -1,
+   "seconds": 18.9667,
+   "webAudioDeltaMs": 9.4,
+   "waveDeltaMs": 20.792,
+   "similarity": 0.6149,
+   "slopePct": 0.25
+  }
+ ],
+ "paddle": {
+  "n": 3,
+  "maxAbsWaveMs": 20.792,
+  "minCorrelation": 0.5028
+ }
+}

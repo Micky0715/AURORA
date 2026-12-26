@@ -191,6 +191,80 @@
       {},
       "停车"
     ],
+    "set_drive_mode": [
+      "选择动力响应",
+      {
+        "mode": [
+          "comfort",
+          "sport",
+          "race",
+          "wet"
+        ]
+      },
+      "试驾及预设"
+    ],
+    "get_drive_mode": [
+      "当前动力模式",
+      {},
+      "已载入"
+    ],
+    "set_transmission": [
+      "切换变速箱",
+      {
+        "mode": [
+          "auto",
+          "manual"
+        ]
+      },
+      "试驾及预设"
+    ],
+    "shift_gear": [
+      "拨片换挡",
+      {
+        "direction": [
+          "up",
+          "down"
+        ]
+      },
+      "试驾且允许换挡"
+    ],
+    "set_time": [
+      "时段过渡",
+      {
+        "time": "0..1"
+      },
+      "试驾及预设"
+    ],
+    "set_rain": [
+      "调整降雨",
+      {
+        "intensity": "0..1"
+      },
+      "试驾及预设"
+    ],
+    "set_wiper": [
+      "雨刮速度",
+      {
+        "speed": [
+          "off",
+          "intermittent",
+          "low",
+          "high",
+          "auto"
+        ]
+      },
+      "试驾及预设"
+    ],
+    "set_beam": [
+      "切换远近光",
+      {
+        "beam": [
+          "low",
+          "high"
+        ]
+      },
+      "车身已复原"
+    ],
     "set_volume": [
       "调整音量",
       {

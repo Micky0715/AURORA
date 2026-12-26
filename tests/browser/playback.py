@@ -5,7 +5,7 @@ quick='quick' in flags
 rain='rain' in flags
 clean=rain and 'clean' in flags
 length=30 if rain else 45 if quick else 150
-count=5 if rain else 3
+count=1 if globals().get('single_film') else 5 if rain else 3
 expected=['tunnel','turn'] if rain else ['wake','design','interaction','assembly','enter','ignition','drive','performance']+([] if quick else ['night','rain'])+['tunnel','turn']
 speech=0 if clean else 1 if rain else 3 if quick else 22
 ev=p.evaluate
@@ -41,8 +41,8 @@ ev("""count=>{
       row.samples.push([t.now,m.audio.scorePosition,v.speed,v.rpm,m.parts.windowL,m.parts.windowR,ts-row.start,
          d.travel,v.gear,d.offset,d.climate.rain,d.climate.tunnel,d.rain.cycles,d.rain.hits,v.road.mode,d.finger.active,d.finger.load]);
       if(ms>90&&row.samples.length>1)row.bumps.push([t.now,ts,ms]);
-      if(t.round===1&&!t.loop&&t.now>.75&&t.now<3)document.getElementById('tourLoop').click();
-      if(t.round===count&&t.loop&&t.now>.75&&t.now<3)document.getElementById('tourLoop').click();
+      if(count>1&&t.round===1&&!t.loop&&t.now>.75&&t.now<3)document.getElementById('tourLoop').click();
+      if(count>1&&t.round===count&&t.loop&&t.now>.75&&t.now<3)document.getElementById('tourLoop').click();
       if(t.length-t.now<.36){
         row.heap=performance.memory?.usedJSHeapSize;
         row.nodes=document.getElementsByTagName('*').length;
@@ -56,11 +56,13 @@ ev("""count=>{
 }""",count)
 if rain:
  click('#pickCut')
- if clean:click('#cleanCapture')
+ if p.locator('#cleanCapture').is_checked()!=clean:click('#cleanCapture')
  click('#cutRain')
 else:p.keyboard.press('Shift+t' if quick else 't')
 for i in range(count):
  wait('endTest||runs.length>'+str(i),timeout=(length+24)*1000,polling=240)
+ summary=ev("()=>runs.map(r=>[r.id,r.remaining,r.samples.length,r.chapters,r.speech.length,r.report,r.external])")
+ (d/'progress.json').write_text(json.dumps(summary,ensure_ascii=False,indent=1),'utf8')
  print('active',i+1,ev('auroraMeasurement.tour.round'),flush=True)
  if ev('endTest'):break
 wait('!!endTest',timeout=(length+34)*1000,polling=250)
@@ -89,4 +91,10 @@ for run in o['runs']:
  if rain:assert not any(x[1] for x in mt)
 save()
 snap('end');click('#takeHome');ready()
+wait('!auroraMeasurement.drive.active&&!auroraMeasurement.tour.transferred&&auroraMeasurement.samples===8',timeout=44000)
+last=get()
+assert last['audio']['contexts']==1 and not last['audio']['live'] and not last['vehicle']['pending']
+o['backInShowroom']=dict(samples=last['samples'],power=last['vehicle']['power'],contexts=last['audio']['contexts'],
+    audioLive=last['audio']['live'],lastTour=last['tour']['running'],pending=last['vehicle']['pending'])
+save()
 print('live playback completed',len(o['longTasks']),"long tasks")

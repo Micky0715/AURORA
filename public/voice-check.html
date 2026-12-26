@@ -6,6 +6,7 @@
 <title>语音复测 · AURORA</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101113;color:#f5f5f5;font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;color-scheme:dark}main{max-width:1960px;margin:auto;padding:0 clamp(16px,3vw,62px) 30px}header,footer,.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{min-height:72px;border-bottom:1px solid #39393b;margin-bottom:24px}header strong{font:900 italic 20px Arial;letter-spacing:1px}i{color:#f53b35}a{color:#ddd;text-decoration:none;margin-left:auto}a:hover{text-decoration:underline}h1,h2,p{margin:0}h1,h2{font-size:17px}h1{color:#d7d7d7;font-weight:500;border-left:1px solid #414144;padding-left:15px}h2{margin-right:auto}p,#tip,small,label{font-size:13px;color:#b4b5bb}b{font-weight:600}section{display:grid;grid-template-columns:minmax(0,1fr) clamp(305px,26%,412px);align-items:center;gap:clamp(22px,3vw,58px)}iframe{width:100%;border:0;background:#060608;aspect-ratio:16/9;display:block;border-radius:5px;min-height:390px}aside{display:grid;gap:13px}select,button{border-radius:7px;border:1px solid #424246;padding:10px 12px;background:#191a1c;color:#ededed;font:inherit;cursor:pointer}button:hover,select:hover{background:#252628}button:disabled,select:disabled{opacity:.5;cursor:default}select{width:100%;margin-top:5px}#phrase{font-size:clamp(17px,1.3vw,23px);font-weight:600}#arm{background:#eee;color:#141517;font-weight:600;width:100%}#arm[aria-pressed=true]{background:#ff554a;color:#0d0e10}#tip{color:white;min-height:42px}kbd{border:1px solid #616166;border-radius:4px;padding:1px 5px;color:white}footer{margin:26px 0 12px;padding-top:19px;border-top:1px solid #373739}footer button{font-size:14px;padding:7px 14px}.table{overflow-x:auto;color:#e9e9ea}table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}th,td{padding:12px 16px 12px 0;border-bottom:1px solid #2e2f31;vertical-align:top;overflow-wrap:anywhere;min-width:95px}th{color:#a6a7aa;font-size:12px;font-weight:500}td:first-child,td:nth-child(3){min-width:180px;max-width:320px}td small{display:block;margin-top:4px}td[data-kind=miss]{color:#ff938a}td[data-kind=hit]{color:#a3dac1}.table+p{margin-top:14px}#empty{text-align:center;padding:18px}#step{color:#ddd}#hint{font-size:13px}#empty[hidden]{display:none}
+#groupPanel{border-bottom:1px solid #39393b;margin:0 0 10px}#groupPanel summary{padding:9px 0 13px;color:#d0d1d6;cursor:pointer;font-size:14px}#groupPanel p{margin:10px 0 14px;max-width:95ch}#groupPanel td,#groupPanel th{font-variant-numeric:tabular-nums;min-width:72px}#groupPanel :is(th,td):first-child{min-width:194px}#groupPanel :is(th,td):last-child{min-width:128px}#groupPanel td:nth-child(8){color:#f4f4f4;font-weight:700}
 @media(max-width:950px){section{grid-template-columns:1fr}aside{grid-template-columns:1fr 1fr}aside p,#tip,#step{grid-column:1/-1}iframe{min-height:360px}header{margin-bottom:15px}#phrase{font-size:16px}}
 @media(max-width:640px){aside{grid-template-columns:1fr}header strong{font-size:16px}main{padding:0 12px}header{gap:9px;font-size:13px}footer{gap:8px}h1,h2{font-size:15px}h1{padding-left:9px}}
 </style>
@@ -20,18 +21,27 @@
 <button id="arm" aria-pressed="false" disabled>记录下一句</button>
 <div id="tip" role="status">正在准备展厅…</div>
 <p>点击记录，再按 <kbd>V</kbd> 或点展厅麦克风。等「正在聆听」出现再说。右键麦克风可换引擎，也可按住说话。</p>
-<p>此页只读取本次识别文字和车况，不保存声音。记录留在本页内存，刷新即清空。导出前请检查是否包含私人信息。</p>
+<p>此页只记录识别文字、动作和车况，不保存声音。记录留在本页内存，刷新即清空。导出前请检查是否包含私人信息。</p>
 </aside>
 </section>
 <footer><h2>本次记录 <span id="total">0</span></h2><button id="clear" disabled>清空</button><button id="save" disabled>导出 JSON</button></footer>
+<details id="groupPanel" hidden>
+<summary>按语速、识别引擎和场景比较</summary>
+<div class="table" tabindex="0" aria-label="按输入条件分组的识别和执行结果">
+<table><thead><tr><th>场景与输入</th><th>计入 / 排除</th><th>有转写</th><th>逐字相符</th><th>意图</th><th>工具</th><th>参数</th><th>任务完成</th><th>待确认</th><th>执行后不符</th><th>总耗时 P50 / P95<br>毫秒</th></tr></thead>
+<tbody id="groupRows"></tbody></table>
+</div>
+<p>每列按计入的次数核对。未开始聆听、取消或缺少上句条件的尝试单独排除。漏听和待确认算未完成。总耗时从请求语音到首次反馈结果，含未完成的尝试。语速和预录身份由操作者标注，统计不能证明真人发声。</p>
+</details>
 <div class="table">
-<table><thead><tr><th>目标与语速</th><th>引擎</th><th>实际识别</th><th>执行反馈</th><th>主驾 / 副驾</th><th>对照</th></tr></thead><tbody id="rows"></tbody></table>
+<table><thead><tr><th>目标与语速</th><th>引擎</th><th>实际识别</th><th>执行反馈</th><th>车辆结果</th><th>对照</th></tr></thead><tbody id="rows"></tbody></table>
 <p id="empty">尚未记录。可以用自然语速和快速连读分别试一次。</p>
 </div>
-<p>主驾在左。开度 0% 为全关，100% 为全开。对照检查工具、方向、目标开度和两侧实际结果。语速由你标注，此页无法确认声源身份。「提交后」从网页切换到识别状态计至进入理解状态，包含本机调度。拒绝授权、取消或设备故障单独记录。</p>
+<p>车窗按主驾 / 副驾显示，0% 为全关。试驾设置在展厅内作为下次出发的预设，核对写入的目标值，实际降雨和光线会逐渐变化。逐字比对忽略标点和空格，动作另比工具、参数与车辆回读。语速与预录输入由你标注，网页无法验证声源身份。提交后计时含本机识别和调度。拒绝授权或取消单独记录。</p>
 </main>
 <script type="module">
 const $=id=>document.getElementById(id)
+const {summarize}=location.protocol==='file:'?{}:await import('./asr/voice-summary.js')
 const prompts=[
  ['有点闷，把左边车窗打开一半','driver',.5,'主驾调至 50%，副驾不变。'],
  ['打开主驾车窗','driver',1,'主驾全开，副驾不变。'],
@@ -41,6 +51,24 @@ const prompts=[
  ['再开大一点','driver',.7,'先把主驾开到一半，等成功后 60 秒内继续。仅主驾调至 70%。'],
  ['另一边也一样','passenger',.7,'接上句。先确认主驾 70%，再让副驾跟随到 70%。']
 ]
+const settings={
+ time:['时段','set_time','time'],rain:['雨量','set_rain','intensity'],
+ wiper:['雨刮','set_wiper','speed'],mode:['动力','set_drive_mode','mode'],transmission:['变速箱','set_transmission','mode']
+}
+const names={auto:'自动',manual:'手动',comfort:'舒适',sport:'运动',race:'赛道',wet:'湿地',off:'关闭',intermittent:'间歇',low:'低速',high:'高速'}
+const describe=(name,x)=>name==='time'?x===1?'夜间':x===0?'白天':x===.5?'黄昏':percent(x):name==='rain'?percent(x):names[x]||x
+const parameter=(line,key,value,hint,needs=null)=>prompts.push([line,null,null,hint,{key,value,needs}])
+parameter('看看夜晚的样子','time',1,'时段设为夜间。试驾时观察车灯与天空。')
+parameter('切换到黄昏','time',.5,'时段设为黄昏。')
+parameter('切换到白天','time',0,'时段恢复白天。')
+parameter('来点雨','rain',.4,'雨量设为 40%。下一句可以接“再大一点”。')
+parameter('再大一点','rain',.72,'先说“来点雨”，雨量达到 40% 后继续。预期 72%。',.4)
+parameter('雨小一点','rain',.47,'先将雨量调到 72%。预期降到 47%。',.72)
+parameter('停止下雨','rain',0,'雨量目标归零。试驾中路面会逐渐干燥。')
+for(const [k,v] of Object.entries({comfort:'舒适',sport:'运动',race:'赛道',wet:'湿地'}))parameter('切换到'+v+'模式','mode',k,'动力切换为'+v+'模式。试驾中观察仪表。')
+for(const [k,v] of Object.entries({low:'雨刮切到低速',high:'高速雨刷',auto:'切换自动雨刮',intermittent:'间歇雨刮',off:'关闭雨刮器'}))parameter(v,'wiper',k,'雨刮设为'+names[k]+'。')
+parameter('切换手动挡','transmission','manual','变速箱切换到手动。')
+parameter('切换自动挡','transmission','auto','变速箱恢复自动。')
 const frame=$('car'),phrase=$('phrase'),pace=$('pace'),arm=$('arm')
 const tip=text=>{$('tip').textContent=text}
 const guide=()=>{$('step').textContent=prompts[+phrase.value][3]}
@@ -53,13 +81,34 @@ const toWindows=m=>[m.parts.windowL,m.parts.windowR]
 const percent=v=>Math.round(v*100)+'%'
 const windows=v=>v.map(percent).join(' / ')
 const fmt=t=>Math.round(t)
+const same=(a,b)=>typeof b==='number'?Math.abs(a-b)<.00001:a===b
+const simple=s=>s.toLowerCase().replace(/[，。！、？,.!?\s]/g,'')
+const label=(r,value,glass)=>r.setting?settings[r.setting.key][0]+' · '+describe(r.setting.key,value):windows(glass)
 function toggle(on){
   armed=on
   arm.setAttribute('aria-pressed',String(on))
   arm.textContent=on?'取消记录':'记录下一句'
   phrase.disabled=pace.disabled=on
 }
+function renderGroups(){
+  const box=$('groupRows')
+  box.replaceChildren()
+  $('groupPanel').hidden=!rows.length
+  if(!rows.length)return
+  const fmtTime=t=>t.n?t.medianMs+' / '+t.p95Ms:'—'
+  for(const g of summarize(rows)){
+    const tr=box.insertRow()
+    const ratio=n=>g.scored?n+'/'+g.scored:'—'
+    const fields=[
+      (g.mode==='driving'?'试驾':'展厅')+' · '+g.pace+' · '+g.engine+' · '+(g.hold?'按住':'自动'),
+      g.scored+' / '+g.excluded,ratio(g.transcripts),ratio(g.exact),ratio(g.intent),ratio(g.tools),
+      ratio(g.arguments),ratio(g.matched),g.needsConfirmation,g.actionsWithoutMatch,fmtTime(g.requestToResult)
+    ]
+    for(const value of fields)tr.insertCell().textContent=value
+  }
+}
 function render(){
+  renderGroups()
   $('rows').replaceChildren()
   $('save').disabled=$('clear').disabled=!rows.length
   $('empty').hidden=!!rows.length
@@ -80,9 +129,9 @@ function render(){
     cell(r.engine,r.hold?'按住说话':'自动断句')
     cell(r.heard||'未获得转写',r.toTranscriptMs==null?'':'聆听到理解 '+r.toTranscriptMs+' ms'+(r.endToTranscriptMs==null?'':' · 提交后 '+r.endToTranscriptMs+' ms'))
     cell(r.feedback||'已取消',r.actions.map(a=>a.tool==='set_window'?({driver:'主驾',passenger:'副驾',both:'双侧'})[a.arguments.side]+' '+percent(a.arguments.openRatio):a.tool).join(' · '))
-    cell(windows(r.after),'原为 '+windows(r.before))
+    cell(label(r,r.settingAfter,r.after),'原为 '+label(r,r.settingBefore,r.before))
     const kind=r.matched==null?'skip':r.matched?'hit':'miss'
-    cell(r.verdict,r.matched==null?'':'预期 '+windows(r.target)).dataset.kind=kind
+    cell(r.verdict,r.matched==null?'':'预期 '+label(r,r.setting?.value,r.target)+(r.exactText===null?'':r.exactText?' · 逐字一致':' · 转写有差异')).dataset.kind=kind
   }
 }
 function complete(m,state,why){
@@ -97,18 +146,31 @@ function complete(m,state,why){
   r.actions=r.toTranscriptMs!=null&&current!==result?(result?.finished||[]):[]
   r.totalMs=fmt(performance.now()-r.attempt)
   delete r.attempt
-  const action=r.actions[0]
-  const valid=r.actions.length===1&&action?.tool==='set_window'&&action.arguments.side===r.side&&Math.abs(action.arguments.openRatio-r.ratio)<.00001
-  const ok=valid&&state==='SUCCESS'&&r.after.every((v,i)=>Math.abs(v-r.target[i])<.00001)
+  const q=r.setting
+  const [_,tool,field]=q?settings[q.key]:['','set_window','']
+  const args=q?{[field]:q.value}:{side:r.side,openRatio:r.ratio}
+  const planned=r.transcript&&current!==result?result?.plan?.groups?.flat()||[]:[]
+  const accurate=a=>a?.tool===tool&&Object.keys(a.arguments).length===Object.keys(args).length&&Object.entries(args).every(([k,v])=>same(a.arguments[k],v))
   const skip=!r.listened||state==='CANCELLED'||!r.precondition
+  r.expected={tool,arguments:args}
+  r.planned=planned
+  r.exactText=r.transcript?simple(r.transcript)===simple(r.prompt):null
+  r.intentMatch=skip?null:planned.length===1&&planned[0].tool===tool
+  r.toolMatch=skip?null:planned.length>0&&planned.every(a=>a.tool===tool)
+  r.argumentMatch=skip?null:r.intentMatch&&accurate(planned[0])
+  if(q)r.settingAfter=m.vehicle.road[q.key]
+  const valid=r.actions.length===1&&accurate(r.actions[0])
+  const windowsOK=r.after.every((v,i)=>same(v,r.target[i]))
+  const ok=valid&&r.argumentMatch&&state==='SUCCESS'&&windowsOK&&(!q||same(r.settingAfter,q.value))
+  const unchanged=q?same(r.settingBefore,q.value):r.before.every((v,i)=>same(v,r.after[i]))
   r.matched=skip?null:ok
-  r.verdict=r.proposal?'待确认':!r.listened?'未开始聆听':state==='CANCELLED'?'已取消':!r.precondition?'需先完成上句':ok?(r.before.every((v,i)=>v===r.after[i])?'符合 · 已在目标':'符合'):!r.heard?'未获转写':valid?'开度不符':'动作不符'
+  r.verdict=r.proposal?'待确认':!r.listened?'未开始聆听':state==='CANCELLED'?'已取消':!r.precondition?'需先完成上句':ok?(unchanged?'符合 · 已在目标':'符合'):!r.transcript?'未获转写':valid?'状态不符':'动作不符'
   rows.push(r)
   trial=null
   current=null
   toggle(false)
   render()
-  tip(r.verdict+'　'+r.feedback+'　主驾 / 副驾 '+windows(r.after))
+  tip(r.verdict+'　'+r.feedback+'　'+(q?'':'主驾 / 副驾 ')+label(r,r.settingAfter,r.after))
 }
 function observe(){
   if(!armed)return
@@ -116,13 +178,14 @@ function observe(){
   const state=m.speech
   if(!trial){
     if(!frame.contentDocument.body.classList.contains('micLive')||!['RECOGNIZING','LISTENING'].includes(state))return
-    const idx=+phrase.value,[prompt,side,ratio]=prompts[idx]
+    const idx=+phrase.value,[prompt,side,ratio,,setting]=prompts[idx]
     const before=toWindows(m)
-    const target=[side==='passenger'?before[0]:ratio,side==='driver'?before[1]:ratio]
-    const precondition=idx<5||Math.abs(before[0]-(idx===5 ? .5 : .7))<.00001
+    const target=setting?[...before]:[side==='passenger'?before[0]:ratio,side==='driver'?before[1]:ratio]
+    const settingBefore=setting?m.vehicle.road[setting.key]:null
+    const precondition=setting?setting.needs==null||same(settingBefore,setting.needs):idx<5||Math.abs(before[0]-(idx===5 ? .5 : .7))<.00001
     current=m.assistant.last
     trial={time:new Date().toISOString(),prompt,side,ratio,pace:pace.value,engine:app('engine').value,
-      before,target,precondition,hold:false,listenDelayMs:null,endNoticeMs:null,toTranscriptMs:null,endToTranscriptMs:null,
+      before,target,precondition,setting,settingBefore,transcript:null,hold:false,listenDelayMs:null,endNoticeMs:null,toTranscriptMs:null,endToTranscriptMs:null,
       attempt:performance.now(),listened:false,mode:m.drive.active?'driving':'showroom'}
     tip('正在准备语音输入，请等展厅显示「正在聆听」。')
   }
@@ -134,11 +197,6 @@ function observe(){
   }
   if(state==='RECOGNIZING'&&trial.listened&&trial.endNoticeMs==null){
     trial.endNoticeMs=fmt(performance.now()-trial.attempt)
-  }
-  if(state==='UNDERSTANDING'&&trial.listened&&trial.toTranscriptMs==null){
-    trial.toTranscriptMs=fmt(performance.now()-trial.attempt)-trial.listenDelayMs
-    if(trial.endNoticeMs!=null)trial.endToTranscriptMs=Math.max(0,trial.toTranscriptMs+trial.listenDelayMs-trial.endNoticeMs)
-    tip('已收到转写，正在核对车窗。')
   }
   if(['SUCCESS','ERROR','CANCELLED','IDLE'].includes(state))complete(m,state==='IDLE'?'CANCELLED':state)
 }
@@ -165,7 +223,7 @@ $('clear').onclick=()=>{
   if(!armed)tip('已清空，可以继续复测。')
 }
 $('save').onclick=()=>{
-  const data={version:'AURORA Studio V17',source:'browser audio input, identity not verified',pace:'self-reported',audioStored:false,windows:['driver','passenger'],rows}
+  const data={version:'AURORA Experience 2.0',source:'browser audio input, identity not verified',pace:'self-reported',audioStored:false,windows:['driver','passenger'],groups:summarize(rows),rows}
   const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
   const a=document.createElement('a')
   a.href=url
@@ -193,6 +251,13 @@ if(location.protocol==='file:'){
       }
       if(!page.auroraMeasurement||!app('talk')||app('talk').disabled||!app('loading')?.hidden)return
       clearInterval(waiting)
+      app('speech').addEventListener('aurora-transcript',e=>{
+        if(!trial?.listened||!armed||trial.toTranscriptMs!=null)return
+        trial.transcript=e.detail
+        trial.toTranscriptMs=fmt(performance.now()-trial.attempt)-trial.listenDelayMs
+        if(trial.endNoticeMs!=null)trial.endToTranscriptMs=Math.max(0,trial.toTranscriptMs+trial.listenDelayMs-trial.endNoticeMs)
+        tip('已收到转写，正在核对车辆状态。')
+      })
       observer=new MutationObserver(observe)
       observer.observe(app('speech'),{attributes:true,attributeFilter:['data-state']})
       arm.disabled=false

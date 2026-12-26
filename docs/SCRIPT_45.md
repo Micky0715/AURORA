@@ -1,174 +1,183 @@
-# AURORA EXPERIENCE / 45 秒快速版
+# AURORA EXPERIENCE 2.0 / 45 秒快速版
 
-这份执行稿与 [时间轴](TIMELINE.json)、[编排源文件](../score.ts) 同源。秒数为绝对入点。对白来自双人预录，屏幕明确标为「预设语音演示」。驾驶者说出的文本会进入与手动语音相同的解析器。整个展示不请求麦克风。
+由 [编排](../score.ts) 生成。另见 [时间轴数据](TIMELINE.json) 和 [放映手册](DEMO_TIMELINE.md)。秒数自本版放映开始计算。快览版的三句预录来自座舱助手。雨夜按三段实际行车剪接，换景参数见表。
 
-动作依赖执行结果，表中时刻为最早可触发点。每章只有在全部事件和终态验证通过后才放行。超时会终止并恢复展厅。每次切镜采用实景运镜或短暂压暗。
+展示不请求麦克风。动作须满足前置条件和依赖。入点表示最早允许触发的时间。章末核对事件和车辆状态，超时则退出展示，恢复展厅。
 
 |章|时段 / 秒|标题|目标|
 |---|---|---|---|
 |01|0–4|AWAKENING · 唤醒|日行灯开启|
-|02|4–9|DESIGN · 个性化|恢复赛车红|
-|03|9–16|INTERACTION · 车身交互|所有门盖、车窗及灯光关闭|
-|04|16–23|ENGINEERING · 机械美学|拆至 100% 再复原|
-|05|23–29|ENTER · 进入驾驶舱|进入主驾并关门|
-|06|29–34|IGNITION · 启动|引擎完成启动与升转|
-|07|34–41|THE DRIVE · 出发|湖畔驾驶|
-|08|41–45|YOUR TURN · 交给你了|停稳并归还控制权|
+|02|4–8|PERSONALIZATION · 个性化|恢复赛车红|
+|03|8–14|INTERACTION · 车身交互|所有门盖、车窗及灯光关闭|
+|04|14–20|ENGINEERING · 机械美学|拆至 100% 再复原|
+|05|20–23|ENTER · 进入驾驶舱|进入主驾并关门|
+|06|23–25|IGNITION · 启动|引擎完成启动|
+|07|25–29|THE DRIVE · 出发|湖畔驾驶|
+|08|29–33|PERFORMANCE · 动力体验|车窗关闭，运动模式与手动升挡|
+|09|33–42|RAINY NIGHT · 雨夜隧道|四降三、三升四、进入停车带|
+|10|42–45|YOUR TURN · 交给你了|停稳并归还控制权|
 
 ## 01　AWAKENING / 唤醒
 
-暗场中出现 AURORA。镜头从灯眉后拉到整车，日行灯按左右顺序亮起。
-
-入场要求为展厅，静止整车。本章最长等待至开场后 10 秒。
+入场条件为展厅，静止整车。本章限时 10 秒。
 
 |秒|起始镜头|终点镜头|移动时长 / 秒|
 |---|---|---|---|
 |0|DRL|CAM_01|1.22|
 |1.22|CAM_01|CAM_02|2.52|
 
-|秒|事件|对白、动作或声音|最早执行时间 / 秒|依赖完成|
+|秒|事件|对白、动作或声音|允许执行 / 秒|依赖完成|
 |---|---|---|---|---|
-|0.04|`chime`|解锁迎宾声|0.04|—|
+|0.08|`chime`|解锁迎宾声|0.08|—|
 |0.84|`drl`|开关日间行车灯 `set_drl {"enabled":true}`|0.84|—|
-|1.53|`welcome`|AURORA「欢迎来到 AURORA。」 · 1.979 秒|1.53|—|
+|1.53|`welcome`|AURORA「欢迎来到 AURORA。」 · 1.88 秒|1.53|—|
 
-## 02　DESIGN / 个性化
+## 02　PERSONALIZATION / 个性化
 
-前侧绕至侧面，用亮暗车漆对照肩线和门板。近景轮毂变换，落到尾翼和灯带。
-
-入场要求为完整整车。本章最长等待至开场后 11 秒。
+入场条件为完整整车。本章限时 10 秒。
 
 |秒|起始镜头|终点镜头|移动时长 / 秒|
 |---|---|---|---|
-|4|CAM_02|SIDE|2.05|
-|6.05|CAM_04|FORGED|1.53|
-|7.58|CAM_05|CAM_05|1.42|
+|4|CAM_02|SIDE|1.97|
+|5.97|CAM_04|FORGED|1.37|
+|7.34|SPOILER|CAM_05|0.66|
 
-|秒|事件|对白、动作或声音|最早执行时间 / 秒|依赖完成|
+|秒|事件|对白、动作或声音|允许执行 / 秒|依赖完成|
 |---|---|---|---|---|
-|4.19|`black`|切换车漆 `set_car_color {"color":"black"}`|4.19|—|
-|4.89|`blue`|切换车漆 `set_car_color {"color":"blue"}`|4.89|—|
-|5.48|`yellow`|切换车漆 `set_car_color {"color":"yellow"}`|5.48|—|
-|6.02|`rosso`|切换车漆 `set_car_color {"color":"red"}`|6.02|—|
-|6.54|`rim1`|调整选配 `configure {"key":"wheelDesign","index":1}`|6.54|—|
-|7.17|`rim3`|调整选配 `configure {"key":"wheelDesign","index":3}`|7.17|—|
-|7.68|`rear`|开关尾灯 `set_tail {"enabled":true}`<br>操作转向灯 `set_indicator {"side":"both","enabled":true}`|7.68|—|
+|4.1|`black`|切换车漆 `set_car_color {"color":"black"}`|4.1|—|
+|4.96|`blue`|切换车漆 `set_car_color {"color":"blue"}`|4.96|—|
+|5.46|`yellow`|切换车漆 `set_car_color {"color":"yellow"}`|5.46|—|
+|5.95|`rosso`|切换车漆 `set_car_color {"color":"red"}`|5.95|—|
+|6.32|`rim1`|调整选配 `configure {"key":"wheelDesign","index":1}`|6.32|—|
+|7|`rim3`|调整选配 `configure {"key":"wheelDesign","index":3}`|7|—|
+|7.37|`rear`|开关尾灯 `set_tail {"enabled":true}`<br>操作转向灯 `set_indicator {"side":"both","enabled":true}`|7.37|—|
 
 ## 03　INTERACTION / 车身交互
 
-先看左右门，再对准玻璃上沿。前备箱盖与动力舱盖分别打开，灯光切换，部件回到闭合状态。
-
-入场要求为静止，完整整车。本章最长等待至开场后 13 秒。
+入场条件为静止，完整整车。本章限时 12 秒。
 
 |秒|起始镜头|终点镜头|移动时长 / 秒|
 |---|---|---|---|
-|9|BUTTERFLY|CAM_06|1.81|
-|10.81|PANE|CAM_07|1.69|
-|12.5|HINGE|CAM_08|1.54|
-|14.04|SERVICE|SERVICE|1.96|
+|8|CAM_06|BUTTERFLY|1.42|
+|9.42|PANE|CAM_07|1.26|
+|10.68|HINGE|CAM_08|1.37|
+|12.05|SERVICE|SERVICE|1.95|
 
-|秒|事件|对白、动作或声音|最早执行时间 / 秒|依赖完成|
+|秒|事件|对白、动作或声音|允许执行 / 秒|依赖完成|
 |---|---|---|---|---|
-|9.02|`doors`|开关车门 `set_door {"side":"both","open":true}`<br>开关前照灯与尾灯 `set_headlights {"enabled":true}`|9.02|—|
-|10.85|`panes`|调节侧窗开度 `set_window {"side":"both","openRatio":1}`|10.85|doors|
-|12.6|`covers`|开关舱盖 `set_cover {"cover":"front","open":true}`<br>开关舱盖 `set_cover {"cover":"engine","open":true}`|12.6|—|
-|14.2|`seal`|调节侧窗开度 `set_window {"side":"both","openRatio":0}`|14.2|panes|
-|14.71|`close`|开关舱盖 `set_cover {"cover":"front","open":false}`<br>开关舱盖 `set_cover {"cover":"engine","open":false}`<br>开关车门 `set_door {"side":"both","open":false}`|14.71|covers|
-|15.49|`dark`|开关前照灯与尾灯 `set_headlights {"enabled":false}`<br>开关日间行车灯 `set_drl {"enabled":false}`<br>操作转向灯 `set_indicator {"side":"both","enabled":false}`|15.49|—|
+|8.02|`doors`|开关车门 `set_door {"side":"both","open":true}`<br>开关前照灯与尾灯 `set_headlights {"enabled":true}`|8.02|—|
+|9.28|`panes`|调节侧窗开度 `set_window {"side":"both","openRatio":1}`|9.28|doors|
+|10.73|`covers`|开关舱盖 `set_cover {"cover":"front","open":true}`<br>开关舱盖 `set_cover {"cover":"engine","open":true}`|10.73|—|
+|11.88|`seal`|调节侧窗开度 `set_window {"side":"both","openRatio":0}`|11.88|panes|
+|12.45|`close`|开关舱盖 `set_cover {"cover":"front","open":false}`<br>开关舱盖 `set_cover {"cover":"engine","open":false}`<br>开关车门 `set_door {"side":"both","open":false}`|12.45|covers|
+|13.4|`dark`|开关前照灯与尾灯 `set_headlights {"enabled":false}`<br>开关日间行车灯 `set_drl {"enabled":false}`<br>操作转向灯 `set_indicator {"side":"both","enabled":false}`|13.4|—|
 
 ## 04　ENGINEERING / 机械美学
 
-机位升高，拉到足以容纳全部零件的位置。真实组件分组展开，强调动力舱盖，复原后再入座。
-
-入场要求为熄火，部件已闭合。本章最长等待至开场后 13 秒。
+入场条件为熄火，部件已闭合。本章限时 12 秒。
 
 |秒|起始镜头|终点镜头|移动时长 / 秒|
 |---|---|---|---|
-|16|ASSEMBLED|SECTION|2.28|
-|18.28|SECTION|CAM_09|2.42|
-|20.7|CAM_09|ASSEMBLED|2.3|
+|14|ASSEMBLED|SECTION|1.99|
+|15.99|SECTION|CAM_09|1.96|
+|17.95|CAM_09|ASSEMBLED|2.05|
 
-|秒|事件|对白、动作或声音|最早执行时间 / 秒|依赖完成|
+|秒|事件|对白、动作或声音|允许执行 / 秒|依赖完成|
 |---|---|---|---|---|
-|16.27|`engineering`|移动拆解进度 `set_exploded_view {"amount":1}`|16.27|—|
-|20.81|`restore`|复原车体 `restore_vehicle`|20.81|engineering|
+|14.04|`engineering`|移动拆解进度 `set_exploded_view {"amount":1}`|14.04|—|
+|17.97|`restore`|复原车体 `restore_vehicle`|17.97|engineering|
 
 ## 05　ENTER / 进入驾驶舱
 
-靠近主驾驶位，经过门框转入座舱。先听关门和安全带锁扣，再看仪表自检。
-
-入场要求为静止，完整整车。本章最长等待至开场后 12 秒。
+入场条件为静止，完整整车。本章限时 9 秒。
 
 |秒|起始镜头|终点镜头|移动时长 / 秒|
 |---|---|---|---|
-|23|ENTRY|INGRESS|2.79|
-|25.79|LATCH|LATCH|0.92|
-|26.71|LATCH|HANDS|2.29|
+|20|ENTRY|INGRESS|1.48|
+|21.48|LATCH|LATCH|0.86|
+|22.34|LATCH|HANDS|0.66|
 
-|秒|事件|对白、动作或声音|最早执行时间 / 秒|依赖完成|
+|秒|事件|对白、动作或声音|允许执行 / 秒|依赖完成|
 |---|---|---|---|---|
-|23.39|`door`|开关车门 `set_door {"side":"driver","open":true}`|23.39|—|
-|25.77|`enter`|进入驾驶位 `enter_cockpit`|25.77|door|
-|26.12|`latch`|开关车门 `set_door {"side":"driver","open":false}`|26.12|enter|
-|27.67|`belt`|座舱安全带锁扣|27.67|—|
-|27.69|`instrument`|仪表上电自检，1.25 秒转速扫表|27.69|—|
-|28.38|`cockpitDRL`|开关日间行车灯 `set_drl {"enabled":true}`|28.38|latch|
+|20.07|`door`|开关车门 `set_door {"side":"driver","open":true}`|20.07|—|
+|21.46|`enter`|进入驾驶位 `enter_cockpit`|21.46|door|
+|21.72|`latch`|开关车门 `set_door {"side":"driver","open":false}`|21.72|enter|
+|22.62|`belt`|座舱安全带锁扣|22.62|—|
+|22.62|`cockpitDRL`|开关日间行车灯 `set_drl {"enabled":true}`|22.62|latch|
+|22.72|`instrument`|仪表上电自检，1.25 秒转速扫表|22.72|—|
 
 ## 06　IGNITION / 启动
 
-下辐启动标识亮起，转速短暂上冲后回落。停稳状态下升转，配乐让位给发动机。
-
-入场要求为主驾视角，门盖闭合。本章最长等待至开场后 11 秒。
+入场条件为主驾视角，门盖闭合。本章限时 8 秒。
 
 |秒|起始镜头|终点镜头|移动时长 / 秒|
 |---|---|---|---|
-|29|CAM_13|CAM_13|1.7|
-|30.7|CAM_13|CAM_12|3.3|
+|23|HANDS|CAM_13|1.06|
+|24.06|CAM_13|CAM_12|0.94|
 
-|秒|事件|对白、动作或声音|最早执行时间 / 秒|依赖完成|
+|秒|事件|对白、动作或声音|允许执行 / 秒|依赖完成|
 |---|---|---|---|---|
-|29.1|`start`|启动发动机 `start_engine`|29.1|—|
-|31.09|`rev`|原地升转速 `rev_engine`|31.09|start|
+|23.03|`start`|启动发动机 `start_engine`|23.03|—|
 
 ## 07　THE DRIVE / 出发
 
-经压暗转场到同一驾驶席。湖畔加速、升挡、短暂跟车，回到驾驶位。 在左窗侧看镜头中执行一条真实的半开动作。
-
-入场要求为怠速，车门闭合。本章最长等待至开场后 13 秒。
+入场条件为怠速，车门闭合。本章限时 10 秒。
 
 |秒|起始镜头|终点镜头|移动时长 / 秒|
 |---|---|---|---|
-|34|CAM_12|CAM_12|0.23|
-|35.68|TRACK|CAM_14|1.57|
+|25|CAM_12|CAM_12|0.1|
 
-|秒|事件|对白、动作或声音|最早执行时间 / 秒|依赖完成|
+|秒|事件|对白、动作或声音|允许执行 / 秒|依赖完成|
 |---|---|---|---|---|
-|34.21|`drive`|进入试驾 `start_test_drive`|34.21|—|
-|34.46|`tail`|开关尾灯 `set_tail {"enabled":true}`|34.46|drive|
-|35.68|`chase`|切换观察角度 `set_camera {"view":"chase"}`|35.68|drive|
-|37.25|`eyes`|切换观察角度 `set_camera {"view":"inside"}`|37.25|chase|
-|37.3|`quick`|驾驶者「把左边车窗打开一半。」 · 1.963 秒|39.07|eyes|
-|39.99|`opened`|AURORA「已打开一半。」 · 1.325 秒|39.99|quick|
+|25.03|`drive`|进入试驾 `start_test_drive`|25.03|—|
+|25.24|`tail`|开关尾灯 `set_tail {"enabled":true}`|25.24|drive|
 
-## 08　YOUR TURN / 交给你了
+## 08　PERFORMANCE / 动力体验
 
-等待制动完成。低音量保留座舱环境，画面显示「接下来，交给你了。」。到片尾才开放三条示例、语音、试驾、展厅和重播。
-
-入场要求为道路试驾。本章最长等待至开场后 10 秒。
+入场条件为湖畔，车窗闭合。本章限时 10 秒。
 
 |秒|起始镜头|终点镜头|移动时长 / 秒|
 |---|---|---|---|
-|41|驾驶员眼点|侧看与回正由引导曲线控制|4|
+|29|驾驶员眼点|随路况与手部动作调整|4|
 
-|秒|事件|对白、动作或声音|最早执行时间 / 秒|依赖完成|
+|秒|事件|对白、动作或声音|允许执行 / 秒|依赖完成|
 |---|---|---|---|---|
-|41|`brake`|平稳制动至静止 `stop_vehicle`|41|—|
-|42.58|`stop`|AURORA「车辆已停稳。」 · 1.547 秒|42.58|brake|
+|29.03|`sport`|选择动力响应 `set_drive_mode {"mode":"sport"}`|29.03|—|
+|29.22|`sportMode`|AURORA「运动模式。」 · 1.1 秒|29.22|sport|
+|29.86|`manual`|切换变速箱 `set_transmission {"mode":"manual"}`|29.86|sport|
+|31.33|`mountainShift`|拨片换挡 `shift_gear {"direction":"up"}`|31.33|manual|
+
+## 09　RAINY NIGHT / 雨夜隧道
+
+入场条件为运动模式，剪接到入口前雨夜。本章限时 15 秒。
+
+|秒|起始镜头|终点镜头|移动时长 / 秒|
+|---|---|---|---|
+|33|驾驶员眼点|随路况与手部动作调整|9|
+
+|秒|事件|对白、动作或声音|允许执行 / 秒|依赖完成|
+|---|---|---|---|---|
+|33|`approach`|时段过渡 `set_time {"time":1}`<br>调整降雨 `set_rain {"intensity":0.72}`<br>雨刮速度 `set_wiper {"speed":"auto"}`<br>切换远近光 `set_beam {"beam":"low"}`<br>剪接至 1002 m，24.1 m/s，M4，横向 -1.53 m，湿度 0.816|33|—|
+|36.07|`downshift`|拨片换挡 `shift_gear {"direction":"down"}`|36.07|approach|
+|37.62|`accelerate`|剪接至 1451.7 m，31.3 m/s，M3，横向 -1.53 m，湿度 0.846|37.62|downshift|
+|38.31|`acceleration`|拨片换挡 `shift_gear {"direction":"up"}`|38.31|accelerate|
+|40.64|`pullIn`|剪接至 1625.3 m，8.4 m/s，M2，横向 -5.71 m，湿度 0.92|40.64|acceleration|
+
+## 10　YOUR TURN / 交给你了
+
+入场条件为道路试驾。本章限时 9 秒。
+
+|秒|起始镜头|终点镜头|移动时长 / 秒|
+|---|---|---|---|
+|42|驾驶员眼点|随路况与手部动作调整|3|
+
+|秒|事件|对白、动作或声音|允许执行 / 秒|依赖完成|
+|---|---|---|---|---|
+|42|`brake`|平稳制动至静止 `stop_vehicle`|42|—|
+|42.18|`handover`|AURORA「接下来，交给你了。」 · 1.98 秒|42.18|brake|
 
 ## 转场与接管
 
-各次压暗的中心点 / 单边秒数依次为 6.05 / 0.12，7.58 / 0.12，9 / 0.13，10.81 / 0.12，12.5 / 0.12，14.04 / 0.12，16 / 0.16，23 / 0.15，25.79 / 0.29，29 / 0.19，34.21 / 0.31，35.68 / 0.16，37.25 / 0.17。
+压暗的中心点 / 单边秒数依次为 5.97 / 0.106，7.34 / 0.092，8 / 0.115，9.42 / 0.12，10.68 / 0.12，12.05 / 0.12，14 / 0.15，20 / 0.146，21.48 / 0.227，25.03 / 0.24，30.98 / 0.103，32.19 / 0.108，33 / 0.19，37.62 / 0.135，40.64 / 0.187。
 
-所有驾驶中的位置与车速来自道路积分器。制动、怠速、恢复手动控制都经过车辆状态。片尾确认静止后，示例指令和接管界面保留在浏览器。视频文件在同一时间轴结尾收束，交互入口见网页。
-
-自动展示的配音使用两种本项目生成的普通话声线。长句发音不够清楚，工程段以动作和「机械结构」进度说明为主，完整版配简短「好的」。交接段说「车辆已停稳」，「接下来，交给你了」作为画面文案。个别音节带口音。
+停车后控制权交给操作者。可选择自己说话、自由试驾、回展厅或重播。

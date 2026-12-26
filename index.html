@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>AURORA · SF90 XX Stradale</title><link rel="stylesheet" href="./studio.css"><link rel="stylesheet" href="./speech.css"><link rel="stylesheet" href="./film.css"></head>
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>AURORA EXPERIENCE 2.0 · SF90 XX Stradale</title><link rel="stylesheet" href="./studio.css"><link rel="stylesheet" href="./speech.css"><link rel="stylesheet" href="./film.css"></head>
 <body data-tool="">
 <header><strong id="backHome" tabindex="0" role="button" title="回到展厅全景"><i></i>AURORA</strong><span>私人展厅</span><div id="experienceButton">
 <button id="startTour" disabled title="自动展示 · 150 秒 (T)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8v16.4L20 12Z" fill="currentColor"/></svg>自动展示</button>
@@ -17,7 +17,7 @@
 </dialog>
 <main>
 <section id="viewer"><p id="notice" role="status" hidden></p>
-<canvas></canvas><div id="dock" role="group" aria-label="展厅工具"><button data-menu="views" aria-label="切换视角" title="切换视角" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6.5h4L9 4h6l2 2.5h4a1.5 1.5 0 011.5 1.5v10a2 2 0 01-2 2h-17a2 2 0 01-2-2V8A1.5 1.5 0 013 6.5Z"/><circle cx="12" cy="13" r="4.3"/></svg></button><button data-menu="tools" aria-label="选配与车辆控制" title="选配与车辆控制" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 5h5m4 0h11M2 12h12m4 0h4M2 19h3m4 0h13"/><circle cx="9" cy="5" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="7" cy="19" r="2"/></svg></button><button data-menu="voice" aria-label="语音控车" title="语音控车" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0014 0v-2M12 19v3"/></svg></button><button id="goDrive" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2"/><path d="M2.5 10Q12 6 21.5 10M2.5 12Q10 11 11 22M21.5 12Q14 11 13 22"/></svg>试驾</button></div><div id="windowView" hidden></div>
+<canvas></canvas><img id="arrival" alt="" fetchpriority="high" width="1920" height="1080" src="./assets/Arrival.jpg"><div id="dock" role="group" aria-label="展厅工具"><button data-menu="views" aria-label="切换视角" title="切换视角" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6.5h4L9 4h6l2 2.5h4a1.5 1.5 0 011.5 1.5v10a2 2 0 01-2 2h-17a2 2 0 01-2-2V8A1.5 1.5 0 013 6.5Z"/><circle cx="12" cy="13" r="4.3"/></svg></button><button data-menu="tools" aria-label="选配与车辆控制" title="选配与车辆控制" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 5h5m4 0h11M2 12h12m4 0h4M2 19h3m4 0h13"/><circle cx="9" cy="5" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="7" cy="19" r="2"/></svg></button><button data-menu="voice" aria-label="语音控车" title="语音控车" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0014 0v-2M12 19v3"/></svg></button><button id="goDrive" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2"/><path d="M2.5 10Q12 6 21.5 10M2.5 12Q10 11 11 22M21.5 12Q14 11 13 22"/></svg>试驾</button></div><div id="windowView" hidden></div>
 <div class="title"><small>FERRARI</small><h1>SF90 XX <em>Stradale</em></h1></div>
 <div id="roadOverlay">
  <button id="roadHome" title="回到展厅 (Esc)">‹　返回展厅</button>
@@ -27,7 +27,7 @@
   <button id="roadPause" title="暂停或继续 (P)">暂停</button><button id="roadSettings" aria-expanded="false" title="设置 (G)">设置</button>
  </div>
 </div>
-<div id="loading"  role="status">正在载入展车…</div>
+<div id="loading"  role="status">正在载入实时展厅…</div>
 <div class="assembly"><button id="explore" aria-label="完全拆解" title="进入工程探索">拆解</button><input id="explode" type="range" aria-label="车辆拆解程度" min="0" max="100" value="0" disabled><output id="ratio" for="explode">0%</output><button id="assemble" disabled>复原</button></div>
 <div id="orbitBox"><button id="orbit" aria-pressed="false" title="自动环绕 (R)">↻　自动环绕</button><button id="leaveShow" class="onlyShow">退出沉浸</button></div>
 <div class="onlyShow" id="liveBar">
@@ -125,5 +125,5 @@
  </div>
 </section>
 <footer><span>拖动环视　 /　 滚轮缩放　 /　 点击部件</span><a href="./speech.html">语音诊断</a><a href="./assets/CREDITS.txt">模型与许可</a><a href="./compare16/index.html" target="_blank" rel="noopener">画面对比</a></footer>
-<script>if(location.protocol==='file:')document.getElementById('loading').textContent='请在 Studio 目录双击 Start-AURORA.cmd 启动展厅'</script>
+<script>if(location.protocol==='file:')document.getElementById('loading').textContent='请双击同文件夹的 Start-AURORA.cmd 启动展厅'</script>
 <script defer src="./asr/vosk.js"></script><script type="module" src="./scene.ts"></script></body></html>

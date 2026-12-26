@@ -1,0 +1,154 @@
+[
+ {
+  "kind": "cabin-140",
+  "browser": "chrome",
+  "input": "generated driver more.wav, Chromium file device, engine, wind and tyre mix",
+  "audioRate": 1.4,
+  "snrDb": 4,
+  "pcmSha256": "175d2720fc5852340de7dea2fd974a49ccceb5a65026128743e2b61ae61a653c",
+  "version": "162.0.8222.0",
+  "typedIgnored": true,
+  "noMicOnLoadOrArm": true,
+  "confirmedSeparatelyByClick": true,
+  "windowAfterConfirmation": 0.7,
+  "trials": [
+   {
+    "time": "2026-12-26T15:24:09.348Z",
+    "prompt": "再开大一点",
+    "side": "driver",
+    "ratio": 0.7,
+    "pace": "预录输入",
+    "engine": "sensevoice",
+    "before": [
+     0.5,
+     0
+    ],
+    "target": [
+     0.7,
+     0
+    ],
+    "precondition": true,
+    "settingBefore": null,
+    "transcript": "再开大一。",
+    "hold": false,
+    "listenDelayMs": 502,
+    "endNoticeMs": 3583,
+    "toTranscriptMs": 6149,
+    "endToTranscriptMs": 3068,
+    "listened": true,
+    "mode": "showroom",
+    "heard": "sensevoice「再开大一。」 · 放慢复识「再开大一。」 · paraformer「再开大雨」",
+    "after": [
+     0.5,
+     0
+    ],
+    "feedback": "没听完整。主驾 50% → 70%？",
+    "state": "ERROR",
+    "proposal": {
+     "windowStep": "driver",
+     "from": 0.5,
+     "to": 0.7
+    },
+    "actions": [],
+    "totalMs": 6652,
+    "expected": {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.7
+     }
+    },
+    "planned": [],
+    "exactText": false,
+    "intentMatch": false,
+    "toolMatch": false,
+    "argumentMatch": false,
+    "matched": false,
+    "verdict": "待确认"
+   }
+  ],
+  "micCalls": 1,
+  "tracks": [
+   "ended"
+  ],
+  "confirmedClear": true,
+  "layout390": true,
+  "errors": []
+ },
+ {
+  "kind": "cabin-165",
+  "browser": "chrome",
+  "input": "generated driver more.wav, Chromium file device, engine, wind and tyre mix",
+  "audioRate": 1.65,
+  "snrDb": 4,
+  "pcmSha256": "8e603a7d52184f3fe779cbeb480c207c576748d5182219c328c25e9cf8de032b",
+  "version": "162.0.8222.0",
+  "typedIgnored": true,
+  "noMicOnLoadOrArm": true,
+  "confirmedSeparatelyByClick": true,
+  "windowAfterConfirmation": 0.7,
+  "trials": [
+   {
+    "time": "2026-12-26T15:24:57.904Z",
+    "prompt": "再开大一点",
+    "side": "driver",
+    "ratio": 0.7,
+    "pace": "预录输入",
+    "engine": "sensevoice",
+    "before": [
+     0.5,
+     0
+    ],
+    "target": [
+     0.7,
+     0
+    ],
+    "precondition": true,
+    "settingBefore": null,
+    "transcript": "再开大一。",
+    "hold": false,
+    "listenDelayMs": 766,
+    "endNoticeMs": 3862,
+    "toTranscriptMs": 11079,
+    "endToTranscriptMs": 7983,
+    "listened": true,
+    "mode": "showroom",
+    "heard": "sensevoice「再开大一。」 · 放慢复识「再开大一。」 · paraformer「再开大雨」",
+    "after": [
+     0.5,
+     0
+    ],
+    "feedback": "没听完整。主驾 50% → 70%？",
+    "state": "ERROR",
+    "proposal": {
+     "windowStep": "driver",
+     "from": 0.5,
+     "to": 0.7
+    },
+    "actions": [],
+    "totalMs": 11851,
+    "expected": {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.7
+     }
+    },
+    "planned": [],
+    "exactText": false,
+    "intentMatch": false,
+    "toolMatch": false,
+    "argumentMatch": false,
+    "matched": false,
+    "verdict": "待确认"
+   }
+  ],
+  "micCalls": 1,
+  "tracks": [
+   "ended"
+  ],
+  "confirmedClear": true,
+  "layout390": true,
+  "errors": []
+ }
+]

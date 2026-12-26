@@ -111,7 +111,7 @@
 
 ## Experience 2.0 新增
 
-- [Corsa 工程](../blender/Corsa.blend)、[生成脚本](../blender/corsa.py)、[运行时手部网格](../public/assets/Corsa.glb)。Blender 4.5.9，本项目既有手套基础上修改。20 个来源网格，运行时左右镜像，两侧 Index 各有 Reach、Pull 形态键。保留原 Club 工程。无外部真人手部数据，无骨架或独立 IK 求解器。
+- [Corsa 工程](../blender/Corsa.blend)、[生成脚本](../blender/corsa.py)、[运行时手部网格](../public/assets/Corsa.glb)。Blender 4.5.9，本项目既有手套基础上修改。21 个来源网格，按材质和运动关系合批为每手 9 个渲染网格。运行时左右镜像，食指与红色包边分别带 Reach、Pull 和 Pad 形态键。保留原 Club 工程。无外部真人手部数据，无骨架或独立 IK 求解器。
 - [预设示范对白](../public/assets/acoustics/voice2/) 38 条，Sound 生成普通话，15 条驾驶者、23 条助手。编排和实际语音入口见 [语音说明](VOICE_INTERACTION.md)。
 - [天气及空间](../public/assets/acoustics/road/) 共九条 Sound 非音乐音效，项目生成、裁切、均衡、归一化。屋顶、挡风玻璃、室外雨、胎噪各有独立交叉淡化循环。雨刮上行、回程、电机与涉水为瞬态。隧道卷积使用模拟声源尾音，非实测。原始下载地址、私有工作区凭据和工具状态文件不进入交付。见 [散列、声道与时长](v2/acoustics.json)。
 
@@ -137,3 +137,16 @@
 ### 2.0 片头
 
 [ignis.wav](../public/assets/acoustics/ignis.wav) 由 Sound 生成的独立非音乐开机确认音。2.4 秒，48 kHz、双声道 PCM16，460844 字节。SHA-256 为 `b44b438624dddce02c21aeacd1874facea6eeeafb04df2ccc57155e462139bfb`。项目内使用，受生成服务条款约束。原片头机械解锁声仍供车辆使用。
+
+### 2.0 运行资产差量
+
+相对 5a82180，public/assets 下本次新增或替换的媒体共 **60 份、16,493,398 字节**。每一份都与 dist/assets 对应文件逐字节一致。完整的[差量清单](v2/asset-delta.json)列出相对路径、大小、SHA-256、来源与使用说明，以及可读取的图像尺寸、声音规格和模型面数。清单不重复统计部署副本、文本署名与测试截图。
+
+|资源|格式、大小|来源及边界|
+|---|---|---|
+|[Corsa](../public/assets/Corsa.glb)|GLB，2,258,596 字节，21 网格，110,304 三角面|项目手套重制，包含局部手指形态键，运行时再合批|
+|[Arboretum](../public/assets/Arboretum.glb)|GLB，153,892 字节，4 网格，3,582 三角面|用 [Blender 脚本](../blender/grove_lod.py) 从既有 Grove 和 Bosco 取 Abies、Fagus、Populus 和 Bough，简化后保留颜色或纹理坐标。沿用原资产条件|
+|[Arrival](../public/assets/Arrival.jpg)|JPEG，1920 × 1080，290,480 字节|实际展厅渲染的加载静帧，沿用原车署名和使用范围。加载完成后使用交互渲染|
+|六张山岩与混凝土贴图、51 条音频|详见上文及清单|包括 38 条对白、9 条天气及声场素材、3 条动力素材与 1 条开机提示音。没有另加配乐|
+
+演示的三条影片、项目截图和离线说明沿用项目内同一组署名和权利限制。面向外部投放前须复核原车及第三方权利，模型权重只在应用包内使用。

@@ -1,0 +1,288 @@
+[
+ {
+  "name": "normal pause",
+  "director": 1.454400000000002,
+  "chapter": "tunnel",
+  "speed": 22.332858389368834,
+  "clock": "suspended",
+  "extra": [
+   1.454400000000002,
+   973.6574352848833,
+   4190.725102214309,
+   4,
+   {
+    "time": 1,
+    "rainIntensity": 0.72,
+    "roadWetness": 0.8061115889466086,
+    "windshieldWetness": 0.5972846244962556,
+    "windStrength": 0.6576404982824179,
+    "visibility": 0.6067831894954938,
+    "cover": 0,
+    "rain": 0.72,
+    "wet": 0.8061115889466086,
+    "tunnel": 0,
+    "bore": 0,
+    "night": 1,
+    "lamps": 1,
+    "grade": 0,
+    "elapsed": 1.454400000000002,
+    "exposure": 1.1264946646009069
+   },
+   0.995589666135737,
+   1621,
+   1,
+   1120,
+   2540,
+   {
+    "active": 0,
+    "reach": 0,
+    "load": 0,
+    "pad": 0,
+    "fit": "compact"
+   },
+   [
+    0.34228553190742117,
+    0.9605440526664114,
+    -0.11458570031372461
+   ],
+   [],
+   "suspended"
+  ]
+ },
+ {
+  "name": "range keys do not skip",
+  "director": 1.454400000000002,
+  "chapter": "tunnel",
+  "speed": 22.332858389368834,
+  "clock": "suspended",
+  "extra": [
+   84,
+   83,
+   0,
+   100,
+   99
+  ]
+ },
+ {
+  "name": "mute and unmute",
+  "director": 1.454400000000002,
+  "chapter": "tunnel",
+  "speed": 22.332858389368834,
+  "clock": "suspended",
+  "extra": null
+ },
+ {
+  "name": "exit and re-enter fullscreen",
+  "director": 1.454400000000002,
+  "chapter": "tunnel",
+  "speed": 22.332858389368834,
+  "clock": "suspended",
+  "extra": null
+ },
+ {
+  "name": "jump to stationary cabin while paused",
+  "director": 27,
+  "chapter": "turn",
+  "speed": 0,
+  "clock": "suspended",
+  "extra": [
+   27,
+   1631.6,
+   950,
+   1,
+   {
+    "time": 1,
+    "rainIntensity": 0.72,
+    "roadWetness": 0.905,
+    "windshieldWetness": 0.6499767043560609,
+    "windStrength": 0.5408,
+    "visibility": 0.6067831894954938,
+    "cover": 0,
+    "rain": 0.72,
+    "wet": 0.905,
+    "tunnel": 0,
+    "bore": 0,
+    "night": 1,
+    "lamps": 1,
+    "grade": -0.007198844444443395,
+    "elapsed": 0,
+    "exposure": 1
+   },
+   0,
+   0,
+   0,
+   0,
+   2079,
+   {
+    "active": 0,
+    "reach": 0,
+    "load": 0,
+    "pad": 0,
+    "fit": "compact"
+   },
+   [
+    0.342,
+    0.96,
+    -0.11399999999999999
+   ],
+   [],
+   "suspended"
+  ]
+ },
+ {
+  "name": "back to portal approach",
+  "director": 0,
+  "chapter": "tunnel",
+  "speed": 21.49,
+  "clock": "suspended",
+  "extra": [
+   0,
+   942,
+   4040.12,
+   4,
+   {
+    "time": 1,
+    "rainIntensity": 0.72,
+    "roadWetness": 0.734,
+    "windshieldWetness": 0.6499767043560609,
+    "windStrength": 0.5408,
+    "visibility": 0.6067831894954938,
+    "cover": 0,
+    "rain": 0.72,
+    "wet": 0.734,
+    "tunnel": 0,
+    "bore": 0,
+    "night": 1,
+    "lamps": 1,
+    "grade": 0.009041206176999921,
+    "elapsed": 0,
+    "exposure": 1
+   },
+   0,
+   0,
+   0,
+   0,
+   2079,
+   {
+    "active": 0,
+    "reach": 0,
+    "load": 0,
+    "pad": 0,
+    "fit": "compact"
+   },
+   [
+    0.342,
+    0.9599817368882823,
+    -0.11399999999999999
+   ],
+   [],
+   "suspended"
+  ]
+ },
+ {
+  "name": "restart",
+  "director": 0.29700000000000004,
+  "chapter": "tunnel",
+  "speed": 21.43897840781602,
+  "clock": "running",
+  "extra": 2
+ },
+ {
+  "name": "normal early exit",
+  "director": 0.3395,
+  "chapter": "tunnel",
+  "speed": 0,
+  "clock": "running",
+  "extra": null
+ },
+ {
+  "name": "clean capture paused in tunnel",
+  "director": 9.229399999999966,
+  "chapter": "tunnel",
+  "speed": 25.253076287796542,
+  "clock": "suspended",
+  "extra": [
+   9.229399999999966,
+   1164.978219694069,
+   4753.204471127222,
+   4,
+   {
+    "time": 1,
+    "rainIntensity": 0.72,
+    "roadWetness": 0.9001491543845198,
+    "windshieldWetness": 0.4190576650094164,
+    "windStrength": 0.516237571812203,
+    "visibility": 1,
+    "cover": 1,
+    "rain": 0,
+    "wet": 0.048608054336764114,
+    "tunnel": 1,
+    "bore": 1,
+    "night": 1,
+    "lamps": 1,
+    "grade": -0.005679566117665717,
+    "elapsed": 9.229399999999966,
+    "exposure": 1.245999983646505
+   },
+   0,
+   5737,
+   5,
+   2761,
+   980,
+   {
+    "active": 0,
+    "reach": 0,
+    "load": 0,
+    "pad": 0,
+    "fit": "compact"
+   },
+   [
+    0.34275747003644214,
+    0.9602708752093065,
+    -0.11358672363137158
+   ],
+   [],
+   "suspended"
+  ]
+ },
+ {
+  "name": "clean resume into third",
+  "director": 11.520099999999939,
+  "chapter": "tunnel",
+  "speed": 24.60977530965499,
+  "clock": "running",
+  "extra": null
+ },
+ {
+  "name": "clean exit after chapter change",
+  "director": 27.1455,
+  "chapter": "turn",
+  "speed": 0,
+  "clock": "running",
+  "extra": null
+ },
+ {
+  "name": "normal ending without microphone",
+  "director": 30,
+  "chapter": "turn",
+  "speed": 0,
+  "clock": "running",
+  "extra": null
+ },
+ {
+  "name": "manual takeover with real throttle",
+  "director": 30,
+  "chapter": "turn",
+  "speed": 15.867333970082852,
+  "clock": "running",
+  "extra": 2
+ },
+ {
+  "name": "handed back",
+  "director": 30,
+  "chapter": "turn",
+  "speed": 0,
+  "clock": "running",
+  "extra": null
+ }
+]

@@ -1,0 +1,553 @@
+{
+ "fromCommit": "5a82180",
+ "files": 60,
+ "bytes": 16493398,
+ "matchesDist": true,
+ "items": [
+  {
+   "path": "public/assets/Arboretum.glb",
+   "bytes": 153892,
+   "sha256": "226d8c34bb03ec9cc099e974be4ddcfa88ca181608300dca7158fc78f32b143f",
+   "meshes": 4,
+   "triangles": 3582,
+   "source": "用 Blender 简化 Grove.glb 与 Bosco.glb，见 blender/grove_lod.py。沿用原资产条件。"
+  },
+  {
+   "path": "public/assets/Arrival.jpg",
+   "bytes": 290480,
+   "sha256": "e5c5f5fbe5d9fde8ef596e0298ba68bd13563ee750cc5ebff22427d677719142",
+   "size": [
+    1920,
+    1080
+   ],
+   "source": "2.0 展厅自渲染静帧，沿用原车素材与商标限制。"
+  },
+  {
+   "path": "public/assets/Corsa.glb",
+   "bytes": 2258596,
+   "sha256": "22c09c527b1f88a1f098ce2d1940fe498cbdf0161aabef65fbf581f1b679151f",
+   "meshes": 21,
+   "triangles": 110304,
+   "source": "自有 Club 手套重制及变形，见 blender/corsa.py，保留 Corsa.blend。"
+  },
+  {
+   "path": "public/assets/acoustics/ignis.wav",
+   "bytes": 460844,
+   "sha256": "b44b438624dddce02c21aeacd1874facea6eeeafb04df2ccc57155e462139bfb",
+   "channels": 2,
+   "hz": 48000,
+   "seconds": 2.4,
+   "source": "Sound 生成的开机确认声，供项目使用。"
+  },
+  {
+   "path": "public/assets/acoustics/road/cruise.wav",
+   "bytes": 188684,
+   "sha256": "5bc225521b98e8ae409463491d9145e4bcb9b79ca3e3e9ab3049af2a0e180dcd",
+   "channels": 1,
+   "hz": 48000,
+   "seconds": 1.965,
+   "source": "biholao / Acceleration 1.wav, 370278, CC0 1.0，已有素材分频与相位编辑。"
+  },
+  {
+   "path": "public/assets/acoustics/road/drops.wav",
+   "bytes": 1466924,
+   "sha256": "0237d2e51cd8f87c1e6ebc8d33f1c88e7f223d6bf8715f470cd2ddf91ae163a3",
+   "channels": 2,
+   "hz": 32000,
+   "seconds": 11.46,
+   "source": "Sound 非音乐音效，项目剪辑并使用。"
+  },
+  {
+   "path": "public/assets/acoustics/road/redline.wav",
+   "bytes": 122708,
+   "sha256": "0ed0fdfe45b10d3cc6d3449f7f1ad721d8fc686d127536192327830589b7ff94",
+   "channels": 1,
+   "hz": 48000,
+   "seconds": 1.27775,
+   "source": "biholao / Acceleration 1.wav, 370278, CC0 1.0，已有素材分频与相位编辑。"
+  },
+  {
+   "path": "public/assets/acoustics/road/roof.wav",
+   "bytes": 1414444,
+   "sha256": "90a7c879a21fabc2205ebd85b9514cb430a1e5ab511c8d99b57d544e6ae8211b",
+   "channels": 2,
+   "hz": 32000,
+   "seconds": 11.05,
+   "source": "Sound 非音乐音效，项目剪辑并使用。"
+  },
+  {
+   "path": "public/assets/acoustics/road/servo.wav",
+   "bytes": 32428,
+   "sha256": "4aa831caf2e342ce447b69c183fc7b16cc084ac8c91a07bdb8f88a79eff67b3d",
+   "channels": 1,
+   "hz": 32000,
+   "seconds": 0.506,
+   "source": "Sound 非音乐音效，项目剪辑并使用。"
+  },
+  {
+   "path": "public/assets/acoustics/road/shower.wav",
+   "bytes": 1240364,
+   "sha256": "6de5ff9a57648266965fca66772fa013257ff6cbb705df95487cc5ec668c7260",
+   "channels": 2,
+   "hz": 32000,
+   "seconds": 9.69,
+   "source": "Sound 非音乐音效，项目剪辑并使用。"
+  },
+  {
+   "path": "public/assets/acoustics/road/splash.wav",
+   "bytes": 150060,
+   "sha256": "e362de899b960e1fa2ef7af46444977d283fe50bdd8c859bbf8f735d877c67b0",
+   "channels": 2,
+   "hz": 32000,
+   "seconds": 1.172,
+   "source": "Sound 非音乐音效，项目剪辑并使用。"
+  },
+  {
+   "path": "public/assets/acoustics/road/spray.wav",
+   "bytes": 792364,
+   "sha256": "8bdb7c1570d36a744b444e0f2c2608fe0b7333ad78523108ed4537aa07317903",
+   "channels": 2,
+   "hz": 32000,
+   "seconds": 6.19,
+   "source": "Sound 非音乐音效，项目剪辑并使用。"
+  },
+  {
+   "path": "public/assets/acoustics/road/thrust.wav",
+   "bytes": 142002,
+   "sha256": "5f9c16c6746eb92fb43da5af239459f6436e239b9a74cf9c8f612dcb7a9b57b3",
+   "channels": 1,
+   "hz": 48000,
+   "seconds": 1.47873,
+   "source": "biholao / Acceleration 1.wav, 370278, CC0 1.0，已有素材分频与相位编辑。"
+  },
+  {
+   "path": "public/assets/acoustics/road/vault.wav",
+   "bytes": 424940,
+   "sha256": "c59b91bc905fe889f2c056df3962ecd2a8c1bbcf9dd3d1f3b049bcc943a5dad5",
+   "channels": 2,
+   "hz": 48000,
+   "seconds": 2.213,
+   "source": "Sound 非音乐音效，项目剪辑并使用。"
+  },
+  {
+   "path": "public/assets/acoustics/road/wipeBack.wav",
+   "bytes": 56428,
+   "sha256": "5002d9ba22480ea8c1f34d3423070add924938ea4d6963666f652003f10a3a18",
+   "channels": 1,
+   "hz": 32000,
+   "seconds": 0.881,
+   "source": "Sound 非音乐音效，项目剪辑并使用。"
+  },
+  {
+   "path": "public/assets/acoustics/road/wipeUp.wav",
+   "bytes": 57388,
+   "sha256": "270ef8252d1023d5e29ab3417db09ae7eb8b1a4ff162826017412de634ace8a8",
+   "channels": 1,
+   "hz": 32000,
+   "seconds": 0.896,
+   "source": "Sound 非音乐音效，项目剪辑并使用。"
+  },
+  {
+   "path": "public/assets/acoustics/voice2/air.wav",
+   "bytes": 65804,
+   "sha256": "fbda192c9d266e47663865fb854bddd9abb208b9d718ea7cf606b276e2b78d80",
+   "channels": 1,
+   "hz": 24000,
+   "seconds": 1.37,
+   "source": "Sound 双声线示范录音，经单句剪辑与电平整理。项目使用。"
+  },
+  {
+   "path": "public/assets/acoustics/voice2/black.wav",
+   "bytes": 71084,
+   "sha256": "9f1e789e1de54d37b0080544063b2b3cf38d7843d92b8a212b1bfe3d35618526",
+   "channels": 1,
+   "hz": 24000,
+   "seconds": 1.48,
+   "source": "Sound 双声线示范录音，经单句剪辑与电平整理。项目使用。"
+  },
+  {
+   "path": "public/assets/acoustics/voice2/cancel.wav",
+   "bytes": 32204,
+   "sha256": "ce6c824b7d758220a0b4afaab8a2a009be182291fe92cd03543674c7c5c89ba5",
+   "channels": 1,
+   "hz": 24000,
+   "seconds": 0.67,
+   "source": "Sound 双声线示范录音，经单句剪辑与电平整理。项目使用。"
+  },
+  {
+   "path": "public/assets/acoustics/voice2/clarify.wav",
+   "bytes": 58124,
+   "sha256": "c0a26faa22af940849aa35b0e4fb1aba829abac6e736e53207ada2fe7fa55927",
+   "channels": 1,
+   "hz": 24000,
+   "seconds": 1.21,
+   "source": "Sound 双声线示范录音，经单句剪辑与电平整理。项目使用。"
+  },
+  {
+   "path": "public/assets/acoustics/voice2/comfort.wav",
+   "bytes": 56204,
+   "sha256": "2ae0c03f560ca63ba179d30bceba5fd60712570f2d8a053458d1dd421fe8b7a6",
+   "channels": 1,
+   "hz": 24000,
+   "seconds": 1.17,
+   "source": "Sound 双声线示范录音，经单句剪辑与电平整理。项目使用。"
+  },
+  {
+   "path": "public/assets/acoustics/voice2/depart.wav",
+   "bytes": 66284,
+   "sha256": "0d72acb4cd0ee30b6909fda8e5bee4b21feca10ccf3b8dcde8bca41a3db25eb1",
+   "channels": 1,
+   "hz": 24000,
+   "seconds": 1.38,
+   "source": "Sound 双声线示范录音，经单句剪辑与电平整理。项目使用。"
+  },
+  {
+   "path": "public/assets/acoustics/voice2/doors.wav",
+   "bytes": 88364,
+   "sha256": "10a93b3399581d7e469bc48ea26381e038a7ed61a5bc2baef3adb906b638b714",
+   "channels": 1,
+   "hz": 24000,
+   "seconds": 1.84,
+   "source": "Sound 双声线示范录音，经单句剪辑与电平整理。项目使用。"
+  },
+  {
+   "path": "public/assets/acoustics/voice2/drive.wav",
+   "bytes": 128204,
+   "sha256": "faee508ddf50d551c7a0ef2a60160efe80342f30568ab6224e3071955e707a11",
+   "channels": 1,
+   "hz": 24000,
+   "seconds": 2.67,
+   "source": "Sound 双声线示范录音，经单句剪辑与电平整理。项目使用。"
+  },
+  {
+   "path": "public/assets/acoustics/voice2/engineering.wav",
+   "bytes": 99884,
+   "sha256": "24a17ce67d3f50c60c53fbf0a03e7e64964f6e387d48374dc9393c238bb6904b",
+   "channels": 1,
+   "hz": 24000,
+   "seconds": 2.08,
+   "source": "Sound 双声线示范录音，经单句剪辑与电平整理。项目使用。"
+  },
+  {
+   "path": "public/assets/acoustics/voice2/enter.wav",
+   "bytes": 70124,
+   "sha256": "7a9c57b1ccc2cb271d29a7e1086e403c70e8e6ffc78ef43bb09a1feb7af7be2b",
+   "channels": 1,
+   "hz": 24000,
+   "seconds": 1.46,
+   "source": "Sound 双声线示范录音，经单句剪辑与电平整理。项目使用。"
+  },
+  {
+   "path": "public/assets/acoustics/voice2/half.wav",
+   "bytes": 126764,
+   "sha256": "b4956be64ee2e42e1caa0ee88b2fc05cc464b5d45f35217aab0923d863b25f22",
+   "channels": 1,
+   "hz": 24000,
+   "seconds": 2.64,
+   "source": "Sound 双声线示范录音，经单句剪辑与电平整理。项目使用。"
+  },
+  {
+   "path": "public/assets/acoustics/voice2/halfway.wav",
+   "bytes": 38924,
+   "sha256": "5dd2c35fd8a0749d972edf7887ef6c70f878570fa0b085be88d2f61e14af63f3",
+   "channels": 1,
+   "hz": 24000,
+   "seconds": 0.81,
+   "source": "Sound 双声线示范录音，经单句剪辑与电平整理。项目使用。"
+  },
+  {
+   "path": "public/assets/acoustics/voice2/handover.wav",
+   "bytes": 95084,
+   "sha256": "8756d17b08a5aa2bf434e02ddf99cd2936aa108c44f4e5cc852eda36d76f74a2",
+   "channels": 1,
+   "hz": 24000,
+   "seconds": 1.98,
+   "source": "Sound 双声线示范录音，经单句剪辑与电平整理。项目使用。"
+  },
+  {
+   "path": "public/assets/acoustics/voice2/heavier.wav",
+   "bytes": 54284,
+   "sha256": "3ae734509b599d2298097ad316ee4fe2726df9b3a29791c728df6e00e28952de",
+   "channels": 1,
+   "hz": 24000,
+   "seconds": 1.13,
+   "source": "Sound 双声线示范录音，经单句剪辑与电平整理。项目使用。"
+  },
+  {
+   "path": "public/assets/acoustics/voice2/home.wav",
+   "bytes": 62924,
+   "sha256": "6f91b371538349f4890a3954aec09ee2c06e6ed085df61cbea8dbc812ebf2d80",
+   "channels": 1,
+   "hz": 24000,
+   "seconds": 1.31,
+   "source": "Sound 双声线示范录音，经单句剪辑与电平整理。项目使用。"
+  },
+  {
+   "path": "public/assets/acoustics/voice2/listen.wav",
+   "bytes": 39884,
+   "sha256": "5237efbfac90964cc2742b3037dfeba9a3d8e1c12c0cdad57fa91a2f51c69cae",
+   "channels": 1,
+   "hz": 24000,
+   "seconds": 0.83,
+   "source": "Sound 双声线示范录音，经单句剪辑与电平整理。项目使用。"
+  },
+  {
+   "path": "public/assets/acoustics/voice2/look.wav",
+   "bytes": 69644,
+   "sha256": "58a42cbb0091c70f3afc54183e3d3d6d9ce7be92fb2539f68565f038bcaba062",
+   "channels": 1,
+   "hz": 24000,
+   "seconds": 1.45,
+   "source": "Sound 双声线示范录音，经单句剪辑与电平整理。项目使用。"
+  },
+  {
+   "path": "public/assets/acoustics/voice2/match.wav",
+   "bytes": 68684,
+   "sha256": "ad507ba571c20c8e10f3258246e4544554781e8544fe007f8fee2c4c7a2b96f4",
+   "channels": 1,
+   "hz": 24000,
+   "seconds": 1.43,
+   "source": "Sound 双声线示范录音，经单句剪辑与电平整理。项目使用。"
+  },
+  {
+   "path": "public/assets/acoustics/voice2/more.wav",
+   "bytes": 64844,
+   "sha256": "52d22680568488b928f1490c7c39cdd95caa990082367cd7a52695c0aa7131cc",
+   "channels": 1,
+   "hz": 24000,
+   "seconds": 1.35,
+   "source": "Sound 双声线示范录音，经单句剪辑与电平整理。项目使用。"
+  },
+  {
+   "path": "public/assets/acoustics/voice2/night.wav",
+   "bytes": 79244,
+   "sha256": "0473d9c83e6c0e628a102a5f136566dde08c5966027c8fb8557e3731595480df",
+   "channels": 1,
+   "hz": 24000,
+   "seconds": 1.65,
+   "source": "Sound 双声线示范录音，经单句剪辑与电平整理。项目使用。"
+  },
+  {
+   "path": "public/assets/acoustics/voice2/ok.wav",
+   "bytes": 24044,
+   "sha256": "10c67cf34e186dbba2ff1f94fbe33eb2f71aee44206838900a0e8e49f6271898",
+   "channels": 1,
+   "hz": 24000,
+   "seconds": 0.5,
+   "source": "Sound 双声线示范录音，经单句剪辑与电平整理。项目使用。"
+  },
+  {
+   "path": "public/assets/acoustics/voice2/old.wav",
+   "bytes": 75884,
+   "sha256": "9c6d16fa87d2f1f4cd2ac5170d93e8f774b93d17e60f58f30f6fca826aae9eed",
+   "channels": 1,
+   "hz": 24000,
+   "seconds": 1.58,
+   "source": "Sound 双声线示范录音，经单句剪辑与电平整理。项目使用。"
+  },
+  {
+   "path": "public/assets/acoustics/voice2/painted.wav",
+   "bytes": 78764,
+   "sha256": "f0562dc0b6c52322e6ed148efbb926baa4d8c424ca135e0331ea86562321ae2c",
+   "channels": 1,
+   "hz": 24000,
+   "seconds": 1.64,
+   "source": "Sound 双声线示范录音，经单句剪辑与电平整理。项目使用。"
+  },
+  {
+   "path": "public/assets/acoustics/voice2/panes.wav",
+   "bytes": 88364,
+   "sha256": "023a1ade0f8713402539da30f55c5b6c6af7e186382c5e3a49cd6a4754107b43",
+   "channels": 1,
+   "hz": 24000,
+   "seconds": 1.84,
+   "source": "Sound 双声线示范录音，经单句剪辑与电平整理。项目使用。"
+  },
+  {
+   "path": "public/assets/acoustics/voice2/race.wav",
+   "bytes": 57644,
+   "sha256": "110e75803c3d19b09412244bc7fbb63593644785d3b2b828204d0cbbd52e39ef",
+   "channels": 1,
+   "hz": 24000,
+   "seconds": 1.2,
+   "source": "Sound 双声线示范录音，经单句剪辑与电平整理。项目使用。"
+  },
+  {
+   "path": "public/assets/acoustics/voice2/rain.wav",
+   "bytes": 50444,
+   "sha256": "63860249882542668dd174fe21a54181953bcb46d3d080b229372e0848a356e3",
+   "channels": 1,
+   "hz": 24000,
+   "seconds": 1.05,
+   "source": "Sound 双声线示范录音，经单句剪辑与电平整理。项目使用。"
+  },
+  {
+   "path": "public/assets/acoustics/voice2/repeat.wav",
+   "bytes": 61484,
+   "sha256": "4e5f6174575021932d08869ff22479e8518a1d49c14f6959cde59cbb8e38986e",
+   "channels": 1,
+   "hz": 24000,
+   "seconds": 1.28,
+   "source": "Sound 双声线示范录音，经单句剪辑与电平整理。项目使用。"
+  },
+  {
+   "path": "public/assets/acoustics/voice2/rev.wav",
+   "bytes": 82604,
+   "sha256": "514318aeb3791dcfb6c2d8fc606f960ac14b8e4cacffb6b042028dbd809c0ff3",
+   "channels": 1,
+   "hz": 24000,
+   "seconds": 1.72,
+   "source": "Sound 双声线示范录音，经单句剪辑与电平整理。项目使用。"
+  },
+  {
+   "path": "public/assets/acoustics/voice2/safe.wav",
+   "bytes": 84044,
+   "sha256": "fb889e075a63cba40844f84ad8e44c081e6070b35627e3e00b49afcc7808e69a",
+   "channels": 1,
+   "hz": 24000,
+   "seconds": 1.75,
+   "source": "Sound 双声线示范录音，经单句剪辑与电平整理。项目使用。"
+  },
+  {
+   "path": "public/assets/acoustics/voice2/soft.wav",
+   "bytes": 25004,
+   "sha256": "8a590c0c1c856ab8758c2d7e33fa756c19bf95a4395151a96bf2f3c6953e347c",
+   "channels": 1,
+   "hz": 24000,
+   "seconds": 0.52,
+   "source": "Sound 双声线示范录音，经单句剪辑与电平整理。项目使用。"
+  },
+  {
+   "path": "public/assets/acoustics/voice2/sport.wav",
+   "bytes": 136364,
+   "sha256": "afe7a32ab48bee287db71fbaa4baa495d65ab9acb57b23fcab5ee782cdf691c4",
+   "channels": 1,
+   "hz": 24000,
+   "seconds": 2.84,
+   "source": "Sound 双声线示范录音，经单句剪辑与电平整理。项目使用。"
+  },
+  {
+   "path": "public/assets/acoustics/voice2/sportMode.wav",
+   "bytes": 52844,
+   "sha256": "d5cbc64a2e59c52c4577c8bc6e507018a8bd1201cfbe83b62d4f67b18b748f1e",
+   "channels": 1,
+   "hz": 24000,
+   "seconds": 1.1,
+   "source": "Sound 双声线示范录音，经单句剪辑与电平整理。项目使用。"
+  },
+  {
+   "path": "public/assets/acoustics/voice2/start.wav",
+   "bytes": 73004,
+   "sha256": "2e6c135f3748910c759f7a71c91bc9d56432b9de276deee1773510975a7050c3",
+   "channels": 1,
+   "hz": 24000,
+   "seconds": 1.52,
+   "source": "Sound 双声线示范录音，经单句剪辑与电平整理。项目使用。"
+  },
+  {
+   "path": "public/assets/acoustics/voice2/welcome.wav",
+   "bytes": 90284,
+   "sha256": "c7629fa87eb98525da8bdd0774b3eddf3f7305861351aa0c174cbb9ee1bb2858",
+   "channels": 1,
+   "hz": 24000,
+   "seconds": 1.88,
+   "source": "Sound 双声线示范录音，经单句剪辑与电平整理。项目使用。"
+  },
+  {
+   "path": "public/assets/acoustics/voice2/wet.wav",
+   "bytes": 60044,
+   "sha256": "4f887af5af5222cc0509318bb27673297af4c5f631274f1f9061f5c57cea9b7e",
+   "channels": 1,
+   "hz": 24000,
+   "seconds": 1.25,
+   "source": "Sound 双声线示范录音，经单句剪辑与电平整理。项目使用。"
+  },
+  {
+   "path": "public/assets/acoustics/voice2/wetAsk.wav",
+   "bytes": 86444,
+   "sha256": "c940c9c07fc04f73ca97db5d292bfb2e57223c55e6b95d33a7a15c5440163662",
+   "channels": 1,
+   "hz": 24000,
+   "seconds": 1.8,
+   "source": "Sound 双声线示范录音，经单句剪辑与电平整理。项目使用。"
+  },
+  {
+   "path": "public/assets/acoustics/voice2/which.wav",
+   "bytes": 70604,
+   "sha256": "3824210c0df55a13969adef3db69dd8c5be2382ce3793c183ff14f260bba08db",
+   "channels": 1,
+   "hz": 24000,
+   "seconds": 1.47,
+   "source": "Sound 双声线示范录音，经单句剪辑与电平整理。项目使用。"
+  },
+  {
+   "path": "public/assets/acoustics/voice2/wind.wav",
+   "bytes": 73004,
+   "sha256": "9fb1953e293eeb89b2a3d0368123dfc15332b5d7b96d033feb6ecb1f55287734",
+   "channels": 1,
+   "hz": 24000,
+   "seconds": 1.52,
+   "source": "Sound 双声线示范录音，经单句剪辑与电平整理。项目使用。"
+  },
+  {
+   "path": "public/assets/lake/concrete_wall_007_Diffuse.jpg",
+   "bytes": 654485,
+   "sha256": "1a5ff668a66e147d9fb795d8407ca67a144a1ca010779a5b8386137a4917a086",
+   "size": [
+    1024,
+    1024
+   ],
+   "source": "Poly Haven · https://polyhaven.com/a/concrete_wall_007 · CC0 1.0"
+  },
+  {
+   "path": "public/assets/lake/concrete_wall_007_Rough.jpg",
+   "bytes": 563812,
+   "sha256": "5de46a478cbcb4cf4851be9b1dc4a58609c580e498fe758a6959119d45e7a5cb",
+   "size": [
+    1024,
+    1024
+   ],
+   "source": "Poly Haven · https://polyhaven.com/a/concrete_wall_007 · CC0 1.0"
+  },
+  {
+   "path": "public/assets/lake/concrete_wall_007_nor_gl.jpg",
+   "bytes": 602349,
+   "sha256": "cccb1841908ced8b89b65b5de97c1926f717dab63a14559264703a99639c291f",
+   "size": [
+    1024,
+    1024
+   ],
+   "source": "Poly Haven · https://polyhaven.com/a/concrete_wall_007 · CC0 1.0"
+  },
+  {
+   "path": "public/assets/lake/rock_face_03_Diffuse.jpg",
+   "bytes": 927082,
+   "sha256": "ea48e0e47ad42c8bd312476178b1248ec66f0eb19156a26a1c222f2a40caaf2d",
+   "size": [
+    1024,
+    1024
+   ],
+   "source": "Poly Haven · https://polyhaven.com/a/rock_face_03 · CC0 1.0"
+  },
+  {
+   "path": "public/assets/lake/rock_face_03_Rough.jpg",
+   "bytes": 638904,
+   "sha256": "9e3d9a2fd75244892e7acb6bab2eaed1279299510a7970672c0ee27ff1c19fea",
+   "size": [
+    1024,
+    1024
+   ],
+   "source": "Poly Haven · https://polyhaven.com/a/rock_face_03 · CC0 1.0"
+  },
+  {
+   "path": "public/assets/lake/rock_face_03_nor_gl.jpg",
+   "bytes": 1146788,
+   "sha256": "c6423169583f31715cf0636954bad524e806848a5f2861fcea6794275f726ff0",
+   "size": [
+    1024,
+    1024
+   ],
+   "source": "Poly Haven · https://polyhaven.com/a/rock_face_03 · CC0 1.0"
+  }
+ ]
+}

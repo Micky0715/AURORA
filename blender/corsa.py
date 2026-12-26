@@ -52,31 +52,73 @@ palm.data.update()
 for f in palm.data.polygons:f.use_smooth=True
 
 # Match the index finger to the paddle section measured in wheel space.
-# Four knots near the glove seam do not move. A 70 mm curled distal arc
-# goes behind the blade before the pressure stroke. No palm translation.
+# Keep the metacarpal fixed. The knuckle rolls upward while the distal
+# arc curls 18 mm around the back of the blade. The thin leather welt is
+# ray-cast against every pose rather than left floating above the glove.
 def index(state):
  reach=state!='Ready'
  pull=state=='Pull'
- z=-10.8 if pull else 0 if reach else 7.2
+ z=-10.8 if pull else 0 if reach else 8.1
  u=5 if reach else 0
  y=-3 if pull else 0
- return loft('Index' if state=='Ready' else state,[
-  (176,18,-35,9.6,10.9),(183,28,-29,12.6,12.8),(189,34,-18,12.7,13),
-  (193,36,-7,11.9,12.1),(194,37,2,11.6,11.5),
-  (195,40+u*.47,14+z*.1,11.7,11.7),(195,43+u,29+z*.34,10.8,10.4),
+ r=.78 if pull else 1 if reach else 0
+ knots=[
+  (176,18,-35,9.6,10.9),(183+r*.8,28+r*2,-29-r,12.6,12.8),(189+r*3.2,34+r*5.8,-18-r*2,12.7,13),
+  (193+r*4.4,36+r*8,-7-r,11.9,12.1),(194+r*4,37+r*8,2-r,11.6,11.5),
+  (195+r*3,40+u*1.38,14+z*.1,11.7,11.7),(195+r*1.4,43+u,29+z*.34,10.8,10.4),
   (193,44+u,42+z*.55,11.6,10.7),(188,45+u,54+z*.7,11.4,10.9),
   (180,45+u+y/2,62+z*.89,10.4,9.6),(173,45+u+y/2,65+z,10.2,9.8),
   (166,44+u+y,66+z,10.9,10.1),(157,43+u+y,67+z,10.2,9.7),
   (151,43+u+y,68+z,8.6,8.7),(147,43+u+y,68+z,5.6,5.4),
-  (146,43+u+y,68+z,1.7,2.1)],n=14)
-finger=index('Ready')
-finger.shape_key_add(name='Basis')
+  (146,43+u+y,68+z,1.7,2.1)]
+ finger=loft('Index' if state=='Ready' else state,knots,n=14)
+ vs=[];fs=[]
+ def position(point):
+  x,y,z=point[:3]
+  return .001*V((x,-z,y))
+ def on_skin(p,n):
+  ok,pt,normal,_=finger.ray_cast(p+n*.037,-n)
+  assert ok,'Index seam must rest on the surface'
+  return pt,normal
+ for step in range(65):
+  sample=1.46+step*.104
+  k=int(sample)
+  t=sample-k
+  start=position(knots[k]);end=position(knots[k+1])
+  p=start.lerp(end,t)
+  direction=V((.53,.32*(1-min(1,step/32)),.83)).normalized()
+  centre,normal=on_skin(p,direction)
+  lateral=(end-start).normalized().cross(normal).normalized()
+  taper=.00074+.00146*math.sin(math.pi*step/64)**.48
+  for j in range(7):
+   off=(j-3)/3.
+   hit,surface=on_skin(p+lateral*taper*off,direction)
+   vs.append(hit+surface*(.00024+.00048*(1-off*off)))
+   if j and step:
+    i=len(vs)-1
+    fs.append((i-8,i-7,i,i-1))
+ m=bpy.data.meshes.new('RubyIndex');m.from_pydata(vs,[],fs);m.update()
+ for f in m.polygons:f.use_smooth=True
+ welt=bpy.data.objects.new('RubyIndex',m);sc.collection.objects.link(welt)
+ return finger,welt
+finger,index_welt=index('Ready')
+for part in [finger,index_welt]:part.shape_key_add(name='Basis')
 for state in ['Reach','Pull']:
- target=index(state)
- key=finger.shape_key_add(name=state,from_mix=False)
- assert len(key.data)==len(target.data.vertices)
- for j,v in enumerate(target.data.vertices):key.data[j].co=v.co
- bpy.data.objects.remove(target,do_unlink=True)
+ for part,target in zip([finger,index_welt],index(state)):
+  key=part.shape_key_add(name=state,from_mix=False)
+  assert len(key.data)==len(target.data.vertices)
+  for j,v in enumerate(target.data.vertices):key.data[j].co=v.co
+  bpy.data.objects.remove(target,do_unlink=True)
+
+# The near knuckle remains fixed. This extra centimeter of travel is
+# weighted from the live steering angle. Reach and Pull already describe
+# the curl. Adjust only the pad as it meets the curved, fixed column blade.
+for obj in (finger,index_welt):
+ key=obj.shape_key_add(name='Pad',from_mix=False)
+ key.slider_min=-1
+ for dst,src in zip(key.data,obj.data.vertices):
+  t=max(0,min(1,(-src.co.y+.007)/.056))
+  dst.co.y-=.01*t*t*(3-2*t)
 
 def strap(name,z0,z1,scale):
  return loft(name,[(194-(z+85)*.26,-40+(z+85)*.37,z,scale+(z1-z)*.1,scale-6+(z1-z)*.08) for z in [z0,z0+1,z1-1,z1]])

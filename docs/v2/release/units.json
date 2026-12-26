@@ -1,0 +1,62 @@
+[
+  {
+    "test": "actuators",
+    "exit": 0,
+    "ms": 1720
+  },
+  {
+    "test": "adjustments",
+    "exit": 0,
+    "ms": 3175
+  },
+  {
+    "test": "mandarin",
+    "exit": 0,
+    "ms": 3626
+  },
+  {
+    "test": "dialogue-v2",
+    "exit": 0,
+    "ms": 3267
+  },
+  {
+    "test": "dialogue-v2 --recordings",
+    "exit": 0,
+    "ms": 2850
+  },
+  {
+    "test": "powertrain --write",
+    "exit": 0,
+    "ms": 2740
+  },
+  {
+    "test": "gearbox --write",
+    "exit": 0,
+    "ms": 2769
+  },
+  {
+    "test": "surface --write",
+    "exit": 0,
+    "ms": 2852
+  },
+  {
+    "test": "route --write",
+    "exit": 0,
+    "ms": 2655
+  },
+  {
+    "test": "weather --write",
+    "exit": 0,
+    "ms": 7535
+  },
+  {
+    "test": "grip --write",
+    "exit": 0,
+    "ms": 13255
+  },
+  {
+    "test": "export-spec",
+    "exit": 0,
+    "ms": 2585
+  }
+]

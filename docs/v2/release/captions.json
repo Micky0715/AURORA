@@ -1,0 +1,73 @@
+[
+ {
+  "test": "invalid dialogue reported",
+  "outcome": "ok",
+  "detail": [
+   [
+    "speech/black",
+    "speech/doors",
+    "speech/panes",
+    "speech/engineering",
+    "speech/enter",
+    "speech/start",
+    "speech/rev",
+    "speech/drive",
+    "speech/half",
+    "speech/more",
+    "speech/match",
+    "speech/sport",
+    "speech/night",
+    "speech/rain",
+    "speech/heavier",
+    "speech/welcome",
+    "speech/painted",
+    "speech/look",
+    "speech/depart",
+    "speech/sportMode",
+    "speech/ok",
+    "speech/handover",
+    "speech/halfway",
+    "speech/soft",
+    "speech/listen",
+    "speech/air",
+    "speech/wind",
+    "speech/wetAsk",
+    "speech/home",
+    "speech/clarify",
+    "speech/cancel",
+    "speech/repeat",
+    "speech/old",
+    "speech/which",
+    "speech/safe",
+    "speech/wet",
+    "speech/race",
+    "speech/comfort"
+   ],
+   "预设语音演示 · 字幕模式"
+  ]
+ },
+ {
+  "test": "subtitle fallback completed",
+  "outcome": "ok",
+  "detail": [
+   [
+    "wake",
+    "design",
+    "interaction",
+    "assembly",
+    "enter",
+    "ignition",
+    "drive",
+    "performance",
+    "tunnel",
+    "turn"
+   ],
+   [
+    "welcome",
+    "sportMode",
+    "handover"
+   ],
+   0
+  ]
+ }
+]

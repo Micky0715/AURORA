@@ -1,0 +1,40 @@
+{
+ "input": "generated voice2/half.wav, local CPU, HTTP, no microphone",
+ "primaryBootWaitMs": 1837.7,
+ "primaryOnlyOnInitialPage": true,
+ "first": {
+  "provider": "sensevoice",
+  "text": "有点闷，左边车窗开一半。",
+  "decodeMs": 197,
+  "wallMs": 224.0
+ },
+ "secondaryPreparingWhenFirstResponseReceived": true,
+ "secondaryReadyAfterFirstRequestWaitMs": 1861.8,
+ "duringPreparation": {
+  "provider": "sensevoice",
+  "text": "有点闷，左边车窗开一半。",
+  "decodeMs": 207,
+  "wallMs": 235.7
+ },
+ "concurrent": [
+  {
+   "provider": "paraformer",
+   "text": "有点闷左边车窗开一半",
+   "decodeMs": 74,
+   "wallMs": 108.7
+  },
+  {
+   "provider": "sensevoice",
+   "text": "有点闷，左边车窗开一半。",
+   "decodeMs": 187,
+   "wallMs": 361.2
+  },
+  {
+   "provider": "paraformer",
+   "text": "有点闷左边车窗开一半",
+   "decodeMs": 66,
+   "wallMs": 172.7
+  }
+ ],
+ "secondaryReused": true
+}

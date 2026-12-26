@@ -95,7 +95,8 @@ export function bindVoice({assistant,audio,open,blocked}) {
    pending=false;
    if(!blocked()){
      const p=assistant.context.pending;
-     if(inform&&p?.windowStep)assistant.reset();
+     audio.stop('dialogue',.035);
+     if(inform&&p)assistant.reset();
      else assistant.cancel();
    }
    typing=false;
@@ -111,7 +112,8 @@ export function bindVoice({assistant,audio,open,blocked}) {
    dismiss(4300);
  }
  function feedback(f){
-   if(f.source==='demo')return;
+   if(f.source==='demo'||f.source==='timeline')return;
+   if(f.cue&&!session)audio.dialogue(f.cue);
    if(f.state==='UNDERSTANDING'){
      show(f.state,f.message,f.text);return;
    }
@@ -124,11 +126,7 @@ export function bindVoice({assistant,audio,open,blocked}) {
    show(f.state,f.message,confirmStep?'点确认，或按 V 说“确认”':f.text);
    if(confirmStep){approve.hidden=false;dismiss(11500);return;}
    if(f.state==='SUCCESS'){
-     audio.event('select','confirmed',1);
-     if(f.source==='microphone'){
-       const cue={'车辆已停稳':'stop','前大灯已打开':'light','已回到展厅':'home','主驾车窗开度 50%':'opened','副驾车窗开度 50%':'opened'}[f.message];
-       if(cue)audio.dialogue(cue);
-     }
+     if(!f.cue&&!audio.playingVoice&&!/发动机|怠速|挡/.test(f.message))audio.event('select','confirmed',.45);
    }
    dismiss(f.state==='SUCCESS'?1800:f.state==='CANCELLED'?930:4300);
  }
@@ -138,7 +136,10 @@ export function bindVoice({assistant,audio,open,blocked}) {
    const id=revision;
    pending=true;
    show('UNDERSTANDING','正在理解',raw);
-   await new Promise(r=>setTimeout(r,240));
+   // A fast action can reach EXECUTING before a MutationObserver sees
+   // UNDERSTANDING. Mark receipt synchronously, only for actual ASR input.
+   if(source==='microphone')bar.dispatchEvent(new CustomEvent('aurora-transcript',{detail:raw}));
+   // Begin the action in the same task as the final transcript.
    if(id!==revision||blocked())return;
    pending=false;
    return assistant.executeText(raw,{source});
