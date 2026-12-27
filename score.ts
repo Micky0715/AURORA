@@ -1,168 +1,115 @@
-import {action as a,type Action} from './vehicle.ts';
-import {marks} from './ride.ts';
+import {action as a,type Action,type Timing} from './vehicle.ts';
+import {marks,socialMarks as fast,stages} from './ride.ts';
 import type {Shot} from './cinema';
 
-export type Event={at:number,id:string,after?:string[],acts?:Action[],voice?:string,dispatch?:number[],fx?:string,place?:Place};
-type Track=[number,Shot,Shot,number?]; // in point, camera, end camera, duration
+export type Place=[number,number,number,number?,number?];
+type Effect='arrival'|'chime'|'belt'|'instrument'|'camera'|'photo'|'shutter'|'release'|'catch'|'lock'|'gallery'|'bridgeCut'|'restart';
+export type Event=Timing&{at:number,id:string,after?:string[],acts?:Action[],voice?:string,dispatch?:number[],fx?:Effect,place?:Place,snap?:boolean};
+type Track=[number,Shot,Shot,number?];
 export type Chapter={id:string,cn:string,title:string,start:number,end:number,needs:string,goal:string,shots:Track[],events:Event[],limit:number};
+const chapter=(id:string,cn:string,title:string,start:number,end:number,needs:string,goal:string,shots:Track[],events:Event[]):Chapter=>
+ ({id,cn,title,start,end,needs,goal,shots,events,limit:end-start+3.2});
 const part=(at:number,id:string,acts:Action|Action[],...after:string[]):Event=>({at,id,acts:Array.isArray(acts)?acts:[acts],after});
-const speak=(at:number,voice:string,dispatch:number[]=[],...after:string[]):Event=>({at,id:voice,voice,dispatch,after});
-const fx=(at:number,id:string):Event=>({at,id,fx:id});
+const line=(at:number,voice:string,dispatch:number[]=[],...after:string[]):Event=>({at,id:voice,voice,dispatch,after});
+const fx=(at:number,id:Effect,...after:string[]):Event=>({at,id,fx:id,after});
+const shift=(at:number,id:string,direction='up')=>part(at,id,a('shift_gear',{direction}));
 const drl=(enabled:boolean)=>a('set_drl',{enabled});
 const lamps=(enabled:boolean)=>a('set_headlights',{enabled});
-const tail=(enabled:boolean)=>a('set_tail',{enabled});
-const indicator=(enabled:boolean)=>a('set_indicator',{side:'both',enabled});
 const cover=(cover:string,open:boolean)=>a('set_cover',{cover,open});
-const openDoor=(open:boolean,side='both')=>a('set_door',{side,open});
-const pane=(openRatio:number,side='both')=>a('set_window',{side,openRatio});
-const config=(key:string,index:number)=>a('configure',{key,index});
+const door=(open:boolean,side='both')=>a('set_door',{side,open});
+const pane=(openRatio:number)=>a('set_window',{side:'both',openRatio});
 const paint=(color:string)=>a('set_car_color',{color});
-const restore=a('restore_vehicle');
-const stop=a('stop_vehicle');
-const partsOff=[lamps(false),drl(false),indicator(false)];
-const keys:Record<string,[string,string,string,string]>={
- wake:['AWAKENING','唤醒','展厅，静止整车','日行灯开启'],
- design:['PERSONALIZATION','个性化','完整整车','恢复赛车红'],
- interaction:['INTERACTION','车身交互','静止，完整整车','所有门盖、车窗及灯光关闭'],
- assembly:['ENGINEERING','机械美学','熄火，部件已闭合','拆至 100% 再复原'],
- enter:['ENTER','进入驾驶舱','静止，完整整车','进入主驾并关门'],
- ignition:['IGNITION','启动','主驾视角，门盖闭合','引擎完成启动与升转'],
- drive:['THE DRIVE','出发','怠速，车门闭合','湖畔驾驶'],
- performance:['PERFORMANCE','动力体验','两侧车窗已开启','车窗关闭，运动模式与手动升挡'],
- night:['NIGHTFALL','暮色降临','运动模式，朝向大桥','夜间灯光，手动四挡'],
- rain:['RAIN','雨夜降临','夜晚，干燥路面','增加降雨，自动雨刮已启动'],
- tunnel:['RAINY NIGHT','雨夜隧道','入口前，湿路，运动四挡','完成降挡与两次升挡，进入停车带'],
- turn:['YOUR TURN','交给你了','道路试驾','停稳并归还控制权']
-};
-const chapter=(id:string,start:number,end:number,shots:Track[],events:Event[]):Chapter=>{
- const [title,cn,needs,goal]=keys[id];
- const c={id,cn,title,start,end,shots,events,needs,goal,limit:end-start+6};
- if(id==='ignition'&&!events.some(e=>e.id==='rev'))c.goal='引擎完成启动';
- if(id==='performance'&&!events.some(e=>e.voice==='sport'))c.needs='湖畔，车窗闭合';
- if(id==='tunnel'&&events.some(e=>e.place)){
-   c.needs='运动模式，剪接到入口前雨夜';
-   c.goal='四降三、三升四、进入停车带';
- }
- return c;
-};
-// Absolute positions in seconds. The dispatch gates follow recorded speech,
-// not a guess at the time needed by the actuator. Each event ID resolves
-// only upon completion. Further actions must name their dependencies.
-function tunnelShifts(origin:number){
- return [
-  part(marks.down-origin,'downshift',a('shift_gear',{direction:'down'})),
-  part(marks.exitUp-origin,'acceleration',a('shift_gear',{direction:'up'}),'downshift'),
-  part(marks.summit-origin,'summit',a('shift_gear',{direction:'up'}),'acceleration')
- ];
-}
+const seat=(at:number)=>({...part(at,'sit',a('enter_cockpit'),'invite'),snap:true});
+const panel='关好两侧车门、车窗和舱盖';
+const road='主驾座位，手动挡，封闭车门';
 export const experience:Chapter[]=[
- chapter('wake',0,7,[[0,'DRL','CAM_01',2.2],[2.2,'CAM_01','CAM_02',4.2]],[
-  fx(.12,'chime'),part(1.43,'drl',drl(true)),speak(3.96,'welcome')
- ]),
- chapter('design',7,17,[[7,'CAM_02','SIDE'],[10.8,'SIDE','CAM_03'],[13.38,'CAM_04','FORGED'],[15.26,'SPOILER','CAM_05']],[
-  speak(7.24,'black',[8.62]),speak(9.08,'painted',[],'black'),
-  part(11.15,'white',paint('white'),'black'),part(11.88,'blue',paint('blue'),'white'),
-  part(12.61,'yellow',paint('yellow'),'blue'),part(13.35,'rosso',paint('red'),'yellow'),
-  part(13.85,'rim1',config('wheelDesign',1)),
-  part(14.56,'rim2',[config('wheelDesign',2),config('brakes',0)],'rim1'),
-  part(15.97,'rim3',[config('wheelDesign',3),config('brakes',1)],'rim2'),part(15.55,'rear',tail(true))
- ]),
- chapter('interaction',17,33,[[17,'CAM_06','BUTTERFLY',3.73],[20.91,'CAM_07','PANE'],[25.15,'NOSE','NOSE'],[27.28,'CAM_10','CAM_10'],[29.18,'SERVICE','SERVICE'],[31.19,'CAM_05','REAR']],[
-  speak(17.16,'doors',[18.76]),
-  part(20.49,'seats',[config('seatDesign',2),config('seat',1)],'doors'),
-  speak(20.96,'panes',[22.52],'doors'),part(23.94,'fullyOpen',pane(1),'panes'),
-  part(25.27,'front',cover('front',true),'fullyOpen'),part(27.39,'engine',cover('engine',true)),
-  part(28.81,'lit',[lamps(true),indicator(true)],'engine'),
-  part(29.62,'seal',pane(0),'fullyOpen'),part(29.94,'covers',[cover('front',false),cover('engine',false)],'front','engine'),
-  part(30.48,'close',openDoor(false),'doors'),part(31.73,'factorySeat',[config('seatDesign',0),config('seat',0)],'close'),
-  part(32.17,'dark',partsOff,'lit')
- ]),
- chapter('assembly',33,46,[[33,'CAM_08','CAM_08',1.95],[34.95,'CAM_08','CAM_09',3.65],[38.73,'POWERTRAIN','MOTOR',2.19],[40.92,'STRUCTURE','ASSEMBLED',3.94]],[
-  speak(33.11,'engineering',[35.01]),speak(35.57,'look'),
-  part(41.12,'restore',restore,'engineering')
- ]),
- chapter('enter',46,57,[[46,'ENTRY','CAM_11',3.66],[49.66,'CAM_11','INGRESS',2.2],[51.86,'LATCH','LATCH',1.34],[53.2,'LATCH','HANDS',2.63],[55.83,'HANDS','CAM_13']],[
-  speak(46.17,'enter',[47.57,51.83]),part(52.52,'latch',openDoor(false,'driver'),'enter'),
-  fx(54.25,'belt'),fx(55.09,'instrument'),part(54.38,'cockpitDRL',drl(true),'latch')
- ]),
- chapter('ignition',57,65,[[57,'CAM_13','IGNI',2.18],[59.18,'IGNI','HANDS',4.29],[63.47,'HANDS','CAM_12']],[
-  speak(57.04,'start',[58.36]),speak(60.52,'rev',[62.1],'start')
- ]),
- chapter('drive',65,82,[[65,'CAM_12','CAM_12',2.26]],[
-  speak(65.05,'drive',[67.21]),speak(67.99,'depart',[],'drive'),
-  part(68.15,'daylight',tail(true),'drive'),
-  speak(71.16,'half',[73.48],'drive'),speak(75.61,'more',[76.77],'half'),
-  speak(78.65,'match',[79.88],'more')
- ]),
- chapter('performance',82,95,[],[
-  speak(82.05,'sport',[83.24,84.61]),speak(85.21,'sportMode',[],'sport'),
-  part(85.61,'manual',a('set_transmission',{mode:'manual'}),'sport'),
-  part(marks.up,'mountainShift',a('shift_gear',{direction:'up'}),'manual')
- ]),
- chapter('night',95,107,[],[speak(95.81,'night',[97.17])]),
- chapter('rain',107,117,[],[
-  speak(107.14,'rain',[108.02]),speak(108.61,'ok',[],'rain'),
-  speak(112.72,'heavier',[113.69],'rain')
- ]),
- chapter('tunnel',117,144,[],tunnelShifts(0)),
- chapter('turn',144,150,[],[part(144.01,'brake',stop),speak(145.04,'handover',[],'brake')])
+ chapter('wake','苏醒','AWAKENING',0,5,'静止，日行灯关闭','日行灯、头灯和尾灯点亮',
+  [[0,'DRL','CAM_01'],[1.48,'CAM_01','CAM_02']],
+  [fx(.08,'chime'),{...part(.48,'dawn',drl(true)),motionScale:2.25},
+   {...part(1.15,'beam',lamps(true)),motionScale:2.32}]),
+ chapter('design','车身曲线','CONTOURS',5,13,'赛车红，日行灯','回到左前方',
+  [[5,'CAM_02','LOW'],[6.85,'CAM_04','FORGED'],[8.18,'SCOOP','INTAKE'],
+   [9.51,'SPOILER','TAIL'],[10.96,'CAM_05','DARK'],[12.13,'PORTRAIT','CAM_02']],
+  [part(9.82,'dipped',lamps(false))]),
+ chapter('interaction','语音控车','CONVERSATION',13,24,panel,panel,
+  [[13,'CAM_02','BUTTERFLY',2.93],[16.15,'ENTRY','CAM_11'],[18.37,'PANE','CAM_07'],
+   [21.71,'HINGE','CAM_02']],
+  [{...line(13.05,'open3',[14.72]),pairDelay:206},line(16.08,'yes',[],'open3'),
+   line(17.36,'down3',[18.63],'open3'),part(20.49,'raise',pane(0),'down3'),
+   {...part(22.12,'close',door(false),'raise'),pairDelay:122}]),
+ chapter('service','独立机构','MECHANISMS',24,34,panel,panel,
+  [[24,'CAM_02','HINGE'],[25.72,'NOSE','WELL'],[27.59,'SERVICE','BACKLIT'],
+   [29.29,'CAM_10','VALVES'],[32.06,'BACKLIT','CAM_05']],
+  [part(24.49,'frunk',cover('front',true)),part(27.45,'hood',cover('engine',true)),
+   part(30.88,'stow',cover('front',false)),part(32.21,'seal',cover('engine',false))]),
+ chapter('finish','金属车漆','FINISH',34,43,panel,'冷银后恢复红色，退出摄影',
+  [[34,'CAM_05','DARK'],[36.07,'DARK','SIDE'],[39.06,'SIDE','CAM_02',1.65],[40.71,'CAM_02','STILL',.83]],
+  [line(34.02,'fancy',[36.32]),line(36.65,'try',[],'fancy'),line(39.03,'red3',[40.27],'fancy'),
+   fx(40.71,'photo','red3'),fx(41.63,'shutter','photo'),fx(42.94,'release','shutter')]),
+ chapter('assembly','机械美学','ENGINEERING',43,55,'整车静止，发动机关闭','完整展开并复原',
+  [[43,'STILL','ASSEMBLED'],[44.43,'ASSEMBLED','CAM_09'],[47.81,'CAM_09','STRUCTURE'],
+   [50.76,'STRUCTURE','ASSEMBLED',3.35],[54.11,'ASSEMBLED','CAM_02']],
+  [{...line(43.08,'split3',[44.48]),assemblyMs:3410},fx(47.83,'catch','split3'),
+   {...line(50.01,'join3',[50.76],'split3'),assemblyMs:3280},fx(54.04,'lock','join3')]),
+ chapter('enter','进入驾驶舱','DEPARTURE',55,64,'熄火，车门关闭','车门关闭，已点火，进入公路',
+  [[55,'CAM_02','ENTRY'],[57.36,'ENTRY','INGRESS'],[58.86,'LATCH','CAM_12'],
+   [60.54,'CAM_12','HANDS'],[62.07,'IGNI','CAM_13'],[63.34,'HANDS','CAM_12']],
+  [{...line(55.06,'ride3',[62.15,63.83]),place:[stages.long,0,1]},
+   part(56.54,'invite',door(true,'driver')),line(57.7,'go',[],'invite'),seat(58.86),
+   part(59.09,'latch',door(false,'driver'),'sit'),fx(60.29,'instrument','latch'),fx(60.71,'belt','latch')]),
+ chapter('drive','秋日湖畔','LAKESIDE',64,77,road,'两次主动升挡，视线回正',[],
+  [shift(marks.first,'launch'),shift(marks.climb,'climb')]),
+ chapter('performance','性能模式','PERFORMANCE',77,87,road,'性能模式，桥上主动升降挡',[],
+  [line(77.14,'power3',[marks.mode]),line(78.74,'perform',[],'power3'),
+   shift(marks.bridgeUp,'bridgeUp'),shift(marks.bridgeDown,'bridgeDown','down'),shift(marks.exitBridge,'offDeck')]),
+ chapter('storm','日落与雨','NIGHTFALL',87,96,road,'夜间，自动大灯，雨刷扫动',[],
+  [line(87.03,'dark3',[89.1,90.25]),part(92.57,'heavier',a('set_rain',{intensity:.86}),'dark3'),
+   shift(marks.approach,'approach')]),
+ chapter('tunnel','穿越隧道','AFTER DARK',96,107,'主驾，五挡，雨夜','六挡，驶出隧道，回到雨中',[],
+  [shift(marks.down,'blip','down'),shift(marks.up,'run'),shift(marks.summit,'lastUp')]),
+ chapter('return','回到展厅','AURORA',107,115,'隧道出口，雨夜','返回静止展车，恢复自由操作',
+  [[109.4,'WIDE','PORTRAIT']],
+  [fx(109.4,'gallery'),part(109.77,'reveal',[drl(true),lamps(true)],'gallery')])
 ];
-export const cuts150=[[13.38,.16],[15.26,.15],[17,.19],[20.91,.21],[25.15,.17],[27.28,.17],[29.18,.14],[31.19,.14],[33,.25],[38.73,.166],[40.92,.177],[46,.22],[51.86,.37],[67.21,.37],[85.94,.115],[87.26,.108]];
 
-// A filmed cut is a new, explicit take of the same route. No clock scaling
-// or boost to the vehicle integrator. All shifts must still be requested.
-type Place=[metres:number,speed:number,gear:number,lane:number,film:number];
-const edit=(at:number,id:string,place:Place,acts:Action[]=[],...after:string[]):Event=>({at,id,place,acts,after});
-const storm=[a('set_time',{time:1}),a('set_rain',{intensity:.72}),a('set_wiper',{speed:'auto'}),a('set_beam',{beam:'low'})];
+// This edit has its own starts, narration, camera positions, road and gear cues.
+// The three travel blocks share the vehicle, no time compression of the sim.
 export const sprint:Chapter[]=[
- chapter('wake',0,4,[[0,'DRL','CAM_01',1.22],[1.22,'CAM_01','CAM_02',2.52]],[
-  fx(.08,'chime'),part(.84,'drl',drl(true)),speak(1.53,'welcome')
- ]),
- chapter('design',4,8,[[4,'CAM_02','SIDE',1.97],[5.97,'CAM_04','FORGED',1.37],[7.34,'SPOILER','CAM_05']],[
-  part(4.1,'black',paint('black')),part(4.96,'blue',paint('blue')),part(5.46,'yellow',paint('yellow')),
-  part(5.95,'rosso',paint('red')),part(6.32,'rim1',config('wheelDesign',1)),part(7,'rim3',config('wheelDesign',3)),
-  part(7.37,'rear',[tail(true),indicator(true)])
- ]),
- chapter('interaction',8,14,[[8,'CAM_06','BUTTERFLY',1.42],[9.42,'PANE','CAM_07',1.26],[10.68,'HINGE','CAM_08',1.37],[12.05,'SERVICE','SERVICE']],[
-  part(8.02,'doors',[openDoor(true),lamps(true)]),part(9.28,'panes',pane(1),'doors'),
-  part(10.73,'covers',[cover('front',true),cover('engine',true)]),
-  part(11.88,'seal',pane(0),'panes'),part(12.45,'close',[cover('front',false),cover('engine',false),openDoor(false)],'covers'),
-  part(13.4,'dark',partsOff)
- ]),
- chapter('assembly',14,20,[[14,'ASSEMBLED','SECTION',1.99],[15.99,'SECTION','CAM_09',1.96],[17.95,'CAM_09','ASSEMBLED',2.05]],[
-  part(14.04,'engineering',a('set_exploded_view',{amount:1})),part(17.97,'restore',restore,'engineering')
- ]),
- chapter('enter',20,23,[[20,'ENTRY','INGRESS',1.48],[21.48,'LATCH','LATCH',.86],[22.34,'LATCH','HANDS',.66]],[
-  part(20.07,'door',openDoor(true,'driver')),part(21.46,'enter',a('enter_cockpit'),'door'),
-  part(21.72,'latch',openDoor(false,'driver'),'enter'),fx(22.62,'belt'),fx(22.72,'instrument'),part(22.62,'cockpitDRL',drl(true),'latch')
- ]),
- chapter('ignition',23,25,[[23,'HANDS','CAM_13',1.06],[24.06,'CAM_13','CAM_12']],[
-  part(23.03,'start',a('start_engine'))
- ]),
- chapter('drive',25,29,[[25,'CAM_12','CAM_12',.1]],[
-  part(25.03,'drive',a('start_test_drive')),part(25.24,'tail',tail(true),'drive')
- ]),
- chapter('performance',29,33,[],[
-  part(29.03,'sport',a('set_drive_mode',{mode:'sport'})),speak(29.22,'sportMode',[],'sport'),
-  part(29.86,'manual',a('set_transmission',{mode:'manual'}),'sport'),
-  part(31.33,'mountainShift',a('shift_gear',{direction:'up'}),'manual')
- ]),
- chapter('tunnel',33,42,[],[
-  edit(33,'approach',[1002,24.1,4,-1.53,.816],storm),
-  part(36.07,'downshift',a('shift_gear',{direction:'down'}),'approach'),
-  edit(37.62,'accelerate',[1451.7,31.3,3,-1.53,.846],[],'downshift'),
-  part(38.31,'acceleration',a('shift_gear',{direction:'up'}),'accelerate'),
-  edit(40.64,'pullIn',[1625.3,8.4,2,-5.71,.92],[],'acceleration')
- ]),
- chapter('turn',42,45,[],[part(42,'brake',stop),speak(42.18,'handover',[],'brake')])
+ chapter('hook','隧道序章','IN MOTION',0,2.8,'雨夜，四挡，快速雨刷','穿过入口，升入五挡',[],
+  [shift(fast.hook,'hookUp')]),
+ chapter('browser','浏览器展厅','IN THE BROWSER',2.8,5,'隧道内','红色车身，停止行驶',
+  [[2.8,'PORTRAIT','SIDE',2.19]],
+  [fx(2.8,'gallery'),fx(2.85,'arrival','gallery'),part(2.87,'dawn',drl(true),'gallery')]),
+ chapter('interaction','语音控车','CONVERSATION',5,9,panel,'两侧门打开，玻璃降下',
+  [[5,'CAM_02','BUTTERFLY',1.69],[6.84,'ENTRY','CAM_11'],[8.05,'PANE','CAM_07']],
+  [{...line(5.01,'quick3',[6.01]),pairDelay:96,motionScale:.55},line(6.72,'yes',[],'quick3'),
+   {...line(7.29,'down3',[8.49],'quick3'),motionScale:.30}]),
+ chapter('finish','车漆选配','FINISH',9,12.5,'车门已打开','车门车窗复位，恢复红色',
+  [[9,'HINGE','CAM_02',.81],[9.81,'CAM_02','CAM_02']],
+  [{...part(9.13,'close',[door(false),pane(0)]),motionScale:.51},line(9.05,'silver3',[10.055]),
+   part(10.97,'obsidian',paint('black'),'silver3'),part(11.7,'rosso',paint('red'),'obsidian')]),
+ chapter('assembly','机械美学','ENGINEERING',12.5,17.5,'整车静止，发动机关闭','复原至零',
+  [[12.5,'CAM_02','ASSEMBLED'],[13.96,'ASSEMBLED','CAM_09'],[15.23,'CAM_09','STRUCTURE'],
+   [16.26,'STRUCTURE','ASSEMBLED',1.12]],
+  [{...line(12.54,'dis3',[13.98]),assemblyMs:1250},fx(15.23,'catch','dis3'),
+   {...part(16.29,'join',a('restore_vehicle'),'dis3'),assemblyMs:1020},fx(17.31,'lock','join')]),
+ chapter('enter','进入驾驶舱','DEPARTURE',17.5,21,'熄火，车门关闭','主驾、已点火、进入桥面',
+  [[17.5,'ASSEMBLED','ENTRY'],[18.4,'ENTRY','INGRESS'],[19.03,'LATCH','HANDS'],[19.93,'HANDS','CAM_12']],
+  [{...line(17.52,'can3',[19.24,20.82]),place:[stages.lake,28,4]},
+   {...part(18.31,'invite',door(true,'driver')),motionScale:.37},line(18.78,'board',[],'invite'),
+   seat(19.03),{...part(19.09,'latch',door(false,'driver'),'sit'),motionScale:.52},
+   fx(19.18,'instrument','sit'),fx(19.78,'belt','latch')]),
+ chapter('drive','秋日湖畔','LAKESIDE',21,25,road,'右手升入五挡',[],
+  [shift(fast.detail,'right')]),
+ chapter('storm','切换雨夜','NIGHTFALL',25,29,road,'自动大灯，自动雨刷，路面湿润',[],
+  [line(25.02,'storm3',[26.04])]),
+ chapter('tunnel','隧道冲刺','AFTER DARK',29,35,'雨夜，五挡','主驾，驶出隧道',[],
+  [line(29.01,'power3',[fast.mode]),shift(fast.down,'blip','down'),
+   fx(fast.splice,'bridgeCut','blip'),shift(fast.up,'run')]),
+ chapter('loop','回环','AURORA',35,38,'雨夜，出口外','回到入口前的匹配构图',[],
+  [fx(37.5,'restart')])
 ];
-export const cuts45=[[5.97,.106],[7.34,.092],[8,.115],[9.42,.12],[10.68,.12],[12.05,.12],[14,.15],[20,.146],[21.48,.227],[25.03,.24],[30.98,.103],[32.19,.108],[33,.19],[37.62,.135],[40.64,.187]];
-
-export function rainFeature(clean:boolean):Chapter[]{
- const ending=[part(27.01,'brake',stop)];
- if(!clean)ending.push(speak(27.23,'handover',[],'brake'));
- return [
-  chapter('tunnel',0,27,[],tunnelShifts(117)),
-  chapter('turn',27,30,[],ending)
- ];
-}
+export const reels={'cinematic-showcase':experience,'social-showcase':sprint} as const;
+// Only a physical occlusion or a change of location deserves a dip to black.
+export const cuts115=[[58.86,.141],[63.82,.195],[109.4,.647]];
+export const cuts38=[[19.03,.089],[20.82,.108]];

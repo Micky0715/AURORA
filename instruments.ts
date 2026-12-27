@@ -23,10 +23,11 @@ export function cluster(){
   b.fillStyle=color;b.font=(slant?'italic ':'')+'700 '+size+'px Arial';b.fillText(s,x,y);
  };
  b.textAlign='center';
- function draw(speed:number,gear:number,rpm:number,lights:number,selfCheck:number,v:Vehicle,road:boolean,dark=0){
-  const km=Math.round(speed*3.6),revs=Math.floor(rpm/50+.5)*50;
+ function draw(speed:number,gear:number,rpm:number,lights:number,selfCheck:number,v:Vehicle,road:boolean,dark=0,motor=0,firing=1){
+  const direct=v.road.mode==='electric',ev=(direct||v.road.mode==='hybrid'&&firing<.26&&road)&&selfCheck<=0;
+  const km=Math.round(speed*3.6),revs=ev?Math.round(100*motor):Math.floor(rpm/50+.5)*50;
   const p=v.positions,check=selfCheck>0,off=v.power==='off'&&!check;
-  const id=[km,revs,gear,road,lights>.5,check,v.power,v.signalOn,p.signalL,p.signalR,v.road.mode,v.road.transmission,v.road.wiper,v.road.beam,v.road.rain>0,Math.round(dark*14)].join('/');
+  const id=[km,revs,ev,gear,road,lights>.5,check,v.power,v.signalOn,p.signalL,p.signalR,v.road.mode,v.road.transmission,v.road.wiper,v.road.beam,v.road.rain>0,Math.round(dark*14)].join('/');
   if(cache===id)return false;
   cache=id;
   b.fillStyle=bg;b.fillRect(0,0,512,160);
@@ -34,16 +35,16 @@ export function cluster(){
    b.fillStyle=wash;b.fillRect(22,108,468,1);
    text('SF90',229,93,46,'#d5d6d9',true);text('XX',322,93,46,'#ea242d',true);
   }else{
-   const mode=v.road.mode,race=mode==='race',manual=v.road.transmission==='manual';
+   const mode=v.road.mode,race=mode==='race'||mode==='qualifying',manual=v.road.transmission==='manual';
    const tint=profiles[mode].tint;
    if(road||check){
     b.fillStyle=tint;b.globalAlpha=.11;
     b.fillRect(0,0,512,25);b.globalAlpha=1;
    }
-   const count=Math.min(48,Math.round(48*Math.max(0,revs)/8500));
+   const count=Math.min(48,Math.round(48*Math.abs(revs)/(ev?100:8500)));
    b.save();b.transform(1,0,-.23,1,5,0);
    for(let i=0;i<48;i++){
-    b.fillStyle=i<count?(i>35||!road||race?bar:tint):i<36?'#3b4046':'#5d282c';
+    b.fillStyle=i<count?(ev?(revs<0?'#7dfdb6':tint):i>35||!road||race?bar:tint):i<36||ev?'#3b4046':'#5d282c';
     b.fillRect(19+9.92*i,11,8,i<36?9:11);
    }
    b.restore();
@@ -62,9 +63,9 @@ export function cluster(){
      text(status,421,45,13,b.strokeStyle);
     }
    }
-   text('RPM',81,126,19,'#9ea7af');
-   text(road?(manual?'M':'D')+gear:v.power==='starting'||check?'P':'N',427,101,race?65:52,road?tint:'#ffba37',true);
-   text(road?(manual?'MANUAL':'AUTO'):check?'CHECK':v.power==='starting'?'START':'READY',427,126,18,'#a6afb5');
+   text(ev?(revs<0?'REC %':'PWR %'):'RPM',81,126,19,'#9ea7af');
+   text(road?direct?'EV':(manual?'M':'D')+gear:v.power==='starting'||check?'P':'N',427,101,race?65:52,road?tint:'#ffba37',true);
+   text(road?direct?'DIRECT':(manual?'MANUAL':'AUTO'):check?'CHECK':v.power==='starting'?'START':'READY',427,126,18,'#a6afb5');
   }
   if(v.signalOn){
    if(p.signalL)text('◀',49,51,29,'#55ff98');

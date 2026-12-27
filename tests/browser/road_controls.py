@@ -34,11 +34,19 @@ click('#goDrive')
 until('d.active&&v.power==="on"')
 p.wait_for_timeout(2100)
 record('first person')
-for k,name in [('2','sport'),('3','race'),('4','wet'),('1','comfort')]:
+for k,name in [('2','sport'),('3','race'),('4','wet'),('5','electric'),('6','hybrid'),
+               ('7','performance'),('8','qualifying'),('1','comfort')]:
     press(k)
     until("r.mode==='"+name+"'")
     p.wait_for_timeout(530)
     assert get()['vehicle']['speed']==0
+    assert not get()['drive']['external']
+    if name=='electric':
+        until('v.rpm===0&&v.gear===1')
+        a=get()['audio']['events'].get('paddle',0)
+        press('e')
+        p.wait_for_timeout(430)
+        assert get()['vehicle']['gear']==1 and get()['audio']['events'].get('paddle',0)==a
     record(name)
 press('g')
 until("document.body.classList.contains('roadPanel')")

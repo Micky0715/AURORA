@@ -2,50 +2,48 @@ import {ease} from './powertrain';
 import type {testDrive} from './drive';
 
 type Drive=ReturnType<typeof testDrive>;
-const rise=(t:number,a:number,b:number)=>ease(a,b,t);
-const pulse=(t:number,a:number,b:number,c:number,d:number)=>rise(t,a,b)*(1-rise(t,c,d));
-/** Camera directions are additive to the normal seat integrator. The main
- * take and the stand-alone run share a single clock from the approach onward. */
-export function cockpitTake(d:Drive,t:number){
- const sun=pulse(t,68.9,70.6,71.6,73.31);
- const left=pulse(t,72.81,74.55,76.76,78.62);
- const right=pulse(t,78.62,80.46,81.36,83.66);
- const cluster=pulse(t,83.64,85.33,85.81,86.81);
- const after=pulse(t,86.63,87.24,90.15,93.27);
- const sky=pulse(t,96.24,99.74,101.83,105.85);
- const wet=pulse(t,108.65,111.71,113.42,116.67);
- const portal=pulse(t,116.67,119.5,122.62,125.5);
- const finger=pulse(t,125.68,127.13,128.68,130.74);
- const release=pulse(t,131.88,132.86,133.34,134.8);
- const out=pulse(t,135.85,137.38,138.62,141.22);
- const stop=rise(t,141.23,144.47);
- const pan=-.208*sun+.878*left-.83*right-.734*sky-.072*wet-.034*portal+.049*finger-.028*release-.162*stop;
- const lift=.019+.038*sun+.029*left+.046*right-.146*cluster-.034*after+.058*sky+
-   .096*wet+.06*portal-.143*finger-.038*release+.024*out+.021*stop;
- const zoom=3.6*sun+1.7*left+1.31*right+17.8*cluster+6.4*after+2.7*sky+
-   18.6*wet+9.1*portal+12.2*finger+3.8*release+4.7*out+2.08*stop;
- const insert=t>=85.94&&t<87.26?-1:0;
+const pulse=(t:number,a:number,b:number,c:number,d:number)=>ease(a,b,t)*(1-ease(c,d,t));
+const insert=(t:number,start:number,end:number,side:number)=>t>=start&&t<end?side*(1+.31*ease(start,end,t)):0;
+
+/** Seat-relative pitch, yaw and optical zoom only. Finger inserts are inside
+ * the same interior. Every pose samples the live steering and hand skeleton. */
+export function cockpitTake(d:Drive,t:number,portrait=false){
+ const left=pulse(t,68.98,70.31,71.13,72.88);
+ const right=pulse(t,72.83,74.17,75.06,76.87);
+ const dial=pulse(t,77.96,78.7,79.51,80.23);
+ const deck=pulse(t,81.06,82.4,82.89,83.85);
+ const sky=pulse(t,88.61,90.47,91.27,92.69);
+ const glass=pulse(t,91.97,93.69,94.35,95.37);
+ const portal=pulse(t,95.4,96.05,96.98,98.06);
+ const pull=pulse(t,97.92,98.59,98.97,100.02);
+ const fast=pulse(t,100.38,101.86,102.21,103.4);
+ const out=pulse(t,104.2,105.9,106.91,108.79);
+ const pan=.91*left-.91*right-.255*deck-.214*sky-.046*glass+.04*portal-.081*pull+.021*fast;
+ const lift=.007+.045*left+.042*right-.131*dial+.038*deck+.062*sky+.059*glass+
+  .014*portal-.106*pull-.024*fast+.027*out;
+ const zoom=1.61*left+1.27*right+15.1*dial+1.74*deck+2.57*sky+12.7*glass+
+  3.47*portal+10.9*pull+3.4*fast+2.45*out;
+ const detail=insert(t,66.115,66.814,-1)||insert(t,83.786,84.513,1);
  d.follow(t);
- d.detail(zoom,lift,pan,insert);
+ d.detail(zoom*(portrait?.58:1),lift*(portrait?.72:1),pan,detail);
 }
 
-/** A nine-second rain montage takes three real sections of the same road.
- * Heading, cockpit vibration, steering and pedal demand still come from the drive. */
-export function quickTake(d:Drive,t:number){
- if(t<33){
-   const tilt=pulse(t,28.75,29.91,30.5,31.15);
-   const glance=pulse(t,25.74,26.81,27.11,28.62);
-   d.follow(t<29?t+42.18:t+54.1);
-   d.detail(2.8*glance+16.7*tilt,.026+.032*glance-.143*tilt,-.18*glance,t>=30.98&&t<32.19?-1:0);
- }else if(t<37.62){
-   const rain=1-rise(t,33.6,35.45),rev=pulse(t,35.15,36.02,36.53,37.44);
-   d.follow(t+87.95);
-   d.detail(13.6*rain+11.7*rev,.019+.075*rain-.105*rev,-.032*rain);
- }else if(t<40.64){
-   d.follow(t+94.75);
-   d.detail(3.5,.024);
- }else{
-   d.follow(t+101.69);
-   d.detail(2.08,.04,-.155);
- }
+const SocialPortraitCamera={focal:.54,pitch:-.015,yaw:-.017,island:.612};
+const SocialLandscapeCamera={focal:1,pitch:.004,yaw:-.006,island:.685};
+export function quickTake(d:Drive,t:number,portrait=false){
+ const k=portrait?SocialPortraitCamera:SocialLandscapeCamera;
+ const loop=t>=37.5?t-38:t;
+ const hook=loop<2.8;
+ const glance=pulse(loop,21.2,21.94,22.26,22.96);
+ const sun=pulse(loop,25.73,26.56,27.06,28);
+ const rain=pulse(loop,27.11,28.35,28.79,29.44);
+ const dial=pulse(loop,29.8,30.42,30.72,31.36);
+ const pull=pulse(loop,1.39,1.87,2.24,2.75);
+ const exit=pulse(loop,33,33.9,34.9,35.44);
+ const pan=k.yaw-glance*k.island-.082*pull+.046*dial+.022*exit;
+ const lift=k.pitch+(.043*glance+.052*sun+.047*rain-.072*dial-.087*pull+.015*exit)*(portrait?.73:1);
+ const zoom=(hook?.84:0)+glance*1.68+sun*1.18+rain*7.08+dial*6.23+pull*9.29+exit*2.3;
+ const detail=insert(loop,22.988,23.681,-1)||insert(loop,32.137,33.068,-1);
+ d.follow(loop,0,true);
+ d.detail(zoom*k.focal,lift,pan,detail);
 }

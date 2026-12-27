@@ -1,8 +1,9 @@
 // One set of validated driver selections. The transmission and atmosphere consume
 // their own targets continuously. Selecting a preset never changes vehicle speed.
-export const modes=['comfort','sport','race','wet'] as const;
+export const modes=['comfort','sport','race','wet','electric','hybrid','performance','qualifying'] as const;
+export const gearedModes=modes.filter(mode=>mode!=='electric');
 export type DriveMode=typeof modes[number];
-export const modeName={comfort:'舒适',sport:'运动',race:'赛道',wet:'湿地'};
+export const modeName={comfort:'舒适',sport:'运动',race:'赛道',wet:'湿地',electric:'纯电',hybrid:'混动',performance:'性能',qualifying:'排位'};
 export const wipers=['off','intermittent','low','high','auto'] as const;
 export type Wiper=typeof wipers[number];
 export const wiperName={off:'关闭',intermittent:'间歇',low:'低速',high:'高速',auto:'自动'};

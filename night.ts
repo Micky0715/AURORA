@@ -20,12 +20,12 @@ const schedule=`
 
 // Retain screen-sized detail across the water even beyond the close
 // driving fog. Only the crest of the escarpment uses this aerial palette.
-export function finishCliff(material:T.MeshStandardMaterial){
+export function finishCliff(material:T.MeshStandardMaterial,soilShade:T.IUniform){
  material.customProgramCacheKey=()=>'lacustrine';
  material.onBeforeCompile=s=>{
-  s.uniforms.dayCycle=dayCycle;
+  s.uniforms.dayCycle=dayCycle;s.uniforms.rockOcclusion=soilShade;
   s.vertexShader='varying vec3 rockPoint;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nrockPoint=position;');
-  s.fragmentShader=daylight+'varying vec3 rockPoint;\n'+s.fragmentShader.replace('#include <fog_fragment>',`
+  s.fragmentShader=daylight+'uniform sampler2D rockOcclusion;varying vec3 rockPoint;\n'+s.fragmentShader.replace('#include <fog_fragment>',`
     #ifdef USE_FOG
      vec2 stoneUV=rockPoint.xz+rockPoint.y*vec2(.799,-.286);
      vec3 chip=texture2D(map,stoneUV*vec2(.186,.107)).rgb;
@@ -33,9 +33,13 @@ export function finishCliff(material:T.MeshStandardMaterial){
      float stain=smoothstep(.037,.195,chip.g+.64*patchRock.g);
      float crest=clamp(.63+min(1.,chip.g*2.38)+.187*normal.y,.52,1.44);
      vec3 pine=mix(vec3(.027,.038,.041),vec3(.185,.116,.071),stain)*crest;
-     vec3 rock=mix(gl_FragColor.rgb*.64,pine,.58);
+     float shadowRoot=texture2D(rockOcclusion,rockPoint.xz/700.+.5).r;
+     float ledges=sin(rockPoint.y*1.39+.233*rockPoint.x+.078*rockPoint.z+patchRock.b*8.4);
+     vec3 earthTone=vec3(.19,.176,.153)*(.54+1.84*chip.g+.218*ledges);
+     vec3 rock=mix(gl_FragColor.rgb*.64,mix(pine,earthTone,stain*.375),.694);
+     rock*=1.-.76*shadowRoot;
      float air=smoothstep(24.,715.,vFogDepth);
-     vec3 horizon=mix(vec3(.225,.287,.357),vec3(.345,.225,.326),dayCycle.x);
+     vec3 horizon=mix(vec3(.225,.287,.357),vec3(.331,.255,.209),dayCycle.x);
      vec3 c=mix(rock,horizon,.18+.51*air);
      c=mix(c,vec3(.163,.184,.211),dayCycle.z*.31);
      c=mix(c,c*vec3(.026,.046,.097)+vec3(.001,.002,.004),dayCycle.y);
@@ -179,7 +183,7 @@ export function duskSky(shader:T.ShaderMaterial){
    float elevation=max(0.,v.y);
    float belt=exp(-elevation*5.67);
    float cirrus=clamp(.11+.46*cloud.r+.26*cloud.g,.08,1.68);
-   vec3 warmth=mix(vec3(.069,.071,.161),vec3(1.66,.496,.165),belt);
+   vec3 warmth=mix(vec3(.081,.132,.204),vec3(1.41,.618,.239),belt);
    warmth+=vec3(1.32,.69,.231)*pow(a,8.)*belt;
    warmth*=.46+.62*cirrus;
    warmth+=vec3(1.,.65,.24)*pow(a,182.)*1.78;
@@ -201,7 +205,12 @@ export function applyLandscape(water:T.ShaderMaterial,mountain:T.Mesh[],forest:T
   if(shader.fragmentShader.includes('uniform vec4 dayCycle;'))continue;
   shader.fragmentShader=daylight+shader.fragmentShader.replace('gl_FragColor=vec4(c,1.);',`
    vec3 blue=c*vec3(.028,.037,.063)+vec3(.001,.002,.004);
-   c=mix(c,c*vec3(.802,.534,.531)+vec3(.027,.006,.047),.91*dayCycle.x);
+   // Sky fill loses chroma at dusk. Preserve separation in the foliage
+   // shadows without a constant blue pedestal beneath every tree.
+   vec3 dusk=c*vec3(1.046,.839,.64);
+   float reflectedSky=clamp(dot(c,vec3(.21,.69,.1))*1.2,0.,1.);
+   dusk+=mix(vec3(.007,.009,.011),vec3(.103,.067,.032),reflectedSky);
+   c=mix(c,dusk,.91*dayCycle.x);
    c=mix(c,blue,dayCycle.y);
    c=mix(c,vec3(.186,.202,.21)*(1.-.93*dayCycle.y),.38*dayCycle.z);
    gl_FragColor=vec4(c,1.);`);
@@ -286,13 +295,13 @@ export function embers(track:T.Group,pose:PoseAt,length:number){
 type Lights={sun:T.HemisphereLight;daylight:T.DirectionalLight;skylight:T.PointLight;sill:T.PointLight;
  scene:T.Scene;fog:T.Fog;air:T.InstancedMesh;lightDir:T.Vector3};
 const nightHaze=new T.Color(.006,.0127,.027);
-const warmHaze=new T.Color(.39,.193,.128);
+const warmHaze=new T.Color(.418,.264,.161);
 const fogDay=new T.Color(0xa49e90);
 const cloudColor=new T.Color(.16,.176,.192);
 const dimSky=new T.Color(.264,.417,.724);
 const warmSky=new T.Color(.821,.644,.512);
 const shadeSky=new T.Color(0xe4efff);
-const backlight=new T.Color(1,.862,.688);
+const backlight=new T.Color(1,.81,.594);
 const lightVec=new T.Vector3();
 export function roadIllumination(l:Lights,pose:PoseAt,works:ReturnType<typeof infrastructure>,aureole:T.Mesh){
  const {sun,daylight,skylight,sill,scene,fog,air,lightDir}=l;
@@ -310,12 +319,12 @@ export function roadIllumination(l:Lights,pose:PoseAt,works:ReturnType<typeof in
   const {dawn,night,rainIntensity:cloud,lamps:twilight,bore,dark}=c;
   const factor=(1-.74*dawn)*(1-night)*(1-cloud*.92)*(1-bore);
   const amber=(1-night)*dawn;
-  const day=(1-night)*(1-.57*dawn)*(1-bore);
+  const day=(1-night)*(1-.41*dawn)*(1-bore);
   const cover=zone(s);
   dayCycle.value.set(dawn,night,cloud,twilight);
   wetRoad.value.set(c.roadWetness,c.elapsed,lamps,+high);
   cabinNight.value=dark;
-  lightDir.set(-.33,.193-.38*ease(.05,.84,c.time),.895).normalize();
+  lightDir.set(-.33-.196*dawn,.193-.31*ease(.05,.89,c.time),.895-.052*dawn).normalize();
   halo.uniforms.sunStrength.value=Math.max(0,factor*(1-.44*cloud));
   aureole.position.copy(lightDir).multiplyScalar(180);aureole.lookAt(0,0,0);
   air.visible=factor>.003&&quality.msaa!==0;
@@ -325,17 +334,17 @@ export function roadIllumination(l:Lights,pose:PoseAt,works:ReturnType<typeof in
   fog.color.multiplyScalar(1-.72*bore);
   fog.near=22-12*cloud*(1-bore);fog.far=(183+night*34)*(.307+.693*c.visibility)+bore*46;
   sun.color.copy(shadeSky).lerp(warmSky,dawn).lerp(dimSky,dark);
-  sun.intensity=(1.57-.29*shade-.17*gold)*day*duskHaze+.117*night*(1-bore)+.183*bore;
+  sun.intensity=(1.688-.273*shade-.151*gold)*day*duskHaze+.144*night*(1-bore)+.228*bore;
   sun.groundColor.setRGB(.28+.34*gold,.19+.13*gold,.14+.18*(1-gold)).multiplyScalar(1-.72*dark);
   daylight.intensity=(7.62-.68*shade)*factor;
   // Keep the program and texture bound for a smooth exit to daylight.
   // With zero solar energy there is no sun shadow or shaft contribution.
   daylight.shadow.autoUpdate=factor>0;
   aureole.visible=factor>0;
-  daylight.color.setRGB(1,.733+.042*shade-.35*dawn,.485+.071*shade-.287*dawn);
+  daylight.color.setRGB(1,.761+.042*shade-.267*dawn,.548+.071*shade-.29*dawn);
   scene.environmentIntensity=((external?1.21:.73)-.22*shade-.085*gold)*day*(1-.47*cloud)+.046*night*(1-bore)+.088*bore;
   works.roadLamp.color.setRGB(.691+7.21*twilight,.673+5.042*twilight,.592+2.259*twilight);
-  works.boreLamp.color.setRGB(5.26,4.79,4.16);
+  works.boreLamp.color.setRGB(5.52,4.64,3.82);
   works.reflectors.color.setRGB(.72+.214*dark,.616+.137*dark,.32+.107*dark);
   works.marks.color.setRGB(.95-.52*night,.95-.54*night,.95-.57*night);
   // Two short-range cabin lights and a single fading road pool take the
@@ -351,11 +360,11 @@ export function roadIllumination(l:Lights,pose:PoseAt,works:ReturnType<typeof in
   stroke=wave;
   skylight.position.set(.305+.156*wave*(bore>.5?.74:sign),1.14+.089*dark,.002-.685*phase*dark);
   skylight.color.setRGB(.56+.44*gold,.68,.93-.55*gold).lerp(dimSky,dark).lerp(backlight,Math.min(1,wave*2));
-  skylight.intensity=(1.09-.42*shade)*day*(1-.21*cloud)+.143*dark+.977*wave;
+  skylight.intensity=(1.12-.393*shade)*day*(1-.21*cloud)+.225*dark+1.19*wave;
   // Warm indirect bounce from the tile and cool fill from the cluster.
   // Maintain the twelve-metre travelling key even between the strips.
   const warmth=Math.max(0,Math.cos(yaw+heading+.34));
-  sill.intensity=(.12+.243*warmth*(1-.78*shade))*day+.117*dark+.081*bore+.076*wave;
+  sill.intensity=(.132+.263*warmth*(1-.78*shade))*day+.175*dark+.118*bore+.13*wave;
   sill.color.setRGB(.73+.27*warmth,.72,.83-.41*warmth).lerp(dimSky,dark).lerp(backlight,wave*.57+bore*.225);
   sill.position.x=.333+.14*Math.sin(yaw+heading+.34);
   for(const [i,light] of roadBounce.entries()){

@@ -1,0 +1,156 @@
+{
+ "browser": "159.0.4402.78",
+ "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.8142)",
+ "sweeps": [
+  {
+   "total": 505,
+   "textures": 88,
+   "geometry": 189,
+   "programs": 245,
+   "stores": {
+    "count": 71,
+    "bytes": 220116853,
+    "unknown": []
+   },
+   "mic": 0,
+   "label": "cold",
+   "heap": {
+    "usedSize": 38614736,
+    "totalSize": 39227392,
+    "embedderHeapUsedSize": 3162184,
+    "backingStorageSize": 91660624
+   },
+   "dom": {
+    "documents": 1,
+    "nodes": 1324,
+    "jsEventListeners": 266
+   },
+   "contexts": 0,
+   "loops": 0,
+   "gpu": {
+    "Dedicated Usage": 693432320,
+    "Shared Usage": 79343616
+   }
+  },
+  {
+   "total": 505,
+   "textures": 88,
+   "geometry": 189,
+   "programs": 245,
+   "stores": {
+    "count": 71,
+    "bytes": 220116853,
+    "unknown": []
+   },
+   "mic": 0,
+   "label": "sweep1",
+   "heap": {
+    "usedSize": 41023940,
+    "totalSize": 41848832,
+    "embedderHeapUsedSize": 3740880,
+    "backingStorageSize": 95081396
+   },
+   "dom": {
+    "documents": 1,
+    "nodes": 1335,
+    "jsEventListeners": 266
+   },
+   "contexts": 1,
+   "loops": 24,
+   "gpu": {
+    "Dedicated Usage": 788013056,
+    "Shared Usage": 58597376
+   }
+  },
+  {
+   "total": 505,
+   "textures": 88,
+   "geometry": 189,
+   "programs": 245,
+   "stores": {
+    "count": 71,
+    "bytes": 220116853,
+    "unknown": []
+   },
+   "mic": 0,
+   "label": "sweep2",
+   "heap": {
+    "usedSize": 41655936,
+    "totalSize": 42897408,
+    "embedderHeapUsedSize": 3632144,
+    "backingStorageSize": 95081396
+   },
+   "dom": {
+    "documents": 1,
+    "nodes": 1335,
+    "jsEventListeners": 266
+   },
+   "contexts": 1,
+   "loops": 24,
+   "gpu": {
+    "Dedicated Usage": 777646080,
+    "Shared Usage": 58351616
+   }
+  },
+  {
+   "total": 505,
+   "textures": 88,
+   "geometry": 189,
+   "programs": 245,
+   "stores": {
+    "count": 71,
+    "bytes": 220116853,
+    "unknown": []
+   },
+   "mic": 0,
+   "label": "sweep3",
+   "heap": {
+    "usedSize": 41826620,
+    "totalSize": 43159552,
+    "embedderHeapUsedSize": 3762944,
+    "backingStorageSize": 95081396
+   },
+   "dom": {
+    "documents": 1,
+    "nodes": 1335,
+    "jsEventListeners": 266
+   },
+   "contexts": 1,
+   "loops": 24,
+   "gpu": {
+    "Dedicated Usage": 778432512,
+    "Shared Usage": 58236928
+   }
+  },
+  {
+   "total": 505,
+   "textures": 88,
+   "geometry": 189,
+   "programs": 245,
+   "stores": {
+    "count": 71,
+    "bytes": 220116853,
+    "unknown": []
+   },
+   "mic": 0,
+   "label": "sweep4",
+   "heap": {
+    "usedSize": 41965204,
+    "totalSize": 43159552,
+    "embedderHeapUsedSize": 3751608,
+    "backingStorageSize": 95081396
+   },
+   "dom": {
+    "documents": 1,
+    "nodes": 1335,
+    "jsEventListeners": 266
+   },
+   "contexts": 1,
+   "loops": 24,
+   "gpu": {
+    "Dedicated Usage": 779157504,
+    "Shared Usage": 59056128
+   }
+  }
+ ]
+}

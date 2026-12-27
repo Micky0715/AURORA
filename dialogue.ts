@@ -40,11 +40,40 @@ const newTakes:Record<string,[string,string,number]>={
  race:['aurora','赛道模式。',1.2],
  comfort:['aurora','舒适模式。',1.17],
 };
+export const takes3:Record<string,[string,string,number]>={
+ open3:['driver','帮我把车门打开。',1.66],
+ down3:['driver','车窗也降下来。',1.26],
+ fancy:['driver','换个颜色看看，银色怎么样？',2.27],
+ red3:['driver','还是红色吧。',1.22],
+ split3:['driver','把它拆开看看。',1.37],
+ join3:['driver','恢复。',0.72],
+ ride3:['driver','带我去兜兜风。',1.44],
+ power3:['driver','切到性能模式。',1.4],
+ dark3:['driver','换成晚上，再下点雨。',2.03],
+ quick3:['driver','把车门打开。',0.99],
+ silver3:['driver','换成银色。',0.98],
+ dis3:['driver','那把它拆了呢？',1.23],
+ can3:['driver','能开吗？',0.8],
+ storm3:['driver','换成雨夜。',1],
+ yes:['aurora','好。',0.54],
+ try:['aurora','试试这个。',0.87],
+ go:['aurora','我们出发吧。',1.02],
+ perform:['aurora','性能模式。',1],
+ board:['aurora','上车吧。',0.83],
+ already:['aurora','已经打开了。',1.08],
+ changed:['aurora','换好了。',0.78],
+ wiping:['aurora','雨刷已经打开了。',1.6],
+ ev:['aurora','纯电模式。',1.1],
+ hybrid:['aurora','混动模式。',1.1],
+ qual:['aurora','排位模式。',1.18],
+ closed:['aurora','关好了。',0.8],
+};
 export const lines:Record<string,[string,string,number]>={
+ ...takes3,
  ...newTakes,
  quick:['driver','把左边车窗打开一半。',1.963],
  stop:['aurora','车辆已停稳。',1.547],
  light:['aurora','车灯已打开。',1.489],
  opened:['aurora','已打开一半。',1.325],
 };
-export const speechFile=(k:string)=>'acoustics/'+(Object.hasOwn(newTakes,k)?'voice2/':'voice/')+k+'.wav';
+export const speechFile=(k:string)=>'acoustics/'+(Object.hasOwn(takes3,k)?'voice3/':Object.hasOwn(newTakes,k)?'voice2/':'voice/')+k+'.wav';

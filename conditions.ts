@@ -26,10 +26,10 @@ export class Conditions {
   this.windshieldWetness=0;this.exposure=1;
   this.advance(r,s,0);
  }
- advance(r:RoadSettings,s:number,dt:number,cinematic=false){
+ advance(r:RoadSettings,s:number,dt:number,cinematic:boolean|'cinematic'|'social'=false){
   this.elapsed+=dt;
-  this.time=follow(this.sun,this.time,r.time,dt,cinematic?8.46:3.28);
-  this.rainIntensity=follow(this.drizzle,this.rainIntensity,r.rain,dt,r.rain>this.rainIntensity?4.23:2.72);
+  this.time=follow(this.sun,this.time,r.time,dt,cinematic==='social'?2.74:cinematic?6.62:3.28);
+  this.rainIntensity=follow(this.drizzle,this.rainIntensity,r.rain,dt,r.rain>this.rainIntensity?(cinematic==='social'?2.23:cinematic?3.65:4.23):2.72);
   const zoneAt=zone(s);
   this.cover=zoneAt.cover;this.tunnel=zoneAt.tunnel;this.bore=zoneAt.shade;
   this.grade=grade(s);
@@ -38,7 +38,7 @@ export class Conditions {
   this.windStrength=.26+.39*cloud+.095*Math.sin(.56*this.elapsed)+.061*Math.sin(1.542*this.elapsed);
   const target=Math.min(1,Math.pow(cloud,.78)*1.17);
   // Residual water remains visible long after the cloud has cleared.
-  this.roadWetness+=(target-this.roadWetness)*(1-Math.exp(-dt*(target>this.roadWetness?.375:.035)));
+  this.roadWetness+=(target-this.roadWetness)*(1-Math.exp(-dt*(target>this.roadWetness?(cinematic==='social'?.97:.375):.035)));
   this.wet=this.roadWetness*zoneAt.water;
   this.visibility=(1-.65*Math.pow(cloud,1.53)*(1-this.bore));
   // Once the daylight has warmed, crossfade that sunset into the blue hour.

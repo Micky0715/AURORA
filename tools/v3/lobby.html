@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AURORA 3.0 · 放映室</title>
+<style>
+:root{font:15px/1.7 "Segoe UI","Microsoft YaHei",sans-serif;color-scheme:dark;color:#f9f9fb;background:#0a0b0d;--sub:#adafb9;--accent:#ff3b4d;--line:1px solid #2b2d32}
+*{box-sizing:border-box}body,h1,h2,p,figure,ol{margin:0;padding:0}a,button{color:inherit;font:inherit;cursor:pointer;text-decoration:none}button{border:none;padding:0;background:transparent}a:hover{color:white;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}main,header{width:min(96rem,92vw);margin:auto}header,nav,.byline,.control,.speed,footer,.atlas{display:flex;align-items:center;gap:22px}header{height:73px;border-bottom:var(--line);color:var(--sub);font-size:14px}header>span{margin-right:auto;font-weight:600;letter-spacing:.18em;font-size:11px;color:#94969f}header strong{font:900 italic 22px/1 Arial;color:white;letter-spacing:.064em}i{color:var(--accent)}.byline{gap:14px;padding:clamp(15px,4vh,47px) 0 19px}h1{font-size:clamp(22px,2.25vw,34px);font-weight:600;letter-spacing:-.03em;line-height:1.25}small{font:600 11px/1.35 Arial;letter-spacing:.16em;color:var(--sub)}.token{border:1px solid #3e4249;font-size:11px;letter-spacing:.06em;padding:3px 9px;border-radius:4px;white-space:nowrap;color:#d9d9df}.byline>a{margin-left:auto;color:var(--sub);font-size:13px}
+.screen{display:grid;grid-template-columns:minmax(0,1fr) clamp(276px,22vw,345px);gap:clamp(20px,2.9vw,52px)}
+.bay{aspect-ratio:16/9;background:#030405;border:var(--line);position:relative;max-height:max(50vh,calc(100dvh - 260px));width:100%}
+video{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+#failure{background:#2f1220;color:#ffd0d4;position:absolute;inset:8%;padding:25px}
+.control{justify-content:space-between;gap:12px;min-height:62px;border-bottom:var(--line);font-variant-numeric:tabular-nums}
+.speed{gap:4px;color:var(--sub)}.speed button{padding:4px 9px;min-width:42px;font-size:13px;border-radius:5px}.speed button:hover,.speed [aria-pressed=true]{background:#24262c;color:white}
+#chapter{font-size:14px;white-space:nowrap}#chapter b{font-family:Consolas,monospace;color:var(--accent);margin-right:11px}
+.side>small{display:block;margin-bottom:5px}#cuts{list-style:none}#cuts button{width:100%;padding:16px 0;display:grid;grid-template-columns:35% 1fr;gap:17px;border-bottom:var(--line);text-align:left;align-items:center}
+#cuts figure{display:block;width:100%;aspect-ratio:1.5;position:relative;filter:brightness(.78);background:#16171b}
+#cuts img{width:100%;height:100%;object-fit:cover;position:absolute}#cuts [aria-current=true] figure,#cuts button:hover figure{filter:none}
+#cuts [aria-current=true] figure:after{content:'';height:100%;width:3px;background:var(--accent);position:absolute;inset:0}
+#cuts h2{font-size:16px;line-height:1.35;font-weight:600;margin:0 0 6px;white-space:nowrap}
+#cuts span{font:13px/1.4 Consolas,Arial;color:var(--sub)}#cuts em{font:500 12px/1.4 'Segoe UI';color:var(--accent);margin-left:10px}#cuts button:active{opacity:.7}
+.side>p,.note,footer{color:var(--sub);font-size:13px;line-height:1.85}.side>p{margin-top:20px}#chapters{display:flex;flex-wrap:wrap;gap:7px;margin:17px 0 10px}
+#chapters button{font-size:13px;color:#ced0d7;padding:5px 11px;background:#17191d;border:1px solid transparent;border-radius:5px}
+#chapters button:hover{background:#292d36}#chapters button[aria-current=true]{border-color:#ea4459a8;color:white}
+#chapters button span{font:12px Consolas;color:#9397a2;margin-right:6px}
+.atlas{border-top:var(--line);margin-top:42px;padding:28px 0;gap:22px}
+.atlas div{margin-right:auto}.atlas h2{font-size:22px;font-weight:550;margin-bottom:8px}
+.atlas a{position:relative;display:inline-block;border:var(--line);background:black;overflow:hidden}
+.atlas img{width:109px;display:block;transition:transform .3s ease-out}
+.atlas a:last-child img{width:344px}.atlas a:hover img{transform:scale(1.025)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:var(--line);padding:22px 0 48px}
+@media(max-width:1100px){.screen{grid-template-columns:minmax(0,1fr) 260px;gap:21px}.atlas{gap:13px}.side>p{font-size:12px;margin:12px 0}#cuts button{gap:13px;padding:12px 0}nav{gap:15px}.atlas img{width:88px}.atlas a:last-child img{width:278px}}
+@media(max-width:880px){.screen{grid-template-columns:1fr}header{gap:11px;height:62px;font-size:13px}header strong{font-size:17px}header span{font-size:0}#cuts{display:grid;grid-template-columns:1fr 1fr;gap:0 21px}.atlas{flex-wrap:wrap}.atlas div{flex-basis:100%}.atlas img{width:16vw}.atlas a:last-child img{width:50.57vw}#chapter{font-size:13px}.side{order:-1}.side>small,.side>p{display:none}#cuts button{gap:10px;padding:10px 0}#cuts h2{font-size:14px;white-space:normal}#cuts span{font-size:11px}.byline{padding:20px 0 8px}}
+@media(max-width:585px){header nav a:nth-child(2),header nav a:nth-child(4),header span,.token{display:none}header{justify-content:space-between}#cuts{gap:0 13px}#cuts button{display:flex}#cuts figure{width:35%}#cuts h2{margin-bottom:0;font-size:13px}#cuts em{display:none}#cuts span{font-size:10px}#chapter b{margin-right:5px}.control{min-height:50px}.speed button{font-size:12px;padding:4px 5px;min-width:32px}.atlas{gap:7px}.byline h1{font-size:20px}#chapters button{font-size:12px;padding:4px 6px}.screen{gap:15px}.bay.portrait{height:61svh;aspect-ratio:auto}}
+.meter{margin:17px 0 0;border-top:var(--line);border-bottom:var(--line);font-size:13px;font-variant-numeric:tabular-nums}
+.meter summary{cursor:pointer;color:#dde0e5;padding:12px 0}.meter summary span{font-size:12px;color:var(--sub);margin-left:12px}
+#transport{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+#transport button,#transport select{border:var(--line);border-radius:5px;padding:5px 10px;color:white;background:#191c22;font-size:13px;line-height:1.5;min-height:33px}
+#transport button:disabled{opacity:.55;cursor:default}#transport button:enabled:hover{background:#31353b}
+#transport select{cursor:pointer;font:inherit}#timecode{margin-right:auto;font:13px/1.7 Consolas,"Microsoft YaHei",sans-serif;color:#fa6874}
+#sample{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 20px;margin:12px 0 6px;color:#aeb2bd}
+#sample div{display:flex;justify-content:space-between;white-space:nowrap;align-items:baseline;gap:5px}
+#sample b{font-weight:500;color:#fafafc}#sample i{font-style:normal;grid-column:1/-1;color:#c8cbd3}
+.meter .note{margin:14px 0;color:#9196a3;font-size:12px}
+@media(max-width:1200px){#sample{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){#timecode{flex-basis:100%}.meter summary span{display:none}#sample{font-size:12px;gap:6px 12px}#transport{gap:6px}#transport button,#transport select{font-size:12px;padding:4px 8px}}
+#cuts .weight{font:inherit;white-space:nowrap}
+@media(max-width:650px){#cuts .weight{display:none}#cuts span{white-space:nowrap;font-size:11px}}
+@media(max-width:370px){#cuts button{gap:7px}#cuts span{font-size:10px}}
+@media(min-width:586px) and (max-width:1119px){.bay.portrait{height:min(75dvh,810px);max-height:none;aspect-ratio:auto}}
+@media(min-width:1120px){
+ .screen:has(.bay.portrait)>div{
+  display:grid;grid-template-columns:min(48%,clamp(290px,calc(56.25dvh - 105px),562px)) minmax(0,1fr);
+  grid-template-rows:auto auto auto auto 1fr;align-items:start;column-gap:clamp(22px,2.6vw,43px)
+ }
+ .bay.portrait{grid-area:1/1/6/2;aspect-ratio:9/16;max-height:none;align-self:start}
+ .bay.portrait~*{grid-column:2}
+ .bay.portrait~.control{min-height:51px}
+ .bay.portrait~#chapters{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));margin-bottom:16px}
+ .bay.portrait~#chapters button{text-align:left;padding:7px 8px}
+ .bay.portrait~.meter #sample{grid-template-columns:1fr 1fr;font-size:12px}
+ .bay.portrait~.meter #timecode{flex-basis:100%}
+ .bay.portrait~.meter #transport{gap:6px}
+ .bay.portrait~.meter #transport :is(button,select){font-size:12px;padding:5px 8px}
+ .bay.portrait~.meter summary span{display:none}
+}
+</style>
+<body>
+<header><strong>AURORA <i>///</i></strong><span>03　/　SF90 XX</span>
+<nav><a href="AURORA_3.0/开始使用.html">上车指南</a><a href="AURORA_3.0/dist/changes3/index.html">画面对照</a><a href="AURORA_3.0/docs/v3/REPORT.html">验收报告</a><a href="素材署名.txt">素材署名</a></nav></header>
+<main>
+<div class="byline"><h1 id="heading">完整展示</h1><span class="token" id="type">1920 × 1080　60 FPS</span><a id="source">打开 MP4 ↗</a></div>
+<div class="screen">
+<div>
+<div class="bay"><video id="player" preload="metadata" controls playsinline></video><div id="failure" hidden>请确认播放器与四段视频在同一文件夹，也可以点击「打开 MP4」直接观看。</div></div>
+<div class="control"><span id="chapter"></span><div class="speed" aria-label="回放速度"><button data-rate=".25">0.25×</button><button data-rate=".5">0.5×</button><button data-rate="1" aria-pressed="true">1×</button></div></div>
+<div id="chapters" aria-label="跳到指定镜头"></div>
+<p class="note" id="note"></p>
+<details class="meter" id="meter">
+<summary>逐帧看动作<span>查看门窗开度、拆解、食指与拨片行程</span></summary>
+<div id="transport"><output id="timecode"></output><select id="indexShift" aria-label="定位换挡帧"></select><button id="prevStep" type="button">上一帧</button><button id="nextStep" type="button">下一帧</button></div>
+<div id="sample"></div>
+<p class="note">数据取自录制时的车辆模拟。选择一次换挡会暂停在触发帧，可前后单步查看。帧号从 0 起算，开度 100% 表示完全打开。雨刷数值代表扫动位置。</p>
+</details>
+</div>
+<aside class="side">
+<small>FILMS　/　04</small>
+<ol id="cuts"></ol>
+<p>想亲手开车？完整解压后双击同目录的「启动展厅.cmd」，保持命令窗口打开。按 V 使用本机语音，或按 Shift + T 运行实时速览。</p>
+</aside></div>
+<div class="atlas"><div><small>STILLS　/　PREVIEW</small><h2>封面与动态预览</h2><p class="note">点击看原图。画面均取自项目实拍。</p></div>
+<a href="AURORA_3.0_Cover.png"><img alt="封面 A · 这居然是个网页？" src="AURORA_3.0_Cover.png"></a>
+<a href="AURORA_3.0_Cover_B.png"><img alt="封面 B · 我把跑车做进了浏览器" src="AURORA_3.0_Cover_B.png"></a>
+<a href="AURORA_3.0_GitHub_Preview.webp"><img alt="GitHub 动态预览" src="AURORA_3.0_GitHub_Preview.webp" loading="lazy"></a></div>
+<footer><span>AURORA 3.0　 ·　独立制作，与车厂无隶属关系。</span><a href="AURORA_3.0/docs/v3/validation.json">查看原始核验数据 ↗</a></footer>
+</main>
+<script>
+const sets=/*CLIPS*/[];
+const el=id=>document.getElementById(id),v=el('player'),chapter=el('chapter');
+const logs=/*ACTUAL*/{};
+const selectShift=el('indexShift'),meter=el('meter'),prev=el('prevStep'),next=el('nextStep');
+let samples=[],indexFrame=0,queuedFrame=null;
+function selectLog(key){
+ const record=logs[key];samples=record.samples;indexFrame=0;queuedFrame=null;
+ selectShift.replaceChildren(new Option('定位换挡帧',''));
+ for(const [i,[from,to]] of record.shifts){
+  const at=(i/60).toFixed(2),hand=from<to?'右手':'左手';
+  selectShift.add(new Option(at+'s　'+hand+' '+from+'→'+to,String(i)))
+ }
+ if(meter.open)showSample(0)
+}
+function showSample(i){
+ if(!meter.open||!samples.length)return;
+ i=Math.max(0,Math.min(samples.length-1,i));indexFrame=i;
+ const row=samples[i];
+ prev.disabled=!i;next.disabled=i===samples.length-1;
+ el('timecode').textContent=(i/60).toFixed(3)+' s　/　第 '+i+' 帧';
+ const list=el('sample');
+ if(!row){list.innerHTML='<i>此处为另行录制的 Chrome 窗口，未记录车辆数据。</i>';return}
+ const driving=row[0],fields=driving?['车速','挡位','转速','食指','拨片','雨刷','路面湿度','隧道混合']:['左门','右门','左窗','右窗','前盖','后盖','拆解进度'];
+ const display=driving?[row[1]+' km/h',row[2],row[3]+' rpm',(row[4]<0?'右 ':row[4]>0?'左 ':'')+row[5]+'%',...row.slice(6).map(n=>n+'%')]:row.slice(1).map(n=>n+'%');
+ if(list.dataset.kind!==String(driving)||list.children.length!==fields.length){
+  list.dataset.kind=String(driving);list.innerHTML=fields.map(label=>'<div>'+label+'<b></b></div>').join('')
+ }
+ display.forEach((data,j)=>{
+  const b=list.children[j].firstElementChild;
+  if(b.textContent!==String(data))b.textContent=data
+ })
+}
+function stepTo(n){
+ v.pause();
+ const k=Math.max(0,Math.min(n,samples.length-1));
+ queuedFrame=k;
+ v.currentTime=(k+.18)/60;
+ showSample(k)
+}
+let callbackId=null;
+function rememberFrame(_,info){
+ callbackId=null;
+ if(!meter.open)return;
+ if(!v.seeking&&queuedFrame===null)showSample(Math.round(info.mediaTime*60));
+ callbackId=v.requestVideoFrameCallback(rememberFrame)
+}
+function updateMonitoring(){
+ if(callbackId!==null){v.cancelVideoFrameCallback(callbackId);callbackId=null}
+ if(!meter.open)return;
+ showSample(Math.floor(v.currentTime*60+.0001));
+ if(v.requestVideoFrameCallback)callbackId=v.requestVideoFrameCallback(rememberFrame)
+}
+selectShift.onchange=()=>{if(selectShift.value!=='')stepTo(+selectShift.value)};
+prev.onclick=()=>stepTo(indexFrame-1);next.onclick=()=>stepTo(indexFrame+1);
+meter.ontoggle=updateMonitoring;
+v.onseeked=()=>{showSample(queuedFrame??Math.floor(v.currentTime*60+.0001));queuedFrame=null};
+v.onplay=()=>{selectShift.value='';queuedFrame=null};
+if(!v.requestVideoFrameCallback)v.addEventListener('timeupdate',()=>showSample(Math.floor(v.currentTime*60+.0001)));
+let selected=-1,cue=-1,rate=1;
+const stamp=t=>[Math.floor(t/60),Math.floor(t%60)].map(n=>String(n).padStart(2,'0')).join(':');
+function play(){v.play().catch(e=>{if(e.name!=='AbortError'&&e.name!=='NotAllowedError')el('failure').hidden=false})}
+function refresh(){
+ const t=v.currentTime,k=sets[selected].marks.reduce((n,[s],j)=>s<=t?j:n,0);
+ if(cue!==k){
+  cue=k;
+  for(const [j,b] of [...el('chapters').children].entries())b.setAttribute('aria-current',String(j===k));
+ }
+ chapter.innerHTML='<b>'+stamp(t)+'</b>'+sets[selected].marks[k][1]
+}
+function speed(n){
+ rate=n;v.defaultPlaybackRate=n;v.playbackRate=n;
+ document.querySelectorAll('[data-rate]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.rate===n)));
+}
+function choose(i,start=true){
+ if(i===selected){if(start)play();return}
+ v.pause();selected=i;cue=-1;
+ const f=sets[i];el('failure').hidden=true;
+ el('heading').textContent=f.title;el('source').href=f.file;
+ el('type').textContent=f.size.join(' × ')+'　60 FPS';
+ v.parentNode.classList.toggle('portrait',f.size[0]<f.size[1]);
+ el('note').textContent=f.note;
+ v.poster='放映画面/'+f.key+'.webp';v.src=f.file;
+ speed(rate);selectLog(f.key);
+ el('chapters').replaceChildren(...f.marks.map(([t,name])=>{
+  const b=document.createElement('button');b.innerHTML='<span>'+stamp(t)+'</span>'+name;
+  b.onclick=()=>{v.currentTime=t;play()};return b;
+ }));
+ Array.from(el('cuts').children).forEach((item,j)=>{
+  item.firstElementChild.setAttribute('aria-current',String(i===j));
+  item.querySelector('em').textContent=i===j?'已选择':'';
+ });
+ refresh();if(start)play()
+}
+for(const [i,f] of sets.entries()){
+ const li=document.createElement('li'),b=document.createElement('button');
+ b.innerHTML='<figure><img alt="" src="放映画面/'+f.key+'.webp"></figure><div><h2>'+f.label+'<em></em></h2><span>'+stamp(f.seconds)+'　'+f.ratio+'<span class="weight">　'+f.mb+' MB</span></span></div>';
+ b.onclick=()=>choose(i);li.append(b);el('cuts').append(li)
+}
+document.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>speed(+b.dataset.rate));
+v.ontimeupdate=refresh;
+v.onloadedmetadata=()=>{speed(rate);refresh();updateMonitoring()};
+v.onerror=()=>{el('failure').hidden=false};
+choose(0,false);
+</script>
+</body></html>

@@ -1,0 +1,71 @@
+{
+ "metric": "axial clearance from glove index vertices to paddle triangles, 113 angles x 65 loads, mm",
+ "results": [
+  {
+   "side": 1,
+   "positions": 7345,
+   "restMm": [
+    10.2485,
+    13.6406
+   ],
+   "sweepCrossings": 0,
+   "unfoldHeightMm": [
+    43.1758,
+    67.9619
+   ],
+   "uncorrectedMm": [
+    -6.2422,
+    1.7677
+   ],
+   "correctedMm": [
+    -0.1049,
+    0.3279
+   ],
+   "loadMm": [
+    -0.0868,
+    -0.0225
+   ],
+   "pressedMm": [
+    -0.0681,
+    -0.0368
+   ],
+   "compensationMm": [
+    -1.82,
+    6.19
+   ]
+  },
+  {
+   "side": -1,
+   "positions": 7345,
+   "restMm": [
+    10.0773,
+    13.5923
+   ],
+   "sweepCrossings": 0,
+   "unfoldHeightMm": [
+    43.1758,
+    67.9619
+   ],
+   "uncorrectedMm": [
+    -5.8915,
+    1.7986
+   ],
+   "correctedMm": [
+    -0.1845,
+    0.6402
+   ],
+   "loadMm": [
+    -0.1027,
+    -0.0023
+   ],
+   "pressedMm": [
+    -0.0655,
+    -0.0374
+   ],
+   "compensationMm": [
+    -1.845,
+    5.84
+   ]
+  }
+ ]
+}

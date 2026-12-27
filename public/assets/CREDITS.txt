@@ -99,3 +99,21 @@ Edited from Acceleration 1.wav by biholao · CC0 1.0
 https://freesound.org/people/biholao/sounds/370278/
 Resampled to a steady firing rate, band envelopes adjusted, phase-matched overlaps.
 These recordings were not verified as the vehicle displayed.
+
+AURORA 3.0 • Realtime exhibit, Cinematic, Social, Clean, poster and preview
+The vehicle attribution and upstream rights caveat at the top of this file apply to all media.
+Motion and appearance are artistic reconstructions. No OEM endorsement or vehicle telemetry.
+Added hinge carrier map and door cables based on topology of the supplied project mesh.
+Corsa3.glb • AURORA glove, cuff and five articulated index poses per hand via blender/corsa.py.
+Branch.glb • AURORA LOD derivatives of the Poly Haven Tree Small 02 scan by Rico Cilliers,
+CC0. Mesh simplification, matched roots and autumn treatment, blender/branch_lods.py.
+Road, bridge fittings, light shafts, water, weather and wiper effects by AURORA.
+Engine loops • further cuts, equal-power splices and level matching from biholao,
+Acceleration 1.wav, CC0 https://freesound.org/people/biholao/sounds/370278/
+Vehicle sound is illustrative. The recording does not authenticate a specific model or RPM.
+Lake ambience • Water on Rocks by Dsw4, CC BY 3.0, source and edits credited above.
+OpenAI Sound • project-generated music re-edited for these two cuts, EV timbre and
+Mandarin demonstration voices. The 26 voice3 clips include timing, intonation, syllable
+and level edits. Programmed demonstrations use no microphone. Clean omits score and dialogue.
+Live browser footage and both poster images captured from this local WebGL application.
+No external film, third-party game footage, commercial recording or game sound was added.

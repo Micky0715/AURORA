@@ -1,3 +1,4 @@
+import {replyProvider} from './asr/replies.js';
 import {replay} from './asr/detector.js';
 import {parseCommand} from './asr/commands.js';
 import {configure,localEngine} from './asr/accelerated.js';
@@ -19,6 +20,7 @@ export function bindVoice({assistant,audio,open,blocked}) {
  const $=id=>document.getElementById(id);
  const bar=$('speech'),prefs=$('speechOptions'),top=$('vTop'),detail=$('vDetail');
  const approve=$('vApprove');
+ const replies=replyProvider(audio);
  const form=$('sayForm'),input=$('sayText'),select=$('engine'),hold=$('hold'),replayEl=$('playback');
  const initiator=document.querySelector('[data-menu=voice]');
  const bands=Array.from({length:13},()=>{const b=document.createElement('i');$('bands').append(b);return b;});
@@ -51,12 +53,14 @@ export function bindVoice({assistant,audio,open,blocked}) {
    bar.classList.toggle('write',typing);
    bar.querySelector('.vCaption').hidden=typing;
    document.body.classList.toggle('micLive',busy);
-   $('vDismiss').title=busy?'取消聆听  Esc':'关闭  Esc';
+   $('vDismiss').title=busy?'取消聆听  Esc':state==='EXECUTING'?'停止动作  Esc':'关闭  Esc';
  }
  function show(next,h='',t='',progress){
    clearTimeout(timer);
    approve.hidden=true;
    state=bar.dataset.state=next;
+   bar.dataset.phase=next==='SUCCESS'?'Completed':next[0]+next.slice(1).toLowerCase();
+   bar.classList.remove('leaving');
    const visible=next!=='IDLE'||typing;
    bar.hidden=!visible;
    document.body.classList.toggle('inSpeech',visible);
@@ -75,7 +79,11 @@ export function bindVoice({assistant,audio,open,blocked}) {
  }
  function dismiss(ms){
    clearTimeout(timer);
-   if(prefs.hidden&&!typing)timer=setTimeout(()=>{if(!session&&!assistant.busy&&prefs.hidden)show('IDLE');},ms);
+   if(prefs.hidden&&!typing)timer=setTimeout(()=>{
+     if(session||assistant.busy||!prefs.hidden||typing||state==='SPEAKING')return;
+     bar.classList.add('leaving');
+     timer=setTimeout(()=>show('IDLE'),175);
+   },ms);
  }
  function cleanup(){
    const active=session;
@@ -95,7 +103,7 @@ export function bindVoice({assistant,audio,open,blocked}) {
    pending=false;
    if(!blocked()){
      const p=assistant.context.pending;
-     audio.stop('dialogue',.035);
+     replies.cancel();
      if(inform&&p)assistant.reset();
      else assistant.cancel();
    }
@@ -113,7 +121,7 @@ export function bindVoice({assistant,audio,open,blocked}) {
  }
  function feedback(f){
    if(f.source==='demo'||f.source==='timeline')return;
-   if(f.cue&&!session)audio.dialogue(f.cue);
+   const receipt=revision;
    if(f.state==='UNDERSTANDING'){
      show(f.state,f.message,f.text);return;
    }
@@ -123,12 +131,18 @@ export function bindVoice({assistant,audio,open,blocked}) {
      return;
    }
    const confirmStep=f.state==='ERROR'&&f.plan?.pending?.windowStep;
-   show(f.state,f.message,confirmStep?'点确认，或按 V 说“确认”':f.text);
-   if(confirmStep){approve.hidden=false;dismiss(11500);return;}
-   if(f.state==='SUCCESS'){
-     if(!f.cue&&!audio.playingVoice&&!/发动机|怠速|挡/.test(f.message))audio.event('select','confirmed',.45);
+   const complete=()=>{
+     if(receipt!==revision||session||blocked())return;
+     show(f.state,f.message,confirmStep?'点确认，或按 V 说“确认”':f.text);
+     if(confirmStep){approve.hidden=false;dismiss(11500);return;}
+     if(f.state==='SUCCESS'&&!f.cue&&!audio.playingVoice&&!/发动机|怠速|挡/.test(f.message))
+       audio.event('select','confirmed',.45);
+     dismiss(f.state==='SUCCESS'?1450:f.state==='CANCELLED'?930:3800);
+   };
+   if(f.cue&&!session&&!confirmStep&&replies.play(f.cue,f.message,complete)){
+     show('SPEAKING',f.message,f.text);return;
    }
-   dismiss(f.state==='SUCCESS'?1800:f.state==='CANCELLED'?930:4300);
+   complete();
  }
  async function submit(raw,source='text'){
    if(blocked()||!raw.trim())return;
@@ -167,7 +181,7 @@ export function bindVoice({assistant,audio,open,blocked}) {
    if(blocked()||session)return;
    const keepOptions=manual;
    if(!keepOptions)interrupt();
-   else {assistant.cancel();revision++;typing=false;pending=false;}
+   else {assistant.cancel();replies.cancel();revision++;typing=false;pending=false;}
    open();interim='';void audio.unlock();
    if(!navigator.mediaDevices?.getUserMedia||!window.AudioWorkletNode)
     return error('请用桌面 Chrome 或 Edge，或改用文字');
@@ -213,7 +227,7 @@ export function bindVoice({assistant,audio,open,blocked}) {
    try{await active.engine.start();}
    catch(e){if(active===session)error(hints[e.name]||hints[e.message]||'录音启动失败，请检查麦克风');}
  }
- const toggle=()=>session?interrupt(true):listen();
+ const toggle=()=>session||assistant.busy?interrupt(true):listen();
  const ready=configure(select).finally(()=>{configured=true;adjust();});
  approve.onclick=()=>{if(!approve.hidden)void submit('确认','text');};
  $('vText').onclick=()=>write(state==='ERROR'?interim:'');

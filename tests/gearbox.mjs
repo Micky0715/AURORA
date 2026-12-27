@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {Powertrain,ratios} from '../powertrain.ts';
-import {modes,factoryRoad} from '../road-state.ts';
+import {gearedModes as modes,factoryRoad} from '../road-state.ts';
 import {writeFileSync} from 'node:fs';
 
 const road={...factoryRoad()};

@@ -1,0 +1,70 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>离线识别模型与运行库 · AURORA</title>
+<style>
+:root{color-scheme:dark;background:#0c0d10;color:#e8e9ec;font:16px/1.85 "Segoe UI","Microsoft YaHei",sans-serif;--red:#ff4554;--line:1px solid #303238}
+*{box-sizing:border-box}body{margin:0}header{border-bottom:var(--line);position:sticky;top:0;background:#0c0d10f5;z-index:4}
+nav,main{margin:auto;width:min(1160px,92vw)}nav{height:61px;display:flex;gap:25px;align-items:center;font-size:13px}nav b{margin-right:auto;font:900 italic 18px/1 Arial;letter-spacing:.08em;color:white}i{color:var(--red)}
+a{color:#f6f6f6;text-decoration-color:#ec4150;text-underline-offset:.21em}a:hover{color:#ff6571}nav a{text-decoration:none}
+main{padding-bottom:8vh}h1{font-size:clamp(28px,3.6vw,46px);letter-spacing:-.03em;line-height:1.23;margin:1.2em 0 .48em}h1+p{font-size:18px;max-width:59em}
+h2{font-size:clamp(22px,2.25vw,31px);margin:48px 0 14px;border-top:var(--line);padding-top:32px;line-height:1.4;scroll-margin-top:70px}
+h3{font-size:19px;margin:22px 0 4px;font-weight:600}
+p,li{color:#c8cbd2;overflow-wrap:anywhere}strong{color:#fefefe;font-weight:640}p{margin:10px 0 17px}li{margin:4px 0}code{color:#eeeef1;font:92%/1.5 Consolas,monospace;overflow-wrap:anywhere}pre{overflow:auto;background:#17181d;padding:20px;font-size:.87em}
+.table{width:100%;overflow-x:auto;margin:18px auto}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px;line-height:1.65}
+thead{background:#1c1d23;color:#fafafa}td,th{border-bottom:var(--line);padding:12px 14px;vertical-align:top;min-width:6.7em}
+th{font-weight:600;white-space:nowrap}td{color:#c8cbd4}td:first-child{color:#f2f2f4;font-weight:500}tr:hover td{background:#16181e}
+td:has(img){width:50%;padding:3px;background:#0b0b0b}td img{display:block;width:100%;margin:0}img{max-width:100%;height:auto}
+blockquote{padding:2px 18px;background:#16181c;border-left:3px solid var(--red);margin:25px 0}
+details{margin:20px 0}summary{cursor:pointer;color:#f8f8fa}
+#nav{display:flex;flex-wrap:wrap;gap:8px 19px;margin:14px 0 12px}#nav a{font-size:13px;text-decoration:none;color:#b8bcc5}#nav a:hover{color:white;text-decoration:underline}
+@media(max-width:650px){:root{font-size:15px}nav{gap:16px}nav a:nth-child(3){display:none}td,th{padding:9px 11px}table{font-size:13px}td:has(img){min-width:158px}h2{margin:25px 0 8px;padding-top:23px}nav b{font-size:15px}}
+@media print{:root{background:#fff;color:black;--line:1px solid #ccc}p,td,th,td:first-child,strong,code,li,a,h2{color:#171719}header,#nav{display:none}table{font-size:9pt}tr,figure{break-inside:avoid}.table{overflow:visible}}
+</style>
+<body><header><nav><b>AURORA <i>///</i></b><a href="../../开始使用.html">操作指南</a><a href="../../dist/changes3/index.html">画面对照</a><a href="../../dist/assets/CREDITS.txt">素材署名</a><a href="#top">回顶部</a></nav></header>
+<main id=top><h1 id="section">离线识别模型与运行库溯源</h1>
+<p>两个 ONNX 文件来自原项目。对照下载仓库公布的大文件 SHA-256，两份本地权重均与下表对应提交一致。<a href="../ASR_SOURCES.json">本地散列、远端散列和提交号</a> 用于核对来源。这个比对无法单独确认原始权重的所有权或商业再分发条件。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>本地文件</th>
+<th>作者、转换版本与来源</th>
+<th>实核结果与留存要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>models/sensevoice/model.int8.onnx</td>
+<td>SenseVoiceSmall，FunAudioLLM / QwenAudio。csukuangfj 发布的 <a href="https://huggingface.co/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17/tree/2365baeacb507f821a0c8120fcee3d484dba7a07">sherpa-onnx 转换包 2024-07-17</a></td>
+<td><a href="https://github.com/QwenAudio/SenseVoice#license">原项目许可说明</a> 将代码与权重分开。<a href="https://huggingface.co/FunAudioLLM/SenseVoiceSmall">权重卡</a> 和随附说明指向 <a href="https://github.com/modelscope/FunASR/blob/main/MODEL_LICENSE">FunASR 模型协议</a>。保留来源、作者、名称及 LICENSE。衍生权重商业使用仍须核实。</td>
+</tr>
+<tr>
+<td>models/paraformer/model.int8.onnx</td>
+<td>Paraformer，csukuangfj 的 <a href="https://huggingface.co/csukuangfj/sherpa-onnx-paraformer-zh-small-2024-03-09/tree/63ddc3cd0f2810b68289a7b3876e62ef5d53d6df">sherpa-onnx 小模型 2024-03-09</a>，来源指向 <a href="https://www.modelscope.cn/models/crazyant/speech_paraformer_asr_nat-zh-cn-16k-common-vocab8358-onnx/summary">crazyant 的 ModelScope 仓库</a></td>
+<td>保留上游 README 和原名。没能从原卡确认这一量化物的完整再分发条款，标记为待核。</td>
+</tr>
+<tr>
+<td>public/asr/cn-0.22.tar.gz</td>
+<td>Alpha Cephei，<a href="https://alphacephei.com/vosk/models">Vosk 小型中文模型</a></td>
+<td>沿用本地 Apache 2.0 许可与重新封装记录。其所用浏览器组件、Silero 与 ONNX Runtime 各自的说明见 <a href="../../dist/asr/CREDITS.txt">CREDITS</a>。</td>
+</tr>
+<tr>
+<td>runtime/sherpa_onnx</td>
+<td><a href="https://github.com/k2-fsa/sherpa-onnx">k2-fsa / sherpa-onnx</a></td>
+<td>保留随附 <a href="../../runtime/LICENSE-sherpa-onnx.txt">许可</a>。运行库许可证不覆盖模型权重。</td>
+</tr>
+<tr>
+<td>runtime/cpython-amd64</td>
+<td>Python Software Foundation，<a href="https://www.python.org/ftp/python/3.12.10/python-3.12.10-embed-amd64.zip">CPython Windows 3.12.10 x64</a></td>
+<td><a href="../../runtime/cpython-amd64/AURORA-NOTICE.txt">包散列和路径调整</a> 及 <a href="../../runtime/cpython-amd64/LICENSE.txt">许可文本</a> 随包。</td>
+</tr>
+</tbody>
+</table></div>
+<p>本地复现资料面向项目持有人。尚未完成对特定用途与地域的授权复核。公开部署或对外分发前还应核对 <a href="../../dist/assets/CREDITS.txt">汽车、音频和纹理来源</a>。</p>
+<p><a href="REPORT.html">返回交付与验收报告</a></p>
+</main>
+<script>
+const nav=document.createElement('div');nav.id='nav';
+document.querySelectorAll('h2').forEach((h,i)=>{h.id='s'+i;const a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;nav.append(a)});
+document.querySelector('h1+p')?.after(nav);
+</script>
+</body></html>

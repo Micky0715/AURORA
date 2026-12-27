@@ -11,11 +11,16 @@ export type Context={
 export type Plan={normalized:string;groups:Action[][];message:string;pending?:Context['pending']};
 const refuse=(message:string,pending?:Context['pending'])=>({groups:[],message,pending});
 const digits='零一二三四五六七八九';
-export const paints=['赛车红','经典黄','冰川白','海湾蓝','石墨灰','曜石黑'];
-const colorWords=[/红色?|rosso(corsa)?/,/黄|金色车漆/,/白/,/蓝/,/灰/,/黑/];
+export const paints=['赛车红','经典黄','冰川白','海湾蓝','石墨灰','曜石黑','钛银'];
+const colorWords=[/红色?|rosso(corsa)?/,/黄|金色车漆/,/白/,/蓝/,/灰/,/黑/,/银|silver/];
 export function normalizeText(text:string){
  return text.normalize('NFKC').toLowerCase().replace(/[\s“”‘’"《》]+/gu,'')
   .replace(/[，。！!,?？；;、]+/g,'，').replace(/^(?:你好|您好|嘿|嗨|小助手|aurora|奥罗拉|欧若拉|阿洛拉|，)+/,'')
+  // Whole-utterance suggestions only. Never strip negation or turn reported
+  // speech, a state query or a list of alternatives into an actuator command.
+  .replace(/^换个颜色看看，?(?:换成)?(银|红|白|蓝|黑|黄|灰)色怎么样，?$/,'换成$1色')
+  .replace(/^还是(红|银|白|蓝|黑|黄|灰)色(?:好看|好|吧|最漂亮|更好看)?，?$/,'换成$1色')
+  .replace(/(晚上|夜晚|夜间)再下(?=点|一|雨)/,'$1，再下')
   .replace(/(想|想要|让我)看一看(?=.+(?:内部|结构|内饰|轮毂|车尾|展车|风景))/g,'$1看看')
   .replace(/(?:拜托|能不能|可不可以|能否|可以帮我|请问|麻烦你?|帮我|给我|请(?!勿)|劳驾)/g,'')
   .replace(/(谢谢你?|好吗|一下子?|吧|嘛|可以吗|呢|呀|啊|，)+$/,'')
@@ -30,7 +35,9 @@ export function normalizeText(text:string){
   .replace(/^(我想|想要|让我|我想要)做进去$/,'$1坐进去')
   .replace(/前背箱/g,'前备箱').replace(/后背箱/g,'后备箱').replace(/引擎改/g,'引擎盖')
   .replace(/((?:车)?窗户|侧窗|侧边玻璃|车玻璃)/g,'车窗')
-  .replace(/打开一下/g,'打开').replace(/(主驾|副驾)的/g,'$1')
+  .replace(/打开一下/g,'打开')
+  .replace(/^(?:把|将)车门(?:给)?打开(?:了)?$/,'全部车门打开')
+  .replace(/^(?:把|将)车门(?:给)?(?:关上|关闭|关好)$/,'全部车门关闭').replace(/(主驾|副驾)的/g,'$1')
   .replace(/(主驾(?:和|跟|与|及)副驾|副驾(?:和|跟|与|及)主驾|主副驾|左和右|左右|两扇|两个|两侧|两边|全车|所有的?|全部的?)/g,'全部')
   .replace(/(关上|关掉|关好|关闭掉|合上|收起|升起来?|升上[去来]?|升回去|摇上[去来]?|抬起来?)/g,'关闭')
   .replace(/(开启|降下来?|降下去|降到底|摇下来?|摇下去|放下来?|放下去|拉下来?)/g,'打开')
@@ -52,6 +59,8 @@ export function numberCN(raw:string):number{
  return NaN;
 }
 function ratio(s:string){
+ // The 零 in “零件” is a noun, not an explicit request for 0%.
+ s=s.replace(/零件/g,'部件');
  if(/[负\-]|[.点]\d/.test(s))return NaN;
  if(/一半|半开|开半|二分之一/.test(s))return /[%\d]|百分|成/.test(s)?NaN:.5;
  if(/(?:[一二三四五六七八九十百\d]+)点[零一二三四五六七八九〇\d]|一[半板般伴]|一段|一点五/.test(s))return NaN;
@@ -81,6 +90,8 @@ export function interpret(raw:string,snapshot:Snapshot,context:Context={}):Plan{
  // Negation and reported speech take precedence over all actuator aliases.
  const negated=/不要|不用|不能|不许|不想|别|否认|没有|并非|不需要|勿|禁止|取消|算了|不打开|不开|不关|不对|不一样|不一致|不相同|不同|不必|不跟|也不|打住|没(?:说|让|叫|要|想|打算|同意)|不(?:把|让|要|再|去|准|可以|应该)|说错|并不/.test(normalized);
  if(negated||/(?:^|[^是])不是/.test(normalized))return rejected('已取消，不改变车辆状态');
+ if(/(?:请勿|不打算|不太想|没必要|别再|误触|不希望|不要再|没让|不用管)|(?:^(?:假如|如果)|[问说]我?能开吗$)/.test(normalized))
+  return rejected('请直接说出要执行的操作');
  if(/(?:他|她|别人|有人|朋友|司机|乘客|同学|家人)(?:刚才|刚刚|刚|曾经)?(?:问|说|叫|让|提到)|听说|听见.*说/.test(normalized))
   return rejected('这是转述或询问，请直接说出要执行的操作');
  if(/后排|后座|左后|右后|天窗|空调|充电|车锁|锁车|导航|油门|播放歌曲|关机|风挡|挡风|避震|车顶|后备箱|后行李箱/.test(normalized))return rejected(/后备箱|后行李箱/.test(normalized)?'这辆车提供前备箱和后部发动机盖。请选择其中一个':'当前车辆不支持这项操作');
@@ -158,6 +169,20 @@ export function interpret(raw:string,snapshot:Snapshot,context:Context={}):Plan{
   if(/(?:主驾|左)/.test(s)&&/(?:副驾|右)/.test(s)&&!/全部|双侧|都/.test(s))return askSide();
   const last=ctx.last;
   const q=last?.arguments;
+  if(/^(?:换成|切到|调到|切换到?|改成|来个|变成)?(?:雨夜|夜雨|下雨的晚上)(?:模式)?$/.test(s)){
+   return {groups:[[action('set_time',{time:1}),action('set_rain',{intensity:.91}),action('set_wiper',{speed:'auto'})]],message:''};
+  }
+  if(/^(?:看看|让我看看|想看看|我想看看|看一下|我想看|让我看)(?:车子?|这辆车)?(?:的)?里面$/.test(s))
+   return single(camera(next.active?'inside':'seats'));
+  if(/^(?:我想|让我|想)?(?:看看|看一看|查看|看)(?:车的)?(?:发动机|引擎)(?:舱|盖)?$/.test(s)&&!next.spread)
+   return next.active?refuse('请先回展厅查看发动机'):order(camera('rear'),partAction('engine',1));
+  if(/^(?:进去坐坐|进去坐一坐|坐进去看看|进去坐一下|坐进去体验)$/.test(s))s='坐进去';
+  if(/^(?:它|这辆车|这车)?能开$/.test(s)&&/能开吗$/.test(normalized)){
+   if(next.active)return refuse('已经在车里了，按 W 可以起步');
+   return drivePlan();
+  }
+  if(/^(?:它|这辆车|车子?|这些零件)?拆了(?:看看|试试)?$/.test(s))s='拆开';
+  if(s==='恢复'||s==='恢复一下')return single(restore());
   const drive=roadIntent(s,next.road,last,pending==='wet');
   if(drive==='wet')return refuse('帮你切到湿地模式？','wet');
   if(drive==='wiper')return refuse('雨刮用自动、间歇、低速还是高速？');
@@ -243,9 +268,9 @@ export function interpret(raw:string,snapshot:Snapshot,context:Context={}):Plan{
    }
    if(!/亮灯/.test(s))return refuse('请说一个可用的款式或颜色');
   }
-  if(/颜色|漆|涂装|红|黄|白|蓝|灰|黑/.test(s)&&!/灯|车门|车窗|玻璃|内饰|座椅|轮毂|方向盘/.test(s)){
+  if(/颜色|漆|涂装|红|黄|白|蓝|灰|黑|银|silver/.test(s)&&!/灯|车门|车窗|玻璃|内饰|座椅|轮毂|方向盘/.test(s)){
    const ids=colorWords.map((re,i)=>re.test(s)?i:-1).filter(i=>i>=0);
-   if(ids.length!==1||!/换|切|改|涂|变|看|选|用|要|刷|漆|^(经典|赛车|曜石|冰川|海湾|石墨)?[黑红白蓝灰黄]色?$/.test(s))return refuse('想选哪种车漆？','colour');
+   if(ids.length!==1||!/换|切|改|涂|变|看|选|用|要|刷|漆|^(经典|赛车|曜石|冰川|海湾|石墨|钛)?[黑红白蓝灰黄银]色?$/.test(s))return refuse('想选哪种车漆？','colour');
    return single(action('set_car_color',{color:paintIds[ids[0]]}));
   }
   if(/音量/.test(s)){
@@ -298,10 +323,15 @@ export function interpret(raw:string,snapshot:Snapshot,context:Context={}):Plan{
    const generic=!/主驾|副驾|左|右|全部/.test(s);
    const pair=generic&&((/也/.test(s)&&last?.tool==='set_door'&&q?.side==='both')||
      (!op&&next.positions.windowL>0&&next.positions.windowR>0));
-   return single(windowAction(pair?'both':side,amount??(op?1:0)));
+   const sameDoor=generic&&/也/.test(s)&&last?.tool==='set_door'&&q?.side==='passenger';
+   return single(windowAction(pair?'both':sameDoor?'passenger':side,amount??(op?1:0)));
   }
   if(/(?:门帘|大门|后门|前门锁|车库|房门|冰箱|电梯|家门|门禁|尾门|卧室门|院门|防盗门|教室门|商店|办公室|门店)/.test(s))return refuse('只支持车辆左右车门');
-  if(/车门|门|^(?:打开|关|关闭|开)(?:副驾|主驾)$/.test(s)){
+  // A bare “门” is a car door only with an explicit vehicle qualifier
+  // or a bare verb. A folded door, valve or other compound is not one.
+  if(/门/.test(s)&&!/车门|(?:主驾|副驾|左|右|全部|两扇|这边|那边)(?:这边|那边|侧|的|两扇|的那扇)*门|^(?:我想|想|能|可以|给|把|替我|麻烦|让|打开|关|关闭|开|一下)*门(?:打开|开|关|关闭|了)?$/.test(s))
+   return refuse('请指明主驾或副驾车门');
+  if(/门|^(?:打开|关|关闭|开)(?:副驾|主驾)$/.test(s)){
    if(/开/.test(s)&&/关/.test(s))return refuse('请只选择打开或关闭');
    if(op===undefined)return refuse('想打开还是关闭'+sides[side]+'车门？',{part:'door',side});
    if(/半|一点|百分|[%0-9]|几度/.test(s))return refuse('车门支持完全打开或关闭');
@@ -325,7 +355,7 @@ export function interpret(raw:string,snapshot:Snapshot,context:Context={}):Plan{
  }
  // Validate the complete utterance before dispatching the first operation.
  const text=normalized.replace(/^(开|关)(?=车门和|车窗和)/,word=>word==='开'?'打开':'关闭').replace(/(打开|关闭)([^，]+?)(?:和|及)(?=(?:车门|车窗|车灯|尾灯|日行灯|前备箱|引擎盖))/g,'$1$2同时$1');
- const joined=text.replace(/(车窗|车门|雨刮器?|大灯|车灯)(打开|关闭|开到一半|开一半)?(?=切换到?(?:湿地|舒适|运动|赛道|自动|手动|黄昏|夜晚|夜间|白天))/g,'$1$2，');
+ const joined=text.replace(/(车窗|车门|雨刮器?|大灯|车灯)(打开|关闭|开到一半|开一半)?(?=切换到?(?:湿地|舒适|运动|赛道|纯电|混动|性能|排位|自动|手动|黄昏|夜晚|夜间|白天))/g,'$1$2，');
  const items=joined.split(/(，?(?:然后|接着|之后|接下来|再帮我|再把|并且|同时|顺便|并|再(?=打开|关闭|坐|启动|切换|让|带|停|熄火|开门|关门))，?|，)/g).filter(Boolean);
  let parallel=false;
  for(const piece of items){

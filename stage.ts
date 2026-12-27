@@ -24,7 +24,7 @@ export function installStage(scene:T.Scene,flat:(name:string)=>T.BufferGeometry,
  const floor=new T.Mesh(flat('Slate'),new T.MeshStandardMaterial({
    color:0x17161a,roughness:.69,metalness:.1,envMapIntensity:.025
  }));
- const noise={value:microSurface()};
+ const noise={value:microSurface()},grounding={value:1};
  const surface=`
    uniform sampler2D aggregate;
    varying vec2 slab;
@@ -38,9 +38,9 @@ export function installStage(scene:T.Scene,flat:(name:string)=>T.BufferGeometry,
    }
  `;
  floor.material.onBeforeCompile=s=>{
-  s.uniforms.aggregate=noise;
+  s.uniforms.aggregate=noise;s.uniforms.grounding=grounding;
   s.vertexShader='varying vec2 slab;\n'+s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nslab=position.xy;');
-  s.fragmentShader=surface+s.fragmentShader.replace('#include <opaque_fragment>',`
+  s.fragmentShader='uniform float grounding;\n'+surface+s.fragmentShader.replace('#include <opaque_fragment>',`
     vec3 g=brushed(slab);
     float a=length(slab);
     vec2 left=slab-vec2(-1.9,-2.48),right=slab-vec2(2.,2.64);
@@ -50,6 +50,12 @@ export function installStage(scene:T.Scene,flat:(name:string)=>T.BufferGeometry,
     wash+=.019*exp(-pow(abs(side-2.67)*1.9,2.));
     outgoingLight=(.26*outgoingLight+vec3(1.,.955,.973)*wash)
                   *max(.38,1.+.285*g.r+.193*g.b);
+    // Additional pressure only in the narrow contact patches. The baked
+    // map already carries the broad contribution from the whole chassis.
+    vec2 footprint=vec2(abs(slab.x)-.854,min(abs(slab.y+1.17),abs(slab.y-1.478)));
+    vec2 shadowPt=footprint/vec2(.188,.197);
+    float pressure=exp(-dot(shadowPt,shadowPt));
+    outgoingLight*=1.-grounding*.74*pressure;
     outgoingLight=mix(outgoingLight,vec3(.044,.044,.046),smoothstep(5.,11.,a));
     #include <opaque_fragment>`);
  };
@@ -63,7 +69,7 @@ export function installStage(scene:T.Scene,flat:(name:string)=>T.BufferGeometry,
  rt.texture.generateMipmaps=true;rt.texture.minFilter=T.LinearMipmapLinearFilter;
  const m=reflection.material as T.ShaderMaterial;
  m.uniforms.aggregate=noise;
- m.uniforms.fade={value:1};
+ m.uniforms.fade=grounding;
  m.vertexShader='varying vec2 slab;\n'+m.vertexShader.replace('vUv = textureMatrix','slab=position.xy; vUv = textureMatrix');
  m.fragmentShader=surface+`
    uniform sampler2D tDiffuse;
@@ -75,8 +81,8 @@ export function installStage(scene:T.Scene,flat:(name:string)=>T.BufferGeometry,
      vec3 toEye=cameraPosition-vec3(slab.x,0.,-slab.y);
      float grazing=1.-abs(normalize(toEye).y);
      float scatter=clamp(length(toEye)*.082,.3,1.4);
-     uv+=g.xy*vec2(.007,.047)*scatter;
-     float lod=clamp(1.64+.96*scatter+1.11*g.z,1.,3.7);
+     uv+=g.xy*vec2(.005,.038)*scatter;
+     float lod=clamp(1.92+1.06*scatter+.92*g.z,1.,3.7);
      vec2 span=vec2(0.,.021*(1.+g.y*.43)*scatter);
      vec3 gloss=textureLod(tDiffuse,uv,lod).rgb*.24;
      for(int i=1;i<=4;i++){
@@ -85,7 +91,7 @@ export function installStage(scene:T.Scene,flat:(name:string)=>T.BufferGeometry,
        gloss+=w*(textureLod(tDiffuse,uv-offset,lod).rgb+textureLod(tDiffuse,uv+offset,lod).rgb);
      }
      float visibility=1.-smoothstep(4.,8.5,length(slab));
-     float fresnel=.143+.408*pow(grazing,3.);
+     float fresnel=.114+.359*pow(grazing,3.);
      gl_FragColor=vec4(gloss*.94,fade*visibility*fresnel*clamp(.9+g.b*.54,.42,1.38));
      #include <tonemapping_fragment>
      #include <colorspace_fragment>

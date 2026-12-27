@@ -80,7 +80,7 @@ class StaticFiles(SimpleHTTPRequestHandler):
             # immutable art payload can be reused on a short local demo loop.
             artwork = self.path.endswith(('.glb','.exr','.bin','.hdr','.wasm','.wav','.ogg','.mp3'))
             self.send_header('Cache-Control','private, max-age=900' if artwork else 'no-cache')
-        self.send_header('X-Aurora', 'experience-2.0')
+        self.send_header('X-Aurora', 'experience-3.0')
         super().end_headers()
 
     def log_message(self, *args):
@@ -122,7 +122,7 @@ def main():
         for asset in ('voice-check.html', 'asr/voice-summary.js'):
             if not (ROOT / asset).is_file():
                 raise FileNotFoundError(ROOT / asset)
-    required_models = ('Berlinetta','Atelier','Gallery','Bosco','Silk','Grove','Meadow','Corsa','Arboretum')
+    required_models = ('Berlinetta','Atelier','Gallery','Bosco','Silk','Grove','Meadow','Corsa3','Branch','Arboretum')
     for asset in ('index.html','assets/contact.png','voice-control.js','asr/check-reading.js','film.css','asr/cn-0.22.tar.gz',
                   *('assets/'+name+'.glb' for name in required_models)):
         if not (ROOT / asset).is_file():
@@ -135,7 +135,7 @@ def main():
         except OSError:
             try:
                 with client.open(url, timeout=.6) as response:
-                    if response.headers.get('X-Aurora') == 'experience-2.0' and response.read() == (ROOT/'index.html').read_bytes():
+                    if response.headers.get('X-Aurora') == 'experience-3.0' and response.read() == (ROOT/'index.html').read_bytes():
                         open_demo(url)
                         return
             except (OSError, ValueError):

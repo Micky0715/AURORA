@@ -1,0 +1,210 @@
+{
+ "source": "Chromium file device, bundled voice2/half.wav",
+ "core": "index-CAEyZ7lS.js",
+ "server": "http://127.0.0.1:4210/",
+ "speech": [
+  {
+   "phases": [
+    [
+     "Recognizing",
+     0,
+     0,
+     0,
+     0,
+     0,
+     "准备本机识别"
+    ],
+    [
+     "Listening",
+     0,
+     0,
+     0,
+     0,
+     0,
+     "AURORA 正在聆听"
+    ],
+    [
+     "Recognizing",
+     0,
+     0,
+     0,
+     0,
+     0,
+     "正在本机识别"
+    ],
+    [
+     "Executing",
+     0,
+     0,
+     1,
+     0,
+     0,
+     "主驾车窗 · 正在调节至 50%  ·  0%"
+    ],
+    [
+     "Speaking",
+     0.5,
+     0,
+     0,
+     0,
+     0,
+     "主驾车窗开度 50%"
+    ],
+    [
+     "Completed",
+     0.5,
+     0,
+     0,
+     0,
+     0,
+     "主驾车窗开度 50%"
+    ]
+   ],
+   "transcripts": [
+    "有点闷，左边车窗开一半。"
+   ],
+   "tracks": [
+    "ended"
+   ],
+   "active": false,
+   "metres": 0,
+   "left": 0.5,
+   "right": 0,
+   "pending": 0
+  },
+  {
+   "phases": [
+    [
+     "Recognizing",
+     0,
+     0,
+     0,
+     17.56366490672361,
+     24.674960510340785,
+     "准备本机识别"
+    ],
+    [
+     "Listening",
+     0,
+     0,
+     0,
+     16.638746944400037,
+     38.9424481537242,
+     "AURORA 正在聆听"
+    ],
+    [
+     "Recognizing",
+     0,
+     0,
+     0,
+     9.977120409553866,
+     104.68841524427818,
+     "正在本机识别"
+    ],
+    [
+     "Executing",
+     0,
+     0,
+     1,
+     9.316237409104788,
+     110.35676698910208,
+     "主驾车窗 · 正在调节至 50%  ·  0%"
+    ],
+    [
+     "Speaking",
+     0.5,
+     0,
+     0,
+     8.406998140067957,
+     117.660108898796,
+     "主驾车窗开度 50%"
+    ],
+    [
+     "Completed",
+     0.5,
+     0,
+     0,
+     7.504201234868636,
+     124.12021085255,
+     "主驾车窗开度 50%"
+    ]
+   ],
+   "transcripts": [
+    "有点闷，左边车窗开一半。"
+   ],
+   "tracks": [
+    "ended",
+    "ended"
+   ],
+   "active": true,
+   "metres": 124.39188057784695,
+   "left": 0.5,
+   "right": 0,
+   "pending": 0
+  }
+ ],
+ "tested": [
+  "home",
+  "reset",
+  "voice-showroom",
+  "voice-driving",
+  "window",
+  "social",
+  "returned"
+ ],
+ "external": [],
+ "errors": [],
+ "requested": [
+  [
+   "POST",
+   "/api/voice/sensevoice"
+  ],
+  [
+   "POST",
+   "/api/voice/sensevoice"
+  ],
+  [
+   "POST",
+   "/api/voice/sensevoice"
+  ],
+  [
+   "POST",
+   "/api/voice/sensevoice"
+  ],
+  [
+   "POST",
+   "/api/voice/sensevoice"
+  ],
+  [
+   "POST",
+   "/api/voice/sensevoice"
+  ],
+  [
+   "POST",
+   "/api/voice/sensevoice"
+  ],
+  [
+   "POST",
+   "/api/voice/sensevoice"
+  ],
+  [
+   "POST",
+   "/api/voice/sensevoice"
+  ],
+  [
+   "POST",
+   "/api/voice/sensevoice"
+  ]
+ ],
+ "engines": [
+  "sensevoice",
+  "paraformer"
+ ],
+ "browser": "162.0.8222.0",
+ "viewReset": [
+  0.6107044047660742,
+  -0.2933761477669883,
+  0.6107044047660743
+ ],
+ "passed": true
+}

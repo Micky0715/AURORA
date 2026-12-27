@@ -73,12 +73,13 @@ export function wetFinish(s:any){
   float sealWet=1.-smoothstep(.36,1.17,length(qWet*vec2(1.6,.41))+.28*(grit2-.128)+.216*(grooveWet-.114));
   float fineWet=texture2D(map,miles*vec2(1.687,3.23)+vec2(.184,.057)).g;
   float spread=smoothstep(.187,.762,.287+1.87*grit+.98*irregular+1.87*grooveWet+.69*fineWet+.09*lane);
-  float film=coating*clamp(.53+.57*spread+.32*wet+.547*sealWet-.074*lane,0.,1.);
-  float puddleWet=smoothstep(.56,1.,film)*clamp(.22+.62*spread+.72*sealWet+.122*grit2,0.,1.);
+  float film=coating*clamp(.307+.54*spread+.23*wet+.615*sealWet-.091*lane+.087*seamRim+.126*works,0.,1.);
+  float puddleWet=smoothstep(.63,1.,film)*clamp(.14+.581*spread+.81*sealWet+.122*grit2,0.,1.);
   float roadWet=film*(1.-smoothstep(3.94,4.65,edge));
   diffuseColor.rgb*=mix(vec3(1.),vec3(.221,.266,.315),roadWet*(1.-.74*line));
   roughnessFactor=clamp(roughnessFactor*(1.-.195*lane-.107*wet)+.09*line,.42,1.);
-  roughnessFactor=mix(roughnessFactor,.316-.246*puddleWet+.051*(1.-wet),roadWet);
+  roughnessFactor=clamp(roughnessFactor+.038*shoulderDust+.09*line-.084*works+.052*seamRim,.43,1.);
+  roughnessFactor=mix(roughnessFactor,.361-.278*puddleWet+.043*(1.-wet),roadWet);
   `)
  .replace('#include <opaque_fragment>',`
    if(roadWet>.001){

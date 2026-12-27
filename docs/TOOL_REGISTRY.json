@@ -77,7 +77,8 @@
           "white",
           "blue",
           "graphite",
-          "black"
+          "black",
+          "silver"
         ]
       },
       "已加载"
@@ -113,7 +114,8 @@
           "inside",
           "cabin",
           "scenic",
-          "chase"
+          "leftGlass",
+          "rightGlass"
         ]
       },
       "视角属于当前场景"
@@ -198,7 +200,11 @@
           "comfort",
           "sport",
           "race",
-          "wet"
+          "wet",
+          "electric",
+          "hybrid",
+          "performance",
+          "qualifying"
         ]
       },
       "试驾及预设"

@@ -46,14 +46,16 @@ fixed={
   'dash':[*range(8,23),30,45,46,47,48,54,55,*range(58,69),71,72,73,74],
   'seat_and_belt':[39,40,41,43,44,51,52,53,56,88],
   'striker':[25,26,27,69,70,89,93],
-  'hinge_plate':[23,28,29,32,38,57,94,95,96,97]},
+  'hinge_plate':[23,28,29,32,38,57,94,95,96,97],
+  'spindles':[99,101]},
  'R':{
   'sill':[0,3,4,5,6,7,79],
   'aperture':[34,59,11,78,80,81],
   'dash':[12,*range(19,34),45,46,47,48],
   'seat_and_belt':[8,9,10,43,44,49,51,66],
   'striker':[13,14,15,53,54,65,68],
-  'hinge_plate':[16,17,18,35,41,50,69,70,71,72]}
+  'hinge_plate':[16,17,18,35,41,50,69,70,71,72],
+  'spindles':[74,76]}
 }
 assembly={
  'doorL':[3,6,9,15,18,23,25,29,34,39,46],
@@ -67,6 +69,8 @@ def pack(flags):
  edges=np.flatnonzero(np.diff(np.r_[0,flags.astype(np.int8),0])).tolist()
  return edges
 data={}
+pins={}
+links={}
 for side in ('L','R'):
  mesh={n:v for n,v in stock.items() if owner[n]=='door'+side}
  offset=0;ff=[];vv=[]
@@ -75,11 +79,28 @@ for side in ('L','R'):
   offset+=len(p)
  clusters=connected(np.vstack(vv),np.vstack(ff),True)
  assert clusters.max()+1=={'L':106,'R':82}[side]
+ # The two 15 mm diameter pins are stationary. Use the centres of the two
+ # rings, not their transform origins, to recover each door's actual axis.
+ ends=[]
+ for k in fixed[side]['spindles']:
+  points=np.vstack(vv)[clusters==k]
+  assert len(points)==24 and .037<np.ptp(points[:,1])<.041
+  ends.append(((points.min(0)+points.max(0))*.5).astype(float).round(6).tolist())
+ pins['door'+side]=sorted(ends,key=lambda p:p[1])
  keep=[j for q in fixed[side].values() for j in q]
  offset=0
  for n,(p,t,_) in mesh.items():
   labels=clusters[offset:offset+len(p)]
   mask=np.isin(labels,keep)
+  # The limiter and rubber wiring bellows span the fixed and moving leaf.
+  # Extract entire original islands, preserving all welded UV seams.
+  for kind,k in zip(('stop','boot'),[37,50] if side=='L' else [40,52]):
+   tied=labels==k
+   if not tied.any():continue
+   assert n not in silk and not np.any(tied&mask)
+   assert (tied[t].max(1)==tied[t].min(1)).all()
+   assert n not in links
+   links[n]=[kind,int(tied.sum()),pack(tied[t[:,0]])]
   if n=='doorR_16_40':
    # 61 vertices of the right upper seal touch the door at a seam. Disjoin on
    # original indexed connectivity, independently of the left side.
@@ -121,4 +142,7 @@ out+='export const ownership:Record<string,string>='+fmt(owner)+';\n'
 out+='// Vertex count, triangle count, half-open fixed face intervals. Post-Silk indices.\n'
 out+='export const mixed:Record<string,[number,number,number[]]>='+fmt(data)+';\n'
 out+='export const rails:Record<string,number[]>='+fmt(moving)+';\n'
+assert len(links)==4
+out+='export const pins:Record<string,[number[],number[]]>='+fmt(pins)+';\n'
+out+='export const links:Record<string,["boot"|"stop",number,number[]]>='+fmt(links)+';\n'
 (ROOT/'component-map.ts').write_text(out,'utf8')

@@ -1,0 +1,482 @@
+[
+ {
+  "hz": 10,
+  "direction": 1,
+  "showcase": true,
+  "ms": 125,
+  "visible": 3,
+  "maxStroke": 0.542,
+  "rpm": [
+   4136,
+   3370
+  ]
+ },
+ {
+  "hz": 10,
+  "direction": 1,
+  "showcase": false,
+  "ms": 125,
+  "visible": 3,
+  "maxStroke": 0.542,
+  "rpm": [
+   4136,
+   3370
+  ]
+ },
+ {
+  "hz": 10,
+  "direction": -1,
+  "showcase": true,
+  "ms": 125,
+  "visible": 3,
+  "maxStroke": 0.542,
+  "rpm": [
+   4136,
+   5245
+  ]
+ },
+ {
+  "hz": 10,
+  "direction": -1,
+  "showcase": false,
+  "ms": 125,
+  "visible": 3,
+  "maxStroke": 0.542,
+  "rpm": [
+   4136,
+   5245
+  ]
+ },
+ {
+  "hz": 12,
+  "direction": 1,
+  "showcase": true,
+  "ms": 125,
+  "visible": 4,
+  "maxStroke": 1,
+  "rpm": [
+   4136,
+   3370
+  ]
+ },
+ {
+  "hz": 12,
+  "direction": 1,
+  "showcase": false,
+  "ms": 125,
+  "visible": 4,
+  "maxStroke": 1,
+  "rpm": [
+   4136,
+   3370
+  ]
+ },
+ {
+  "hz": 12,
+  "direction": -1,
+  "showcase": true,
+  "ms": 125,
+  "visible": 4,
+  "maxStroke": 1,
+  "rpm": [
+   4136,
+   5245
+  ]
+ },
+ {
+  "hz": 12,
+  "direction": -1,
+  "showcase": false,
+  "ms": 125,
+  "visible": 4,
+  "maxStroke": 1,
+  "rpm": [
+   4136,
+   5245
+  ]
+ },
+ {
+  "hz": 15,
+  "direction": 1,
+  "showcase": true,
+  "ms": 125,
+  "visible": 5,
+  "maxStroke": 0.986,
+  "rpm": [
+   4136,
+   3370
+  ]
+ },
+ {
+  "hz": 15,
+  "direction": 1,
+  "showcase": false,
+  "ms": 125,
+  "visible": 5,
+  "maxStroke": 0.986,
+  "rpm": [
+   4136,
+   3370
+  ]
+ },
+ {
+  "hz": 15,
+  "direction": -1,
+  "showcase": true,
+  "ms": 125,
+  "visible": 5,
+  "maxStroke": 0.986,
+  "rpm": [
+   4136,
+   5245
+  ]
+ },
+ {
+  "hz": 15,
+  "direction": -1,
+  "showcase": false,
+  "ms": 125,
+  "visible": 5,
+  "maxStroke": 0.986,
+  "rpm": [
+   4136,
+   5245
+  ]
+ },
+ {
+  "hz": 20,
+  "direction": 1,
+  "showcase": true,
+  "ms": 125,
+  "visible": 7,
+  "maxStroke": 1,
+  "rpm": [
+   4136,
+   3370
+  ]
+ },
+ {
+  "hz": 20,
+  "direction": 1,
+  "showcase": false,
+  "ms": 125,
+  "visible": 7,
+  "maxStroke": 1,
+  "rpm": [
+   4136,
+   3370
+  ]
+ },
+ {
+  "hz": 20,
+  "direction": -1,
+  "showcase": true,
+  "ms": 125,
+  "visible": 7,
+  "maxStroke": 1,
+  "rpm": [
+   4136,
+   5245
+  ]
+ },
+ {
+  "hz": 20,
+  "direction": -1,
+  "showcase": false,
+  "ms": 125,
+  "visible": 7,
+  "maxStroke": 1,
+  "rpm": [
+   4136,
+   5245
+  ]
+ },
+ {
+  "hz": 24,
+  "direction": 1,
+  "showcase": true,
+  "ms": 125,
+  "visible": 8,
+  "maxStroke": 1,
+  "rpm": [
+   4136,
+   3370
+  ]
+ },
+ {
+  "hz": 24,
+  "direction": 1,
+  "showcase": false,
+  "ms": 125,
+  "visible": 8,
+  "maxStroke": 1,
+  "rpm": [
+   4136,
+   3370
+  ]
+ },
+ {
+  "hz": 24,
+  "direction": -1,
+  "showcase": true,
+  "ms": 125,
+  "visible": 8,
+  "maxStroke": 1,
+  "rpm": [
+   4136,
+   5245
+  ]
+ },
+ {
+  "hz": 24,
+  "direction": -1,
+  "showcase": false,
+  "ms": 125,
+  "visible": 8,
+  "maxStroke": 1,
+  "rpm": [
+   4136,
+   5245
+  ]
+ },
+ {
+  "hz": 30,
+  "direction": 1,
+  "showcase": true,
+  "ms": 125,
+  "visible": 10,
+  "maxStroke": 1,
+  "rpm": [
+   4136,
+   3370
+  ]
+ },
+ {
+  "hz": 30,
+  "direction": 1,
+  "showcase": false,
+  "ms": 125,
+  "visible": 10,
+  "maxStroke": 1,
+  "rpm": [
+   4136,
+   3370
+  ]
+ },
+ {
+  "hz": 30,
+  "direction": -1,
+  "showcase": true,
+  "ms": 125,
+  "visible": 10,
+  "maxStroke": 1,
+  "rpm": [
+   4136,
+   5245
+  ]
+ },
+ {
+  "hz": 30,
+  "direction": -1,
+  "showcase": false,
+  "ms": 125,
+  "visible": 10,
+  "maxStroke": 1,
+  "rpm": [
+   4136,
+   5245
+  ]
+ },
+ {
+  "hz": 50,
+  "direction": 1,
+  "showcase": true,
+  "ms": 128.33,
+  "visible": 17,
+  "maxStroke": 1,
+  "rpm": [
+   4136,
+   3370
+  ]
+ },
+ {
+  "hz": 50,
+  "direction": 1,
+  "showcase": false,
+  "ms": 128.33,
+  "visible": 17,
+  "maxStroke": 1,
+  "rpm": [
+   4136,
+   3370
+  ]
+ },
+ {
+  "hz": 50,
+  "direction": -1,
+  "showcase": true,
+  "ms": 128.33,
+  "visible": 17,
+  "maxStroke": 1,
+  "rpm": [
+   4136,
+   5245
+  ]
+ },
+ {
+  "hz": 50,
+  "direction": -1,
+  "showcase": false,
+  "ms": 128.33,
+  "visible": 17,
+  "maxStroke": 1,
+  "rpm": [
+   4136,
+   5245
+  ]
+ },
+ {
+  "hz": 60,
+  "direction": 1,
+  "showcase": true,
+  "ms": 125,
+  "visible": 21,
+  "maxStroke": 1,
+  "rpm": [
+   4136,
+   3370
+  ]
+ },
+ {
+  "hz": 60,
+  "direction": 1,
+  "showcase": false,
+  "ms": 125,
+  "visible": 21,
+  "maxStroke": 1,
+  "rpm": [
+   4136,
+   3370
+  ]
+ },
+ {
+  "hz": 60,
+  "direction": -1,
+  "showcase": true,
+  "ms": 125,
+  "visible": 21,
+  "maxStroke": 1,
+  "rpm": [
+   4136,
+   5245
+  ]
+ },
+ {
+  "hz": 60,
+  "direction": -1,
+  "showcase": false,
+  "ms": 125,
+  "visible": 21,
+  "maxStroke": 1,
+  "rpm": [
+   4136,
+   5245
+  ]
+ },
+ {
+  "hz": 90,
+  "direction": 1,
+  "showcase": true,
+  "ms": 122.22,
+  "visible": 31,
+  "maxStroke": 1,
+  "rpm": [
+   4136,
+   3370
+  ]
+ },
+ {
+  "hz": 90,
+  "direction": 1,
+  "showcase": false,
+  "ms": 122.22,
+  "visible": 31,
+  "maxStroke": 1,
+  "rpm": [
+   4136,
+   3370
+  ]
+ },
+ {
+  "hz": 90,
+  "direction": -1,
+  "showcase": true,
+  "ms": 122.22,
+  "visible": 31,
+  "maxStroke": 1,
+  "rpm": [
+   4136,
+   5245
+  ]
+ },
+ {
+  "hz": 90,
+  "direction": -1,
+  "showcase": false,
+  "ms": 122.22,
+  "visible": 31,
+  "maxStroke": 1,
+  "rpm": [
+   4136,
+   5245
+  ]
+ },
+ {
+  "hz": 120,
+  "direction": 1,
+  "showcase": true,
+  "ms": 125,
+  "visible": 42,
+  "maxStroke": 1,
+  "rpm": [
+   4136,
+   3370
+  ]
+ },
+ {
+  "hz": 120,
+  "direction": 1,
+  "showcase": false,
+  "ms": 125,
+  "visible": 42,
+  "maxStroke": 1,
+  "rpm": [
+   4136,
+   3370
+  ]
+ },
+ {
+  "hz": 120,
+  "direction": -1,
+  "showcase": true,
+  "ms": 125,
+  "visible": 42,
+  "maxStroke": 1,
+  "rpm": [
+   4136,
+   5245
+  ]
+ },
+ {
+  "hz": 120,
+  "direction": -1,
+  "showcase": false,
+  "ms": 125,
+  "visible": 42,
+  "maxStroke": 1,
+  "rpm": [
+   4136,
+   5245
+  ]
+ }
+]

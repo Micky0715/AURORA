@@ -99,4 +99,4 @@ const passes=[30,60,120].map(run);
 const mid=passes[1].rows.at(-1)[5];
 for(const x of passes)assert(Math.abs(x.rows.at(-1)[5]-mid)<.05*mid);
 console.log(passes.map(a=>a.rows.at(-1)));
-if(process.argv.includes('--write'))writeFileSync('docs/v2/weather.json',JSON.stringify({pane,histories,fields:['seconds','metres','rain','wet','count','hits','sides','erased','merged','trails','film','cycles','position'],passes},null,1));
+if(process.argv.includes('--write'))writeFileSync('docs/v3/weather.json',JSON.stringify({pane,histories,fields:['seconds','metres','rain','wet','count','hits','sides','erased','merged','trails','film','cycles','position'],passes},null,1));

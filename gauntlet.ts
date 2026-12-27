@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {pores,handPresence} from './trim';
+import {pores,handPresence,cabinNight} from './trim';
+import {paddleReturns} from './paddle';
 import {padCorrection} from './grip';
 
 // Grain follows the leather as the steering column turns. A second, woven
@@ -11,9 +12,9 @@ function textile(base:number,roughness:number,cloth=false){
    clearcoat:cloth?0:.086,clearcoatRoughness:.56});
  m.customProgramCacheKey=()=>cloth?'twill':'glove';
  m.onBeforeCompile=s=>{
-  s.uniforms.corsaGrain={value:pores};
+  s.uniforms.corsaGrain={value:pores};s.uniforms.nightCluster=cabinNight;
   s.vertexShader='varying vec3 grain;\n'+s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\ngrain=position;');
-  s.fragmentShader='uniform sampler2D corsaGrain; varying vec3 grain;\n'+s.fragmentShader.replace('#include <roughnessmap_fragment>',`
+  s.fragmentShader='uniform float nightCluster;uniform sampler2D corsaGrain; varying vec3 grain;\n'+s.fragmentShader.replace('#include <roughnessmap_fragment>',`
    #include <roughnessmap_fragment>
    vec2 at=grain.xy+grain.z*vec2(.39,.67);
    vec3 pebble=texture2D(corsaGrain,at*5.8).rgb-.5;
@@ -42,7 +43,20 @@ function textile(base:number,roughness:number,cloth=false){
     diffuseColor.rgb*=1.-(.61*pores+.12*fleck)*keep-.17*crease;`}
    `).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
      vec3 tuft=vec3(.13*pebble.rg+.066*grainWide.gb,.01*pebble.b);
-     normal=normalize(normal+tuft-dot(normal,tuft)*normal);`);
+     normal=normalize(normal+tuft-dot(normal,tuft)*normal);`).replace('#include <opaque_fragment>',`
+   // Soft falloff from the instrument panel at the back of the wheel.
+   // Keep the dark side of the fingertip readable through alternating lamps.
+   vec3 axle=vec3(.343,.725,.362);
+   vec3 toHub=axle-cameraPosition;
+   vec3 palmPoint=-(vec4(vViewPosition,0.)*viewMatrix).xyz-toHub;
+   vec3 toDisplay=vec3(.0,.088,.21)-palmPoint;
+   vec3 glN=inverseTransformDirection(normal,viewMatrix);
+   float dashSide=max(0.,dot(glN,normalize(toDisplay)));
+   float glEdge=pow(1.-saturate(abs(dot(normal,geometryViewDir))),2.35);
+   float falloff=1.-smoothstep(.235,.418,length(toDisplay));
+   float grainAO=(1.-.74*gripShade)*clamp(dot(diffuseColor.rgb,vec3(17.)),.31,1.);
+   outgoingLight+=nightCluster*falloff*grainAO*vec3(.024,.031,.048)*(.135+.68*dashSide+.59*glEdge);
+   #include <opaque_fragment>`);
  };
  return m;
 }
@@ -51,9 +65,10 @@ export function gloveRig(model:T.Group,parent:T.Object3D){
  const rig=new T.Group(),hub=new T.Group();
  rig.position.set(.343,.723,.354);rig.rotation.x=Math.atan(.27);
  parent.add(rig);rig.add(hub);rig.visible=false;rig.name='Corsa';
- const hide=textile(0x302f30,.54),fabric=textile(0x202124,.81,true);
- const ruby=textile(0xb51117,.49);
- const pearl=new T.MeshStandardMaterial({color:0xb7b1a5,metalness:.15,roughness:.53,side:T.DoubleSide});
+ const stroke=paddleReturns(rig);
+ const hide=textile(0x282629,.59),fabric=textile(0x202124,.81,true);
+ const ruby=textile(0xc51620,.57);
+ const pearl=new T.MeshStandardMaterial({color:0xd2c8b8,metalness:.15,roughness:.53,side:T.DoubleSide});
  const trim=textile(0x18171b,.48);
  const pads=textile(0x25252a,.49);
  const thread=textile(0x88807d,.76,true);
@@ -88,7 +103,7 @@ export function gloveRig(model:T.Group,parent:T.Object3D){
    if(id==='Index'||id==='RubyIndex'){
     // GLTFLoader assigns Blender's target names to the source Mesh, not BufferGeometry.
     o.morphTargetDictionary={...part.morphTargetDictionary};
-    if(o.morphTargetDictionary?.Pull==null||o.morphTargetDictionary.Pad==null)throw Error('Missing authored index pose');
+    if(o.morphTargetDictionary?.Pull==null||o.morphTargetDictionary.Unfold==null||o.morphTargetDictionary.Pad==null)throw Error('Missing authored index pose');
     fingers.push(o);
    }
    if(sleeve){
@@ -101,12 +116,22 @@ export function gloveRig(model:T.Group,parent:T.Object3D){
  const sections=variants.length*2;
  let reach=0,load=0,active=0,fitPad=0;
  function finger(side:number,extension:number,pull:number,angle=hub.rotation.z){
-   fitPad=padCorrection(side,angle,extension,pull);
+  stroke(side,pull);
+  // The index has to clear the outer radius before curling behind the blade.
+  // The same samples drive the red welt. Contact correction belongs strictly
+  // to the final hook, so no vertex cuts across the column on approach.
+  const phase=extension*3;
+  const folded=Math.max(0,1-Math.abs(phase-1));
+  const clear=Math.max(0,1-Math.abs(phase-2));
+  const hook=Math.max(0,phase-2);
+  fitPad=padCorrection(side,angle,hook,pull);
   reach=extension;load=pull;active=side;
   for(const f of fingers){
     const amount=f.scale.x===side?1:0;
     const d=f.morphTargetDictionary!,w=f.morphTargetInfluences!;
-    w[d.Reach]=amount*Math.max(0,extension-pull);
+    w[d.Unfold]=amount*folded;
+    w[d.Clear]=amount*clear;
+    w[d.Reach]=amount*Math.max(0,hook-pull);
     w[d.Pull]=amount*pull;
     w[d.Pad]=amount*fitPad;
   }
@@ -122,7 +147,7 @@ export function gloveRig(model:T.Group,parent:T.Object3D){
     for(let i=0,j=0;i<p.count;i++,j+=3){
      const z=a[j+2],mix=1-T.MathUtils.smoothstep(-z,.134,.363);
      const bend=T.MathUtils.smoothstep(-z,.128,fit==='full'?.308:.268),u=1+mix*(c-1),v=s*mix;
-     const drop=fit==='full'?.058:.132+.058*Math.max(0,s);
+     const drop=fit==='full'?.058:.147+.071*Math.max(0,s);
      p.setXYZ(i,u*a[j]-v*a[j+1]+.014*bend,v*a[j]+u*a[j+1]-drop*bend,z);
      n.setXYZ(i,u*b[j]-v*b[j+1],v*b[j]+u*b[j+1],b[j+2]);
     }

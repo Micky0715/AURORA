@@ -59,7 +59,7 @@ for fit in ['full','none','compact']:
 for sel in ['seatAngle','seatPitch','seatRise','seatSlide']:
  a=p.locator('#'+sel);a.focus();a.press('Home');a.press('End')
 click('#feedback');click('#seatDefault')
-until("d.camera.horizontal===95&&d.camera.feedback")
+until("d.camera.horizontal===94&&d.camera.feedback&&+document.getElementById('seatAngle').value===d.camera.horizontal")
 step('fit restored',True,drive()['camera'])
 for side in ['L','R']:
  selector='#window'+side+'Quick'
@@ -81,10 +81,39 @@ for k in [1,-1,0]:
 press('h');until('d.scenic');snap('scenic');press('h');until('!d.scenic')
 step('scenic')
 toggle()
-x,y=handles('[data-pedal=gas]');p.mouse.move(x,y);p.mouse.down();pausems(590);p.mouse.up()
-step('touch-gas',drive()['speed']>.3,drive()['speed'])
-x,y=handles('[data-pedal=brake]');p.mouse.move(x,y);p.mouse.down();pausems(650);p.mouse.up()
-step('touch-brake',drive()['speed']<.2,drive()['speed'])
+# Keep the fixed input durations. Distinguish a delayed pointer event,
+# dropped animation updates and a pedal that stays latched on release.
+ev("""()=>{
+ window.pedals=[];
+ for(const button of document.querySelectorAll('[data-pedal]')){
+  const key=button.dataset.pedal;
+  function log(phase){
+   const v=auroraMeasurement.vehicle;
+   pedals.push([key,phase,performance.now(),v.throttle,v.brake,v.speed]);
+  }
+  for(const name of ['pointerdown','pointerup','pointercancel','lostpointercapture']){
+   button.addEventListener(name,e=>{
+    log(name);
+    if(name==='pointerdown'){
+     const tick=()=>{log('frame');if(button.hasPointerCapture(e.pointerId))requestAnimationFrame(tick)};
+     requestAnimationFrame(tick);
+    }
+   });
+  }
+ }
+}""")
+for key,hold,field in [('gas',590,'throttle'),('brake',650,'brake')]:
+ x,y=handles('[data-pedal='+key+']')
+ p.mouse.move(x,y);p.mouse.down()
+ try:pausems(hold)
+ finally:p.mouse.up()
+ speed=drive()['speed']
+ trace=ev('pedals')
+ (d/'pedals.json').write_text(json.dumps(trace,indent=1),'utf8')
+ step('touch-'+key,speed>.3 if key=='gas' else speed<.2,speed)
+ until('v.'+field+'===0')
+ assert any(r[0]==key and r[1]=='lostpointercapture' for r in trace),trace[-4:]
+ assert any(r[0]==key and r[3 if key=='gas' else 4]==1 for r in trace),trace[-4:]
 click('#restart');step('restart',drive()['travel']==0)
 for power in ['medium','low','high']:
  p.select_option('#seatSettings [data-quality]',power);until("m.quality==='"+power+"'");pausems(720);step('quality '+power,True,drive()['lens'])
@@ -93,9 +122,9 @@ p.keyboard.down('w');until('d.speed>17&&d.gear>=2')
 print('speed',drive()['speed'],'gear',drive()['gear'])
 until('d.shade>.45',13500);snap('shade',30)
 step('movement',drive()['travel']>0 and drive()['gear']>=2,[drive()['speed'],drive()['travel'],drive()['gear'],drive()['shade']])
-press('x');until('d.external');snap('chase',700)
+press('x');until('d.glance===1&&!d.external');snap('left-glass',700)
 step('probe',True,drive()['roadProbe']);p.keyboard.up('w')
-press('x');until('d.scenic');press('x');until('!d.scenic&&!d.external')
+press('x');until('d.glance===-1&&!d.external');press('x');until('!d.glance&&!d.external')
 a=drive()['speed'];pausems(680);step('coast',drive()['speed']<a)
 press('p');until('d.paused');paused=drive()['travel'];pausems(500);step('pause',paused==drive()['travel']);press('p');until('!d.paused')
 textop('打开两边的车门',False);step('lock',get()['parts']['doorL']==0)

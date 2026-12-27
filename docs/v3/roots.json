@@ -1,0 +1,74 @@
+{
+  "trees": 12930,
+  "near": 4031,
+  "sampled": 186,
+  "maxGround": 4.618527782440651e-14,
+  "maxInstance": 0.000015258306916621223,
+  "submitted": 47241,
+  "route": 1737.8918787955727,
+  "report": [
+    {
+      "detail": 4,
+      "speed": 20,
+      "checked": 2342490,
+      "peak": 948,
+      "maxDelta": 0.021171274414332752
+    },
+    {
+      "detail": 4,
+      "speed": 60,
+      "checked": 781854,
+      "peak": 948,
+      "maxDelta": 0.0634177232568166
+    },
+    {
+      "detail": 4,
+      "speed": 120,
+      "checked": 391095,
+      "peak": 948,
+      "maxDelta": 0.12662278077517508
+    },
+    {
+      "detail": 2,
+      "speed": 20,
+      "checked": 1967031,
+      "peak": 793,
+      "maxDelta": 0.027301163938155848
+    },
+    {
+      "detail": 2,
+      "speed": 60,
+      "checked": 656297,
+      "peak": 793,
+      "maxDelta": 0.08165688751376632
+    },
+    {
+      "detail": 2,
+      "speed": 120,
+      "checked": 328352,
+      "peak": 793,
+      "maxDelta": 0.1623168366260651
+    },
+    {
+      "detail": 0,
+      "speed": 20,
+      "checked": 1617482,
+      "peak": 682,
+      "maxDelta": 0.035603251809786185
+    },
+    {
+      "detail": 0,
+      "speed": 60,
+      "checked": 539718,
+      "peak": 682,
+      "maxDelta": 0.10602202122775828
+    },
+    {
+      "detail": 0,
+      "speed": 120,
+      "checked": 269920,
+      "peak": 682,
+      "maxDelta": 0.2115508146625169
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import {Powertrain,ratios,redline,profiles} from '../powertrain.ts';
-import {factoryRoad,modes} from '../road-state.ts';
+import {factoryRoad,gearedModes as modes} from '../road-state.ts';
 import assert from 'node:assert/strict';
 import {writeFileSync} from 'node:fs';
 

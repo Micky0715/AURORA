@@ -1,0 +1,60 @@
+{
+  "files": [
+    {
+      "name": "Berlinetta",
+      "nodes": 64,
+      "meshes": 64,
+      "materials": 28,
+      "skins": 0,
+      "clips": 0
+    },
+    {
+      "name": "Silk",
+      "nodes": 9,
+      "meshes": 9,
+      "materials": 0,
+      "skins": 0,
+      "clips": 0
+    }
+  ],
+  "batches": 80,
+  "loose": 0,
+  "drift": 0,
+  "joints": 4,
+  "faceCount": 215622,
+  "anchorError": 0,
+  "record": [
+    {
+      "id": "doorL",
+      "moved": 12
+    },
+    {
+      "id": "doorR",
+      "moved": 13
+    },
+    {
+      "id": "front",
+      "moved": 6
+    },
+    {
+      "id": "engine",
+      "moved": 4
+    },
+    {
+      "id": "windowR",
+      "moved": 1
+    },
+    {
+      "id": "windowL",
+      "moved": 1
+    }
+  ],
+  "cycles": 80,
+  "letters": {
+    "pairs": 114608,
+    "poses": 104,
+    "fixedError": 0,
+    "strokeError": 6.043678205114311e-8,
+    "spreadError": 1.526732217455029e-7
+  }
+}

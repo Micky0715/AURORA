@@ -94,7 +94,7 @@ export function cockpitTrim(mesh:T.Mesh,part:string,id:string){
      vec2 sil=abs(aBlade);
      float dBlade=max(sil.x-.0046,sil.y-.00092);
      if(blade<-.5)dBlade=min(dBlade,max(sil.y-.0046,sil.x-.00093));
-     float padMark=abs(blade)*(1.-smoothstep(-bord,bord,dBlade));
+     float padMark=(1.-clasp)*abs(blade)*(1.-smoothstep(-bord,bord,dBlade));
      float spun=.5+.5*sin((aBlade.x+aBlade.y)*1509.)*cos((aBlade.x-aBlade.y)*1572.);
      float bevelEdge=smoothstep(.071,.097,localP.y)+.3*smoothstep(.126,.168,abs(localP.x));
      vec3 brushed=vec3(.074,.08,.089)*(.76+.83*spun+.28*bevelEdge);

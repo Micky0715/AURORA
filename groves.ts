@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {instanceWindow} from './instance-window.ts';
 
 // The source canopy consists of independent, double-sided alpha-cut cards.
 // Area compensate the retained cards for intermediate views. Different
@@ -22,75 +23,28 @@ export function sparseCanopy(source:T.BufferGeometry){
  return g;
 }
 
-/** Use one placement stream. Split it by viewing distance and spatial
- * region so main, shadow and mirror cameras can cull independently. The
- * main and shadow cameras share silhouettes. The small reflection maps
- * can use lighter branches with exactly the same transforms and pigments. */
-export function groveDraws(parent:T.Group,source:T.InstancedMesh,capacity:number,tinted=false,mid?:T.BufferGeometry,metres=56,reflected?:T.BufferGeometry){
- const copies=new Map<T.InstancedMesh,T.InstancedMesh>();
- if(reflected)source.layers.disable(0);
- const instances=source.instanceMatrix.count;
- const order=new Uint16Array(instances),keys=new Float64Array(instances);
- const world=new T.Matrix4(),tint=new T.Color();
+// Ground cover is re-seeded at deterministic route locations only when
+// crossing a travel interval. Submit only the tufts within this camera.
+export function groveDraws(parent:T.Group,source:T.InstancedMesh,name:string){
  parent.remove(source);
- const levels=(mid?[source.geometry,mid]:[source.geometry]).map((geometry,level)=>{
-  const size=capacity*(1+level);
-  return Array.from({length:Math.ceil(instances/size)},(_,i)=>{
-   const o=new T.InstancedMesh(geometry,source.material,size);
-   o.name=(level?'Grove mid ':'Grove ')+i;
-   if(!reflected)o.layers=source.layers;
-   o.castShadow=source.castShadow;o.receiveShadow=source.receiveShadow;
-   o.instanceMatrix.setUsage(T.DynamicDrawUsage);
-   if(tinted){o.setColorAt(0,tint);o.instanceColor!.setUsage(T.DynamicDrawUsage);}
-   o.visible=false;o.count=0;parent.add(o);
-   if(reflected){
-    const echo=new T.InstancedMesh(reflected,source.material,0);
-    echo.name='Grove reflection '+i;
-    echo.layers=source.layers;echo.visible=false;
-    echo.instanceMatrix=o.instanceMatrix;echo.instanceColor=o.instanceColor;
-    echo.receiveShadow=o.receiveShadow;
-    copies.set(o,echo);parent.add(echo);
-   }
-   return o;
-  });
- });
- const compare=(a:number,b:number)=>keys[a]-keys[b];
- return (eye:T.Vector3)=>{
-   const count=Math.min(instances,source.count);
-   const data=source.instanceMatrix.array;
-   let close=0;
-   for(let i=0;i<count;i++){
-    const x=data[i*16+12],z=data[i*16+14];
-    const beyond=mid&&(x-eye.x)**2+(z-eye.z)**2>metres*metres;
-    if(!beyond)close++;
-    // Adjacent longitudinal groups stay close around bends. Reverse every
-    // second row to keep the ends of the row next to the next batch.
-    const row=Math.floor(x/27);
-    keys[i]=(beyond?1e7:0)+row*4096+(row%2?z:-z);
-    order[i]=i;
-   }
-   order.subarray(0,count).sort(compare);
-   let cursor=0;
-   for(const [level,batches] of levels.entries()){
-    const end=level?count:close;
-    for(const batch of batches){
-     batch.count=Math.min(batch.instanceMatrix.count,end-cursor);
-     batch.visible=batch.count!==0;
-     const echo=copies.get(batch);
-     if(echo){echo.visible=batch.visible;echo.count=batch.count;}
-     if(!batch.visible)continue;
-     for(let i=0;i<batch.count;i++){
-      const from=order[cursor++];
-      source.getMatrixAt(from,world);batch.setMatrixAt(i,world);
-      if(tinted){source.getColorAt(from,tint);batch.setColorAt(i,tint);}
-     }
-     batch.instanceMatrix.needsUpdate=true;
-     if(tinted)batch.instanceColor!.needsUpdate=true;
-     batch.computeBoundingSphere();
-     // Allow for the few centimetres of wind in the vertex shader.
-     batch.boundingSphere!.radius+=.43;
-     if(echo)echo.boundingSphere=batch.boundingSphere;
-    }
-   }
+ const reservoir=Array.from({length:source.instanceMatrix.count},()=>({
+  matrix:new T.Matrix4(),colour:new T.Color(),bounds:new T.Box3()
+ }));
+ const window=instanceWindow<typeof reservoir[number]>([],reservoir.length);
+ const n=window.draw(parent,name,source.geometry,source.material as T.Material,true);
+ n.layers=source.layers;
+ source.geometry.computeBoundingBox();
+ const box=source.geometry.boundingBox!.clone();
+ box.expandByScalar(Math.max(.116,.26*box.max.y**2));
+ return (p:T.Vector3)=>{
+  window.source.length=0;
+  for(let i=0;i<source.count;i++){
+   const slot=reservoir[i];
+   source.getMatrixAt(i,slot.matrix);
+   source.getColorAt(i,slot.colour);
+   slot.bounds.copy(box).applyMatrix4(slot.matrix);
+   window.source.push(slot);
+  }
+  window.refresh(p,true);
  };
 }

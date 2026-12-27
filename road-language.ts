@@ -1,7 +1,7 @@
 import {action,type Action} from './vehicle.ts';
 import {type RoadSettings,type DriveMode,type Wiper} from './road-state.ts';
 
-const motor:Record<string,DriveMode>={舒适:'comfort',运动:'sport',赛道:'race',湿地:'wet',湿滑:'wet',雨天:'wet',comfort:'comfort',sport:'sport',race:'race',wet:'wet'};
+const motor:Record<string,DriveMode>={纯电:'electric',电动:'electric',混合动力:'hybrid',混动:'hybrid',性能:'performance',高性能:'performance',排位:'qualifying',排位赛:'qualifying',electric:'electric',hybrid:'hybrid',performance:'performance',qualifying:'qualifying',舒适:'comfort',运动:'sport',赛道:'race',湿地:'wet',湿滑:'wet',雨天:'wet',comfort:'comfort',sport:'sport',race:'race',wet:'wet'};
 const stops=/^(?:停|暂停|停下|停了|停掉|停一下|停止|关|关闭|关了|收了)$/;
 const increase=/^(?:再)?(?:调|加|变|下)?(?:大|强|多)(?:一?点儿?|一点点|一些|些)$/;
 const decrease=/^(?:再)?(?:调|减|变|下)?(?:小|弱|少)(?:一?点儿?|一点点|一些|些)$/;
@@ -19,7 +19,7 @@ export function roadIntent(input:string,road:RoadSettings,last?:Action,askWet=fa
  if(askWet&&/^(好|好的|行|确认|可以|切换|是|嗯|好啊|就这样|试试)$/.test(s))return mode('wet');
  if(/^(?:(?:现在|当前|我|车子|车辆|这辆车|咱们|我们|在用|用的|开着|开|是|的|处于|用)+)?(?:什么|哪个|哪种|哪一个)(?:驾驶|动力)?模式$/.test(s))return action('get_drive_mode');
  const bare=s.replace(request,'').replace(/了$/,'');
- const m=/^(舒适|运动|赛道|湿地|湿滑|雨天|comfort|sport|race|wet)(?:驾驶|动力)?模式$/.exec(bare)??/^(comfort|sport|race|wet)$/.exec(bare);
+ const m=/^(舒适|运动|赛道|湿地|湿滑|雨天|纯电|电动|混动|混合动力|性能|高性能|排位|排位赛|electric|hybrid|performance|qualifying|comfort|sport|race|wet)(?:驾驶|动力)?模式$/.exec(bare)??/^(electric|hybrid|performance|qualifying|comfort|sport|race|wet)$/.exec(bare);
  if(m)return mode(motor[m[1]]);
  if(/^(?:自动|手动)(?:挡|档|模式|换挡|换档|驾驶模式|变速箱)$/.test(bare))return action('set_transmission',{mode:bare.startsWith('手')?'manual':'auto'});
  if(/^(?:拨片|右拨片|右手拨片|向上|再)?(?:升|加|进)(?:高|一|个|一个|一格)?[挡档]$|^高一[挡档]$/.test(bare))return action('shift_gear',{direction:'up'});

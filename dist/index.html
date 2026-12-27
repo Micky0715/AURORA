@@ -1,13 +1,14 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>AURORA EXPERIENCE 2.0 · SF90 XX Stradale</title><link rel="stylesheet" href="./studio.css"><link rel="stylesheet" href="./speech.css"><link rel="stylesheet" href="./film.css">  <script type="module" crossorigin src="./assets/index-DlvjMtNd.js"></script>
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>AURORA EXPERIENCE 3.0 · SF90 XX Stradale</title><link rel="stylesheet" href="./studio.css"><link rel="stylesheet" href="./speech.css"><link rel="stylesheet" href="./film.css">  <script type="module" crossorigin src="./assets/index-CAEyZ7lS.js"></script>
 </head>
 <body data-tool="">
 <header><strong id="backHome" tabindex="0" role="button" title="回到展厅全景"><i></i>AURORA</strong><span>私人展厅</span><div id="experienceButton">
-<button id="startTour" disabled title="自动展示 · 150 秒 (T)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8v16.4L20 12Z" fill="currentColor"/></svg>自动展示</button>
+<button id="startTour" disabled title="自动展示 (T / Shift + T)" aria-controls="cutList" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8v16.4L20 12Z" fill="currentColor"/></svg>自动展示</button>
 <button id="pickCut" disabled title="选择展示版本" aria-label="选择展示版本" aria-controls="cutList" aria-expanded="false"><svg width="13" height="13" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
-<div id="cutList" hidden><button id="cutFull">完整体验 <small>150 秒</small></button><button id="cutQuick" title="快速展示 (Shift + T)">快速展示 <small>45 秒</small></button>
-<button id="cutRain" title="Rainy Night Tunnel Run">雨夜隧道 <small>30 秒</small></button>
-<label id="cleanOption" title="雨夜隧道录制时只保留真实仪表和驾驶声。按 Esc 退出"><input id="cleanCapture" type="checkbox"><b>雨夜纯净画面<small>Clean Capture</small></b></label></div>
-</div><button id="present"  title="沉浸视图 (F)" disabled aria-label="沉浸视图"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button><button id="photos">渲染图</button><button id="drive" disabled>进入试驾</button><button id="reset" aria-label="恢复初始配置">↺<span>　恢复初始配置</span></button></header>
+<div id="cutList" hidden>
+ <button id="cutFull" title="完整展示 (T)">完整展示<small>Cinematic · 约 115 秒</small></button>
+ <button id="cutQuick" title="精彩速览 (Shift + T)">精彩速览<small>Social · 约 38 秒</small></button>
+</div>
+</div><button id="present"  title="全屏展示 (F)" disabled aria-label="沉浸视图"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button><button id="photos">渲染图</button><button id="drive" disabled>进入试驾</button><button id="reset" aria-label="恢复初始配置">↺<span>　恢复初始配置</span></button></header>
 <dialog id="photosPanel" aria-label="Blender 渲染图">
 <div class="photoStrip"><strong>BLENDER / CYCLES</strong><button data-still="Studio">整车</button><button data-still="Forged">轮毂</button><button data-still="Cockpit">座舱</button><button id="closePhoto" aria-label="关闭">×</button></div>
 <img id="still" alt="整车渲染"><div class="photoStrip"><span>固定选配 · 2560 × 1440</span><a id="saveStill" download>下载原图 ↓</a></div></dialog>
@@ -24,7 +25,7 @@
  <button id="roadHome" title="回到展厅 (Esc)">‹　返回展厅</button>
  <div id="pilotTip">W / S　加减速　　A / D　转向　　拖动环顾　　V　语音</div>
  <div id="roadRail">
-  <button id="roadMic" title="语音助手 (V)">语音 · V</button><button id="roadAngle" title="切换视角 (X)">车外</button>
+  <button id="roadMic" title="语音助手 (V)">语音 · V</button><button id="roadAngle" title="依次观察左右车窗与前方 (X)">左侧窗</button>
   <button id="roadPause" title="暂停或继续 (P)">暂停</button><button id="roadSettings" aria-expanded="false" title="设置 (G)">设置</button>
  </div>
 </div>
@@ -39,13 +40,14 @@
  <button id="livePause">暂停</button>
 </div>
 <div class="onlyShow" id="liveMessage" role="status" hidden></div>
-<div class="camera"><button data-view="front" class="active">展厅</button><button data-view="side">侧面</button><button data-view="wheel">轮毂</button><button data-view="rear">车尾</button><button data-view="inside">驾驶席</button><button data-view="cabin">座舱</button><button data-view="seats">座椅</button></div>
+<div class="camera"><button data-view="front" class="active">展厅</button><button data-view="side">侧面</button><button data-view="wheel">轮毂</button><button data-view="rear">车尾</button><button data-view="inside">驾驶席</button><button data-view="cabin">座舱</button><button data-view="seats">座椅</button><button id="photoMode" aria-pressed="false" title="实时摄影 (P)">摄影</button></div>
+<div id="shutterBar" aria-label="实时摄影"><button id="exitPlate">返回</button><button id="shutter" title="从当前实时镜头导出画面 (空格)">保存 PNG</button></div>
 </section>
 <aside><div id="toolHeading"><b>个性化选配</b><button id="closeTools" aria-label="收起">×</button></div>
 <section id="cockpit">
 <div class="roadHead"><b>驾驶设置</b><button id="roadClose" aria-label="收起驾驶设置">×</button></div>
 <div id="seatSettings">
-<label>驾驶模式<select id="roadMode"><option value="comfort">Comfort · 舒适</option><option value="sport">Sport · 运动</option><option value="race">Race · 赛道</option><option value="wet">Wet · 湿地</option></select></label>
+<label>驾驶模式<select id="roadMode"><optgroup label="动力系统 · 5 – 8"><option value="electric">Electric · 纯电</option><option value="hybrid">Hybrid · 混动</option><option value="performance">Performance · 性能</option><option value="qualifying">Qualifying · 排位</option></optgroup><optgroup label="驾驶标定 · 1 – 4"><option selected value="comfort">Comfort · 舒适</option><option value="sport">Sport · 运动</option><option value="race">Race · 赛道</option><option value="wet">Wet · 湿地</option></optgroup></select></label>
 <label>变速箱<select id="roadShift"><option value="auto">自动 · D</option><option value="manual">手动 · M</option></select></label>
 <div class="shiftPair"><button id="gearDown">−　降挡　Q</button><button id="gearUp">＋　升挡　E</button></div>
 <details id="roadClimate" open><summary>沿途环境</summary>
@@ -56,21 +58,21 @@
 </details>
 <details id="personal"><summary>视角与画质</summary><label>画质<select data-quality aria-label="画质"><option value="high">高 · High</option><option value="medium">中 · Medium</option><option value="low">低 · Low</option></select></label>
 <label>驾驶员<select id="driverFit" data-home="compact"><option value="compact">精简手套</option><option value="full">完整驾驶员</option><option value="none">隐藏驾驶员</option></select></label>
-<label>眼点高度<input type="range" id="seatRise" min="-1" max="6" step=".1" value="-0.4" data-home="-0.4"><output>−0.4 cm</output></label>
-<label>前移<input type="range" id="seatSlide" min="0" max="8" step=".1" value="3.4" data-home="3.4"><output>3.4 cm</output></label>
-<label>俯仰角<input type="range" id="seatPitch" min="-18" max="-4" step=".1" value="-9.1" data-home="-9.1"><output>−9.1°</output></label>
-<label>水平视角<input type="range" id="seatAngle" min="75" max="105" value="95" data-home="95"><output>95°</output></label>
+<label>眼点高度<input type="range" id="seatRise" min="-1" max="6" step=".1" value="1.4" data-home="1.4"><output>1.4 cm</output></label>
+<label>前移<input type="range" id="seatSlide" min="0" max="8" step=".1" value="6.5" data-home="6.5"><output>6.5 cm</output></label>
+<label>俯仰角<input type="range" id="seatPitch" min="-18" max="-4" step=".1" value="-8.6" data-home="-8.6"><output>−8.6°</output></label>
+<label>水平视角<input type="range" id="seatAngle" min="75" max="105" value="94" data-home="94"><output>94°</output></label>
 <label><span><input type="checkbox" id="feedback" checked> 惯性与震动</span><button id="seatDefault">恢复默认</button></label></details>
 </div>
 <div class="telemetry"><b id="roadSection">秋日湖岸</b><span id="driveState"></span></div>
 <div class="speedRow"><strong id="speed">0</strong> km/h <b id="gear">D1</b></div>
 <div class="tachBar"><div id="tach"></div></div>
-<div class="telemetry"><span><span id="rev">900</span> RPM</span><span>LARIO　<b id="lap">01</b></span></div>
+<div class="telemetry"><span><span id="rev">900</span> <span id="revUnit">RPM</span></span><span>LARIO　<b id="lap">01</b></span></div>
 <div class="telemetry"><span>里程 <b id="distance"></b></span><span>环湖 <b id="routeLength"></b></span></div>
 <div class="pedals"><button data-pedal="left">← 左转</button><button data-pedal="gas">↑ 加速</button><button data-pedal="brake">↓ 制动</button><button data-pedal="right">右转 →</button></div>
 <div class="pedals"><button id="pause">暂停</button><button id="restart">回到起点</button><button id="centerView">回正</button><button id="scenic" title="切换观景与驾驶席 (H)">观景 · H</button></div>
 <label class="telemetry"><span id="soundLabel">引擎音量</span><input data-mix="engine" id="engineVolume" type="range" min="0" max="100" value="55"></label>
-<p>W A S D 驾驶 · V 语音 · P 暂停<br>1–4 模式 · M 自动 / 手动 · L 车灯 · R 雨刮<br>拖动环顾 · 双击或 C 回正 · 弯道辅助循迹</p>
+<p>W A S D 驾驶 · V 语音 · P 暂停<br>1–4 标定 · 5–8 动力模式 · M 自动 / 手动 · L 车灯 · R 雨刮<br>拖动环顾 · 双击或 C 回正 · 弯道辅助循迹</p>
 <div id="carStatus"></div><div id="pinRow"><span>侧窗近景</span><button data-pin="0" aria-pressed="true">自动</button><button data-pin="1">主驾</button><button data-pin="-1">副驾</button></div><div class="pedals"><button id="windowLQuick">主驾开窗</button><button id="windowRQuick">副驾开窗</button></div>
 </section><nav><button data-tab="spec" class="active">外观选配</button><button data-tab="interior">内饰选配</button><button data-tab="parts">车辆控制</button></nav>
 <div id="spec"></div><div id="interior" hidden></div><div id="parts" hidden><p>点击车身部件或下方按钮控制开合</p><div id="powerRow"><button id="power">启动发动机</button><button id="blip">试听声浪</button></div><div id="switches"></div><button id="shut">全部关闭</button></div>
@@ -95,12 +97,16 @@
 <section id="partInfo" hidden><b></b><p></p><button aria-label="取消选中">×</button></section>
 <section id="tour" aria-label="AURORA EXPERIENCE 自动展示" tabindex="-1" hidden>
  <div id="curtain"></div>
- <div id="filmBrand" aria-hidden="true"><b>AURORA<i></i></b><small>EXPERIENCE 2.0</small></div>
- <div id="labelMode">预设语音演示</div>
- <div id="tourHeading" aria-live="polite"><div><b id="tourCount"></b><span id="tourTitle"></span></div><p id="tourSub"></p></div>
+ <div id="filmBrand" aria-hidden="true"><b>AURORA<i></i></b></div>
+ <div id="tourHeading" class="narration" aria-live="polite"><b id="tourCount"></b><span id="tourTitle"></span><span id="tourSub"></span></div>
+ <div id="plateGuide" hidden><span>摄影模式</span></div><div id="shutterFlash"></div>
  <div id="filmParts" hidden><span id="partName">机械结构</span><em><i id="partBand"></i></em><span id="partPercent"></span></div>
- <div id="caption" hidden><span id="castName"></span><span id="castLine"></span></div>
- <div id="filmEnd"><b>YOUR TURN<span>.</span></b><p>接下来，交给你了。</p></div>
+ <div id="filmHeadline" hidden><span></span><strong></strong></div>
+ <div id="dialogue">
+  <div id="labelMode" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0m-7 7v5m-4 0h8"/></svg><span id="demoType">语音演示</span><span id="filmWave"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span></div>
+  <div id="caption" hidden><span id="castName"></span><span id="castLine"></span></div>
+ </div>
+ <div id="filmEnd"><b>AURORA<i></i></b><p id="endText"></p><p id="endQuestion"></p></div>
  <div id="tourBar" role="group" aria-label="播放控制">
   <span id="tourMark"></span><small id="tourTime"></small>
   <button id="tourPrev" title="上一幕 (←)" aria-label="上一幕"><svg viewBox="0 0 24 24"><path d="M6 5v14m12-14-10 7 10 7z"/></svg></button>
@@ -109,6 +115,8 @@
   <button id="tourMute" aria-pressed="false" title="静音 (M)">静音</button>
   <input id="tourVolume" type="range" min="0" max="100" step="1" value="84" aria-label="展示音量" title="总音量">
   <button id="tourMusic" aria-pressed="true" title="开关配乐">配乐</button>
+  <button id="tourCC" aria-pressed="true" title="切换字幕 (C)">字幕</button>
+  <button id="tourAspect" title="切换横竖屏 (O)">竖屏</button>
   <button id="tourLoop" aria-pressed="false" title="循环播放">循环</button>
   <button id="tourRestart" title="重新播放">重播</button>
   <button id="tourFullscreen" title="切换全屏 (F)" aria-label="切换全屏" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg></button>
@@ -116,15 +124,6 @@
  </div>
  <div id="tourProgress"><div></div></div>
 </section>
-<section id="handoff" aria-label="开始体验" hidden>
- <div class="turnContent">
-  <div class="turnKicker">AURORA <i></i></div>
-  <h1>YOUR TURN<em>.</em></h1>
-  <p>现在，试着和 AURORA 对话。</p>
-  <div class="suggestions"><button data-suggest="雨小一点">雨小一点</button><button data-suggest="切换湿地模式">切换湿地模式</button><button data-suggest="带我回展厅">带我回展厅</button></div>
-  <div class="takeActions"><button id="takeVoice"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0014 0v-2M12 19v4"/></svg>开始语音体验</button><button id="takeWheel">自由试驾</button><button id="takeHome">返回展厅</button><button id="replayFilm">重新播放</button></div>
- </div>
-</section>
-<footer><span>拖动环视　 /　 滚轮缩放　 /　 点击部件</span><a href="./speech.html">语音诊断</a><a href="./assets/CREDITS.txt">模型与许可</a><a href="./compare16/index.html" target="_blank" rel="noopener">画面对比</a></footer>
+<footer><span>拖动环视　 /　 滚轮缩放　 /　 点击部件</span><a href="./speech.html">语音诊断</a><a href="./assets/CREDITS.txt">模型与许可</a><a href="./changes3/index.html" target="_blank" rel="noopener">画面对比</a></footer>
 <script>if(location.protocol==='file:')document.getElementById('loading').textContent='请双击同文件夹的 Start-AURORA.cmd 启动展厅'</script>
 <script defer src="./asr/vosk.js"></script></body></html>

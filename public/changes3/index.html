@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.0 与 3.0 · 同机位对照 / AURORA</title>
+<style>
+:root{font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;color-scheme:dark;background:#0b0c0f;color:#f8f8fb;--border:#2c2f34;--sub:#b6b9c1;--accent:#ef3346}
+*{box-sizing:border-box}body,figure,h1,p{margin:0}body{padding:0 clamp(14px,3vw,64px) 18px}main{max-width:1890px;margin:auto}
+header,nav,.bar,.tag{display:flex;gap:14px;align-items:center;justify-content:space-between}header{height:64px;border-bottom:1px solid var(--border);font:700 12px/1 Arial;letter-spacing:.14em;color:var(--sub)}header b{color:white;font:900 italic 19px Arial;letter-spacing:.05em}i{color:var(--accent)}
+section{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:clamp(18px,3vw,54px);padding:clamp(19px,4.3vh,51px) 0 0;align-items:center}
+#pair{--split:50%;position:relative;display:block;isolation:isolate;width:100%;aspect-ratio:16/9;overflow:hidden;background:#111318;user-select:none}
+img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#old{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#divider{height:100%;position:absolute;left:var(--split);border-left:2px solid #fff;filter:drop-shadow(0 1px 4px #0008);pointer-events:none}
+#divider:after{content:'‹   ›';white-space:pre;display:grid;place-items:center;font:600 17px/1 Arial;position:absolute;top:50%;left:-1px;transform:translate(-50%,-50%);width:38px;height:38px;color:#111;background:white;border-radius:50%}
+input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:ew-resize;inset:0;touch-action:pan-y}
+#pair:has(:focus-visible),:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button,select{color:inherit;font:inherit;cursor:pointer;background:#15171a;border:1px solid var(--border);padding:8px 14px;border-radius:5px}
+select{width:100%;margin:1em 0}button:hover,select:hover{background:#282b31}button:active{transform:scale(.98)}
+h1{letter-spacing:-.03em;font-weight:650;font-size:clamp(23px,2.35vw,37px);line-height:1.28;margin:7px 0 16px}
+p{color:var(--sub);margin-bottom:10px;line-height:1.82}small{font:600 11px/1.4 Arial;letter-spacing:.12em;color:var(--sub)}
+.bar{padding:16px 0;color:var(--sub);font-size:12px}.bar button{font:500 13px/1.4 "Microsoft YaHei";padding:6px 10px;border-color:transparent;background:none}.bar button:hover,.bar button[aria-pressed=true]{border-color:#46494f;color:#fff;background:#202229}nav button{flex:1}nav{gap:8px}
+.tag{font-variant-numeric:tabular-nums}.tag b{color:#ff535a;font-weight:500;font-size:14px}aside{padding-bottom:48px}
+.caption{border-top:1px solid var(--border);margin-top:25px;padding-top:14px;color:#9599a3;font-size:12px}#issue{color:#ff969c}
+@media(max-width:960px){section{display:block}aside{padding:10px 0}.caption{margin-top:14px}select{margin:9px 0}header{height:51px}.bar{padding:10px 0;font-size:11px}.bar button{padding:5px 7px}h1{margin-block:6px}header b{font-size:15px}header{font-size:10px}}
+@media(min-aspect-ratio:19/10) and (min-width:961px){main{max-width:min(1900px,calc(128vh + 326px))}section{padding-top:2vh}}
+</style>
+<body>
+<main><header><b>AURORA <i>///</i></b><span>SF90 XX　 /　 WEBGL</span></header>
+<section>
+<figure>
+<div id="pair"><img id="nextImage" draggable="false" alt="3.0 画面"><img id="old" draggable="false" alt="2.0 画面"><span id="divider"></span>
+<input type="range" id="blend" aria-label="左侧 2.0 的显示百分比" value="50" min="0" max="100"></div>
+<div class="bar"><button data-p="100">全部 2.0</button><button data-p="50">左右对照</button><button data-p="0">全部 3.0</button></div>
+</figure>
+<aside>
+<div class="tag"><small id="no"></small><b>2.0　/　3.0</b></div>
+<div aria-live="polite"><h1 id="title"></h1><p id="desc"></p></div>
+<select id="places" aria-label="选择实测位置"></select>
+<nav><button id="prev">← 上一组</button><button id="next">下一组 →</button></nav>
+<p id="issue" hidden>图片读取失败，请保留完整的对照目录。</p>
+<p class="caption">拖动白线。左侧为 2.0，右侧为 3.0。取自两版实时运行画面，原始分辨率均为 1920 × 1080。试驾对齐路程和视线方向，眼点和视场随版本变化。静帧展示外观，连续性另看慢放和追踪记录。</p>
+</aside></section></main>
+<script>
+const data=[
+ ['展厅首屏','保持红车、暗场和原有操作区。沿车门向后看漆面高光、轮胎接地和侧窗透光。'],
+ ['主驾门开启','留意门板上沿、侧窗和外后视镜。车门按模型铰链轴转动，座椅、门槛与仪表台留在原位。'],
+ ['车窗半降','两扇车门都打开，左右车窗各降 50%。对照玻璃上沿与车门腰线。'],
+ ['副驾门开启','观察另一侧的开启轨迹、外后视镜和门前缘。两边的铰链按各自的轴线计算。'],
+ ['前部盖板','观察打开的盖板前沿、前储物舱与固定车头。标志拾取单独处理。'],
+ ['后动力舱盖','从车尾上方观察盖板、铰接位置和静止的机械结构。'],
+ ['驶入林间 · 0 m','比较手套、袖口所占面积和仪表上沿到前方道路的视野。'],
+ ['左侧山坡 · 87 m','对应旧片约 75 秒。对齐左侧弯道标志，观察树根与斜坡的交界。'],
+ ['左侧山坡 · 115 m','对照不同距离的树干和下层灌木。近中远模型使用同一棵树的固定根点。'],
+ ['右侧湖岸 · 149 m','对应旧片约 79 秒。沿护栏观察湖边的树干和树冠，不再用整棵树缩小来做淡出。'],
+ ['右侧湖岸 · 163 m','沿同一方向继续看 14 米。观察树干、湖面和右侧后视镜。'],
+ ['桥前弯道 · 423 m','旧片桥前段。对照道路边缘、近树树干与远处桥塔之间的遮挡。'],
+ ['桥头 · 465 m','观察右侧护栏上方、桥塔和路边林带的层次。'],
+ ['桥头 · 480 m','从前一组向前 15 米，观察两侧树木、路面补丁和防护设施。'],
+ ['桥面 · 603 m','观察靠近桥塔时的仪表、驾驶员视线与右手姿态。'],
+ ['隧道入口 · 1001 m','在同一个白天入口比较道路、坡体与车内视野。雨夜段另见实拍成片。'],
+ ['左拨片 · 319 m','固定在左手拉动位置。看方向盘左侧的指尖、负号拨片及遮挡。'],
+ ['右拨片 · 319 m','固定在右手拉动位置。看正号拨片和袖口。拨片位移及实际换挡时机另有连续测试。']
+];
+const $=id=>document.getElementById(id);
+let active=0,request=0;
+for(const [idx,item] of data.entries())$('places').add(new Option(String(idx+1).padStart(2,'0')+'　'+item[0],String(idx)));
+function split(v){
+ $('blend').value=String(v);
+ $('pair').style.setProperty('--split',v+'%');
+ $('divider').hidden=v===0||v===100;
+ document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.p===v)));
+}
+async function show(i){
+ const n=active=(i+data.length)%data.length, label=String(n).padStart(2,'0'),token=++request;
+ $('places').value=String(n);$('issue').hidden=true;
+ try{
+  const images=[2,3].map(k=>{const x=new Image();x.src=label+'-'+k+'.webp';return x;});
+  await Promise.all(images.map(img=>img.decode()));
+  if(token!==request)return;
+  $('old').src=images[0].src;$('nextImage').src=images[1].src;
+  $('no').textContent='FRAME　'+String(n+1).padStart(2,'0')+' / '+data.length;
+  $('title').textContent=data[n][0];$('desc').textContent=data[n][1];
+ }catch(e){if(token===request)$('issue').hidden=false;}
+}
+$('blend').oninput=e=>split(+e.target.value);
+$('places').onchange=e=>show(+e.target.value);
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>split(+b.dataset.p));
+$('prev').onclick=()=>show(active-1);$('next').onclick=()=>show(active+1);
+addEventListener('keydown',e=>{
+ if(e.target.matches('input,select')||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(active+(e.key==='ArrowLeft'?-1:1));}
+});
+split(50);show(0);
+</script>
+</body></html>

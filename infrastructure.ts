@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {bridge,turnout,tunnel,bay,grade,zone,wrap,along} from './road-layout';
+import {bridge,deckJoints,turnout,tunnel,bay,grade,zone,wrap,along} from './road-layout';
 import {portalCollars,ventilation,fanStations} from './vault';
 import type {PoseAt} from './road';
 import {ease} from './powertrain';
@@ -67,7 +67,7 @@ export function infrastructure(track:T.Group,pose:PoseAt,length:number,tex:Textu
     // exposed a completely bare skyline along the far bank of the lake.
     if(m===cutStone&&h>3.4&&s>tunnel.start+16&&s<tunnel.end-18&&grain()<(row.length>10?.126:.47)){
      const scale=.318+.43*grain()+.135*Math.sin(.114*s);
-     outcrop.push(w.x,w.y-.074,w.z,scale,grain()*6.28,.753*grain()+.103);
+     outcrop.push(w.x,w.y,w.z,scale,grain()*6.28,.753*grain()+.103);
     }
     positions.push(w.x,w.y,w.z);texcoords.push(s/tile,v/tile);road.push(s,x,h);
     if(i&&j){const k=i*row.length+j,l=k-row.length;
@@ -126,6 +126,51 @@ export function infrastructure(track:T.Group,pose:PoseAt,length:number,tex:Textu
     const x=rail(s);
     block(iron,s,x+.048*side,.328,.085,deck?1.418:1.01,.179);
     if(i%3===0)block(reflectors,s,x-.09*side,.693,.039,.061,.127);
+   }
+  }
+ }
+ // Concrete catch drains on the uphill side only. Each grate sits on
+ // the same banked cross section as the pavement and has a dark backing.
+ for(const [a,b] of [[14,198],[268,431],[806,941],[967,1034],[1525,1643]]){
+  skin('Spoon drain '+a,concrete,a,b,1.18,()=>[
+    [4.018,.004,0],[4.129,.002,.11],[4.29,.017,.26],[4.384,.11,.4],[4.46,.126,.49],[4.56,-.138,.7]
+  ],true,false,2.6);
+  for(let s=a+7;s<=b-2;s+=19.4){
+   block(rubber,s,4.162,.016,.275,.03,.61);
+   for(let i=-4;i<=4;i++)block(iron,s+i*.061,4.155,.039,.268,.02,.021);
+   for(const edge of [4.034,4.28])block(iron,s,edge,.044,.024,.03,.62);
+  }
+ }
+ // Expansion joints and kerb scuppers. Keep the tyre surface flush.
+ for(const s of deckJoints){
+  block(rubber,s,0,.002,8.45,.008,.102);
+  for(const d of [-.065,.065])block(iron,s+d,0,.004,8.45,.006,.023);
+ }
+ for(let s=526;s<776;s+=21)for(const side of [-1,1]){
+  block(rubber,s,side*4.231,.045,.021,.081,.416);
+  for(const ds of [-.125,0,.125])block(iron,s+ds,side*4.215,.043,.026,.085,.024);
+ }
+ // A single short mountain feeder. Cables are continuous catenary
+ // approximations between real cross-arms, clear of the traffic lane.
+ const feeder=[291,324,357,389,419];
+ for(const [i,s] of feeder.entries()){
+  const x=5.39,level=7.7+.2*Math.sin(s);
+  bar(iron,pose(s,x,-1.46).p,pose(s,x,level+.29).p,.163);
+  block(concrete,s,x,.205,.325,1.19,.325);
+  block(metal,s,x,level,1.57,.081,.091);
+  for(const dx of [-.615,0,.615]){
+   block(iron,s,x+dx,level+.114,.053,.196,.053);
+   for(const dy of [.139,.184])block(offWhite,s,x+dx,level+dy,.086,.032,.089);
+   if(!i)continue;
+   const prev=feeder[i-1];
+   const a=pose(prev,x+dx,7.91+.2*Math.sin(prev)).p,b=pose(s,x+dx,level+.21).p;
+   let last=a;
+   for(let k=1;k<=13;k++){
+    const u=k/13;
+    const next=new T.Vector3().lerpVectors(a,b,u);
+    next.y-=2.8*u*(1-u);
+    bar(iron,last,next,.021);
+    last=next;
    }
   }
  }
@@ -251,7 +296,7 @@ export function infrastructure(track:T.Group,pose:PoseAt,length:number,tex:Textu
   const base=pp.length/3;
   for(let j=0;j<4;j++){
    const r=pose(s,x+(j%2?-.5:.5)*w,h+(j>=2?.5:-.5)*y);
-   pp.push(...r.p.toArray());uv.push((slot+.015+(j%2)*.97)/5,j>=2?.986:.014);
+   pp.push(...r.p.toArray());uv.push((slot+.015+(j%2)*.97)/13,j>=2?.986:.014);
   }
   index.push(base,base+1,base+2,base+1,base+3,base+2);
  }
@@ -263,6 +308,11 @@ export function infrastructure(track:T.Group,pose:PoseAt,length:number,tex:Textu
   for(let i=-2;i<=2;i++)sign(s+i*12,k?5.08:-5.14,1.18,.61,.74,k);
  }
  for(let s=mouth+32;s<exit;s+=72)sign(s,-5.77,1.38,.41,.565,4,false);
+ for(let i=1;i<=8;i++){
+   const s=i*200;
+   if(s>mouth&&s<exit){sign(s,5.751,1.19,.41,.473,4+i,false);continue;}
+   sign(s,-(s>=bridge.start&&s<=bridge.end?5.23:5.07)-4.3*bay(s),1.105,.44,.522,4+i);
+ }
  const plates=new T.BufferGeometry();
  plates.setAttribute('position',new T.Float32BufferAttribute(pp,3));plates.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
  plates.setIndex(index);add(new T.Mesh(plates,marks),'Route plates',false);
@@ -279,9 +329,9 @@ export function infrastructure(track:T.Group,pose:PoseAt,length:number,tex:Textu
 }
 
 function signAtlas(){
- const source=document.createElement('canvas');source.width=1280;source.height=256;
+ const source=document.createElement('canvas');source.width=13*256;source.height=256;
  const b=source.getContext('2d')!;
- for(let i=0;i<5;i++){
+ for(let i=0;i<13;i++){
   b.save();b.translate(256*i,0);
   b.fillStyle='#e2e2d6';b.fillRect(0,0,256,256);
   b.fillStyle=i<2?'#17191d':i===4?'#176849':'#1a517c';
@@ -295,6 +345,11 @@ function signAtlas(){
    b.fillStyle='#efede7';b.fillRect(124,153,8,23);b.fillRect(124,186,8,29);
   }else if(i===3){
    b.font='bold 211px Arial';b.textAlign='center';b.fillText('P',126,202);
+  }else if(i>=5){
+   const ds=200*(i-4);
+   b.fillStyle='#2b4a46';b.fillRect(9,9,238,238);b.fillStyle='#eeeae0';
+   b.font='bold 52px Arial';b.textAlign='center';b.fillText('km',128,73);
+   b.font='bold 100px Arial';b.fillText((ds/1000).toFixed(1),128,185);
   }else{
    b.font='bold 111px Arial';b.textAlign='center';b.fillText('SOS',128,171);
   }

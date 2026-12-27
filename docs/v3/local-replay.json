@@ -1,0 +1,156 @@
+{
+ "source": "开始观看.html",
+ "sha256": "79c937988f8974b7449b9d448d50003760e8dc6bb7f52ec6287b8ae05750073b",
+ "files": [
+  {
+   "events": [
+    [
+     "playing",
+     414,
+     0
+    ],
+    [
+     "ended",
+     117327.09999999963,
+     115
+    ]
+   ],
+   "finished": true,
+   "elapsed": 117.32719999999972,
+   "duration": 115,
+   "seconds": 115,
+   "rate": 1,
+   "presented": 6890,
+   "total": 6900,
+   "dropped": 10,
+   "size": [
+    1920,
+    1080
+   ],
+   "ended": true,
+   "code": 0,
+   "name": "AURORA_3.0_Cinematic_1080p.mp4"
+  },
+  {
+   "events": [
+    [
+     "waiting",
+     63,
+     0
+    ],
+    [
+     "loadstart",
+     63.60000000009313,
+     0
+    ],
+    [
+     "playing",
+     277.60000000009313,
+     0
+    ],
+    [
+     "ended",
+     38329,
+     38
+    ]
+   ],
+   "finished": true,
+   "elapsed": 38.329100000000096,
+   "duration": 38,
+   "seconds": 38,
+   "rate": 1,
+   "presented": 2280,
+   "total": 2280,
+   "dropped": 0,
+   "size": [
+    1080,
+    1920
+   ],
+   "ended": true,
+   "code": 0,
+   "name": "AURORA_3.0_Douyin_9x16.mp4"
+  },
+  {
+   "events": [
+    [
+     "waiting",
+     38.10000000009313,
+     0
+    ],
+    [
+     "loadstart",
+     56,
+     0
+    ],
+    [
+     "playing",
+     204.20000000018626,
+     0
+    ],
+    [
+     "ended",
+     38257.80000000028,
+     38
+    ]
+   ],
+   "finished": true,
+   "elapsed": 38.25780000000028,
+   "duration": 38,
+   "seconds": 38,
+   "rate": 1,
+   "presented": 2280,
+   "total": 2280,
+   "dropped": 0,
+   "size": [
+    1920,
+    1080
+   ],
+   "ended": true,
+   "code": 0,
+   "name": "AURORA_3.0_Social_16x9.mp4"
+  },
+  {
+   "events": [
+    [
+     "waiting",
+     62.89999999990687,
+     0
+    ],
+    [
+     "loadstart",
+     66.10000000009313,
+     0
+    ],
+    [
+     "playing",
+     251.8000000002794,
+     0.003756
+    ],
+    [
+     "ended",
+     38300.10000000009,
+     38
+    ]
+   ],
+   "finished": true,
+   "elapsed": 38.30010000000009,
+   "duration": 38,
+   "seconds": 38,
+   "rate": 1,
+   "presented": 2280,
+   "total": 2280,
+   "dropped": 0,
+   "size": [
+    1080,
+    1920
+   ],
+   "ended": true,
+   "code": 0,
+   "name": "AURORA_3.0_Douyin_Clean.mp4"
+  }
+ ],
+ "errors": [],
+ "browser": "162.0.8222.0",
+ "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.8142)",
+ "passed": true
+}

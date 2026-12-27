@@ -1,126 +1,157 @@
-# 复测指南
+# AURORA 3.0 复测与录制
 
-面向维护者。仅演示网页时直接使用上一级启动器，不需要安装这些开发依赖。先完整解压。在包含 package.json 的 Experience 目录执行命令。Windows 桌面 Python 指开发环境中的解释器，随包嵌入版只用于启动。
+仅维护者需要下列工具。用户直接运行上一级的 Start-AURORA.cmd。命令在含 package.json 的项目根目录运行，测试用桌面版 Python 3.12 x64，不使用启动器内的精简解释器。推荐 Node.js 24。重新写入报告时先保存需要留档的旧数据。
 
-## 状态与语义
-
-使用 Node.js 24。用例将场景端口隔离，使用真实车辆执行器、意图判断和上下文逻辑。重建报告会覆盖 docs 下同名 JSON，建议在副本中运行。
+## 车辆、道路、天气、语义
 
 ```powershell
+npm ci
+npm run build
 node tests/actuators.mjs
+node tests/hinges.mjs
+node tests/roots.mjs
+node tests/surface.mjs
+node tests/grip.mjs
+node tests/shift3.mjs
+node tests/powertrain.mjs
+node tests/gearbox.mjs
+node tests/modes3.mjs
+node tests/weather.mjs
+node tests/route.mjs
 node tests/adjustments.mjs
-node tests/voice-summary.mjs
 node tests/mandarin.mjs
 node tests/dialogue-v2.mjs
+node tests/language3.mjs
+node tests/voice-summary.mjs
 node tests/export-spec.mjs
 ```
 
-[执行稿导出](export-spec.mjs) 检查 30 个注册工具、12 / 10 / 2 / 2 个章节的时钟、动作参数和前置依赖，生成三份逐秒稿、两个雨夜选项和工具表。文字用例会写入相应的报告文件。
+- 机构与植被脚本读取实际 GLB 和渲染实例。手指用 113 个方向盘角度、65 个拉动进度和左右两只手测量。它量化食指距拨片表面的间隙，无法单独排除整手在所有姿态下的交叠。重建手套后可用 `node tests/grip.mjs --fit` 重写 finger-offsets.ts，再重测。
+- hinges、roots、grip、shift3、modes3、weather、route、language3 使用 `--write` 更新 docs/v3。export-spec 核对 30 个动作、两条时间轴、镜头和依赖，生成 docs/SCRIPT_115.md、SCRIPT_38.md、TIMELINE.json 与 TOOL_REGISTRY。中文和连续上下文测试分别更新 docs/v3 的 voice-cases.json 和 text-execution.json。
+- 用 `npm run dev`，在 Vite 地址后加 `?vegetation=1`。试驾时观察默认树木，也可填写 Tree ID 回车或选择跟踪最近。用相同 ID 对比根点、地面、区块、距离和过渡比例。开启自动展示时面板隐藏。正式构建不含此调试入口。
 
-## 动力、路况、手套与雨刮
-
-在当前目录执行 `npm ci` 后运行。几何检查读取实际 GLB，动力检查使用相同初态与输入，路线检查独立验证走线。下列各脚本加 `--write` 后可刷新 `docs/v2` 中对应的 JSON。
-
-```powershell
-node tests/powertrain.mjs
-node tests/gearbox.mjs
-node tests/grip.mjs
-node tests/surface.mjs
-node tests/route.mjs
-node tests/weather.mjs
-```
-
-若重建了 [手套](../blender/corsa.py) 或拨片网格，先运行 `node tests/grip.mjs --fit` 重新采样。它会覆盖 `finger-offsets.ts`。单独测量指腹与拨片的轴向间隙不能证明整手在所有角度都无交叠，仍须在实际画面查看。
-
-## 本地录音转写
-
-使用桌面 Python 3.12 x64、本地权重及 FFmpeg。脚本读取的是已经随包的示范语音。不会打开麦克风或上传语音。
+## 本地语音
 
 ```powershell
-python tests/recordings-v2.py ffmpeg
-node tests/dialogue-v2.mjs --recordings
+python -X utf8 tests/utterance3.py --ffmpeg ffmpeg --write
 ```
 
-FFmpeg 未加入 PATH 时用其完整路径替换 ffmpeg。先解码 15 句 × 3 档语速 × 2 个识别器，再对实际转写文字执行指令。逐字识别与目标动作命中率分开统计。旧版 tests/replay.py、mandarin.mjs --recordings 与 --checked 对应 V17 的批次。请勿混用分母。
+将 ffmpeg 换成实际可执行文件。14 句驾驶员录音分别使用原速、1.35 倍、1.35 倍加 8 dB 信噪比、1.5 倍加 4 dB 信噪比。路噪来自本项目音频总线，原始四秒保留为 docs/v3/road-mask.wav。每句交给两个真实的本地模型，再用实际转写跑动作校验。文本命中、目标动作、拒识和错误动作分别保留。麦克风、普通话口音、声学反馈和真实快读需另用 Start-Voice-Check.cmd 检查。
 
-`python tests/tunnel_speech.py --ffmpeg ffmpeg` 单独检查嘈杂背景。将已有的 15 句 2.0 示例语音分别与网页实际录取的车外雨声段和洞内混响段混合，按 1、1.4、1.65 倍速度和 +12、+4 dB 两个信噪比交叉。两个模型共 360 次推理，保留每次转写、预计与实际工具、参数、已经执行的步骤和耗时。工具运行在隔离测试端口。输入声音来自现有素材，不能验证实际话筒、说话习惯或回声消除。
-
-## 真实浏览器测试
-
-使用系统内已安装的桌面版 Chrome 或 Edge 与 Playwright Python。仅在开发机需要执行 `python -m pip install playwright`。每次都会启动绑定到本机的临时服务和新的无头浏览器，完成后自动关闭。终端会列出输出文件夹，使用 `--output 目录` 可指定父目录。运行时请勿关闭浏览器进程。性能测试单独进行。
-
-无需 npm 的发行包检查可以这样运行。
+## 浏览器
 
 ```powershell
-python tests/browser.py playback --rain --clean
-python tests/browser.py playback --quick
-python tests/browser.py playback
-python tests/browser.py playlist
-python tests/browser.py handoff
-python tests/browser.py handoff --missing
-python tests/browser.py run_controls
-python tests/browser.py road_controls
-python tests/browser.py engines
-python tests/browser.py conversation
-python tests/browser.py benchmark --edge
+python -m pip install playwright
+$checks = Join-Path $env:TEMP ("Aurora3-" + [guid]::NewGuid().ToString("N"))
+python -X utf8 tests/browser.py showroom --edge --output $checks
+python -X utf8 tests/browser.py mechanisms --edge --output $checks
+python -X utf8 tests/browser.py drive --edge --output $checks
+python -X utf8 tests/browser.py vegetation --edge --output $checks
+python -X utf8 tests/browser.py road_controls --edge --output $checks
+python -X utf8 tests/browser.py controls --edge --output $checks
+python -X utf8 tests/browser.py controls --edge --quick --output $checks
+python -X utf8 tests/browser.py run_controls --edge --output $checks
+python -X utf8 tests/browser.py handoff --edge --missing --output $checks
+python -X utf8 tests/browser.py playback --edge --audit --output $checks
+python -X utf8 tests/browser.py playback --edge --quick --clean --output $checks
+python -X utf8 tests/browser.py playlist --edge --output $checks
+python -X utf8 tests/browser.py lifecycle --edge --output $checks
+python -X utf8 tests/browser.py voice --edge --output $checks
+python -X utf8 tests/browser.py voice --edge --denied --output $checks
+python -X utf8 tests/browser.py engines --edge --output $checks
+python -X utf8 tests/browser.py conversation --edge --output $checks
+python -X utf8 tests/browser.py benchmark --edge --audit --rain --tiers --output $checks
+python -X utf8 tests/blank_control3.py $checks
+python -X utf8 tools/v3/browser_report.py $checks docs/v3/browser.json
 ```
 
-- `playback` 运行三轮完整版，`--quick` 运行三轮快览，`--rain --clean` 运行五轮纯净雨夜并在最后一轮交接。读取实际帧间隔和片尾状态，不包含音频总线采集器。
-- `playlist` 从同一个交付网页开始，先用文字选黑漆和半开主驾窗，再按纯净雨夜、快览、有交接语的雨夜、完整版、纯净雨夜的顺序各播放一遍。每次回展厅后核对选配、开度、播放、麦克风、声音和驾驶状态，无中途刷新。
-- `handoff` 逐章跳转到片尾，测试推荐语句、重播、退出、进入语音。`--missing` 只在这次页面测试故意给对白返回不可解码的数据，确认字幕降级。
-- `run_controls` 验证普通及纯净雨夜的暂停、雨滴和声场时钟、音量键盘焦点、全屏、重播与交接。最后点自由试驾并实际加速和停车。
-- `road_controls` 使用设置、键盘和文字框切换天气、驾驶模式、雨刮、前照灯和变速箱，确认拨片升降和拒绝越界。
-- `conversation` 用文字走真实输入框，检查澄清、多轮、左右方向、转述与否定。在试驾中先请求开门，再按顺序停车开门。
-- `engines` 将自带的生成语音经 Chromium 文件设备喂给输入链。录音来自半开车窗示范。比较单引擎、双引擎、浏览器 Vosk 和按住说话。采集轨应在完成时结束。实际设备验证仍然要由真人进行。
-- `benchmark` 在同一会话冷启与重载，环绕、起步和追车各测一个时间窗。`--cycles` 增加四轮跳章与退出。`--quality medium`、`--quality low` 切换档位。Windows 使用 GPU 进程的性能计数器。取不到时保留空值。
+使用已安装的 Chrome 或加 --edge 选择 Edge。各套件独立运行，完成后关闭测试浏览器与服务。每轮构建用 --output 指定单独的结果父目录。browser_report.py 仅合并已产生 passed.json 的 16 组功能测试。没有通过标记的组必须检查后重新运行。性能和生命周期另存，不合并计数。blank_control3 在无项目代码的本地空页面对照自动化工具首次点击前后的事件监听器数量。这样可以区分工具开销和多轮播放时发生的变化。需查看场景内部状态的测试在临时文件夹构建带观测代码的版本。性能测试请单独运行，记录硬件、分辨率、浏览器、电源和后台负载。GPU 时间仅在计时扩展可用时报告，进程显存不等同于纹理占用。
 
-审计测试会在临时副本构建应用，只在副本插入渲染统计和状态读取。先执行 `npm ci` 安装锁定的开发依赖。
+- playback 正常连续播放三遍，--quick 选择 38 秒版，--clean 关闭宣传文案、配乐与对白。playlist 在自定义车漆和玻璃开度下连续运行 38、115 和 38 秒。lifecycle 在同一页面四轮切章并复测回收后堆、DOM、监听器与 GPU 资源。
+- controls 测试暂停、跳章、重播和退出。handoff --missing 故意破坏对白，检查无麦克风请求、正常回退和状态恢复。voice、engines 使用指定录音充当测试输入设备。它们不代表现场真人通过麦克风测试。
+- 植被验证只在测试中固定车速。比较同一 ID 的真实实例变换与视锥内根点、树冠中心的提交情况。镜头侧向、桥前路段和后视镜仍需逐帧复核。
+
+## 导演入口
+
+在本机服务的首页网址后添加下列参数，再按 T 或 Shift + T，保留首次用户手势。
+
+|参数|用途|
+|---|---|
+|`?director=1&shot=tunnel&single=1`|单独播放隧道段|
+|`?director=1&shot=assembly`|从拆装继续|
+|`?record=1&frame=9x16`|竖屏构图并隐藏控制条|
+|`?record=1&clean=1&frame=9x16`|竖屏纯净画面|
+|`?director=1&music=0&cc=0`|关闭配乐和字幕|
+
+调试时 window.auroraDirector 暴露 stats()、events()、cuts()、pause(true)、pause(false)、seek('storm')、replay()、captions(false)、music(false)、frame('auto')、stop()。横竖画幅参数为 landscape 和 portrait。每次跳章重放历史动作到检查点，暂停中跳章保持音频时钟暂停。
+
+## 生成媒体
+
+另装 Pillow、NumPy、SciPy、imageio-ffmpeg。包含浏览器地址栏的两段在 Windows 上还需 pywin32 和 Chrome。准备可写且有充足空间的新目录，剪辑与录制使用当前 dist。所有命令均可在项目根目录运行，示例路径可以整体替换。已有成品时请改用新的目录。
 
 ```powershell
-python tests/browser.py mechanisms
-python tests/browser.py showroom
-python tests/browser.py drive --edge
-python tests/browser.py controls
-python tests/browser.py controls --quick
-python tests/browser.py voice
-python tests/browser.py voice --denied
-python tests/browser.py benchmark --audit --rain --cycles
-python tests/browser.py benchmark --audit --rain --quality medium
-python tests/browser.py benchmark --audit --rain --quality low
+python -m pip install pillow numpy scipy imageio-ffmpeg pywin32
+$workDir = 'D:/AuroraCapture'
+$media = "$workDir/release"
+python tools/v3/proof.py "$workDir/nativeH"
+python tools/v3/proof.py "$workDir/nativeV" --portrait
+python tools/v3/capture.py cinematic "$workDir/C" --plates 270 310 780 2520 5834
+python tools/v3/capture.py social "$workDir/H"
+python tools/v3/capture.py douyin "$workDir/V"
+python tools/v3/capture.py clean "$workDir/K" --plates 0 8 16 22 28 1822 1830 1840
+python tools/v3/master.py "$workDir/C" $media
+python tools/v3/master.py "$workDir/H" $media --native "$workDir/nativeH"
+python tools/v3/master.py "$workDir/V" $media --native "$workDir/nativeV"
+python tools/v3/master.py "$workDir/K" $media
+foreach ($version in 'C','H','V','K') { python tools/v3/verify.py "$workDir/$version" $media }
+python tools/v3/fidelity.py "$workDir/C" $media
+python tools/v3/fidelity.py "$workDir/V" $media --native "$workDir/nativeV"
+python tools/v3/fidelity.py "$workDir/H" $media --native "$workDir/nativeH"
+python tools/v3/fidelity.py "$workDir/K" $media
+python tools/v3/continuity.py "$workDir/C" "$workDir/V" "$workDir/K" "$workDir/H"
+python tools/v3/watch.py $media "$workDir/check" --mode all
+python tools/v3/posters.py "$workDir/C" "$workDir/K" "$workDir/posters"
+Copy-Item -Path "$workDir/posters/AURORA_3.0_Cover*.png" -Destination $media
+python tools/v3/preview.py "$workDir/C" "$workDir/H" "$media/AURORA_3.0_GitHub_Preview.webp"
 ```
 
-测试的画布尺寸为 1920 × 1080。展厅点击测试会使用实际画布坐标，与默认机位和 CSS 布局有关。更改构图后请同步复核点击位置。`--denied` 使用不带自动允许参数的全新无头测试环境。录音回放路径不会使用真人输入设备。单独使用 `--edge` 选 Edge。保留测试报告时避免带上本机私有路径、临时网址和个人录音。
+capture.py 每次固定推进 1/60 秒，同时取得 WebGL、DOM 和 48 kHz 双声道混音。导出耗时不代表实时帧率。--draft 只作稀疏选帧，不能交给编码器。proof.py 只录自己启动的本机浏览器窗口，保留实际地址和真实输入事件，窗口尺寸受系统桌面限制。master.py 对照帧序、哈希、声音事件和时钟，音频用恒定增益留出峰值余量。verify.py 逐帧解码成品，并将 AAC 与原始混音对齐。watch.py 使用实际 HTML 视频播放，完整看一遍再以四分之一速回放关键段落，fidelity.py 将每个已解码视频帧与同色彩空间的编码输入比较，用于定位压缩损失。检查报告、截图、声音、素材授权和真实平台裁切后再考虑发布。
 
-## 真人会话
+## 放映室与本机交付
 
-先看 [2.0 语音结果与限制](../docs/VOICE_INTERACTION.md)，原版逐条操作记录见 [语音验收](../docs/VOICE_REPORT.md)。需要用户明确点击麦克风并授权，才进入真人拾音流程。隐私提示被拒绝时仍可以用斜杠输入文字或手动控车。
-
-## 车窗、天气与驾驶指令复测
-
-[复测页](../public/voice-check.html) 由 [独立启动器](../Start-Voice-Check.cmd) 打开。页面自己不发起麦克风授权。用下列命令重放已有的生成录音，检查页面是否能正确区分键入文字、文件音频、取消或拒绝授权。自动测试在独立临时 Chromium 配置中使用文件设备，不使用电脑麦克风。
+在桌面交付前，用 Windows 上的 PowerShell 7 在源码根目录执行命令。要求 docs/v3 内已有本轮实际核验结果。此例沿用上面的工作目录。package.py 只复制展厅运行必需的站点与本机解释器、识别器和文档。影片目录需要先有四个 MP4、两个 PNG 与一个动态 WebP。可另用 --zip 指定一个未占用的路径，归档独立展厅。发布前另核车辆与语音权重权限。
 
 ```powershell
-python tests/voice_warmup.py
-python tests/voice_check.py
-python tests/voice_check.py --edge --fast ffmpeg
-python tests/voice_check.py --denied
-python tests/voice_check.py --phrase rain
-python tests/voice_check.py --phrase heavier
-python tests/voice_check.py --phrase night
-python tests/road_speech.py --ffmpeg ffmpeg
-python tests/voice_check.py --cabin ffmpeg --tempo 1.4
-python tests/voice_check.py --cabin ffmpeg --tempo 1.65
+python tools/v3/receipt.py $media docs/v3 "$workDir/check" "$workDir/posters" "$workDir/nativeV" "$workDir/nativeH" --cinematic "$workDir/C" --social "$workDir/H" --douyin "$workDir/V" --clean "$workDir/K"
+pwsh -NoProfile -File tools/v3/report.ps1
+python tools/v3/package.py $media
+python tools/v3/lobby.py $media --cinematic "$workDir/C" --social "$workDir/H" --douyin "$workDir/V" --clean "$workDir/K"
+python tests/screening3.py $media "$workDir/player-checks"
+python tests/replay3.py $media "$workDir/player-checks/local-replay.json"
 ```
 
-复测页提供 25 个目标。`--phrase rain` 等用本地第二版对白通过文件输入端经过录音、断句和实际识别，检查目标动作及车辆参数。`--phrase heavier` 在已有雨量的会话中增加降雨。
+receipt.py 在编码、解码、全片对比、实播、状态连续性检查完成后，重新计算四个文件的散列并校验封面来源。若需要再测播放掉帧，在生成报告前另跑 `python tools/v3/watch.py $media "$workDir/check" --edition douyin --mode full`。新一轮 full.json 和第一次的 all.json 分开归档。更新文字结论前务必核对实际结果。
 
-[本机服务检查](voice_warmup.py) 在单独的本地端口启动一次，直接使用项目中的生成音频。检查首次打开仅预热主模型、第一次主动请求后的备用加载、两个模型并发请求和复用。可用 `--report` 指定输出的 JSON 文件。
+screening3.py 在断网浏览器上下文用 file URL 播放，核对文件哈希、桌面和窄屏布局、四个片源、变速、跳章与报告链接。检查视口宽度为 1500、1280、390 和 360 像素。窄屏模拟不替代手机实机验证。replay3.py 使用独立的 Chrome 离线上下文，逐个点击实际交付页的四个片源，在正常速度下完整播放。过程中不读回画面，只在结束时核对时长、解码与浏览器报告的丢帧数。浏览器丢帧并不等同于源文件缺帧。
 
-[分组统计单元测试](voice-summary.mjs) 只用独立的输入样例，核对分母、漏听、取消、待确认、端点耗时和分位数。未识别录音。[复测页回归](voice_check.py) 标准路径会故意把第二次的期望值设为全开，实际仍播放半开车窗录音，用于验证不匹配提示。加速路径依赖 FFmpeg。[车内噪声试验](road_speech.py) 直接用本地两套识别器、Node.js 24 与 FFmpeg，比对不同语速与背景声的组合。结果保存在系统临时目录 AuroraResults 的独立子目录，或用 `--output` 指定父目录。失败样本也会写入结果。该试验只使用已有生成音频，未采集真人或实际车内噪声。
+### 片中文字和构图线
 
-[短句策略检查](adjustments.mjs) 包含否定、不完整数量、变更侧别、撤销和过期。时间与文字输入为单元测试条件，无音频解码。带 `--cabin` 的记录在 50% 开度起步，播放真实模型需要识别的生成录音。若弹出确认提示，会另点确认并再次读数。脚本允许 50% 原地保持或 70% 正确完成两种可接受的保护状态，具体是否独立成功看 JSON 中的 `matched`。运行通过本身不能当作语音准确率。
-## 发布补充
+在编译完成后用 Edge 实际播放单章。下列命令可单独检查当前版本。若要对照，可在命令末尾另传 `--old-css` 和改动前的完整 `film.css` 路径。计时和截图分开运行。请为计时使用一个新目录。
 
-在同一进程内依次跑三种雨夜画质，可用 `python tests/browser.py benchmark --audit --rain --cycles --tiers`。只在高档采样首次和缓存启动。后两档在原网页调整画质后重新进入连续雨夜。
+```powershell
+python tests/title_timing3.py "$workDir/title-timing"
+python tests/titles3.py "$workDir/title-stills"
+```
 
-`python tests/tunnel_speech.py --ffmpeg ffmpeg` 可以将 15 条驾驶者生成语音与两段项目实跑的雨夜混音叠加，分别测试 3 种语速和两个信噪比，输出实际转写、动作结果和误执行。这个试验不打开麦克风。
+title_timing3.py 在独立浏览器中按「摄影、片尾、摄影、片尾」实播四个章节。region 记录距离目标时间 −60 到 +530 毫秒内开始的帧间隔。peaks 保留整章最慢的六帧。数组依次为前后两次导演时间（秒）、浏览器回调间隔（毫秒）、网格是否隐藏、片尾透明度、实际采样间隔（毫秒）。导演在卡顿时限制单步推进量，不能用相邻导演时间代替帧耗时。没有读取屏幕像素或修改播放速度。
+
+titles3.py 暂停在真实导演时间，保留当前车模与镜头，分别以 1920 × 1080、1080 × 1920 保存无控制栏的画面。提供旧样式时在同一暂停状态切换整份样式，另存两次读回的 RGB 平均绝对差。此处只比较对应静帧。
+
+### 桌面启动器
+
+解压后的启动检查可在一个命令窗口执行 `./Start-AURORA.cmd --no-browser`，在另一个窗口将下方网址替换为启动器打印的实际本机地址。脚本只允许 127.0.0.1 和服务分配的本机端口，使用独立测试会话和预置音频，不申请访问物理麦克风。
+
+```powershell
+python tests/entry3.py guide "$workDir/guide-checks" --site "$media/AURORA_3.0"
+python tests/portable3.py $media http://127.0.0.1:4210/ "$workDir/launcher-checks"
+```

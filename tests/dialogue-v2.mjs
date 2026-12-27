@@ -153,5 +153,5 @@ if(!R){
  await run('主驾车窗开一半');await run('不对，是右边');
  assert.equal(v.positions.windowL,.18);assert.equal(v.positions.windowR,.5);
 }
-writeFileSync(new URL(R?'recorded-execution.json':'text-execution.json',dir),JSON.stringify({source:R?'prerecorded → installed ASR → controller with a test scene port':'typed commands → controller with a test scene port',tickMs:20,stats,split,results},null,1));
+writeFileSync(new URL(R?'recorded-execution.json':'../v3/text-execution.json',dir),JSON.stringify({source:R?'prerecorded → installed ASR → controller with a test scene port':'typed commands → controller with a test scene port',tickMs:20,stats,split,results},null,1));
 if(!R&&stats.pass!==stats.count)process.exitCode=1;

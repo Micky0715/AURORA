@@ -154,13 +154,15 @@ export function drivingLens(gl:T.WebGLRenderer,rain:ReturnType<typeof wetGlass>)
      vec3 spot=textureLod(lightMap,v,3.87).rgb;
      vec3 sky=texture2D(sceneMap,clamp(v+vec2(.012,.089),.0,1.)).rgb;
      float cap=smoothstep(.095,.59,dot(n,vec2(-.47,.88)));
-     float scale=.139+min(1.,dot(sky+spot,vec3(.27,.56,.17)));
+     float scale=.173+min(1.,dot(sky+spot,vec3(.27,.56,.17)));
      vec3 rim=vec3(.79,.895,1.)*scale*(.037+.481*cap*cap);
-     vec3 highlight=pin*1.27+spot*.39+rim;
+     vec3 highlight=pin*1.3+spot*.448+rim;
+     float catchLight=pow(clamp(dot(n,vec2(-.335,.942)),0.,1.),6.);
+     highlight+=catchLight*min(vec3(.65),vec3(.114,.14,.179)+wide*.61+spot*1.5);
      float bend=clamp(h*1.31+.77*steep,0.,1.)*smoothstep(.003,.105,h);
      float strength=.638+.172*steep;
      col=mix(col,prism*(.893-.47*steep)+highlight,bend*strength);
-     col+=mist*(vec3(.0009,.00157,.00224)+spot*.047);
+     col+=mist*(vec3(.0011,.0017,.00237)+spot*.058+wide*.029);
     }
   }
   float luma=dot(col,vec3(.2126,.7152,.0722));

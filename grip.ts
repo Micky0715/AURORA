@@ -17,9 +17,10 @@ export function padCorrection(side:number,angle:number,reach:number,pull:number)
  if(!side||reach<=0)return 0;
  const grid=offsets[side===1?0:1];
  const x=Math.max(0,Math.min(grid.length-1,(angle*side+.42)/.01));
- // The tip crosses a bevel very early in the stroke. Sample that area more closely.
- const y=Math.max(0,Math.min(17,pull<=.375?pull*32:12+(pull-.375)*8));
- const i=Math.min(grid.length-2,Math.floor(x)),j=Math.min(16,Math.floor(y));
+ // Uniform spacing over the full pull bounds the contact error, including
+ // the engagement point (about 76% of a full stroke).
+ const y=Math.max(0,Math.min(32,pull*32));
+ const i=Math.min(grid.length-2,Math.floor(x)),j=Math.min(31,Math.floor(y));
  const f=x-i,g=y-j;
  const blend=(v:number[])=>v[j]*(1-g)+v[j+1]*g;
  return ((1-f)*blend(grid[i])+f*blend(grid[i+1]))*reach/1000;

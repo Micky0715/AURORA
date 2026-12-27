@@ -1,15 +1,15 @@
-import {sillGLSL} from './glass';
+import {sillGLSL,paneTravel} from './glass';
 import * as T from 'three';
 
 // Centre, full dimensions, radiance, temperature tint and aim height in metres.
 // Thin strip lights shape the coat. EXR probes provide the rest of the room.
 const strips=[
- [ 3.1,4.14, .2,7.6,.235,55,0xfff9f5,.63],
- [-4.2,3.58, 0.,6.6,.145,48,0xfffcf6,.72],
- [-3.8,5.03, .0,7.4,.352,60,0xf4f7ff,.66],
- [ .0,4.64,-3.5,6.5,.210,40,0xffffff,.76],
+ [ 3.1,4.14, .2,7.6,.302,45,0xfff9f5,.63],
+ [-4.2,3.58, 0.,6.6,.188,39,0xfffcf6,.72],
+ [-3.8,5.03, .0,7.4,.447,49,0xf4f7ff,.66],
+ [ .0,4.64,-3.5,6.5,.26,37,0xffffff,.76],
  [-2.4,1.67,-4.5,5.8,.181,53,0xfff8f2,.73],
- [ 3.3,2.92,-2.7,6.6,.224,49,0xfffbf4,.48],
+ [ 3.3,2.92,-2.7,6.6,.32,41,0xfffbf4,.48],
  [ 2.9,-.08,-1.7,5.8,.51,4.20,0xffe8e2,.4],
  [-3.85,1.68, .85,6.4,.16,56,0xfff5ed,.64]
 ];
@@ -120,7 +120,7 @@ export function photography(maps:T.Texture[]|null,paneUniforms:Record<string,T.I
           float spill=exp(-abs(hit.y)*2.9)*smoothstep(0.,.82,1.-min(1.,abs(hit.x)/(size.x*1.54)));
           // A feathered strip with a brighter core and soft longitudinal falloff.
           vec2 uvCard=hit/size;
-          coverage*=1.-vec2(.96,.48)*smoothstep(vec2(.38,.31),vec2(1.01,1.07),abs(uvCard));
+          coverage*=1.-vec2(.965,.56)*smoothstep(vec2(.38,.31),vec2(1.01,1.07),abs(uvCard));
           // Barn doors on the two tall boxes keep the windscreen strokes
           // from continuing as broad bands down the centre of the bonnet.
           float flag=1.;
@@ -137,7 +137,7 @@ export function photography(maps:T.Texture[]|null,paneUniforms:Record<string,T.I
             flag*=1.-.992*hoodFlag;
           }
           if(i==5)flag*=${part.startsWith('window')?'.001':'1.-.988*smoothstep(.78,.881,studioPos.y)'};
-          float lobe=coverage.x*coverage.y+.08*penumbra.x*penumbra.y+.038*spill;
+          float lobe=coverage.x*coverage.y+.101*penumbra.x*penumbra.y+.046*spill;
           highlight+=flag*panelPower[i]*lobe*min(1.,size.y/radius);
         }
         // Broad roll-off below the shoulder, from the low studio wall
@@ -156,7 +156,15 @@ export function photography(maps:T.Texture[]|null,paneUniforms:Record<string,T.I
         vec3 lowBox=vec3(1.,.969,.987)*(.042+.055*kick)*side*fade;
         outgoingLight=outgoingLight*(1.-.113*(1.-fade)*flankFacing*panelStrength)
           +panelStrength*(lowBox+diffuseColor.rgb*kick*.042);
-        highlight/=1.+.012*highlight;
+        // A tall, feathered side card gently rolls over the arch. The eye
+        // sees it through the specular layer only. Keep roof and undertray
+        // returns separate from the warmer pigment layer.
+        float longSide=exp(-pow(abs(ray.y-.154)*4.52,2.))*smoothstep(.28,.96,abs(ray.x));
+        float arch=smoothstep(.18,.58,studioPos.y)*(1.-smoothstep(.86,1.24,studioPos.y));
+        float roof=exp(-pow(abs(ray.y-.54)*4.8,2.))*smoothstep(.77,1.2,studioPos.y);
+        float kicker=smoothstep(.35,.89,abs(ray.z))*exp(-pow(abs(ray.y-.16)*6.1,2.));
+        highlight+=vec3(.86,.927,1.)*(1.6*longSide*arch+1.22*roof+.79*kicker);
+        highlight/=1.+.0157*highlight;
         float closest=3.;
         vec4 bounce=vec4(0.);
         for(int k=0;k<4;k++){
@@ -192,16 +200,17 @@ export function photography(maps:T.Texture[]|null,paneUniforms:Record<string,T.I
       #include <opaque_fragment>
     `);
     if(glass){
+     shader.uniforms.dropY=paneTravel[part]??{value:0};
      shader.vertexShader='attribute vec3 lensRest; varying vec3 lensP;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nlensP=lensRest;');
      shader.fragmentShader=`varying vec3 lensP;
-       uniform float lampLevel,tailLevel,dayLevel,lampBrake,drivingGlass,welcome;
+       uniform float dropY,lampLevel,tailLevel,dayLevel,lampBrake,drivingGlass,welcome;
        uniform vec2 signals;uniform vec3 beam;uniform sampler2D dashScreen;
        ${sillGLSL}
       `+shader.fragmentShader
       .replace('vec3 highlight=vec3(0.);','outgoingLight*=.056; vec3 highlight=vec3(0.);')
       .replace('#include <colorspace_fragment>',`
       #include <colorspace_fragment>
-      ${part.startsWith('window')?'if(studioPos.y<belt(lensP.z))discard;':''}
+      ${part.startsWith('window')?'if(lensP.y+dropY<belt(lensP.z))discard;':''}
       if(paneEnabled>.5){
        // Parallel glass slab. At exit the ray is parallel to the incident ray.
        vec3 I=-geometryViewDir;
@@ -216,9 +225,9 @@ export function photography(maps:T.Texture[]|null,paneUniforms:Record<string,T.I
           (shifted.xy/max(.01,-shifted.z)+vViewPosition.xy/max(.01,vViewPosition.z));
        vec3 backdrop=texture2D(paneSource,clamp(pixel+offset,vec2(.001),vec2(.999))).rgb;
        float fres=.041+.959*pow(1.-cosI,5.);
-       vec3 tint=exp(-vec3(1.04,.93,.97)*length(travel)*${part.startsWith('window')?'77.':'64.'});
+       vec3 tint=exp(-vec3(1.07,.94,.96)*length(travel)*${part.startsWith('window')?'71.':'58.'});
        float lamp=smoothstep(.52,.94,max(gl_FragColor.r,max(gl_FragColor.g,gl_FragColor.b)));
-       float coating=clamp(.113+.46*fres+.41*lamp,.0,.77);
+       float coating=clamp(.097+.59*fres+.42*lamp,.0,.82);
        vec3 neutralGlass=mix(vec3(.049,.076,.098),vec3(.19,.254,.288),smoothstep(.78,1.12,lensP.y));
        float cabinCover=step(abs(lensP.z),1.17)*step(.72,lensP.y);
        gl_FragColor.rgb=mix(gl_FragColor.rgb,min(gl_FragColor.rgb*.75+neutralGlass*.33,vec3(.91)),cabinCover);
@@ -271,7 +280,14 @@ export function photography(maps:T.Texture[]|null,paneUniforms:Record<string,T.I
        float wink=(lensP.x>0.?signals.x:signals.y)*smoothstep(.64,.736,x);
        vec3 lamp=mix(vec3(.895,.946,1.),vec3(1.33,.477,.015),wink);
        float lit=max(wink,running);
-       gl_FragColor.rgb+=lamp*width*exp(-d*63.)*(.15+.61*lit);
+       // Reflector fluting and a split light guide are evaluated on the
+       // lens at rest, so the housing retains depth as the car is exploded.
+       float flute=cos(445.*x+21.*y);
+       float fresnelRib=(1.-smoothstep(.004,.022,d))*width*(.5+.5*flute);
+       float stepLine=1.-.38*exp(-650.*abs(x-.747));
+       mask*=stepLine;
+       gl_FragColor.rgb+=vec3(.047,.061,.079)*fresnelRib*(1.-.84*lit);
+       gl_FragColor.rgb+=lamp*width*exp(-d*63.)*(.138+.55*lit);
        gl_FragColor.rgb=mix(gl_FragColor.rgb,lamp*(.57+.85*lit),mask);
        gl_FragColor.a=max(gl_FragColor.a,mask*(.41+.56*lit));
       }`);
@@ -281,8 +297,8 @@ export function photography(maps:T.Texture[]|null,paneUniforms:Record<string,T.I
       float skirt=1.-smoothstep(.16,.79,studioPos.y);
       float sideFacing=abs(inverseTransformDirection(normal,viewMatrix).x);
       float flag=skirt*sideFacing;
-      reflectedLight.indirectDiffuse*=1.-panelStrength*.8*flag;
-      reflectedLight.directDiffuse*=1.-panelStrength*.42*flag;
+      reflectedLight.indirectDiffuse*=1.-panelStrength*.74*flag;
+      reflectedLight.directDiffuse*=1.-panelStrength*.365*flag;
       reflectedLight.directSpecular*=1.-panelStrength*.57;
       clearcoatSpecularDirect*=1.-.81*panelStrength;
       #include <aomap_fragment>`);
@@ -295,8 +311,8 @@ export function photography(maps:T.Texture[]|null,paneUniforms:Record<string,T.I
   const previous=mat.onBeforeCompile.bind(mat),key=mat.customProgramCacheKey();
   mat.customProgramCacheKey=()=>key+'-card-'+kind;
   const response={
-   tire:'vec3(.067,.067,.071)*(.25+edge*.87+band*.66)',
-   alloy:'material.specularColor*vec3(1.,.98,.97)*(.135+band*1.54+.28*edge)',
+   tire:'vec3(.082,.081,.086)*(.235+edge*.91+band*.78)',
+   alloy:'material.specularColor*vec3(.975,.98,1.)*(.158+band*1.61+.32*edge+.39*stripe)',
    carbon:'vec3(.078,.08,.085)*(.246+band+.63*edge)+vec3(.49)*stripe*edge'
   }[kind];
   mat.onBeforeCompile=(shader,renderer)=>{
@@ -372,7 +388,35 @@ export function photography(maps:T.Texture[]|null,paneUniforms:Record<string,T.I
     #include <opaque_fragment>`);
   };
  }
- return {coat,visibility,sweep,fill,link,grille,cockpit};
+ // Aperture-limited sky bounce. Only stationary inner panels receive it.
+ // Keep the coat, badges and surrounding stage on their own studio rig.
+ const lids={value:new T.Vector3()};
+ function service(mat:T.MeshStandardMaterial){
+  const previous=mat.onBeforeCompile.bind(mat),cache=mat.customProgramCacheKey();
+  mat.customProgramCacheKey=()=>cache+'-lid-bounce';
+  mat.onBeforeCompile=(s,r)=>{
+   previous(s,r);s.uniforms.lidAperture=lids;
+   s.vertexShader='varying vec3 bayPoint;\n'+s.vertexShader.replace('#include <project_vertex>',
+    '#include <project_vertex>\nbayPoint=(modelMatrix*vec4(transformed,1.)).xyz;');
+   s.fragmentShader='varying vec3 bayPoint;uniform vec3 lidAperture;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
+    if(lidAperture.x+lidAperture.y+lidAperture.z>.001){
+      bool trunk=bayPoint.z>0.;
+      vec3 local=(bayPoint-vec3(.0,.529,trunk?1.51:-1.31))/(trunk?vec3(.66,.498,.575):vec3(.835,.66,.89));
+      float footprint=1.-smoothstep(.59,1.28,length(local));
+      float area=footprint*(trunk?lidAperture.x:lidAperture.y)+lidAperture.z*.32;
+      vec3 nLid=inverseTransformDirection(normal,viewMatrix);
+      vec3 axisLid=normalize(vec3(.56-local.x*.51,.98,(trunk?.53:-.59)-local.z*.46));
+      float ndl=max(0.,dot(nLid,axisLid));
+      float edgeLid=pow(1.-saturate(abs(dot(normal,geometryViewDir))),3.);
+      vec3 specDir=normalize(axisLid+normalize(cameraPosition-bayPoint));
+      float catchLid=pow(max(0.,dot(nLid,specDir)),mix(35.,7.,roughnessFactor));
+      outgoingLight+=area*(.19+.81*ndl)*vec3(.91,.953,1.)*
+        (.032+diffuseColor.rgb*.41+.079*edgeLid+(.034+.176*metalnessFactor)*catchLid);
+    }
+    #include <opaque_fragment>`);
+  };
+ }
+ return {coat,visibility,sweep,fill,link,grille,cockpit,service,lids};
 }
 
 // The bake stores only local visibility, never camera-dependent lighting or paint.

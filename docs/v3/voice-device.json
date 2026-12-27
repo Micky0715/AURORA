@@ -1,0 +1,380 @@
+{
+ "voiceLog": [
+  {
+   "phase": "Recognizing",
+   "time": 1439,
+   "top": "准备本机识别",
+   "detail": "",
+   "pending": 0,
+   "l": 0,
+   "r": 0,
+   "paint": 0,
+   "open": false
+  },
+  {
+   "phase": "Listening",
+   "time": 3788,
+   "top": "AURORA 正在聆听",
+   "detail": "试说「打开主驾车窗」",
+   "pending": 0,
+   "l": 0,
+   "r": 0,
+   "paint": 0,
+   "open": true
+  },
+  {
+   "phase": "Recognizing",
+   "time": 8539,
+   "top": "正在本机识别",
+   "detail": "有点闷，左边车窗开一半。",
+   "pending": 0,
+   "l": 0,
+   "r": 0,
+   "paint": 0,
+   "open": false
+  },
+  {
+   "phase": "Executing",
+   "time": 9263,
+   "top": "主驾车窗 · 正在调节至 50% · 0%",
+   "detail": "有点闷，左边车窗开一半。",
+   "pending": 1,
+   "l": 0,
+   "r": 0,
+   "paint": 0,
+   "open": false
+  },
+  {
+   "phase": "Speaking",
+   "time": 10928,
+   "top": "主驾车窗开度 50%",
+   "detail": "有点闷，左边车窗开一半。",
+   "pending": 0,
+   "l": 0.5,
+   "r": 0,
+   "paint": 0,
+   "open": false
+  },
+  {
+   "phase": "Completed",
+   "time": 11738,
+   "top": "主驾车窗开度 50%",
+   "detail": "有点闷，左边车窗开一半。",
+   "pending": 0,
+   "l": 0.5,
+   "r": 0,
+   "paint": 0,
+   "open": false
+  },
+  {
+   "phase": "Idle",
+   "time": 11859,
+   "top": "",
+   "detail": "",
+   "pending": 0,
+   "l": 0.5,
+   "r": 0,
+   "paint": 0,
+   "open": false
+  },
+  {
+   "phase": "Executing",
+   "time": 11918,
+   "top": "副驾车窗 · 正在调节至 50% · 0%",
+   "detail": "另一边也一样",
+   "pending": 1,
+   "l": 0.5,
+   "r": 0,
+   "paint": 0,
+   "open": false
+  },
+  {
+   "phase": "Speaking",
+   "time": 16877,
+   "top": "副驾车窗开度 50%",
+   "detail": "另一边也一样",
+   "pending": 0,
+   "l": 0.5,
+   "r": 0.5,
+   "paint": 0,
+   "open": false
+  },
+  {
+   "phase": "Completed",
+   "time": 17687,
+   "top": "副驾车窗开度 50%",
+   "detail": "另一边也一样",
+   "pending": 0,
+   "l": 0.5,
+   "r": 0.5,
+   "paint": 0,
+   "open": false
+  },
+  {
+   "phase": "Idle",
+   "time": 17763,
+   "top": "",
+   "detail": "",
+   "pending": 0,
+   "l": 0.5,
+   "r": 0.5,
+   "paint": 0,
+   "open": false
+  },
+  {
+   "phase": "Executing",
+   "time": 17801,
+   "top": "两侧车门 · 正在打开 · 0%",
+   "detail": "两个门都打开",
+   "pending": 1,
+   "l": 0.5,
+   "r": 0.5,
+   "paint": 0,
+   "open": false
+  },
+  {
+   "phase": "Speaking",
+   "time": 18855,
+   "top": "两侧车门已打开",
+   "detail": "两个门都打开",
+   "pending": 0,
+   "l": 0.5,
+   "r": 0.5,
+   "paint": 0,
+   "open": false
+  },
+  {
+   "phase": "Completed",
+   "time": 19389,
+   "top": "两侧车门已打开",
+   "detail": "两个门都打开",
+   "pending": 0,
+   "l": 0.5,
+   "r": 0.5,
+   "paint": 0,
+   "open": false
+  },
+  {
+   "phase": "Idle",
+   "time": 19438,
+   "top": "",
+   "detail": "",
+   "pending": 0,
+   "l": 0.5,
+   "r": 0.5,
+   "paint": 0,
+   "open": false
+  },
+  {
+   "phase": "Executing",
+   "time": 19470,
+   "top": "两侧车窗 · 正在调节至 100% · 50%",
+   "detail": "车窗也降下来",
+   "pending": 1,
+   "l": 0.5,
+   "r": 0.5,
+   "paint": 0,
+   "open": false
+  },
+  {
+   "phase": "Cancelled",
+   "time": 19770,
+   "top": "已取消",
+   "detail": "",
+   "pending": 0,
+   "l": 0.6569575538384119,
+   "r": 0.6569575538384119,
+   "paint": 0,
+   "open": false
+  },
+  {
+   "phase": "Idle",
+   "time": 20016,
+   "top": "",
+   "detail": "",
+   "pending": 0,
+   "l": 0.6569575538384119,
+   "r": 0.6569575538384119,
+   "paint": 0,
+   "open": false
+  },
+  {
+   "phase": "Executing",
+   "time": 20053,
+   "top": "车漆 · 正在切换车漆",
+   "detail": "换成银色",
+   "pending": 0,
+   "l": 0.6569575538384119,
+   "r": 0.6569575538384119,
+   "paint": 6,
+   "open": false
+  },
+  {
+   "phase": "Speaking",
+   "time": 20059,
+   "top": "已切换至钛银",
+   "detail": "换成银色",
+   "pending": 0,
+   "l": 0.6569575538384119,
+   "r": 0.6569575538384119,
+   "paint": 6,
+   "open": false
+  },
+  {
+   "phase": "Completed",
+   "time": 20937,
+   "top": "已切换至钛银",
+   "detail": "换成银色",
+   "pending": 0,
+   "l": 0.6569575538384119,
+   "r": 0.6569575538384119,
+   "paint": 6,
+   "open": false
+  },
+  {
+   "phase": "Idle",
+   "time": 20991,
+   "top": "",
+   "detail": "",
+   "pending": 0,
+   "l": 0.6569575538384119,
+   "r": 0.6569575538384119,
+   "paint": 6,
+   "open": false
+  },
+  {
+   "phase": "Executing",
+   "time": 21034,
+   "top": "车漆 · 正在切换车漆",
+   "detail": "还是刚才那个颜色吧",
+   "pending": 0,
+   "l": 0.6569575538384119,
+   "r": 0.6569575538384119,
+   "paint": 0,
+   "open": false
+  },
+  {
+   "phase": "Speaking",
+   "time": 21042,
+   "top": "已切换至赛车红",
+   "detail": "还是刚才那个颜色吧",
+   "pending": 0,
+   "l": 0.6569575538384119,
+   "r": 0.6569575538384119,
+   "paint": 0,
+   "open": false
+  },
+  {
+   "phase": "Completed",
+   "time": 22626,
+   "top": "已切换至赛车红",
+   "detail": "还是刚才那个颜色吧",
+   "pending": 0,
+   "l": 0.6569575538384119,
+   "r": 0.6569575538384119,
+   "paint": 0,
+   "open": false
+  },
+  {
+   "phase": "Idle",
+   "time": 22675,
+   "top": "",
+   "detail": "",
+   "pending": 0,
+   "l": 0.6569575538384119,
+   "r": 0.6569575538384119,
+   "paint": 0,
+   "open": false
+  },
+  {
+   "phase": "Executing",
+   "time": 22717,
+   "top": "时段 · 降雨 · 雨刮 · 正在调整光照",
+   "detail": "换成雨夜",
+   "pending": 0,
+   "l": 0.6569575538384119,
+   "r": 0.6569575538384119,
+   "paint": 0,
+   "open": false
+  },
+  {
+   "phase": "Completed",
+   "time": 22725,
+   "top": "试驾预设 · 雨刮 · 自动",
+   "detail": "换成雨夜",
+   "pending": 0,
+   "l": 0.6569575538384119,
+   "r": 0.6569575538384119,
+   "paint": 0,
+   "open": false
+  },
+  {
+   "phase": "Idle",
+   "time": 22786,
+   "top": "",
+   "detail": "",
+   "pending": 0,
+   "l": 0.6569575538384119,
+   "r": 0.6569575538384119,
+   "paint": 0,
+   "open": false
+  },
+  {
+   "phase": "Executing",
+   "time": 22827,
+   "top": "动力模式 · 正在切换",
+   "detail": "切到性能模式",
+   "pending": 0,
+   "l": 0.6569575538384119,
+   "r": 0.6569575538384119,
+   "paint": 0,
+   "open": false
+  },
+  {
+   "phase": "Speaking",
+   "time": 22832,
+   "top": "试驾预设 · 性能模式",
+   "detail": "切到性能模式",
+   "pending": 0,
+   "l": 0.6569575538384119,
+   "r": 0.6569575538384119,
+   "paint": 0,
+   "open": false
+  },
+  {
+   "phase": "Completed",
+   "time": 23829,
+   "top": "试驾预设 · 性能模式",
+   "detail": "切到性能模式",
+   "pending": 0,
+   "l": 0.6569575538384119,
+   "r": 0.6569575538384119,
+   "paint": 0,
+   "open": false
+  },
+  {
+   "phase": "Idle",
+   "time": 25459,
+   "top": "",
+   "detail": "",
+   "pending": 0,
+   "l": 0.6569575538384119,
+   "r": 0.6569575538384119,
+   "paint": 0,
+   "open": false
+  }
+ ],
+ "texts": [
+  "有点闷，左边车窗开一半。"
+ ],
+ "tracks": [
+  "ended"
+ ],
+ "localMandarin": [
+  "Microsoft Huihui - Chinese (Simplified, PRC)",
+  "Microsoft Kangkang - Chinese (Simplified, PRC)",
+  "Microsoft Yaoyao - Chinese (Simplified, PRC)"
+ ],
+ "engine": "sensevoice",
+ "source": "Chromium file input, V2 half.wav, atempo=1.28"
+}

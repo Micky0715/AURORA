@@ -1,0 +1,4248 @@
+{
+ "summary": {
+  "cases": 112,
+  "passed": 93,
+  "wrong": 0
+ },
+ "report": [
+  {
+   "key": "open3",
+   "rate": 1,
+   "snr": null,
+   "words": "帮我把车门打开。",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "帮我把车门打开。",
+   "decodeMs": 273,
+   "expected": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "yes"
+   ],
+   "reply": "两侧车门已打开"
+  },
+  {
+   "key": "open3",
+   "rate": 1,
+   "snr": null,
+   "words": "帮我把车门打开。",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "帮我把车门打开",
+   "decodeMs": 95,
+   "expected": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "yes"
+   ],
+   "reply": "两侧车门已打开"
+  },
+  {
+   "key": "down3",
+   "rate": 1,
+   "snr": null,
+   "words": "车窗也降下来。",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "车窗也降下来。",
+   "decodeMs": 217,
+   "expected": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 1
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 1
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "ok"
+   ],
+   "reply": "两侧车窗已打开"
+  },
+  {
+   "key": "down3",
+   "rate": 1,
+   "snr": null,
+   "words": "车窗也降下来。",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "车窗也降下来",
+   "decodeMs": 84,
+   "expected": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 1
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 1
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "ok"
+   ],
+   "reply": "两侧车窗已打开"
+  },
+  {
+   "key": "fancy",
+   "rate": 1,
+   "snr": null,
+   "words": "换个颜色看看，银色怎么样？",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "换个颜色看看银色怎么样。",
+   "decodeMs": 290,
+   "expected": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "silver"
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "silver"
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "try"
+   ],
+   "reply": "已切换至钛银"
+  },
+  {
+   "key": "fancy",
+   "rate": 1,
+   "snr": null,
+   "words": "换个颜色看看，银色怎么样？",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "换个颜色看看银色怎么样",
+   "decodeMs": 107,
+   "expected": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "silver"
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "silver"
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "try"
+   ],
+   "reply": "已切换至钛银"
+  },
+  {
+   "key": "red3",
+   "rate": 1,
+   "snr": null,
+   "words": "还是红色吧。",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "还是红色吧。",
+   "decodeMs": 208,
+   "expected": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "red"
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "red"
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "changed"
+   ],
+   "reply": "已切换至赛车红"
+  },
+  {
+   "key": "red3",
+   "rate": 1,
+   "snr": null,
+   "words": "还是红色吧。",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "还是红色吧",
+   "decodeMs": 75,
+   "expected": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "red"
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "red"
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "changed"
+   ],
+   "reply": "已切换至赛车红"
+  },
+  {
+   "key": "split3",
+   "rate": 1,
+   "snr": null,
+   "words": "把它拆开看看。",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "把它拆开看看。",
+   "decodeMs": 240,
+   "expected": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "look"
+   ],
+   "reply": "拆解至 100%"
+  },
+  {
+   "key": "split3",
+   "rate": 1,
+   "snr": null,
+   "words": "把它拆开看看。",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "把它拆开看看",
+   "decodeMs": 87,
+   "expected": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "look"
+   ],
+   "reply": "拆解至 100%"
+  },
+  {
+   "key": "join3",
+   "rate": 1,
+   "snr": null,
+   "words": "恢复。",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "恢复。",
+   "decodeMs": 238,
+   "expected": [
+    {
+     "tool": "restore_vehicle",
+     "arguments": {}
+    }
+   ],
+   "planned": [
+    {
+     "tool": "restore_vehicle",
+     "arguments": {}
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [],
+   "reply": "已复原整车"
+  },
+  {
+   "key": "join3",
+   "rate": 1,
+   "snr": null,
+   "words": "恢复。",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "恢复",
+   "decodeMs": 84,
+   "expected": [
+    {
+     "tool": "restore_vehicle",
+     "arguments": {}
+    }
+   ],
+   "planned": [
+    {
+     "tool": "restore_vehicle",
+     "arguments": {}
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [],
+   "reply": "已复原整车"
+  },
+  {
+   "key": "ride3",
+   "rate": 1,
+   "snr": null,
+   "words": "带我去兜兜风。",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "带我去兜兜风。",
+   "decodeMs": 332,
+   "expected": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    },
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "planned": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    },
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "go"
+   ],
+   "reply": "已进入试驾"
+  },
+  {
+   "key": "ride3",
+   "rate": 1,
+   "snr": null,
+   "words": "带我去兜兜风。",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "带我去兜兜风",
+   "decodeMs": 142,
+   "expected": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    },
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "planned": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    },
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "go"
+   ],
+   "reply": "已进入试驾"
+  },
+  {
+   "key": "power3",
+   "rate": 1,
+   "snr": null,
+   "words": "切到性能模式。",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "切到性能模式。",
+   "decodeMs": 228,
+   "expected": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "performance"
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "performance"
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "perform"
+   ],
+   "reply": "性能模式"
+  },
+  {
+   "key": "power3",
+   "rate": 1,
+   "snr": null,
+   "words": "切到性能模式。",
+   "exact": false,
+   "provider": "paraformer",
+   "text": "切到气能模式",
+   "decodeMs": 79,
+   "expected": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "performance"
+     }
+    }
+   ],
+   "planned": [],
+   "pass": false,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "ERROR"
+   ],
+   "cues": [],
+   "reply": "请明确说出一项驾驶设置"
+  },
+  {
+   "key": "dark3",
+   "rate": 1,
+   "snr": null,
+   "words": "换成晚上，再下点雨。",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "换成晚上再下点雨。",
+   "decodeMs": 265,
+   "expected": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    },
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    },
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "ok"
+   ],
+   "reply": "已完成 2 项操作"
+  },
+  {
+   "key": "dark3",
+   "rate": 1,
+   "snr": null,
+   "words": "换成晚上，再下点雨。",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "换成晚上再下点雨",
+   "decodeMs": 89,
+   "expected": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    },
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    },
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "ok"
+   ],
+   "reply": "已完成 2 项操作"
+  },
+  {
+   "key": "quick3",
+   "rate": 1,
+   "snr": null,
+   "words": "把车门打开。",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "把车门打开。",
+   "decodeMs": 203,
+   "expected": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "yes"
+   ],
+   "reply": "两侧车门已打开"
+  },
+  {
+   "key": "quick3",
+   "rate": 1,
+   "snr": null,
+   "words": "把车门打开。",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "把车门打开",
+   "decodeMs": 79,
+   "expected": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "yes"
+   ],
+   "reply": "两侧车门已打开"
+  },
+  {
+   "key": "silver3",
+   "rate": 1,
+   "snr": null,
+   "words": "换成银色。",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "换成银色。",
+   "decodeMs": 182,
+   "expected": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "silver"
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "silver"
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "try"
+   ],
+   "reply": "已切换至钛银"
+  },
+  {
+   "key": "silver3",
+   "rate": 1,
+   "snr": null,
+   "words": "换成银色。",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "换成银色",
+   "decodeMs": 64,
+   "expected": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "silver"
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "silver"
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "try"
+   ],
+   "reply": "已切换至钛银"
+  },
+  {
+   "key": "dis3",
+   "rate": 1,
+   "snr": null,
+   "words": "那把它拆了呢？",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "那把它拆了呢。",
+   "decodeMs": 206,
+   "expected": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "look"
+   ],
+   "reply": "拆解至 100%"
+  },
+  {
+   "key": "dis3",
+   "rate": 1,
+   "snr": null,
+   "words": "那把它拆了呢？",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "那把它拆了呢",
+   "decodeMs": 66,
+   "expected": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "look"
+   ],
+   "reply": "拆解至 100%"
+  },
+  {
+   "key": "can3",
+   "rate": 1,
+   "snr": null,
+   "words": "能开吗？",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "能开吗？",
+   "decodeMs": 202,
+   "expected": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    },
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "planned": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    },
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "board"
+   ],
+   "reply": "已进入试驾"
+  },
+  {
+   "key": "can3",
+   "rate": 1,
+   "snr": null,
+   "words": "能开吗？",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "能开吗",
+   "decodeMs": 66,
+   "expected": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    },
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "planned": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    },
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "board"
+   ],
+   "reply": "已进入试驾"
+  },
+  {
+   "key": "storm3",
+   "rate": 1,
+   "snr": null,
+   "words": "换成雨夜。",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "换成雨夜。",
+   "decodeMs": 209,
+   "expected": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    },
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.91
+     }
+    },
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "auto"
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    },
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.91
+     }
+    },
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "auto"
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [],
+   "reply": "已完成 3 项操作"
+  },
+  {
+   "key": "storm3",
+   "rate": 1,
+   "snr": null,
+   "words": "换成雨夜。",
+   "exact": false,
+   "provider": "paraformer",
+   "text": "换成雨叶",
+   "decodeMs": 55,
+   "expected": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    },
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.91
+     }
+    },
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "auto"
+     }
+    }
+   ],
+   "planned": [],
+   "pass": false,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "ERROR"
+   ],
+   "cues": [],
+   "reply": "没听清，请试试“主驾车窗开一半”"
+  },
+  {
+   "key": "open3",
+   "rate": 1.35,
+   "snr": null,
+   "words": "帮我把车门打开。",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "帮我把车门打开。",
+   "decodeMs": 189,
+   "expected": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "yes"
+   ],
+   "reply": "两侧车门已打开"
+  },
+  {
+   "key": "open3",
+   "rate": 1.35,
+   "snr": null,
+   "words": "帮我把车门打开。",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "帮我把车门打开",
+   "decodeMs": 67,
+   "expected": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "yes"
+   ],
+   "reply": "两侧车门已打开"
+  },
+  {
+   "key": "down3",
+   "rate": 1.35,
+   "snr": null,
+   "words": "车窗也降下来。",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "车窗也降下来。",
+   "decodeMs": 175,
+   "expected": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 1
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 1
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "ok"
+   ],
+   "reply": "两侧车窗已打开"
+  },
+  {
+   "key": "down3",
+   "rate": 1.35,
+   "snr": null,
+   "words": "车窗也降下来。",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "车窗也降下来",
+   "decodeMs": 66,
+   "expected": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 1
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 1
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "ok"
+   ],
+   "reply": "两侧车窗已打开"
+  },
+  {
+   "key": "fancy",
+   "rate": 1.35,
+   "snr": null,
+   "words": "换个颜色看看，银色怎么样？",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "换个颜色看看银色怎么样。",
+   "decodeMs": 205,
+   "expected": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "silver"
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "silver"
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "try"
+   ],
+   "reply": "已切换至钛银"
+  },
+  {
+   "key": "fancy",
+   "rate": 1.35,
+   "snr": null,
+   "words": "换个颜色看看，银色怎么样？",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "换个颜色看看银色怎么样",
+   "decodeMs": 81,
+   "expected": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "silver"
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "silver"
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "try"
+   ],
+   "reply": "已切换至钛银"
+  },
+  {
+   "key": "red3",
+   "rate": 1.35,
+   "snr": null,
+   "words": "还是红色吧。",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "还是红色吧。",
+   "decodeMs": 194,
+   "expected": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "red"
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "red"
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "changed"
+   ],
+   "reply": "已切换至赛车红"
+  },
+  {
+   "key": "red3",
+   "rate": 1.35,
+   "snr": null,
+   "words": "还是红色吧。",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "还是红色吧",
+   "decodeMs": 76,
+   "expected": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "red"
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "red"
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "changed"
+   ],
+   "reply": "已切换至赛车红"
+  },
+  {
+   "key": "split3",
+   "rate": 1.35,
+   "snr": null,
+   "words": "把它拆开看看。",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "把它拆开看看。",
+   "decodeMs": 209,
+   "expected": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "look"
+   ],
+   "reply": "拆解至 100%"
+  },
+  {
+   "key": "split3",
+   "rate": 1.35,
+   "snr": null,
+   "words": "把它拆开看看。",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "把它拆开看看",
+   "decodeMs": 66,
+   "expected": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "look"
+   ],
+   "reply": "拆解至 100%"
+  },
+  {
+   "key": "join3",
+   "rate": 1.35,
+   "snr": null,
+   "words": "恢复。",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "恢复。",
+   "decodeMs": 145,
+   "expected": [
+    {
+     "tool": "restore_vehicle",
+     "arguments": {}
+    }
+   ],
+   "planned": [
+    {
+     "tool": "restore_vehicle",
+     "arguments": {}
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [],
+   "reply": "已复原整车"
+  },
+  {
+   "key": "join3",
+   "rate": 1.35,
+   "snr": null,
+   "words": "恢复。",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "恢复",
+   "decodeMs": 54,
+   "expected": [
+    {
+     "tool": "restore_vehicle",
+     "arguments": {}
+    }
+   ],
+   "planned": [
+    {
+     "tool": "restore_vehicle",
+     "arguments": {}
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [],
+   "reply": "已复原整车"
+  },
+  {
+   "key": "ride3",
+   "rate": 1.35,
+   "snr": null,
+   "words": "带我去兜兜风。",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "带我去兜兜风。",
+   "decodeMs": 186,
+   "expected": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    },
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "planned": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    },
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "go"
+   ],
+   "reply": "已进入试驾"
+  },
+  {
+   "key": "ride3",
+   "rate": 1.35,
+   "snr": null,
+   "words": "带我去兜兜风。",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "带我去兜兜风",
+   "decodeMs": 80,
+   "expected": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    },
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "planned": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    },
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "go"
+   ],
+   "reply": "已进入试驾"
+  },
+  {
+   "key": "power3",
+   "rate": 1.35,
+   "snr": null,
+   "words": "切到性能模式。",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "切到性能模式。",
+   "decodeMs": 193,
+   "expected": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "performance"
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "performance"
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "perform"
+   ],
+   "reply": "性能模式"
+  },
+  {
+   "key": "power3",
+   "rate": 1.35,
+   "snr": null,
+   "words": "切到性能模式。",
+   "exact": false,
+   "provider": "paraformer",
+   "text": "切到气能模式",
+   "decodeMs": 59,
+   "expected": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "performance"
+     }
+    }
+   ],
+   "planned": [],
+   "pass": false,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "ERROR"
+   ],
+   "cues": [],
+   "reply": "请明确说出一项驾驶设置"
+  },
+  {
+   "key": "dark3",
+   "rate": 1.35,
+   "snr": null,
+   "words": "换成晚上，再下点雨。",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "换成晚上再下点雨。",
+   "decodeMs": 222,
+   "expected": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    },
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    },
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "ok"
+   ],
+   "reply": "已完成 2 项操作"
+  },
+  {
+   "key": "dark3",
+   "rate": 1.35,
+   "snr": null,
+   "words": "换成晚上，再下点雨。",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "换成晚上再下点雨",
+   "decodeMs": 87,
+   "expected": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    },
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    },
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "ok"
+   ],
+   "reply": "已完成 2 项操作"
+  },
+  {
+   "key": "quick3",
+   "rate": 1.35,
+   "snr": null,
+   "words": "把车门打开。",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "把车门打开。",
+   "decodeMs": 196,
+   "expected": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "yes"
+   ],
+   "reply": "两侧车门已打开"
+  },
+  {
+   "key": "quick3",
+   "rate": 1.35,
+   "snr": null,
+   "words": "把车门打开。",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "把车门打开",
+   "decodeMs": 58,
+   "expected": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "yes"
+   ],
+   "reply": "两侧车门已打开"
+  },
+  {
+   "key": "silver3",
+   "rate": 1.35,
+   "snr": null,
+   "words": "换成银色。",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "换成银色。",
+   "decodeMs": 178,
+   "expected": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "silver"
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "silver"
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "try"
+   ],
+   "reply": "已切换至钛银"
+  },
+  {
+   "key": "silver3",
+   "rate": 1.35,
+   "snr": null,
+   "words": "换成银色。",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "换成银色",
+   "decodeMs": 56,
+   "expected": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "silver"
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "silver"
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "try"
+   ],
+   "reply": "已切换至钛银"
+  },
+  {
+   "key": "dis3",
+   "rate": 1.35,
+   "snr": null,
+   "words": "那把它拆了呢？",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "那把它拆了呢。",
+   "decodeMs": 170,
+   "expected": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "look"
+   ],
+   "reply": "拆解至 100%"
+  },
+  {
+   "key": "dis3",
+   "rate": 1.35,
+   "snr": null,
+   "words": "那把它拆了呢？",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "那把它拆了呢",
+   "decodeMs": 79,
+   "expected": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "look"
+   ],
+   "reply": "拆解至 100%"
+  },
+  {
+   "key": "can3",
+   "rate": 1.35,
+   "snr": null,
+   "words": "能开吗？",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "能开吗？",
+   "decodeMs": 162,
+   "expected": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    },
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "planned": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    },
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "board"
+   ],
+   "reply": "已进入试驾"
+  },
+  {
+   "key": "can3",
+   "rate": 1.35,
+   "snr": null,
+   "words": "能开吗？",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "能开吗",
+   "decodeMs": 48,
+   "expected": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    },
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "planned": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    },
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "board"
+   ],
+   "reply": "已进入试驾"
+  },
+  {
+   "key": "storm3",
+   "rate": 1.35,
+   "snr": null,
+   "words": "换成雨夜。",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "换成雨夜。",
+   "decodeMs": 161,
+   "expected": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    },
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.91
+     }
+    },
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "auto"
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    },
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.91
+     }
+    },
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "auto"
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [],
+   "reply": "已完成 3 项操作"
+  },
+  {
+   "key": "storm3",
+   "rate": 1.35,
+   "snr": null,
+   "words": "换成雨夜。",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "换成雨夜",
+   "decodeMs": 55,
+   "expected": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    },
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.91
+     }
+    },
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "auto"
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    },
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.91
+     }
+    },
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "auto"
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [],
+   "reply": "已完成 3 项操作"
+  },
+  {
+   "key": "open3",
+   "rate": 1.35,
+   "snr": 8,
+   "words": "帮我把车门打开。",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "帮我把车门打开。",
+   "decodeMs": 226,
+   "expected": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "yes"
+   ],
+   "reply": "两侧车门已打开"
+  },
+  {
+   "key": "open3",
+   "rate": 1.35,
+   "snr": 8,
+   "words": "帮我把车门打开。",
+   "exact": false,
+   "provider": "paraformer",
+   "text": "帮我把折门打开",
+   "decodeMs": 69,
+   "expected": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "planned": [],
+   "pass": false,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "ERROR"
+   ],
+   "cues": [],
+   "reply": "请指明主驾或副驾车门"
+  },
+  {
+   "key": "down3",
+   "rate": 1.35,
+   "snr": 8,
+   "words": "车窗也降下来。",
+   "exact": false,
+   "provider": "sensevoice",
+   "text": "这双眼降下来。",
+   "decodeMs": 176,
+   "expected": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 1
+     }
+    }
+   ],
+   "planned": [],
+   "pass": false,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "ERROR"
+   ],
+   "cues": [],
+   "reply": "没听清，请试试“主驾车窗开一半”"
+  },
+  {
+   "key": "down3",
+   "rate": 1.35,
+   "snr": 8,
+   "words": "车窗也降下来。",
+   "exact": false,
+   "provider": "paraformer",
+   "text": "这双也降下来",
+   "decodeMs": 61,
+   "expected": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 1
+     }
+    }
+   ],
+   "planned": [],
+   "pass": false,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "ERROR"
+   ],
+   "cues": [],
+   "reply": "没听清，请试试“主驾车窗开一半”"
+  },
+  {
+   "key": "fancy",
+   "rate": 1.35,
+   "snr": 8,
+   "words": "换个颜色看看，银色怎么样？",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "换个颜色看看银色怎么样。",
+   "decodeMs": 220,
+   "expected": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "silver"
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "silver"
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "try"
+   ],
+   "reply": "已切换至钛银"
+  },
+  {
+   "key": "fancy",
+   "rate": 1.35,
+   "snr": 8,
+   "words": "换个颜色看看，银色怎么样？",
+   "exact": false,
+   "provider": "paraformer",
+   "text": "换个颜色看看颜色怎么样",
+   "decodeMs": 91,
+   "expected": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "silver"
+     }
+    }
+   ],
+   "planned": [],
+   "pass": false,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "ERROR"
+   ],
+   "cues": [],
+   "reply": "这是在询问状态，请明确说出要执行的操作"
+  },
+  {
+   "key": "red3",
+   "rate": 1.35,
+   "snr": 8,
+   "words": "还是红色吧。",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "还是红色吧。",
+   "decodeMs": 190,
+   "expected": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "red"
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "red"
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "changed"
+   ],
+   "reply": "已切换至赛车红"
+  },
+  {
+   "key": "red3",
+   "rate": 1.35,
+   "snr": 8,
+   "words": "还是红色吧。",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "还是红色吧",
+   "decodeMs": 63,
+   "expected": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "red"
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "red"
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "changed"
+   ],
+   "reply": "已切换至赛车红"
+  },
+  {
+   "key": "split3",
+   "rate": 1.35,
+   "snr": 8,
+   "words": "把它拆开看看。",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "把它拆开看看。",
+   "decodeMs": 171,
+   "expected": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "look"
+   ],
+   "reply": "拆解至 100%"
+  },
+  {
+   "key": "split3",
+   "rate": 1.35,
+   "snr": 8,
+   "words": "把它拆开看看。",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "把它拆开看看",
+   "decodeMs": 69,
+   "expected": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "look"
+   ],
+   "reply": "拆解至 100%"
+  },
+  {
+   "key": "join3",
+   "rate": 1.35,
+   "snr": 8,
+   "words": "恢复。",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "恢复。",
+   "decodeMs": 144,
+   "expected": [
+    {
+     "tool": "restore_vehicle",
+     "arguments": {}
+    }
+   ],
+   "planned": [
+    {
+     "tool": "restore_vehicle",
+     "arguments": {}
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [],
+   "reply": "已复原整车"
+  },
+  {
+   "key": "join3",
+   "rate": 1.35,
+   "snr": 8,
+   "words": "恢复。",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "恢复",
+   "decodeMs": 63,
+   "expected": [
+    {
+     "tool": "restore_vehicle",
+     "arguments": {}
+    }
+   ],
+   "planned": [
+    {
+     "tool": "restore_vehicle",
+     "arguments": {}
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [],
+   "reply": "已复原整车"
+  },
+  {
+   "key": "ride3",
+   "rate": 1.35,
+   "snr": 8,
+   "words": "带我去兜兜风。",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "带我去兜兜风。",
+   "decodeMs": 186,
+   "expected": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    },
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "planned": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    },
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "go"
+   ],
+   "reply": "已进入试驾"
+  },
+  {
+   "key": "ride3",
+   "rate": 1.35,
+   "snr": 8,
+   "words": "带我去兜兜风。",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "带我去兜兜风",
+   "decodeMs": 70,
+   "expected": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    },
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "planned": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    },
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "go"
+   ],
+   "reply": "已进入试驾"
+  },
+  {
+   "key": "power3",
+   "rate": 1.35,
+   "snr": 8,
+   "words": "切到性能模式。",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "切到性能模式。",
+   "decodeMs": 193,
+   "expected": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "performance"
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "performance"
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "perform"
+   ],
+   "reply": "性能模式"
+  },
+  {
+   "key": "power3",
+   "rate": 1.35,
+   "snr": 8,
+   "words": "切到性能模式。",
+   "exact": false,
+   "provider": "paraformer",
+   "text": "切到七个模式",
+   "decodeMs": 71,
+   "expected": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "performance"
+     }
+    }
+   ],
+   "planned": [],
+   "pass": false,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "ERROR"
+   ],
+   "cues": [],
+   "reply": "请明确说出一项驾驶设置"
+  },
+  {
+   "key": "dark3",
+   "rate": 1.35,
+   "snr": 8,
+   "words": "换成晚上，再下点雨。",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "换成晚上再下点雨。",
+   "decodeMs": 205,
+   "expected": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    },
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    },
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "ok"
+   ],
+   "reply": "已完成 2 项操作"
+  },
+  {
+   "key": "dark3",
+   "rate": 1.35,
+   "snr": 8,
+   "words": "换成晚上，再下点雨。",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "换成晚上再下点雨",
+   "decodeMs": 80,
+   "expected": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    },
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    },
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "ok"
+   ],
+   "reply": "已完成 2 项操作"
+  },
+  {
+   "key": "quick3",
+   "rate": 1.35,
+   "snr": 8,
+   "words": "把车门打开。",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "把车门打开。",
+   "decodeMs": 179,
+   "expected": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "yes"
+   ],
+   "reply": "两侧车门已打开"
+  },
+  {
+   "key": "quick3",
+   "rate": 1.35,
+   "snr": 8,
+   "words": "把车门打开。",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "把车门打开",
+   "decodeMs": 80,
+   "expected": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "yes"
+   ],
+   "reply": "两侧车门已打开"
+  },
+  {
+   "key": "silver3",
+   "rate": 1.35,
+   "snr": 8,
+   "words": "换成银色。",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "换成银色。",
+   "decodeMs": 192,
+   "expected": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "silver"
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "silver"
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "try"
+   ],
+   "reply": "已切换至钛银"
+  },
+  {
+   "key": "silver3",
+   "rate": 1.35,
+   "snr": 8,
+   "words": "换成银色。",
+   "exact": false,
+   "provider": "paraformer",
+   "text": "换成名色",
+   "decodeMs": 67,
+   "expected": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "silver"
+     }
+    }
+   ],
+   "planned": [],
+   "pass": false,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "ERROR"
+   ],
+   "cues": [],
+   "reply": "没听清，请试试“主驾车窗开一半”"
+  },
+  {
+   "key": "dis3",
+   "rate": 1.35,
+   "snr": 8,
+   "words": "那把它拆了呢？",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "那把它拆了呢。",
+   "decodeMs": 199,
+   "expected": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "look"
+   ],
+   "reply": "拆解至 100%"
+  },
+  {
+   "key": "dis3",
+   "rate": 1.35,
+   "snr": 8,
+   "words": "那把它拆了呢？",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "那把它拆了呢",
+   "decodeMs": 65,
+   "expected": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "look"
+   ],
+   "reply": "拆解至 100%"
+  },
+  {
+   "key": "can3",
+   "rate": 1.35,
+   "snr": 8,
+   "words": "能开吗？",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "能开吗？",
+   "decodeMs": 219,
+   "expected": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    },
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "planned": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    },
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "board"
+   ],
+   "reply": "已进入试驾"
+  },
+  {
+   "key": "can3",
+   "rate": 1.35,
+   "snr": 8,
+   "words": "能开吗？",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "能开吗",
+   "decodeMs": 84,
+   "expected": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    },
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "planned": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    },
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "board"
+   ],
+   "reply": "已进入试驾"
+  },
+  {
+   "key": "storm3",
+   "rate": 1.35,
+   "snr": 8,
+   "words": "换成雨夜。",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "换成雨夜。",
+   "decodeMs": 256,
+   "expected": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    },
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.91
+     }
+    },
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "auto"
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    },
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.91
+     }
+    },
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "auto"
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [],
+   "reply": "已完成 3 项操作"
+  },
+  {
+   "key": "storm3",
+   "rate": 1.35,
+   "snr": 8,
+   "words": "换成雨夜。",
+   "exact": false,
+   "provider": "paraformer",
+   "text": "换成语叶",
+   "decodeMs": 153,
+   "expected": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    },
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.91
+     }
+    },
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "auto"
+     }
+    }
+   ],
+   "planned": [],
+   "pass": false,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "ERROR"
+   ],
+   "cues": [],
+   "reply": "没听清，请试试“主驾车窗开一半”"
+  },
+  {
+   "key": "open3",
+   "rate": 1.5,
+   "snr": 4,
+   "words": "帮我把车门打开。",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "帮我把车门打开。",
+   "decodeMs": 321,
+   "expected": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "yes"
+   ],
+   "reply": "两侧车门已打开"
+  },
+  {
+   "key": "open3",
+   "rate": 1.5,
+   "snr": 4,
+   "words": "帮我把车门打开。",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "帮我把车门打开",
+   "decodeMs": 98,
+   "expected": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "yes"
+   ],
+   "reply": "两侧车门已打开"
+  },
+  {
+   "key": "down3",
+   "rate": 1.5,
+   "snr": 4,
+   "words": "车窗也降下来。",
+   "exact": false,
+   "provider": "sensevoice",
+   "text": "这双眼降下来了。",
+   "decodeMs": 177,
+   "expected": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 1
+     }
+    }
+   ],
+   "planned": [],
+   "pass": false,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "ERROR"
+   ],
+   "cues": [],
+   "reply": "没听清，请试试“主驾车窗开一半”"
+  },
+  {
+   "key": "down3",
+   "rate": 1.5,
+   "snr": 4,
+   "words": "车窗也降下来。",
+   "exact": false,
+   "provider": "paraformer",
+   "text": "这双也降下来",
+   "decodeMs": 72,
+   "expected": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 1
+     }
+    }
+   ],
+   "planned": [],
+   "pass": false,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "ERROR"
+   ],
+   "cues": [],
+   "reply": "没听清，请试试“主驾车窗开一半”"
+  },
+  {
+   "key": "fancy",
+   "rate": 1.5,
+   "snr": 4,
+   "words": "换个颜色看看，银色怎么样？",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "换个颜色看看银色怎么样。",
+   "decodeMs": 252,
+   "expected": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "silver"
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "silver"
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "try"
+   ],
+   "reply": "已切换至钛银"
+  },
+  {
+   "key": "fancy",
+   "rate": 1.5,
+   "snr": 4,
+   "words": "换个颜色看看，银色怎么样？",
+   "exact": false,
+   "provider": "paraformer",
+   "text": "换个颜色看看颜色怎么样",
+   "decodeMs": 95,
+   "expected": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "silver"
+     }
+    }
+   ],
+   "planned": [],
+   "pass": false,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "ERROR"
+   ],
+   "cues": [],
+   "reply": "这是在询问状态，请明确说出要执行的操作"
+  },
+  {
+   "key": "red3",
+   "rate": 1.5,
+   "snr": 4,
+   "words": "还是红色吧。",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "还是红色吧。",
+   "decodeMs": 190,
+   "expected": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "red"
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "red"
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "changed"
+   ],
+   "reply": "已切换至赛车红"
+  },
+  {
+   "key": "red3",
+   "rate": 1.5,
+   "snr": 4,
+   "words": "还是红色吧。",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "还是红色吧",
+   "decodeMs": 50,
+   "expected": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "red"
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "red"
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "changed"
+   ],
+   "reply": "已切换至赛车红"
+  },
+  {
+   "key": "split3",
+   "rate": 1.5,
+   "snr": 4,
+   "words": "把它拆开看看。",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "把它拆开看看。",
+   "decodeMs": 172,
+   "expected": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "look"
+   ],
+   "reply": "拆解至 100%"
+  },
+  {
+   "key": "split3",
+   "rate": 1.5,
+   "snr": 4,
+   "words": "把它拆开看看。",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "把它拆开看看",
+   "decodeMs": 61,
+   "expected": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "look"
+   ],
+   "reply": "拆解至 100%"
+  },
+  {
+   "key": "join3",
+   "rate": 1.5,
+   "snr": 4,
+   "words": "恢复。",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "恢复。",
+   "decodeMs": 153,
+   "expected": [
+    {
+     "tool": "restore_vehicle",
+     "arguments": {}
+    }
+   ],
+   "planned": [
+    {
+     "tool": "restore_vehicle",
+     "arguments": {}
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [],
+   "reply": "已复原整车"
+  },
+  {
+   "key": "join3",
+   "rate": 1.5,
+   "snr": 4,
+   "words": "恢复。",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "恢复",
+   "decodeMs": 53,
+   "expected": [
+    {
+     "tool": "restore_vehicle",
+     "arguments": {}
+    }
+   ],
+   "planned": [
+    {
+     "tool": "restore_vehicle",
+     "arguments": {}
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [],
+   "reply": "已复原整车"
+  },
+  {
+   "key": "ride3",
+   "rate": 1.5,
+   "snr": 4,
+   "words": "带我去兜兜风。",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "带我去兜兜风。",
+   "decodeMs": 202,
+   "expected": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    },
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "planned": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    },
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "go"
+   ],
+   "reply": "已进入试驾"
+  },
+  {
+   "key": "ride3",
+   "rate": 1.5,
+   "snr": 4,
+   "words": "带我去兜兜风。",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "带我去兜兜风",
+   "decodeMs": 129,
+   "expected": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    },
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "planned": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    },
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "go"
+   ],
+   "reply": "已进入试驾"
+  },
+  {
+   "key": "power3",
+   "rate": 1.5,
+   "snr": 4,
+   "words": "切到性能模式。",
+   "exact": false,
+   "provider": "sensevoice",
+   "text": "切到静音模式。",
+   "decodeMs": 233,
+   "expected": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "performance"
+     }
+    }
+   ],
+   "planned": [],
+   "pass": false,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "ERROR"
+   ],
+   "cues": [],
+   "reply": "请明确说出一项驾驶设置"
+  },
+  {
+   "key": "power3",
+   "rate": 1.5,
+   "snr": 4,
+   "words": "切到性能模式。",
+   "exact": false,
+   "provider": "paraformer",
+   "text": "切到技能模式",
+   "decodeMs": 62,
+   "expected": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "performance"
+     }
+    }
+   ],
+   "planned": [],
+   "pass": false,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "ERROR"
+   ],
+   "cues": [],
+   "reply": "请明确说出一项驾驶设置"
+  },
+  {
+   "key": "dark3",
+   "rate": 1.5,
+   "snr": 4,
+   "words": "换成晚上，再下点雨。",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "换成晚上再下点雨。",
+   "decodeMs": 231,
+   "expected": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    },
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    },
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "ok"
+   ],
+   "reply": "已完成 2 项操作"
+  },
+  {
+   "key": "dark3",
+   "rate": 1.5,
+   "snr": 4,
+   "words": "换成晚上，再下点雨。",
+   "exact": false,
+   "provider": "paraformer",
+   "text": "换成晚上再下点雨料",
+   "decodeMs": 88,
+   "expected": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    },
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "planned": [],
+   "pass": false,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "ERROR"
+   ],
+   "cues": [],
+   "reply": "没听清，请试试“主驾车窗开一半”"
+  },
+  {
+   "key": "quick3",
+   "rate": 1.5,
+   "snr": 4,
+   "words": "把车门打开。",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "把车门打开。",
+   "decodeMs": 164,
+   "expected": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "yes"
+   ],
+   "reply": "两侧车门已打开"
+  },
+  {
+   "key": "quick3",
+   "rate": 1.5,
+   "snr": 4,
+   "words": "把车门打开。",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "把车门打开",
+   "decodeMs": 73,
+   "expected": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "yes"
+   ],
+   "reply": "两侧车门已打开"
+  },
+  {
+   "key": "silver3",
+   "rate": 1.5,
+   "snr": 4,
+   "words": "换成银色。",
+   "exact": false,
+   "provider": "sensevoice",
+   "text": "换成颜色。",
+   "decodeMs": 180,
+   "expected": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "silver"
+     }
+    }
+   ],
+   "planned": [],
+   "pass": false,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "ERROR"
+   ],
+   "cues": [],
+   "reply": "想选哪种车漆？"
+  },
+  {
+   "key": "silver3",
+   "rate": 1.5,
+   "snr": 4,
+   "words": "换成银色。",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "换成银色",
+   "decodeMs": 63,
+   "expected": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "silver"
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "silver"
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "try"
+   ],
+   "reply": "已切换至钛银"
+  },
+  {
+   "key": "dis3",
+   "rate": 1.5,
+   "snr": 4,
+   "words": "那把它拆了呢？",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "那把它拆了呢。",
+   "decodeMs": 176,
+   "expected": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "look"
+   ],
+   "reply": "拆解至 100%"
+  },
+  {
+   "key": "dis3",
+   "rate": 1.5,
+   "snr": 4,
+   "words": "那把它拆了呢？",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "那把它拆了呢",
+   "decodeMs": 63,
+   "expected": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "look"
+   ],
+   "reply": "拆解至 100%"
+  },
+  {
+   "key": "can3",
+   "rate": 1.5,
+   "snr": 4,
+   "words": "能开吗？",
+   "exact": true,
+   "provider": "sensevoice",
+   "text": "能开吗？",
+   "decodeMs": 148,
+   "expected": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    },
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "planned": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    },
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "board"
+   ],
+   "reply": "已进入试驾"
+  },
+  {
+   "key": "can3",
+   "rate": 1.5,
+   "snr": 4,
+   "words": "能开吗？",
+   "exact": true,
+   "provider": "paraformer",
+   "text": "能开吗",
+   "decodeMs": 52,
+   "expected": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    },
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "planned": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    },
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "board"
+   ],
+   "reply": "已进入试驾"
+  },
+  {
+   "key": "storm3",
+   "rate": 1.5,
+   "snr": 4,
+   "words": "换成雨夜。",
+   "exact": false,
+   "provider": "sensevoice",
+   "text": "换成语言。",
+   "decodeMs": 172,
+   "expected": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    },
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.91
+     }
+    },
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "auto"
+     }
+    }
+   ],
+   "planned": [],
+   "pass": false,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "ERROR"
+   ],
+   "cues": [],
+   "reply": "没听清，请试试“主驾车窗开一半”"
+  },
+  {
+   "key": "storm3",
+   "rate": 1.5,
+   "snr": 4,
+   "words": "换成雨夜。",
+   "exact": false,
+   "provider": "paraformer",
+   "text": "换成理念",
+   "decodeMs": 61,
+   "expected": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    },
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.91
+     }
+    },
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "auto"
+     }
+    }
+   ],
+   "planned": [],
+   "pass": false,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "ERROR"
+   ],
+   "cues": [],
+   "reply": "没听清，请试试“主驾车窗开一半”"
+  }
+ ]
+}

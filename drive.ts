@@ -4,7 +4,7 @@ import {cabinNight} from './trim';
 import {groveDraws,sparseCanopy} from './groves';
 import {realign,noPlants,hardShoulder} from './road';
 import {infrastructure} from './infrastructure';
-import {wrap,zone,tunnel,bridge,bay,height,section,grade,bankAngle} from './road-layout';
+import {wrap,zone,tunnel,bridge,deckJoints,bay,height,section,grade,bankAngle} from './road-layout';
 import {cluster} from './instruments';
 import {quality as renderQuality,shadowSize} from './quality';
 import {roadProbe} from './roadprobe';
@@ -21,6 +21,8 @@ import {wetGlass,dropScale} from './wetglass';
 import {wiperRig} from './wipers';
 import {drivingLens} from './lens';
 import {hillsideStands} from './woodland';
+import {buildSurvey,rootShade,forestDraws,forestRange,transition} from './forest';
+import {surfaceMap} from './terrain';
 import {gloveRig} from './gauntlet';
 import {columnAngle} from './grip';
 import {HDRLoader} from 'three/addons/loaders/HDRLoader.js';
@@ -34,7 +36,7 @@ function circuit(track:T.Group,biome:T.Group){
  const mesh=(name:string)=>track.getObjectByName(name) as T.Mesh;
  const asphalt=track.children.find(o=>o.userData.line) as T.Mesh;
  const bank=mesh('Verge'),litter=mesh('Litter');
- const {sites,pose,length,station,alignForest}=realign(asphalt,bank,litter);
+ const {sites,pose,length,station,alignForest,terrain}=realign(asphalt,bank,litter);
  // Keep the map batch local to the course. A shader can link before its
  // textures have even decoded. Rehearsing that version only warms empty slots.
  const manager=new T.LoadingManager();
@@ -47,7 +49,8 @@ function circuit(track:T.Group,biome:T.Group){
    a.repeat.setScalar(repeat);a.flipY=false;return a;
  }
  const works=infrastructure(track,pose,length,tex);
- finishBore(works.lining);finishCliff(works.cutStone);
+ const soilShade={value:null as T.DataTexture|null};
+ finishBore(works.lining);finishCliff(works.cutStone,soilShade);
  const paint=new T.MeshStandardMaterial({map:tex('asphalt_02Diffuse',true),normalMap:tex('asphalt_02nor_gl'),roughnessMap:tex('asphalt_02Rough'),roughness:.856,normalScale:new T.Vector2(.65,.65),color:0xb9b8b6,side:T.DoubleSide});
  paint.onBeforeCompile=s=>{
   s.vertexShader='varying vec2 street;\n'+s.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\nstreet=uv;');
@@ -63,17 +66,39 @@ function circuit(track:T.Group,biome:T.Group){
    float wet=smoothstep(.035,.23,texture2D(map,street*vec2(.89,.057)+.19).r);
    float fleck=texture2D(map,street*vec2(9.73,1.1)).r;
    float lane=1.-smoothstep(.09,.54,abs(abs(d-1.94)-.86)+.31*grit-.08*wet);
-   float line=max(1.-smoothstep(.043,.075,abs(d-3.87)),(1.-smoothstep(.052,.083,d))*step(3.8,mod(street.y,7.)));
-   diffuseColor.rgb*=.74+clamp(grit*4.,0.,.64)+.23*smoothstep(.45,1.,abs(d-1.85))-.14*lane-.18*wet+.23*(fleck-.09);
    vec2 miles=vec2((street.x-.5)*8.6,street.y);
+   float aaLine=min(.26,.53*fwidth(miles.x));
+   float roughEdge=.009*(fleck*6.-.56)+.006*(grit*6.-.5);
+   float dashDistance=abs(mod(street.y,7.)-5.4);
+   float dashWidth=clamp(fwidth(street.y)*.5,.015,1.45);
+   float dash=1.-smoothstep(1.6-dashWidth,1.6+dashWidth,dashDistance);
+   float line=max(1.-smoothstep(.049-aaLine,.064+aaLine,abs(d-3.87)+roughEdge),
+     (1.-smoothstep(.051-aaLine,.074+aaLine,d+roughEdge))*dash);
+   diffuseColor.rgb*=.74+clamp(grit*4.,0.,.64)+.23*smoothstep(.45,1.,abs(d-1.85))-.14*lane-.18*wet+.23*(fleck-.09);
    float irregular=texture2D(map,miles*.031).g;
    float repairTone=smoothstep(.066,.19,irregular);
    float grit2=texture2D(map,vec2(.47*miles.x+.17*miles.y,-.19*miles.x+.49*miles.y)).g;
    float river=sin(4.7*miles.x+.87*miles.y+15.*irregular+.062*sin(13.*miles.y)+.61*grit2);
    float crack=(1.-smoothstep(.003,.029+fwidth(river),abs(river)))*step(.145,grit2)*repairTone;
    diffuseColor.rgb*=vec3(1.08,1.055,1.02)*(.96+.26*repairTone+.53*(grit2-.12)-.45*crack);
-   float chips=smoothstep(.034,.15,fleck+grit*.14+.06*irregular);
-   diffuseColor.rgb+=line*vec3(.51,.49,.418)*(.19+.81*chips)*(.83+.17*repairTone);
+   // Repaired rectangles have width, longitudinal position and age
+   // belonging to a survey chainage. No camera-locked noise or tiling decal.
+   float region=floor(street.y/21.7);
+   vec2 seed=fract((region+11.)*vec2(.75487766,.56984029));
+   vec2 localPatch=vec2(miles.x-(seed.y>.62?1.91:-1.87)+.68*sin(region*7.72),mod(street.y,21.7)-5.6-9.*seed.x);
+   localPatch.x+=localPatch.y*(.015+.049*seed.y);
+   vec2 patchEdge=abs(localPatch)-vec2(.24+.86*seed.y,.59+2.81*seed.x);
+   float joint=max(patchEdge.x,patchEdge.y)+.042*grit2+.085*(irregular-.09);
+   float mended=1.-smoothstep(.02,.025+min(1.,fwidth(joint)),joint);
+   float works=mended*smoothstep(.16,.33,seed.x)*(1.-smoothstep(3.51,4.1,d));
+   float seamRim=(1.-smoothstep(.011,.046+min(.23,fwidth(joint)),abs(joint)))*works;
+   float repairDark=.78+.115*seed.x+.17*grit2;
+   diffuseColor.rgb*=1.+works*(repairDark-1.)-.41*seamRim;
+   diffuseColor.rgb*=1.-.085*lane*(.5+.65*seed.x);
+   float shoulderDust=smoothstep(3.13,4.14,d+.47*grit2);
+   diffuseColor.rgb+=vec3(.037,.028,.016)*shoulderDust*(.37+3.33*fleck);
+   float chips=smoothstep(.033,.144,fleck+grit*.14+.06*irregular);
+   diffuseColor.rgb+=line*vec3(.462,.449,.395)*(.22+.78*chips)*(.778+.222*repairTone)*(1.-.23*works);
    float bay=miles.y>1518.&&miles.y<1680.?smoothstep(1518.,1543.,miles.y)*(1.-smoothstep(1654.,1679.,miles.y)):0.;
    float edge=d-4.3*bay*(1.-step(0.,miles.x));
    float gravel=smoothstep(3.85,4.35,edge+grit*.67);
@@ -81,6 +106,17 @@ function circuit(track:T.Group,biome:T.Group){
    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.14,.105,.075)*(.31+3.2*fleck+grit2*1.51),gravel*.74);
    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.23,.118,.036),smoothstep(4.,4.47,edge+grit));`);
   roadLight(s);wetFinish(s);
+  // Beyond the cascaded near shadow, attenuate the high-frequency solar
+  // reflection with low-frequency canopy cover in the same route space.
+  s.uniforms.roadShade=soilShade;
+  s.vertexShader='varying vec2 treeUV;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n treeUV=position.xz/700.+.5;');
+  s.fragmentShader='varying vec2 treeUV;uniform sampler2D roadShade;\n'+s.fragmentShader
+    .replace('#include <opaque_fragment>',`
+    float foliage=textureLod(roadShade,treeUV+vec2(-.0055,.0146),4.).r
+        +textureLod(roadShade,treeUV+vec2(-.0113,.0312),4.).r;
+    float coverSun=smoothstep(.048,.42,foliage)*smoothstep(22.,44.,length(roadAt))*(1.-tunnelFade)*(1.-dayCycle.y);
+    outgoingLight*=1.-.628*coverSun;
+    #include <opaque_fragment>`);
  };
  asphalt.material=paint;asphalt.receiveShadow=true;
 
@@ -88,9 +124,9 @@ function circuit(track:T.Group,biome:T.Group){
  bank.receiveShadow=true;
  // Preserve the distant wooded shoreline through the aerial perspective.
  bank.material.onBeforeCompile=s=>{
-  s.uniforms.bankRock={value:works.stone};s.uniforms.dayCycle=dayCycle;
+  s.uniforms.rootField=soilShade;s.uniforms.bankRock={value:works.stone};s.uniforms.dayCycle=dayCycle;
   s.vertexShader='varying vec3 bankAt;\n'+s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nbankAt=position;');
-  s.fragmentShader='varying vec3 bankAt;uniform vec4 dayCycle;uniform sampler2D bankRock;\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+  s.fragmentShader='varying vec3 bankAt;uniform vec4 dayCycle;uniform sampler2D bankRock,rootField;\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
     vec3 qBank=bankAt;
     vec2 bankUV=qBank.xz+vec2(.33,.49)*qBank.y;
     vec3 coarse=texture2D(map,bankUV*.063).rgb;
@@ -100,6 +136,8 @@ function circuit(track:T.Group,biome:T.Group){
     vec3 foliage=mix(vec3(.058,.057,.033),vec3(.108,.07,.046),smoothstep(.06,.25,coarse.g+seam.g*.42));
     diffuseColor.rgb=mix(diffuseColor.rgb,foliage,.61);
     diffuseColor.rgb*=.67+min(1.,coarse.g*2.25);
+    float groundAO=texture2D(rootField,qBank.xz/700.+.5).r;
+    diffuseColor.rgb*=1.-.66*groundAO;
     diffuseColor.rgb=mix(diffuseColor.rgb,cliff*(.19+seam.r*1.28),max(1.-sap,.55*smoothstep(.05,.21,seam.g)));
    `);
   s.fragmentShader=s.fragmentShader.replace('#include <fog_fragment>',`
@@ -200,7 +238,7 @@ function circuit(track:T.Group,biome:T.Group){
  }`});
  const ridges=[];
  for(let i=0;i<3;i++){
-  const mountain=mesh('Sierra'+i);mountain.scale.y=[1.04,1.12,1.21][i];ridges.push(mountain);
+  const mountain=mesh('Sierra'+i);ridges.push(mountain);
   mountain.material=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{layer:{value:i},sun:{value:lightDir}},
   vertexShader:`varying vec3 v;varying vec3 n;varying vec3 ray;
   void main(){v=position;n=normal;vec4 w=modelMatrix*vec4(position,1.);ray=(w.xyz-cameraPosition)*mat3(modelMatrix);gl_Position=projectionMatrix*viewMatrix*w;}`,
@@ -231,8 +269,8 @@ function circuit(track:T.Group,biome:T.Group){
   }`});
  }
  const proto=(n:string)=>(biome.getObjectByName(n) as T.Mesh).geometry;
- const bark=new T.MeshLambertMaterial({map:tex('tree_small_02_diff_1k',true),color:0x99867a,side:T.DoubleSide});
- const leaves=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,emissive:0x200f03});
+ const bark=new T.MeshLambertMaterial({map:tex('tree_small_02_diff_1k',true),color:0xb8aba1,side:T.DoubleSide});
+ const leaves=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,emissive:0x151308});
  // Sample the twig silhouette from the leaf atlas on each 3D cluster.
  const crown=proto('Canopy').toNonIndexed(),coords=[];
  for(let i=0;i<crown.attributes.position.count;i+=3)coords.push(.48,.18,.87,.18,.76,.72);
@@ -252,7 +290,7 @@ function circuit(track:T.Group,biome:T.Group){
      vec3 toward=normalize(mvPosition.xyz);
      vec3 beam=normalize(mat3(viewMatrix)*mat3(modelMatrix)*lightAxis);
      through=pow(max(dot(toward,beam),0.),4.5);`);
-   s.fragmentShader='varying float through;uniform vec4 dayCycle;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`outgoingLight+=diffuseColor.rgb*vec3(1.25,.885,.36)*through*(1.-dayCycle.y);
+   s.fragmentShader='varying float through;uniform vec4 dayCycle;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`outgoingLight+=diffuseColor.rgb*vec3(1.119,.941,.435)*through*(1.-dayCycle.y)*(1.-.68*dayCycle.z);
      #include <opaque_fragment>`);
  };
  const fern=new T.MeshStandardMaterial({map:tex('fern_02_diff_1k',true),normalMap:tex('fern_02_nor_gl_1k'),
@@ -279,11 +317,11 @@ function circuit(track:T.Group,biome:T.Group){
   s.uniforms.dayCycle=dayCycle;
   s.fragmentShader='uniform vec4 dayCycle;varying vec2 blade;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
     outgoingLight*=.47+.57*blade.x;
-    outgoingLight+=diffuseColor.rgb*vec3(1.18,.765,.31)*blade.x*blade.y*(1.-dayCycle.y);
+    outgoingLight+=diffuseColor.rgb*vec3(1.06,.844,.435)*blade.x*blade.y*(1.-dayCycle.y)*(1.-.81*dayCycle.z);
     #include <opaque_fragment>`);
  };
  const grass=['Meadow','Oats','Sorrel'].map(id=>group(proto(id),herb,1450,false));
- const meadowTint=[0x968243,0xc79c5d,0x717a3e,0xaf783f].map(v=>new T.Color(v));
+ const meadowTint=[0x8e824c,0xb2a16a,0x67733e,0x9e723e,0x566940].map(v=>new T.Color(v));
  function sow(p:T.Vector3){
   grass.forEach(g=>g.count=0);
   let seed=127;const pick=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
@@ -302,82 +340,63 @@ function circuit(track:T.Group,biome:T.Group){
      object.position.set(point(at),point(height)-.016,point(depth));object.rotation.y=pick()*6.283;
      object.scale.set(r,r*(.86+.55*pick()),r);object.updateMatrix();
      if(g.count>=g.instanceMatrix.count)continue;
-     g.setColorAt(g.count,meadowTint[Math.floor(pick()*4)]);g.setMatrixAt(g.count++,object.matrix);
+     g.setColorAt(g.count,meadowTint[Math.floor(pick()*meadowTint.length)]);g.setMatrixAt(g.count++,object.matrix);
     }
    }
   }
   for(const g of grass){g.instanceMatrix.needsUpdate=true;if(g.instanceColor)g.instanceColor.needsUpdate=true}
  }
- const wood=group(proto('Bough'),bark,180,true),leaf=group(crown,leaves,180,true);
- const ferns=Array.from('abcd',k=>group(proto('fern_02_'+k),fern,128,false));
- const palette=[0xb85f2e,0xd89742,0xecaf50,0x9b4230,0x919854,0xc05427].map(v=>new T.Color(v));
- const stones=group(new T.DodecahedronGeometry(1,1),new T.MeshStandardMaterial({map:tex('forest_leaves_04Diffuse',true,1.7),roughness:1,color:0x756f64}),256,true);
- // Rough scrub beneath the tall trees closes the gap at the top of the verge.
- const undergrowth=group(crown,leaves,256,true);
+ const ferns=Array.from('abcd',k=>group(proto('fern_02_'+k),fern,256,false));
+ const palette=[0x805639,0x9e894c,0x867648,0x83432d,0x677541,0x994c32,0x6d753d].map(v=>new T.Color(v));
+ const stones=group(new T.DodecahedronGeometry(1,1),new T.MeshStandardMaterial({map:works.stone,roughness:.94,color:0x817e75}),640,true);
  const posts=group(new T.BoxGeometry(.115,1,.14),new T.MeshLambertMaterial({color:0xdedbd0}),100,true);
  const caps=group(new T.BoxGeometry(.12,.23,.145),new T.MeshLambertMaterial({color:0x212324}),100,false);
  const marks=group(new T.BoxGeometry(.075,.118,.149),new T.MeshBasicMaterial({color:0xffac38}),100,false);
- // Divide distant stands into sectors so frustum culling also applies to the reflection.
  const forest:number[]=ridges[0].userData.silva;
- const {seeds,nearSites}=alignForest(forest);
- const hillside=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide});
- hillside.onBeforeCompile=s=>{
-   s.uniforms.dayCycle=dayCycle;
-   s.fragmentShader='uniform vec4 dayCycle;\n'+s.fragmentShader.replace('#include <fog_fragment>',`
-     float a=smoothstep(43.,650.,vFogDepth);
-     gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.29,.34,.42)*(1.-.969*dayCycle.y),.76*sqrt(a));`);
- };
- const species=['Abies','Fagus','Populus','Spire','Thicket'].map(id=>{
-   const part=mesh(id);part.visible=false;return part.geometry;
- });
- const earth=new T.Color();
- // Foliage shells are perforated in object space, so the contours remain stable in motion.
- const cover=hillside.clone();
- cover.onBeforeCompile=(s,r)=>{
-  hillside.onBeforeCompile(s,r);
-  s.vertexShader='varying vec3 local;varying float twig;\n'+s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nlocal=position;twig=color.r;');
-  s.fragmentShader='varying vec3 local;varying float twig;\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
-   vec3 u=local;
-   float bark=1.-smoothstep(.10,.115,twig);
-   float leaf=.5+.18*sin(u.z*16.+sin(u.x*24.))+.14*sin(u.x*39.+u.y*21.)+.14*sin(u.y*53.+u.z*35.)+.12*sin(85.*u.z+u.x*39.);
-   if(bark<.5 && leaf<.43)discard;
-   diffuseColor.rgb=mix(diffuseColor.rgb*(.62+leaf*.77),vec3(.084,.046,.022)*(.76+.23*sin(u.x*79.+u.y*63.+u.z)),bark);`);
- };
- const near=species.slice(0,3).map(g=>group(g,cover,400,true));
- const lightCrown=sparseCanopy(crown);
- const distribute=[
-  groveDraws(track,wood,11,false,proto('BoughMid'),53,proto('BoughMid')),
-  groveDraws(track,leaf,11,true,lightCrown,53,sparseCanopy(lightCrown)),
-  groveDraws(track,undergrowth,16,true,lightCrown,29),
-  ...near.map((o,i)=>groveDraws(track,o,20,true,proto(['AbiesMid','FagusMid','PopulusMid'][i]),34)),
-  ...grass.map(o=>groveDraws(track,o,164,true))
- ];
- const shade=(s:number,pine:boolean)=>pine?earth.setHSL(.218+s*.036,.28,.21+s*.16,T.SRGBColorSpace):earth.setHSL(.031+.095*s,.49+s*.33,.32+.23*s,T.SRGBColorSpace);
- // Long views across the lake need an irregular treeline right down to
- // the shore. Retain the Blender grove's actual shoreline coordinates.
- const shore:number[]=[];
- for(let i=0;i<sites.length;i+=7){
-  if(sites[i+3]===0&&sites[i+1]<.35){
-   const r=sites[i+4]*.195;
-   for(let j=0;j<3;j++)shore.push(sites[i]+j*1.7,sites[i+1]-.14,sites[i+2]+j*.85,r*(1-.24*j),sites[i+5]+j,sites[i+6]);
-  }
+ const {seeds,nearSites,detailed}=alignForest(forest);
+ // Survey the actual rock envelopes. Plants behind these are dormant, not
+ // projected onto a hypothetical slope from the original road alignment.
+ const rock=surfaceMap(5);
+ for(const o of works.strata)if(o.name==='Promontory'||o.name.startsWith('Abutment '))rock.add(o.geometry);
+ const cliffTrees:number[]=[];
+ for(let j=0;j<works.outcrop.length;j+=6){
+  const [x,y,z,r,a,t]=works.outcrop.slice(j,j+6);
+  const top=rock.sample(x,z);
+  if(Number.isFinite(top)&&Math.abs(y-top)<.15&&top>=terrain.sample(x,z)-.03)cliffTrees.push(x,top,z,r,a,t);
  }
- const distantBlend=new T.Vector2(86,148);
- const far=hillsideStands(track,[...seeds,...shore,...works.outcrop],lightDir,distantBlend,loader);
-
- function thicken(p:T.Vector3){
-  for(const m of near)m.count=0;
-  for(let j=0;j<nearSites.length;j+=6){
-   const x=nearSites[j],y=nearSites[j+1],z=nearSites[j+2],r=nearSites[j+3],t=nearSites[j+5];
-   if((p.x-x)**2+(p.z-z)**2>renderQuality.stands**2)continue;
-   const type=t<.31?0:t<.78?1:2,a=near[type];
-   if(a.count>=a.instanceMatrix.count)continue;
-   object.position.set(x,y-.65,z);object.rotation.y=nearSites[j+4];object.scale.set(r,r*(.74+t*.41),r);object.updateMatrix();
-   a.setMatrixAt(a.count,object.matrix);a.setColorAt(a.count++,shade((t*7.23)%1,type===0));
-  }
-  for(const m of near){m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}
+ // Break up bare planar runs in the lower escarpment. Re-project
+ // every shrub onto the uppermost *rendered* triangle, never a height
+ // inferred by interpolating the nearest mountainside.
+ let scree=327701;
+ const scatter=()=>((scree=Math.imul(scree,1664525)+1013904223>>>0)/4294967296);
+ for(let j=0;j<3250;j++){
+  const s=tunnel.start+11+scatter()*(tunnel.end-tunnel.start-22);
+  const d=(scatter()>.28?-1:1)*(9.4+22.6*scatter());
+  const q=pose(s,d).p;
+  const y=rock.sample(q.x,q.z);
+  if(!Number.isFinite(y)||y< -1.28||y<terrain.sample(q.x,q.z)-.03)continue;
+  const r=.179+.427*scatter()**1.5;
+  cliffTrees.push(q.x,y,q.z,r,6.28*scatter(),.531+.282*Math.sin(s*.182)+.22*scatter());
  }
-
+ rock.release();
+ const survey=buildSurvey(sites,seeds,detailed,cliffTrees);
+ // Old low-poly placeholders stay in the source GLB for compatibility.
+ for(const id of ['Abies','Fagus','Populus','Spire','Thicket'])mesh(id).visible=false;
+ soilShade.value=rootShade(survey.trees);
+ const range=forestRange(),scrubRange=forestRange();
+ const lightCrown=sparseCanopy(crown),sparse=sparseCanopy(lightCrown);
+ const canopy=forestDraws({track,survey,range,wood:proto('StemVerge'),twig:proto('StemSlope'),mirror:proto('StemMirror'),
+  leaf:crown,sparse,echo:sparseCanopy(sparse),bark,leaves});
+ const far=hillsideStands(track,survey.trees,lightDir,range,loader);
+ const scrub=sparse.clone();
+ scrub.computeBoundingBox();scrub.translate(0,-scrub.boundingBox!.min.y-.04,0);
+ const undergrowth=group(scrub,transition(leaves,scrubRange,'edge'),768,false);
+ undergrowth.layers.enable(7);
+ const shade=(s:number,pine:boolean)=>palette[pine?4:Math.floor(s*palette.length)%palette.length];
+ const distribute=[groveDraws(track,undergrowth,'Scrub'),...grass.map((o,i)=>groveDraws(track,o,'Grass '+i))];
+ const inspectTrees=import.meta.env.DEV&&new URLSearchParams(location.search).has('vegetation');
+ if(inspectTrees)void import('./vegetation-debug').then(m=>m.vegetationDebug(track,survey,canopy.sectors,range));
+ terrain.release();
  // Small groups of windblown leaves, anchored in the lake coordinate system.
  const fall=new T.BufferGeometry(),edges=[.21,.89,.55,.96,.71,1.14,.76,1.21,.67,1.,.5,.93,.24,.18];
  const outline=[0,.085,0],fan:number[]=[];
@@ -412,52 +431,43 @@ function circuit(track:T.Group,biome:T.Group){
   }
   blown.instanceMatrix.needsUpdate=true;
  }
- // The terrain already has billboard stands rendered from the same tree
- // assets. Bring the transition in on modest GPUs, without changing the
- // survey, species, local random seed, or the full-detail high preset.
+ // Only ground clutter uses a small reusable buffer. Trees keep permanent
+ // transforms and a separate distance stream shared by every camera.
  let count=0,last=new V(1e5,0,0),lastPreset:typeof renderQuality|undefined;
  function update(p:T.Vector3,dt:number,travel:number){
    time.value+=dt;drift(travel);
+   canopy.update(p,renderQuality.msaa);
+   scrubRange.observer.value.set(p.x,p.z);
+   scrubRange.limits.value.set(renderQuality.scrub*.62,renderQuality.scrub-3,1e4,2e4);
    if(lastPreset===renderQuality&&last.distanceToSquared(p)<6.25)return;
    lastPreset=renderQuality;
-   distantBlend.set(renderQuality.fadeNear,renderQuality.fadeFar);
-   last.copy(p);sow(p);thicken(p);count=0;
-   for(const m of [wood,leaf,undergrowth,stones,...ferns,posts,caps,marks])m.count=0;
+   last.copy(p);sow(p);count=0;
+   for(const m of [undergrowth,stones,...ferns,posts,caps,marks])m.count=0;
+   const shrub=(x:number,y:number,z:number,a:number,t:number,r:number)=>{
+    if((p.x-x)**2+(p.z-z)**2>renderQuality.scrub**2||undergrowth.count>=undergrowth.instanceMatrix.count)return;
+    object.position.set(x,y,z);object.rotation.y=a;object.scale.set(1.32*r,r,r*.94);
+    object.updateMatrix();undergrowth.setColorAt(undergrowth.count,shade(Math.abs((t*5)%1),t<.48));
+    undergrowth.setMatrixAt(undergrowth.count++,object.matrix);
+   };
    for(let i=0;i<sites.length;i+=7){
     const x=sites[i],y=sites[i+1],z=sites[i+2],kind=sites[i+3],r=sites[i+4]*(kind?1.54:1.),t=sites[i+6];
-    if((p.x-x)**2+(p.z-z)**2>(kind?renderQuality.ferns**2:renderQuality.trees**2))continue;
-    object.position.set(x,y,z);object.rotation.y=sites[i+5];object.scale.set(r*1.18,r*(.94+t*.19),r*1.18);object.updateMatrix();
-    if(kind){const a=ferns[kind-1];a.setMatrixAt(a.count++,object.matrix)}
-    else{wood.setMatrixAt(wood.count++,object.matrix);leaf.setColorAt(leaf.count,palette[Math.floor(t*palette.length)%palette.length]);leaf.setMatrixAt(leaf.count++,object.matrix)}
-    if(kind&&t<.65){
-     object.position.y-=.27;
-     object.scale.set(.16+r*.19,.25+t*.63,.22+r*.24);object.updateMatrix();stones.setMatrixAt(stones.count++,object.matrix);
+    if((p.x-x)**2+(p.z-z)**2>Math.max(renderQuality.scrub,renderQuality.ferns)**2)continue;
+    if(!kind||t<.38)shrub(x,y,z,sites[i+5],t,(.21+.44*t)*(y<-.12?.56:1.));
+    if(kind&&(p.x-x)**2+(p.z-z)**2<renderQuality.ferns**2){
+     object.position.set(x,y,z);object.rotation.y=sites[i+5];object.scale.set(r*1.18,r*(.94+t*.19),r*1.18);object.updateMatrix();
+     const a=ferns[kind-1];if(a.count<a.instanceMatrix.count)a.setMatrixAt(a.count++,object.matrix);
     }
-    if(undergrowth.count<256&&(!kind||t<.34)&&((p.x-x)**2+(p.z-z)**2<renderQuality.scrub**2)){
-      const r2=(kind?.49+t*.51:.64+t*.75)*(y<-.12?.42:1.);
-      object.position.set(x,y-1.67*r2,z);
-      object.scale.set(1.67*r2,r2,r2);
-      object.updateMatrix();undergrowth.setColorAt(undergrowth.count,palette[t>.45?4:1]);
-      undergrowth.setMatrixAt(undergrowth.count++,object.matrix);
+    if(t<.74&&stones.count<stones.instanceMatrix.count){
+     object.rotation.y=sites[i+5];
+     object.position.set(x,y-.047,z);object.scale.set(.087+r*.096,.082+t*.289,.107+r*.089);
+     object.updateMatrix();stones.setMatrixAt(stones.count++,object.matrix);
     }
     count++;
    }
-   // Mixed scrub above the shoulder, attached to the bank.
    for(let j=0;j<nearSites.length;j+=6){
      const x=nearSites[j],y=nearSites[j+1],z=nearSites[j+2],t=nearSites[j+5];
-     if(y>4.25||(p.x-x)**2+(p.z-z)**2>Math.min(43,renderQuality.scrub)**2||undergrowth.count>=254)continue;
-     const r=.44+t*.59;
-     object.position.set(x,y+.68-r*1.6,z);object.rotation.y=nearSites[j+4];object.scale.set(1.31*r,r,r);
-     object.updateMatrix();undergrowth.setColorAt(undergrowth.count,shade((t*5)%1,t<.6));
-     undergrowth.setMatrixAt(undergrowth.count++,object.matrix);
-   }
-   // A pair of overhanging trees frames the first cove.
-   for(const metre of [3,28,43,67,94,137,162,202,245,405,421,517,588,701,748,838,916,1008,1078,1188,1270,1319,1402,1550,1594,1651]){
-    if(noPlants(metre)||bay(metre)>.0)continue;
-    const q=pose(metre,-5.92,-.45);if(q.p.distanceToSquared(p)>renderQuality.trees**2)continue;
-    object.position.copy(q.p);object.scale.set(4.1,3.3+.45*Math.sin(metre),4.1);object.rotation.y=q.yaw+1.4+.23*Math.sin(metre);
-    object.updateMatrix();wood.setMatrixAt(wood.count++,object.matrix);
-    leaf.setColorAt(leaf.count,palette[metre%3]);leaf.setMatrixAt(leaf.count++,object.matrix);
+     if(y>14.5||t>.57)continue;
+     shrub(x,y,z,nearSites[j+4],t,.24+t*.74);
    }
    object.scale.setScalar(1);
    const spacing=length/69;
@@ -471,9 +481,14 @@ function circuit(track:T.Group,biome:T.Group){
     }
    }
    for(const refresh of distribute)refresh(p);
-   for(const m of [stones,...ferns,posts,caps,marks]){m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}
+   for(const m of [stones,...ferns,posts,caps,marks]){
+    if(m.count>m.instanceMatrix.count)throw Error('Verge batch over capacity');
+    m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;
+    m.computeBoundingSphere();m.computeBoundingBox();m.frustumCulled=true;
+   }
  }
- const stands={update,stats:()=>({count,grass:grass.map(g=>g.count),trees:wood.count,near:near.map(a=>a.count),far:far.reduce((n,a)=>n+a.count,0),passes})};
+ const stands={update,survey,sectors:canopy.sectors,batches:canopy.batches,range,stats:()=>({count,grass:grass.map(g=>g.count),
+   trees:canopy.stats().count,near:[canopy.stats().high,canopy.stats().mid],lod:canopy.stats(),far:survey.trees.length,passes})};
  const skyline=new T.Group();
  const sky=new T.Mesh(new T.SphereGeometry(1200,48,24),new T.ShaderMaterial({
   uniforms:{dome:{value:null},loaded:{value:0},sun:{value:lightDir}},side:T.BackSide,depthWrite:false,
@@ -504,10 +519,10 @@ function circuit(track:T.Group,biome:T.Group){
  applyLandscape(water.material as T.ShaderMaterial,ridges,far);
  const shorelinePins=embers(track,pose,length);
  shapeHeadlamps(track);
- const wetView=wetReflection(track,[sky,...ridges,...far,wood,leaf,posts,marks,shorelinePins,...works.strata]);
+ const wetView=wetReflection(track,[sky,...ridges,...far,posts,marks,shorelinePins,...works.strata]);
  function trimLight(sun:number){
   (litter.material as T.MeshStandardMaterial).emissive.setRGB(.081*sun,.023*sun,.002*sun);
-  leaves.emissive.setHex(0x200f03).multiplyScalar(sun);
+  canopy.shade(sun);(undergrowth.material as T.MeshLambertMaterial).emissive.setHex(0x100c04).multiplyScalar(sun);
   marks.material.color.setRGB(.93+.79*dayCycle.value.y,.47+.21*dayCycle.value.y,.053+.087*dayCycle.value.y);
  }
  // The reflection layer deliberately excludes the vehicle, water and undersides of the bank.
@@ -522,7 +537,7 @@ function circuit(track:T.Group,biome:T.Group){
  shoreline.geometry.setIndex(dry);
  for(let i=0;i<y.count;i++)y.setY(i,Math.max(-1.52,y.getY(i)));
  shoreline.layers.set(6);track.add(shoreline);
- for(const o of [sky,...ridges,...far,wood,leaf])o.layers.enable(6);
+ for(const o of [sky,...ridges,...far])o.layers.enable(6);
  mirrorEye.layers.set(6);
  let passes=0;
  let refreshAt=-1,insideRock=false;
@@ -566,7 +581,7 @@ function circuit(track:T.Group,biome:T.Group){
  }
  // Render only the surroundings. The three physical glass inserts are excluded to prevent recursion.
  function rearViews(gl:T.WebGLRenderer,world:T.Scene,carMeshes:T.Mesh[]){
-  for(const o of [sky,water,bank,asphalt,wood,leaf,...ridges,...far,posts,caps,marks,stones])o.layers.enable(7);
+  for(const o of [sky,water,bank,asphalt,...ridges,...far,posts,caps,marks,stones])o.layers.enable(7);
   // All three mirrors face backwards. Reprojecting the driver's forward
   // reflection there caused hard seams across the lake as the eye turned.
   // The fixed car rig lets them share one shallow rear-facing reflection.
@@ -666,7 +681,7 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
  let lastShade=0;
  let guided=0,braking=false,gasInput=0,brakeInput=0,external=false;
  let exitAction=()=>{};
- const sim=new Powertrain((cue,s)=>audio.transmission(cue,s,sim.rpm,sim.exhaust));
+ const sim=new Powertrain((cue,s)=>audio.transmission(cue,s,sim.rpm,sim.exhaust,sim.combustion));
  const climate=new Conditions();
  const water=new Droplets((up,seconds,wet)=>audio.sweep(up,seconds,wet));
  let illumination:ReturnType<typeof roadIllumination>;
@@ -677,12 +692,18 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
   water.reset(climate.rain,speed,dropScale());
  }
  function motion(){return {active,speed,gear,rpm,scenic,external,paused,gas:gasInput,brake:brakeInput,
+   station:active&&course?wrap(travel,course.length):0,combustion:sim.combustion,electric:sim.electric,regen:sim.regen,
    throttle:sim.throttle,load:sim.load,exhaust:sim.exhaust,cut:sim.cut,blip:sim.blip,
    engineBrake:sim.engineBrake,mode:vehicle.road.mode,rain:climate.rain,wet:climate.wet,tunnel:climate.tunnel};}
- function paddle(direction:1|-1){return sim.request(direction,vehicle.road.mode,true);}
+ function paddle(direction:1|-1,showcase=false){return sim.request(direction,vehicle.road.mode,true,showcase);}
  function shifting(){return !!sim.shift;}
  function brake(on:boolean){braking=on;if(on){pressed.clear();guide=null;pause(false);}}
- function viewpoint(id:string){setScenic(id==='scenic');external=id==='chase';}
+ function viewpoint(id:string){
+   const startYaw=clamp(lookX+autoYaw,-1.82,1.82),startPitch=lookY;
+   setScenic(id==='scenic');
+   glance=id==='leftGlass'?1:id==='rightGlass'?-1:0;
+   lookX=startYaw;lookY=startPitch;orient=true;
+ }
 
  // Auto showcase supplies normalized inputs to the same steering, audio and
  // vehicle integrator as the pedals. Returning to manual clears every input.
@@ -702,8 +723,9 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
  function pilot(gas:number,brake:number,turn:number,yaw=0){
   guide={gas,brake,turn};lookX=yaw;autoUntil=autoYaw=0;
  }
- function follow(time:number,yaw=0){
-  const {gas,brake,turn}=targetDrive(time,sim,vehicle.road,travel,climate.wet,offset,heading);
+ function splice(metres:number){if(active)travel+=metres;}
+ function follow(time:number,yaw=0,social=false){
+  const {gas,brake,turn}=targetDrive(time,sim,vehicle.road,travel,climate.wet,offset,heading,social);
   pilot(gas,brake,turn,yaw);
  }
  let rear:ReturnType<ReturnType<typeof circuit>['rearViews']>|undefined;
@@ -732,7 +754,7 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
  }
  const surface=document.querySelector('canvas')!;
  let lookX=0,lookY=0,autoYaw=0,autoUntil=0,side=1,previewUntil=0;
- let pinned=0,scenic=false;
+ let pinned=0,scenic=false,glance=0,orient=false;
  function setScenic(value:boolean){
    external=false;scenic=value;center();
    for(const id of ['liveScenic','scenic']){
@@ -749,7 +771,7 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
  document.querySelectorAll<HTMLButtonElement>('[data-pin]').forEach(b=>b.onclick=()=>pin(Number(b.dataset.pin)));
  let drag:{id:number,x:number,y:number}|null=null;
  el('livePin').onclick=()=>pin(pinned===0?1:pinned===1?-1:0);
- function center(){lookX=lookY=autoYaw=autoUntil=0;drag=null;}
+ function center(){glance=lookX=lookY=autoYaw=autoUntil=0;drag=null;orient=false;}
  function showWindow(name:string){
    if(!active||document.body.classList.contains('touring'))return;
    side=name==='windowL'?1:-1;
@@ -759,7 +781,7 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
  surface.addEventListener('pointerdown',e=>{
    if(!active||!e.isPrimary||e.button!==0)return;
    surface.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY};
-   lookX+=autoYaw;autoYaw=autoUntil=0;
+   lookX+=autoYaw;autoYaw=glance=0;orient=false;
  });
  surface.addEventListener('pointermove',e=>{
    if(!active||drag?.id!==e.pointerId)return;
@@ -783,7 +805,11 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
    label.hidden=false;
    label.style.left=x+'px';label.style.width=w+'px';label.style.height=h+'px';
    label.textContent=(side>0?'主驾':'副驾')+'车窗　'+Math.round((side>0?left:right)*100)+'%';
-   preview.position.set(side*1.68,.98,.12);preview.lookAt(side*.77,.915,.1);
+   // A glance through the moving glass from the same seat. Never
+   // mount the inset outside the car, including with the door open.
+   preview.position.copy(camera.position);
+   preview.lookAt(.343+side*.9,.834,.046);
+   preview.fov=side>0?65:39;
    preview.aspect=w/h;preview.updateProjectionMatrix();
    // This is the same instant as the main view. Reuse the sun map we just
    // rendered instead of drawing all of the trees a second time.
@@ -800,6 +826,7 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
  // shadows don't turn across a facade as the player steers around a bend.
  const daylight=new T.DirectionalLight(0xffdfb4,7.18);
  daylight.castShadow=true;
+ daylight.shadow.camera.layers.enable(10);
  daylight.shadow.mapSize.set(renderQuality.shadow,renderQuality.shadow);
  Object.assign(daylight.shadow.camera,{left:-38,right:38,top:37,bottom:-37,near:1,far:215});
  daylight.shadow.camera.updateProjectionMatrix();
@@ -857,7 +884,7 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
  display.position.set(.343,.792,.465);display.rotation.y=Math.PI;display.rotation.x=.28;
  scene.add(display);display.visible=false;
  function instruments(lights:number){
-  return panel.draw(speed,gear,rpm,lights,active?0:selfCheck,vehicle,active,active?climate.dark:0);
+  return panel.draw(speed,gear,rpm,lights,active?0:selfCheck,vehicle,active,active?climate.dark:0,sim.electric-sim.regen,sim.combustion);
  }
  let selfCheck=0,wasInside=false;
  let testPanel=false;
@@ -890,6 +917,12 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
   if(!document.body.classList.contains('roadPanel'))return;
   const q=vehicle.road,values=[q.mode,q.transmission,String(Math.round(100*q.time)),String(Math.round(100*q.rain)),q.wiper,vehicle.targets.lights?q.beam:'off'];
   for(const [i,input] of fields.entries())if(input.value!==values[i])input.value=values[i];
+  const direct=q.mode==='electric';
+  if(shiftField.disabled!==direct)shiftField.disabled=direct;
+  for(const id of ['gearDown','gearUp']){
+   const b=el(id) as HTMLButtonElement;
+   if(b.disabled!==direct)b.disabled=direct;
+  }
   const time=skyName(q.time),rain=values[3]+'%';
   if(timeField.nextElementSibling!.textContent!==time)timeField.nextElementSibling!.textContent=time;
   if(rainField.nextElementSibling!.textContent!==rain)rainField.nextElementSibling!.textContent=rain;
@@ -1031,7 +1064,7 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
   if(e.code==='Escape'){exitAction();return;}
   const r=vehicle.road;
   if(!e.repeat&&!(e.target instanceof HTMLSelectElement)){
-   const a=/^Digit[1-4]$/.test(e.code)?action('set_drive_mode',{mode:modes[Number(e.code.at(-1))-1]}):
+   const a=/^Digit[1-8]$/.test(e.code)?action('set_drive_mode',{mode:modes[Number(e.code.at(-1))-1]}):
     e.code==='KeyM'?action('set_transmission',{mode:r.transmission==='auto'?'manual':'auto'}):
     e.code==='KeyQ'||e.code==='KeyE'?action('shift_gear',{direction:e.code==='KeyE'?'up':'down'}):
     e.code==='KeyR'?action('set_wiper',{speed:wipers[(wipers.indexOf(r.wiper)+1)%wipers.length]}):
@@ -1075,9 +1108,13 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
   if(speed<.22&&!gas)rpm=vehicle.idleRPM;
   const station=wrap(travel,length),bore=zone(station);
   const {p,yaw,shade,gold}=pose(travel,offset);lastShade=shade;
+  if(!paused&&speed>2&&station>lastStation&&station-lastStation<9){
+   for(const s of deckJoints)if(lastStation<s&&station>=s)audio.expansion(speed);
+  }
   const onRoad=section(station);
   if(el('roadSection').textContent!==onRoad)el('roadSection').textContent=onRoad;
-  climate.advance(vehicle.road,station,paused?0:dt,document.body.classList.contains('touring'));
+  climate.advance(vehicle.road,station,paused?0:dt,document.body.dataset.reel==='social'?'social':
+   document.body.classList.contains('touring')?'cinematic':false);
   if(!paused&&!priming)water.advance(dt,vehicle.road.wiper,climate.rain,speed,climate.windStrength,dropScale());
   climate.windshieldWetness=water.water;
   blades(water.motor.position);
@@ -1122,13 +1159,17 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
   if(!paused)guided=T.MathUtils.damp(guided,steer*.84+assist*Math.min(1,speed*.17)*(1-Math.abs(steer)),10,dt);
   const rimAngle=columnAngle(guided);
   hands.finger(sim.finger,sim.reach,sim.pull,rimAngle);
-  hands.pose(rimAngle,scenic||external,seating.preferences.driver);
+  hands.pose(rimAngle,false,seating.preferences.driver);
+  if(orient){
+   lookX=T.MathUtils.damp(lookX,glance*1.28,5.85,dt);
+   lookY=T.MathUtils.damp(lookY,glance?.024:0,6,dt);
+  }
   previewUntil=Math.max(0,previewUntil-dt);autoUntil=Math.max(0,autoUntil-dt);if(speed>.15)autoUntil=0;
   autoYaw=T.MathUtils.damp(autoYaw,autoUntil>0?side*1.45-lookX:0,7,dt);
-  const roadCamera=external?'chase':scenic?'scenic':'inside';
+  const roadCamera=glance>0?'leftGlass':glance<0?'rightGlass':scenic?'scenic':'inside';
   if(document.body.dataset.roadCamera!==roadCamera){
    document.body.dataset.roadCamera=roadCamera;
-   el('roadAngle').textContent=external?'观景':scenic?'驾驶席':'车外';
+   el('roadAngle').textContent=glance>0?'右侧窗':glance<0?'看前方':'左侧窗';
   }
   const path=pose(travel+Math.min(29,6+.48*speed)).yaw-yaw;
   const aim=clamp(Math.atan2(Math.sin(path),Math.cos(path)),-.36,.36);
@@ -1145,21 +1186,24 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
   try{
    const roadDrawn=course.wetView.render(renderer,scene,camera,climate.wet,paused?0:dt,priming);
    if(bore.depth<58||priming)course.reflect(renderer,scene,camera,!!roadDrawn&&!priming);
-   rear?.update(camera,scenic||external,travel);
+   rear?.update(camera,false,travel);
   }finally{scene.matrixWorldAutoUpdate=auto;}
   optics.beam.value.copy(solarDirection).applyQuaternion(track.quaternion).normalize().multiplyScalar(1-.41*climate.dark-.32*climate.rainIntensity);
-  optics.drivingGlass.value=external||scenic?0:1;
+  optics.drivingGlass.value=1;
   optics.lampBrake.value=T.MathUtils.damp(optics.lampBrake.value,brake,18,dt);
   const listening=document.body.classList.contains('micLive');
   instruments(lights);readSelections();
   const speedText=String(Math.round(speed*3.6));if(el('speed').textContent!==speedText)el('speed').textContent=speedText;
-  const shiftLabel=(vehicle.road.transmission==='manual'?'M':'D')+gear;
+  const direct=vehicle.road.mode==='electric',usingMotor=direct||vehicle.road.mode==='hybrid'&&sim.combustion<.26;
+  const shiftLabel=direct?'EV':(vehicle.road.transmission==='manual'?'M':'D')+gear;
   const value=Math.round(speed*3.6)+' km/h   '+shiftLabel;
   if(el('readout').textContent!==value)el('readout').textContent=value;
   if(el('livePause').textContent!==(paused?'继续':'暂停'))el('livePause').textContent=paused?'继续':'暂停';
   if(el('gear').textContent!==shiftLabel)el('gear').textContent=shiftLabel;
-  const rev=String(Math.round(rpm/10)*10);if(el('rev').textContent!==rev)el('rev').textContent=rev;
-  const level=Math.round(rpm/85)+'%';if(el('tach').style.width!==level)el('tach').style.width=level;
+  const unit=usingMotor?(sim.regen>.12?'% REC':'% PWR'):'RPM';
+  if(el('revUnit').textContent!==unit)el('revUnit').textContent=unit;
+  const rev=String(usingMotor?Math.round(100*Math.max(sim.regen,sim.electric)):Math.round(rpm/10)*10);if(el('rev').textContent!==rev)el('rev').textContent=rev;
+  const level=(usingMotor?rev:Math.round(rpm/85))+'%';if(el('tach').style.width!==level)el('tach').style.width=level;
   const distanceText=(travel/1000).toFixed(2)+' km';
   if(el('distance').textContent!==distanceText)el('distance').textContent=distanceText;
   const lapText=String(Math.floor(travel/length)+1).padStart(2,'0');
@@ -1169,8 +1213,8 @@ export function testDrive(scene:T.Scene,camera:T.PerspectiveCamera,renderer:T.We
   if(el('carStatus').textContent!==carStatusText)el('carStatus').textContent=carStatusText;
   return true;
  }
- return {sim,climate,water,atmosphere,paddle,shifting,get course(){return course;},detail,quality:()=>shadowSize(daylight),motion,place,follow,releasePilot,direct:(fn?:()=>void)=>directRoad=fn,brake,dashboard,checkInstruments,camera:viewpoint,exit:(f:()=>void)=>exitAction=f,get active(){return active;},get motionEnabled(){return seating.preferences.feedback&&!calm.matches;},get distance(){return travel;},get steering(){return guided;},get wheelAngle(){return hands.angle;},toggle,update,draw,showWindow,inset,pilot,pin,setScenic,pause,reset,warm,prime,
-   stats:()=>({section:course?section(wrap(travel,course.length)):null,length:course?.length,climate:climate.snapshot(),rain:{...water.stats(),...rainfall.stats(),...airRain.stats(),crossings,reflection:course?.wetView.stats()},lightPass:illumination?.stroke,road:{...vehicle.road},powertrain:{load:sim.load,throttle:sim.throttle,acceleration:sim.acceleration,
+ return {sim,climate,water,atmosphere,paddle,shifting,get course(){return course;},detail,quality:()=>shadowSize(daylight),motion,place,splice,follow,releasePilot,direct:(fn?:()=>void)=>directRoad=fn,brake,dashboard,checkInstruments,camera:viewpoint,exit:(f:()=>void)=>exitAction=f,get active(){return active;},get motionEnabled(){return seating.preferences.feedback&&!calm.matches;},get distance(){return travel;},get steering(){return guided;},get view(){return glance>0?'leftGlass':glance<0?'rightGlass':scenic?'scenic':'inside';},get wheelAngle(){return hands.angle;},toggle,update,draw,showWindow,inset,pilot,pin,setScenic,pause,reset,warm,prime,
+   stats:()=>({section:course?section(wrap(travel,course.length)):null,length:course?.length,climate:climate.snapshot(),rain:{...water.stats(),...rainfall.stats(),...airRain.stats(),crossings,reflection:course?.wetView.stats()},lightPass:illumination?.stroke,road:{...vehicle.road},powertrain:{combustion:sim.combustion,electric:sim.electric,regen:sim.regen,load:sim.load,throttle:sim.throttle,acceleration:sim.acceleration,
       pull:sim.pull,reach:sim.reach,side:sim.finger,dial:sim.dial,feedback:sim.feedback,exhaust:sim.exhaust,cut:sim.cut,blip:sim.blip,
-      engineBrake:sim.engineBrake,shift:sim.shift&&{...sim.shift}},roadProbe:roadGloss.stats(),shade:lastShade,selfCheck,camera:{position:camera.position.toArray(),vfov:camera.fov,...seating.preferences},external,lens:lens.stats(),grips:hands.visible,finger:hands.stats(),wheel:hands.angle,scenic,mirrors:rear?.stats(),woodland:course?.stands.stats(),sky:course?.skyMaterial.uniforms.loaded.value,pinned,...audio.stats(),lookX,lookY,autoYaw,preview:!el('windowView').hidden,active,paused,speed,travel,offset,heading,gear,rpm})};
+      engineBrake:sim.engineBrake,shift:sim.shift&&{...sim.shift}},roadProbe:roadGloss.stats(),shade:lastShade,selfCheck,camera:{position:camera.position.toArray(),vfov:camera.fov,...seating.preferences},external,lens:lens.stats(),grips:hands.visible,finger:hands.stats(),wheel:hands.angle,scenic,mirrors:rear?.stats(),woodland:course?.stands.stats(),sky:course?.skyMaterial.uniforms.loaded.value,pinned,...audio.stats(),lookX,lookY,glance,autoYaw,preview:!el('windowView').hidden,active,paused,speed,travel,offset,heading,gear,rpm})};
 }

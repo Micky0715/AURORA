@@ -1,4 +1,4 @@
-import {bindComponent} from './ownership';
+import {PartRegistry} from './part-registry';
 import {startBrightness} from './instruments';
 import {level as qualityName,quality,setupQuality,shadowSize,resolution} from './quality';
 import {partLight} from './inspection';
@@ -12,6 +12,7 @@ import {exhibition} from './tour';
 import {refineHull,panelReflections,windowBuffer} from './optics';
 import {stillPass} from './refine';
 import {EXRLoader} from 'three/addons/loaders/EXRLoader.js';
+import {livePhoto} from './plate';
 import {fairPanels,photography,loadCavity,glazing} from './photography';
 import {explosion} from './explode';
 import {surfaceDetail,installDesigns} from './designs';
@@ -26,7 +27,7 @@ const canvas = document.querySelector('canvas')!;
 const V = T.Vector3;
 import {Vehicle,shutParts,keys,partNames as labels,partAction,action,configDefaults,movingPanels,type Part,type Action,type Reply} from './vehicle';
 const options = [
- ['车身漆面','paint',['赛车红 · Rosso Corsa','经典黄','冰川白','海湾蓝','石墨灰','曜石黑'],['cf0c0b','ffc400','f4f6f8','1654bb','687280','15161a']],
+ ['车身漆面','paint',['赛车红 · Rosso Corsa','经典黄','冰川白','海湾蓝','石墨灰','曜石黑','钛银'],['ce0b09','ffc400','f4f6f8','1654bb','687280','15161a','c3c7cd']],
  ['轮毂涂装','rim',['锻造银','钛灰','哑光黑','香槟金'],['a2a7ac','62666b','222329','ac8851']],
  ['制动卡钳','brakes',['摩德纳黄','赛道红','深灰','蓝色'],['ffbc00','e82129','45474b','247eed']],
  ['座椅内饰','seat',['炭黑','酒红','干邑棕','珍珠白'],['343539','871829','96542e','d7d0bf']],
@@ -95,7 +96,7 @@ async function setup(){
  studio.background=new T.Color(.105,.115,.14);
  const loader=new GLTFLoader();
  const [{scene:car},{scene:kit},{scene:gallery},{scene:route},{scene:finish},{scene:biome},{scene:meadow},{scene:grip},{scene:arbor}]=await Promise.all(
-   ['Berlinetta','Atelier','Gallery','Bosco','Silk','Grove','Meadow','Corsa','Arboretum'].map(name=>loader.loadAsync('./assets/'+name+'.glb')));
+   ['Berlinetta','Atelier','Gallery','Bosco','Silk','Grove','Meadow','Corsa3','Branch'].map(name=>loader.loadAsync('./assets/'+name+'.glb')));
  biome.add(meadow,arbor);
  const geo=(name:string)=>(gallery.getObjectByName(name) as T.Mesh).geometry;
  const flat=(name:string)=>geo(name).clone().rotateX(Math.PI/2);
@@ -172,20 +173,12 @@ async function setup(){
 
  scene.add(car);
  const panesAndLenses:T.MeshPhysicalMaterial[]=[];
- const parts=new Map<string,T.Group>();
- const pivot=(name:string,x:number,y:number,z:number,parent:T.Object3D=car)=>{
-   const group=new T.Group();group.name=name;group.position.set(x,y,z);
-   parent.add(group);parts.set(name,group);group.updateMatrixWorld(true);return group;
- };
- for(const side of ['L','R']){
-   const door=pivot('door'+side,side==='L'?.887:-.887,.62,.706);
-   pivot('window'+side,0,0,0,door);
- }
- pivot('front',0,.773,1.063);pivot('engine',0,1.09,-.783);
+ const registry=new PartRegistry(car);
+ const {parts,meshes:occluders}=registry;
  const colors:Record<string,T.MeshStandardMaterial[]>={paint:[],accent:[],rim:[],seat:[],brakes:[],detail:[]};
  const lenses:T.MeshStandardMaterial[]=[];
  const panes:T.Mesh[]=[];
- const occluders:T.Mesh[]=[];
+
  for(const obj of [...car.children]){
   if(!(obj instanceof T.Mesh))continue;
   const [part,id]=obj.name.split('_');
@@ -195,7 +188,7 @@ async function setup(){
   obj.material=material;
   obj.userData.part=part;
   // The front badge belongs to the fixed nose (z=2.26 to 2.32 m), beyond
-  // the 2.16 m lid edge. Keep it clickable without lifting it with the lid.
+  // the 2.16 m lid edge. It has no separate mechanical action.
 
   if(id==='21'||id==='22'){
    const paint=new T.MeshPhysicalMaterial({metalness:.24,roughness:.265,clearcoat:.85,clearcoatRoughness:.106,side:T.DoubleSide});
@@ -232,7 +225,7 @@ async function setup(){
    obj.material.userData.galleryOpacity=obj.material.opacity;
    panesAndLenses.push(obj.material);
    if(part.startsWith('window')){
-    panes.push(obj);obj.material.clippingPlanes=[new T.Plane(new V(0,1,0),-.783)];
+    panes.push(obj);
    }
   }else obj.castShadow=true;
   if(id==='6'||id==='8')rig.grille(obj,material);
@@ -240,6 +233,7 @@ async function setup(){
   else if(part==='rim')rig.fill(material,'alloy');
   else if((id==='2'||id==='3')&&part!=='seat')rig.fill(material,'carbon');
   if(part==='fixed'&&(id==='15'||id==='16'||id==='2'))rig.cockpit(material);
+  if(part==='fixed'&&!['21','22','23'].includes(id)&&material.isMeshStandardMaterial)rig.service(material);
   cockpitTrim(obj,part,id);
   if(id!=='23'&&obj.material.isMeshStandardMaterial)cavity?.apply(obj,obj.material);
   if(part==='lights'){
@@ -287,7 +281,7 @@ async function setup(){
   }else if(id==='21')extraVertices+=refineHull(obj);
   if(id==='23')obj.geometry.setAttribute('lensRest',obj.geometry.getAttribute('position').clone());
   if(part.startsWith('door')&&id==='21')doorInsert(obj);
-  bindComponent(obj,parts,occluders);
+  registry.bind(obj);
  }
  const atlas=panelReflections(renderer,parts);
  rig.link(atlas.uniforms);
@@ -348,6 +342,7 @@ async function setup(){
  };
  $('shut').onclick=closeAll;
  function updateParts(){
+  registry.apply(positions,spread);
   if(!spread)fill.intensity=.62*Math.max(positions.front,positions.engine);
   for(const k of keys){
    const amount=positions[k],button=switches.get(k)!;
@@ -361,18 +356,13 @@ async function setup(){
     optics.signals.value.set(vehicle.signalOn?positions.signalL:0,vehicle.signalOn?positions.signalR:0);
     for(const lens of lenses){lens.emissive.set(0xffffff);lens.emissiveMap=lens.map;lens.emissiveIntensity=1;}
    }else if(!group){continue;}
-   else if(k.startsWith('door'))group!.rotation.y=(k==='doorL'?-1:1)*amount*1.03;
    else if(k.startsWith('window')){
-    // Measured average |dx/dy| of both side panes = 0.674.
-    group!.position.y=-amount*.31;
-    group!.position.x=(k==='windowL'?1:-1)*(.206*amount+.008*amount*(1-amount));
-    group!.visible=amount<1;
     const glass=group!.children.find(o=>o instanceof T.Mesh) as T.Mesh|undefined;
     if(glass)for(const e of glass.children)if(!e.userData.overlay)(e as T.Mesh<T.BufferGeometry,T.MeshPhysicalMaterial>).material.opacity=.17+.615*T.MathUtils.smoothstep(amount,0,.12);
     if(sliders.has(k)&&document.activeElement!==sliders.get(k))sliders.get(k)!.value=String(Math.round(amount*100));
     if(k==='windowL')$('liveWindow').textContent=targets[k]===1?'主驾关窗':'主驾开窗';
     $(k+'Quick').textContent=(k==='windowL'?'主驾':'副驾')+(targets[k]===1?'关窗':'开窗');
-   }else group!.rotation.x=(k==='front'?-1:1)*amount*.77;
+   }
   }
  }
  const applyDesigns=installDesigns(car,kit,gallery,colors);
@@ -391,7 +381,12 @@ async function setup(){
   parent.append(section);
  }
  designButtons('seatDesign','座椅结构',['原车桶椅','横纹软垫','赛车束带'],$('interior'),'seats');
- function choose(key:string,index:number){
+ let paintFade=1;
+ const lastColors=new Map<T.MeshStandardMaterial,[T.Color,T.Color]>();
+ function choose(key:string,index:number,snap=false){
+  const blend=key==='paint'&&selected.paint!==index&&!snap&&
+    !matchMedia('(prefers-reduced-motion: reduce)').matches&&!$('startTour').hasAttribute('disabled');
+  lastColors.clear();paintFade=blend?0:1;
   selected[key]=index;
   applyDesigns(selected.wheelDesign,selected.seatDesign);
   if($('detail'))$('detail').hidden=selected.seatDesign===0;
@@ -405,15 +400,16 @@ async function setup(){
    const n=selected[id]||0;
    const color=id==='accent'&&n===1?options[0][3][selected.paint||0]:palette[n];
    colors[id].forEach(m=>{
-     m.color.set('#'+color);
+     if(blend&&(id==='paint'||id==='accent'&&n===1))lastColors.set(m,[m.color.clone(),new T.Color('#'+color)]);
+     else m.color.set('#'+color);
      if(id==='paint'){
        const paint=m as T.MeshPhysicalMaterial;
-       paint.metalness=[.192,.14,.27,.52,.63,.35][n];
-       paint.roughness=[.38,.34,.31,.29,.32,.26][n];
-       paint.specularIntensity=n===0?.12:.34;
+       paint.metalness=[.224,.17,.31,.52,.63,.35,.81][n];
+       paint.roughness=[.335,.34,.31,.29,.32,.26,.264][n];
+       paint.specularIntensity=n===0?.185:n===6?.66:.34;
        paint.clearcoat=n===2?.78:.94;
-       paint.clearcoatRoughness=n===4?.128:n===0?.087:n===5?.096:.107;
-       paint.envMapIntensity=n===0?.35:.72;
+       paint.clearcoatRoughness=n===4?.128:n===0?.108:n===5?.096:n===6?.143:.107;
+       paint.envMapIntensity=n===0?.415:n===6?.88:.72;
      }
    });
    const group=$(id);
@@ -472,8 +468,20 @@ async function setup(){
    if(!value)orbit(false);
    frame();
  }
- $('leaveShow').onclick=()=>present(false);
- $('present').onclick=()=>present(true);
+ let studioFull=false;
+ function fullscreen(value:boolean){
+  present(value);
+  if(value&&document.fullscreenEnabled&&!document.fullscreenElement){
+    studioFull=true;void document.documentElement.requestFullscreen().catch(()=>studioFull=false);
+  }else if(!value&&studioFull&&document.fullscreenElement){
+    studioFull=false;void document.exitFullscreen().catch(()=>{});
+  }
+ }
+ document.addEventListener('fullscreenchange',()=>{
+  if(studioFull&&!document.fullscreenElement){studioFull=false;if(show&&!drive.active)present(false);}
+ });
+ $('leaveShow').onclick=()=>fullscreen(false);
+ $('present').onclick=()=>fullscreen(true);
  $('liveDrive').onclick=()=>$('drive').click();
  $('livePause').onclick=()=>$('pause').click();
  $('liveWindow').onclick=()=>$('windowLQuick').click();
@@ -481,8 +489,9 @@ async function setup(){
  $('liveVoice').onclick=()=>voice();
  window.addEventListener('keydown',e=>{
    if(document.querySelector('dialog[open]')||e.repeat||e.metaKey||e.ctrlKey||e.altKey||e.target instanceof HTMLSelectElement)return;
-   if(e.code==='KeyF')present(!show);
-   else if(e.code==='Escape'&&show&&!drive.active)present(false);
+   if(drive.active||tour.running||e.target instanceof HTMLInputElement||e.target instanceof HTMLTextAreaElement)return;
+   if(e.code==='KeyF')fullscreen(!show);
+   else if(e.code==='Escape'&&show&&!drive.active)fullscreen(false);
    else if(!drive.active&&e.code==='KeyR')$('orbit').click();
 
  });
@@ -720,14 +729,24 @@ camera.fov=T.MathUtils.lerp(oldFov,fov,u);camera.updateProjectionMatrix();
     const side=id==='windowL'?1:-1;
     if(!inside && camera.position.x*side<.15)return false;
     if(h.object.userData.proxy)return positions[id]>.03;
-    return h.object.parent!.visible&&h.point.y>beltLine(h.object.worldToLocal(h.point.clone()).z);
+    const p=h.object.worldToLocal(h.point.clone());
+    return h.object.parent!.visible&&p.y+h.object.parent!.position.y>beltLine(p.z);
    }
    return true;
   });
   if(hit?.object.userData.part==='glass'&&Math.abs(hit.point.z)>1.55&&!spread)return hit.point.z>0?'lights':'tail';
   return hit?.object.userData.part;
  }
- let gesture:PointerEvent|null=null,pickingReady=false;
+ const plate=livePhoto(canvas,()=>{
+  stopMotion();cancelVoice();menu('');frame();dirty=true;
+ },()=>tour.running||drive.active||show||!pickingReady);
+ let gesture:PointerEvent|null=null,pickingReady=false,tap=0;
+ let previousTap={x:0,y:0,at:-1e3};
+ canvas.addEventListener('dblclick',e=>{
+   if(!pickingReady||drive.active||tour.running||plate.active||e.button!==0)return;
+   window.clearTimeout(tap);previousTap.at=-1e3;gesture=null;
+   menu('');shot('front');
+ });
  canvas.onpointerdown=e=>{gesture=pickingReady&&e.isPrimary&&e.button===0?e:null};
  canvas.onpointermove=e=>{
   if(!pickingReady)return;
@@ -737,12 +756,23 @@ camera.fov=T.MathUtils.lerp(oldFov,fov,u);camera.updateProjectionMatrix();
  canvas.onpointercancel=()=>gesture=null;
  canvas.onpointerup=e=>{
   if(!gesture||gesture.pointerId!==e.pointerId)return;
-  gesture=null;const part=pick(e);
+  gesture=null;
+  if(drive.active||tour.running||plate.active)return;
+  const part=pick(e);
+  const now=performance.now(),x=e.clientX,y=e.clientY;
+  if(now-previousTap.at<288&&Math.hypot(previousTap.x-x,previousTap.y-y)<9){
+    window.clearTimeout(tap);previousTap.at=-1e3;menu('');shot('front');return;
+  }
+  previousTap={at:now,x,y};
+  const original=targets[part],state=spread;
+  tap=window.setTimeout(()=>{
+  if(drive.active||tour.running||plate.active||state!==spread||targets[part]!==original)return;
   if(spread){
     if(part)dispatch(action('focus_component',{part}));else inspect.mark('',false);
     return;
   }
   if(keys.includes(part)){command(part,targets[part]?0:1);document.querySelector<HTMLButtonElement>('[data-tab=parts]')!.click();}
+  },290);
  };
  // Snapshot the controls, not just the preset name. A visitor may have
  // orbited, zoomed, set a partial window, or left the car half disassembled.
@@ -767,11 +797,11 @@ camera.fov=T.MathUtils.lerp(oldFov,fov,u);camera.updateProjectionMatrix();
  $('blip').onclick=()=>dispatch([action('start_engine'),action('rev_engine')]);
 
  drive.direct(()=>{if(director.cue)director.apply();});
- const currentView=()=>drive.active?drive.motion().scenic?'scenic':drive.motion().external?'chase':'inside':view;
+ const currentView=()=>drive.active?drive.view:view;
  vehicle.connect({
   motion:drive.motion,paddle:drive.paddle,shifting:drive.shifting,view:currentView,settled:()=>!flight,stopCamera:stopMotion,
   camera:(id,snap)=>{if(drive.active)drive.camera(id);else shot(id,!snap);},
-  spread:()=>spread,explode:setSpread,focus:name=>inspect.mark(name,true),paint:choose,
+  spread:()=>spread,explode:setSpread,focus:name=>inspect.mark(name,true),paint:choose,paintDone:()=>paintFade===1,
   part:(k,to)=>{
    const slider=sliders.get(k);
    if(slider)slider.value=String(Math.round(to*100));
@@ -803,8 +833,7 @@ camera.fov=T.MathUtils.lerp(oldFov,fov,u);camera.updateProjectionMatrix();
  drive.exit(()=>void switchDrive());
  const tour=exhibition({
   drive,camera:director,audio,vehicle,assistant,notice,refresh:()=>{updateParts();frame();},
-  voice:()=>voice(),manual:()=>{cabinUI.intro();cabinUI.wake();},hand:ownsScreen=>cabinUI.adopt(ownsScreen),
-  suggest:text=>{void mic.submit(text,'recommendation');},
+  photo:on=>plate.showcase(on),
   highlight:name=>{inspect.mark(name,false);},
   light:(level,scan,brand,day)=>{
    rig.sweep.value=scan;wordmark=brand;optics.welcome.value=day;
@@ -908,7 +937,7 @@ camera.fov=T.MathUtils.lerp(oldFov,fov,u);camera.updateProjectionMatrix();
  document.addEventListener('visibilitychange',wake);
  function standby(now:number,dt:number){
    if(tour.running||drive.active){lastInput=now;rest=arc=decelerate=0;studioBody.classList.remove('resting');return;}
-   if(spread||inside||view!=='front'||orbiting||flight||gesture||reduced.matches||
+   if(plate.active||spread||inside||view!=='front'||orbiting||flight||gesture||reduced.matches||
      document.hidden||studioBody.dataset.tool||show||photos.open||assistant.busy||vehicle.data.pending||
      !$('speech').hidden||!$('cutList').hidden||controls.getDistance()<6.2){
      lastInput=now;
@@ -939,6 +968,12 @@ camera.fov=T.MathUtils.lerp(oldFov,fov,u);camera.updateProjectionMatrix();
   if(tour.paused&&!dirty)return;
   const dt=tour.paused?0:elapsed;
   const moving=vehicle.step(dt);
+  if(paintFade<1){
+   paintFade=Math.min(1,paintFade+dt/208);
+   for(const [mat,[from,to]] of lastColors)mat.color.lerpColors(from,to,T.MathUtils.smoothstep(paintFade,0,1));
+   if(paintFade===1){lastColors.clear();atlas.mark();}
+   dirty=true;
+  }
   standby(now,dt);
   const powerButton=$('power') as HTMLButtonElement;
   if(powerButton.dataset.state!==vehicle.power){
@@ -959,7 +994,7 @@ camera.fov=T.MathUtils.lerp(oldFov,fov,u);camera.updateProjectionMatrix();
    const fov=wideAngle(camera.aspect);
    if(Math.abs(camera.fov-fov)>.00001){camera.fov=fov;camera.updateProjectionMatrix();}
   }
-  logo.visible=wordmark&&!drive.active&&!inside&&view!=='wheel'&&spread<.02;
+  logo.visible=wordmark&&!plate.active&&!drive.active&&!inside&&view!=='wheel'&&spread<.02;
   logo.material.uniforms.top.value=Math.min(.474,.325*camera.aspect);
 
   if(drive.dashboard(inside&&!spread,dt/1000,positions.lights,view==='inside',column))dirty=true;
@@ -989,7 +1024,7 @@ camera.fov=T.MathUtils.lerp(oldFov,fov,u);camera.updateProjectionMatrix();
   }
   if(!tour.paused){
    const motion=drive.motion();
-   const cabinNow=motion.active?!motion.scenic&&!motion.external:inside;
+   const cabinNow=motion.active||inside;
 
    audio.update(vehicle,motion,cabinNow,Math.sin(controls.getAzimuthalAngle())*.44);
   }
@@ -1001,6 +1036,10 @@ camera.fov=T.MathUtils.lerp(oldFov,fov,u);camera.updateProjectionMatrix();
    if(!drive.active&&!photos.open&&!document.hidden&&!gesture){
     refining=true;
     try{windows.begin(!inside);still.step(now);}finally{refining=false;}
+    if(plate.pending){
+     if(still.present())plate.capture();
+     else if(plate.late){renderer.render(scene,camera);plate.capture();}
+    }
    }
    return;
   }
@@ -1009,6 +1048,7 @@ camera.fov=T.MathUtils.lerp(oldFov,fov,u);camera.updateProjectionMatrix();
   if(moving)renderer.shadowMap.needsUpdate=true;
   if(moving)updateParts();
   lamps(positions.lights,drive.active,spread,vehicle.road.beam==='high');
+  rig.lids.value.set(positions.front*(1-spread),positions.engine*(1-spread),spread);
   if(cavity)cavity.weight.value=(inside?.26:1)*(1-.92*spread)*(1-.34*Math.max(positions.doorL,positions.doorR,positions.front,positions.engine));
   windows.begin(!inside);
   const refreshShadow=renderer.shadowMap.needsUpdate;
@@ -1017,6 +1057,7 @@ camera.fov=T.MathUtils.lerp(oldFov,fov,u);camera.updateProjectionMatrix();
   dirty=false;
   if(drive.active)drive.draw();else renderer.render(scene,camera);
   if(drive.active)drive.inset(renderer,positions.windowL,positions.windowR);
+  else if(plate.late)plate.capture();
  });
  pickingReady=true;$('loading').hidden=true;performance.mark('aurora-controls');
  window.removeEventListener('keydown',protectKeys,true);

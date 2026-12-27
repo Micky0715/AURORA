@@ -1,0 +1,138 @@
+[
+ {
+  "case": "actuators",
+  "exec": "node tests/actuators.mjs",
+  "elapsedMs": 1089,
+  "exit": 0,
+  "stdout": "PASS co-directed tail/headlight, window ownership and independent cancellation\nPASS 3 assembly cancellations, exact endpoints and partial position\nPASS 12 cycles · full closure, mid-stroke override, intact mirror side, power lamps, total cancellation, invalid arguments 23\n",
+  "stderr": ""
+ },
+ {
+  "case": "hinges",
+  "exec": "node tests/hinges.mjs",
+  "elapsedMs": 1862,
+  "exit": 0,
+  "stdout": "Paddle lettering {\n  pairs: 114608,\n  poses: 104,\n  fixedError: 0,\n  strokeError: 6.043678205114311e-8,\n  spreadError: 1.526732217455029e-7\n}\n{\n  files: [\n    {\n      name: 'Berlinetta',\n      nodes: 64,\n      meshes: 64,\n      materials: 28,\n      skins: 0,\n      clips: 0\n    },\n    {\n      name: 'Silk',\n      nodes: 9,\n      meshes: 9,\n      materials: 0,\n      skins: 0,\n      clips: 0\n    }\n  ],\n  batches: 80,\n  loose: 0,\n  drift: 0,\n  joints: 4,\n  faceCount: 215622,\n  anchorError: 0,\n  record: [\n    { id: 'doorL', moved: 12 },\n    { id: 'doorR', moved: 13 },\n    { id: 'front', moved: 6 },\n    { id: 'engine', moved: 4 },\n    { id: 'windowR', moved: 1 },\n    { id: 'windowL', moved: 1 }\n  ],\n  cycles: 80,\n  letters: {\n    pairs: 114608,\n    poses: 104,\n    fixedError: 0,\n    strokeError: 6.043678205114311e-8,\n    spreadError: 1.526732217455029e-7\n  }\n}\n",
+  "stderr": ""
+ },
+ {
+  "case": "roots",
+  "exec": "node tests/roots.mjs",
+  "elapsedMs": 9941,
+  "exit": 0,
+  "stdout": "{\"trees\":12930,\"near\":4031,\"sampled\":186,\"maxGround\":4.618527782440651e-14,\"maxInstance\":0.000015258306916621223,\"submitted\":47241,\"route\":1737.8918787955727,\"report\":[{\"detail\":4,\"speed\":20,\"checked\":2342490,\"peak\":948,\"maxDelta\":0.021171274414332752},{\"detail\":4,\"speed\":60,\"checked\":781854,\"peak\":948,\"maxDelta\":0.0634177232568166},{\"detail\":4,\"speed\":120,\"checked\":391095,\"peak\":948,\"maxDelta\":0.12662278077517508},{\"detail\":2,\"speed\":20,\"checked\":1967031,\"peak\":793,\"maxDelta\":0.027301163938155848},{\"detail\":2,\"speed\":60,\"checked\":656297,\"peak\":793,\"maxDelta\":0.08165688751376632},{\"detail\":2,\"speed\":120,\"checked\":328352,\"peak\":793,\"maxDelta\":0.1623168366260651},{\"detail\":0,\"speed\":20,\"checked\":1617482,\"peak\":682,\"maxDelta\":0.035603251809786185},{\"detail\":0,\"speed\":60,\"checked\":539718,\"peak\":682,\"maxDelta\":0.10602202122775828},{\"detail\":0,\"speed\":120,\"checked\":269920,\"peak\":682,\"maxDelta\":0.2115508146625169}]}\n",
+  "stderr": ""
+ },
+ {
+  "case": "surface",
+  "exec": "node tests/surface.mjs",
+  "elapsedMs": 1116,
+  "exit": 0,
+  "stdout": "{\n  length: 1737.8918787955727,\n  survey: {\n    sites: { trees: 311, minimumCentreToAsphaltEdge: 1.4829021759858625 },\n    upper: { trees: 4353, minimumCentreToAsphaltEdge: 3.5737800285547774 },\n    near: { trees: 3241, minimumCentreToAsphaltEdge: 3.5737800285547774 }\n  },\n  road: {\n    curvature: 0.02052077574401222,\n    maxGrade: 0.08190036083844499,\n    maxChord: 0.25083708226123563,\n    maxJoin: 0.00006751492096453778,\n    startToEnd: 0\n  }\n}\n",
+  "stderr": ""
+ },
+ {
+  "case": "grip",
+  "exec": "node tests/grip.mjs",
+  "elapsedMs": 32799,
+  "exit": 0,
+  "stdout": "[\n {\n  \"side\": 1,\n  \"positions\": 7345,\n  \"restMm\": [\n   10.2485,\n   13.6406\n  ],\n  \"sweepCrossings\": 0,\n  \"unfoldHeightMm\": [\n   43.1758,\n   67.9619\n  ],\n  \"uncorrectedMm\": [\n   -6.2422,\n   1.7677\n  ],\n  \"correctedMm\": [\n   -0.1049,\n   0.3279\n  ],\n  \"loadMm\": [\n   -0.0868,\n   -0.0225\n  ],\n  \"pressedMm\": [\n   -0.0681,\n   -0.0368\n  ],\n  \"compensationMm\": [\n   -1.82,\n   6.19\n  ]\n },\n {\n  \"side\": -1,\n  \"positions\": 7345,\n  \"restMm\": [\n   10.0773,\n   13.5923\n  ],\n  \"sweepCrossings\": 0,\n  \"unfoldHeightMm\": [\n   43.1758,\n   67.9619\n  ],\n  \"uncorrectedMm\": [\n   -5.8915,\n   1.7986\n  ],\n  \"correctedMm\": [\n   -0.1845,\n   0.6402\n  ],\n  \"loadMm\": [\n   -0.1027,\n   -0.0023\n  ],\n  \"pressedMm\": [\n   -0.0655,\n   -0.0374\n  ],\n  \"compensationMm\": [\n   -1.845,\n   5.84\n  ]\n }\n]\n",
+  "stderr": ""
+ },
+ {
+  "case": "shift3",
+  "exec": "node tests/shift3.mjs",
+  "elapsedMs": 864,
+  "exit": 0,
+  "stdout": "PASS 40 paddle traces and automatic separation\n",
+  "stderr": ""
+ },
+ {
+  "case": "powertrain",
+  "exec": "node tests/powertrain.mjs",
+  "elapsedMs": 547,
+  "exit": 0,
+  "stdout": "comfort 3s/6s/12s km/h 45.99 84.23 134.89 first shift 5284 rpm, distance 262.9 m\nsport 3s/6s/12s km/h 61.83 107.73 159.07 first shift 6647 rpm, distance 328.67 m\nrace 3s/6s/12s km/h 68.67 117.16 169.52 first shift 7499 rpm, distance 354.93 m\nwet 3s/6s/12s km/h 35.02 66.7 109.35 first shift 4353 rpm, distance 205.52 m\nhybrid 3s/6s/12s km/h 52.58 94.62 145.81 first shift 5717 rpm, distance 290.67 m\nperformance 3s/6s/12s km/h 65.44 112.88 165.65 first shift 6995 rpm, distance 342.92 m\nqualifying 3s/6s/12s km/h 76.53 128.54 180.34 first shift 7719 rpm, distance 385.29 m\n[\n  [ 'contact', 4, 0.125, -1, 1 ],\n  [ 'blip', 4, 0.125, -1, 1 ],\n  [ 'engage', 3, 0.125, -1, 1 ],\n  [ 'release', 3, 0.3583, -1, 0 ],\n  [ 'contact', 3, 0.7917, 1, -1 ],\n  [ 'engage', 4, 0.7917, 1, -1 ],\n  [ 'release', 4, 1.025, 1, 0 ]\n]\nPASS\n",
+  "stderr": ""
+ },
+ {
+  "case": "gearbox",
+  "exec": "node tests/gearbox.mjs",
+  "elapsedMs": 467,
+  "exit": 0,
+  "stdout": "comfort automatic 2 3 4 5 6 5 4 3 2 1 0.3 2083\nsport automatic 2 3 4 5 6 5 4 3 2 1 0.1833 2853\nrace automatic 2 3 4 5 4 3 2 1 0.125 3331\nwet automatic 2 3 4 5 6 5 4 3 2 1 0.35 1762\nhybrid automatic 2 3 4 5 6 5 4 3 2 1 0.2417 2299\nperformance automatic 2 3 4 5 4 3 2 1 0.1583 2955\nqualifying automatic 2 3 4 5 4 3 2 1 0.1083 3583\nManual 2 3 4 5 6 7 8 7 6 5 4 3 2 1\n",
+  "stderr": ""
+ },
+ {
+  "case": "modes3",
+  "exec": "node tests/modes3.mjs",
+  "elapsedMs": 505,
+  "exit": 0,
+  "stdout": "30 electric 31.802 94.559 direct\n30 hybrid 52.578 145.813 5717\n30 performance 65.437 165.652 6995\n30 qualifying 76.533 180.342 7719\n60 electric 31.802 94.559 direct\n60 hybrid 52.578 145.813 5717\n60 performance 65.437 165.652 6995\n60 qualifying 76.533 180.342 7719\n120 electric 31.802 94.559 direct\n120 hybrid 52.578 145.813 5717\n120 performance 65.437 165.652 6995\n120 qualifying 76.533 180.342 7719\nPASS electric torque, shift gates, energy source, braking, transitions, road profiles and language\n",
+  "stderr": ""
+ },
+ {
+  "case": "weather",
+  "exec": "node tests/weather.mjs",
+  "elapsedMs": 5539,
+  "exit": 0,
+  "stdout": "{\n  vertices: 496,\n  samples: 18291,\n  rms_mm: 0.3313886187126808,\n  centreline_spacing_mm: 37.43992691797658,\n  min_vertical_gap_mm: 0.2733486384521866,\n  max_vertical_gap_mm: 2.1785650215216945\n}\n{ off: 0, intermittent: 6, low: 17, high: 28, auto: 25 }\n[\n  [\n    28,\n    1651,\n    0.08219473314164372,\n    0.9781265310273386,\n    2460,\n    13238,\n    4395,\n    5902,\n    5264,\n    86766,\n    0.5485809724604275,\n    11,\n    0.1484496723742878\n  ],\n  [\n    28,\n    1651,\n    0.08764257624393812,\n    0.9788380767020618,\n    2469,\n    13184,\n    4461,\n    5872,\n    5324,\n    84909,\n    0.552405989577162,\n    11,\n    0.18428526253208743\n  ],\n  [\n    28,\n    1651,\n    0.09042003641043816,\n    0.9791901973689524,\n    2488,\n    13235,\n    4407,\n    5859,\n    5368,\n    86147,\n    0.552798424895561,\n    11,\n    0.16541866682404877\n  ]\n]\n",
+  "stderr": ""
+ },
+ {
+  "case": "route",
+  "exec": "node tests/route.mjs",
+  "elapsedMs": 644,
+  "exit": 0,
+  "stdout": "long 60 { bridge: 77.83, land: 87.23, in: 96.93, out: 106.413 } to 1640 gears 2 3 4 3 4 5 4 5 6\nlong 20 { bridge: 77.83, land: 87.23, in: 96.93, out: 106.38 } to 1641 gears 2 3 4 3 4 5 4 5 6\nlong 30 { bridge: 77.83, land: 87.23, in: 96.93, out: 106.397 } to 1641 gears 2 3 4 3 4 5 4 5 6\nlong 120 { bridge: 77.838, land: 87.238, in: 96.938, out: 106.413 } to 1640 gears 2 3 4 3 4 5 4 5 6\nlong [\n  0.016, 0.033,\n   0.05, 0.019,\n   0.01,  0.08,\n  0.014\n] { bridge: 77.832, land: 87.239, in: 96.924, out: 106.36 } to 1641 gears 2 3 4 3 4 5 4 5 6\nteaser 60 { in: 1.033 } to 1130 gears 5\nteaser 20 { in: 1 } to 1131 gears 5\nteaser 30 { in: 1.033 } to 1131 gears 5\nteaser 120 { in: 1.033 } to 1130 gears 5\nteaser [\n  0.016, 0.033,\n   0.05, 0.019,\n   0.01,  0.08,\n  0.014\n] { in: 0.96 } to 1130 gears 5\nlake 60 { land: 23.903, in: 31.253, out: 34.587 } to 1643 gears 5 4 5\nlake 20 { land: 23.87, in: 31.27, out: 34.57 } to 1644 gears 5 4 5\nlake 30 { land: 23.887, in: 31.253, out: 34.587 } to 1644 gears 5 4 5\nlake 120 { land: 23.903, in: 31.262, out: 34.587 } to 1643 gears 5 4 5\nlake [\n  0.016, 0.033,\n   0.05, 0.019,\n   0.01,  0.08,\n  0.014\n] { land: 23.834, in: 31.254, out: 34.584 } to 1644 gears 5 4 5\n",
+  "stderr": ""
+ },
+ {
+  "case": "adjustments",
+  "exec": "node tests/adjustments.mjs",
+  "elapsedMs": 470,
+  "exit": 0,
+  "stdout": "81 unit checks passed. No audio was recognized in this test.\n",
+  "stderr": ""
+ },
+ {
+  "case": "mandarin",
+  "exec": "node tests/mandarin.mjs",
+  "elapsedMs": 589,
+  "exit": 0,
+  "stdout": "{\n  mode: 'text · real planner and actuator scheduler · isolated scene port',\n  count: 234,\n  categories: {\n    '基础': 34,\n    '同义': 40,\n    '比例': 18,\n    '上下文': 34,\n    '复合': 13,\n    '模糊': 7,\n    '约束': 10,\n    '异常': 78\n  },\n  intent: 234,\n  tool: 234,\n  arguments: 234,\n  allowed: 145,\n  achieved: 145,\n  blocked: 6,\n  blockedExpected: 6,\n  passed: 234\n}\n",
+  "stderr": ""
+ },
+ {
+  "case": "dialogue-v2",
+  "exec": "node tests/dialogue-v2.mjs",
+  "elapsedMs": 516,
+  "exit": 0,
+  "stdout": "{\n  count: 194,\n  intent: 194,\n  tool: 194,\n  args: 194,\n  pass: 194,\n  controllerMedianMs: 0.0577,\n  decodeMedianMs: undefined,\n  decodeP95Ms: undefined\n}\n",
+  "stderr": ""
+ },
+ {
+  "case": "language3",
+  "exec": "node tests/language3.mjs",
+  "elapsedMs": 354,
+  "exit": 0,
+  "stdout": "{ cases: 43, passed: 43, wrong: 0 }\n",
+  "stderr": ""
+ },
+ {
+  "case": "voice-summary",
+  "exec": "node tests/voice-summary.mjs",
+  "elapsedMs": 225,
+  "exit": 0,
+  "stdout": "Grouping, skipped rows, confirmations, privacy and latency checked. No ASR input.\n",
+  "stderr": ""
+ },
+ {
+  "case": "export-spec",
+  "exec": "node tests/export-spec.mjs",
+  "elapsedMs": 375,
+  "exit": 0,
+  "stdout": "full 115 12 chapters, 45 events, 13 lines\nquick 38 10 chapters, 29 events, 9 lines\n30 tools exported.\n",
+  "stderr": ""
+ }
+]

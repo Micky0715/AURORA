@@ -1,0 +1,3061 @@
+{
+ "cinematic": {
+  "edition": "cinematic",
+  "fps": 60,
+  "n": 6900,
+  "clock": "87e9d8a849e2838a66ad55a869d9e45d70efa5e9b269ace6606bbe1c38388a38",
+  "recipe": "6a8c47968b9d4800cfaf25f7f5ecb6bceaa982c983b8afa6378fc8cbd7786529",
+  "wallSeconds": 1100.1879999999983,
+  "browser": "159.0.4402.78",
+  "microphones": 0,
+  "memoryPause": 2.0309999999990396,
+  "resumedFrames": 0,
+  "joins": [],
+  "retries": [],
+  "recordedDialogue": [
+   "open3",
+   "yes",
+   "down3",
+   "fancy",
+   "try",
+   "red3",
+   "split3",
+   "join3",
+   "ride3",
+   "go",
+   "power3",
+   "perform",
+   "dark3"
+  ],
+  "audioEvents": {
+   "Score90": 2,
+   "ignis": 1,
+   "speech/open3": 1,
+   "latch": 6,
+   "unseal": 7,
+   "speech/yes": 1,
+   "speech/down3": 1,
+   "liftStart": 4,
+   "liftEnd": 4,
+   "thunk": 4,
+   "speech/fancy": 1,
+   "tick": 4,
+   "speech/try": 1,
+   "speech/red3": 1,
+   "tock": 2,
+   "speech/split3": 1,
+   "speech/join3": 1,
+   "speech/ride3": 1,
+   "speech/go": 1,
+   "insideClose": 1,
+   "buckle": 1,
+   "starter": 1,
+   "paddle": 9,
+   "shiftUp": 7,
+   "speech/power3": 1,
+   "joint": 8,
+   "speech/perform": 1,
+   "shiftDown": 2,
+   "speech/dark3": 1,
+   "wipeUp": 9,
+   "servo": 18,
+   "wipeBack": 9,
+   "splash": 5
+  },
+  "clipped": 0,
+  "live": 0,
+  "logs": [
+   {
+    "time": 0,
+    "id": "chapter",
+    "note": "wake"
+   },
+   {
+    "time": 0.083,
+    "id": "chime",
+    "note": "begin"
+   },
+   {
+    "time": 0.083,
+    "id": "chime",
+    "note": "done · chime"
+   },
+   {
+    "time": 0.483,
+    "id": "dawn",
+    "note": "begin"
+   },
+   {
+    "time": 1.15,
+    "id": "beam",
+    "note": "begin"
+   },
+   {
+    "time": 1.267,
+    "id": "dawn",
+    "note": "done · set_drl"
+   },
+   {
+    "time": 1.967,
+    "id": "beam",
+    "note": "done · set_headlights"
+   },
+   {
+    "time": 5,
+    "id": "chapter",
+    "note": "design"
+   },
+   {
+    "time": 9.833,
+    "id": "dipped",
+    "note": "begin"
+   },
+   {
+    "time": 10.183,
+    "id": "dipped",
+    "note": "done · set_headlights"
+   },
+   {
+    "time": 13,
+    "id": "chapter",
+    "note": "interaction"
+   },
+   {
+    "time": 13.05,
+    "id": "open3",
+    "note": "begin"
+   },
+   {
+    "time": 13.05,
+    "id": "speech",
+    "note": "open3"
+   },
+   {
+    "time": 15.967,
+    "id": "open3",
+    "note": "done · 两侧车门已打开"
+   },
+   {
+    "time": 16.083,
+    "id": "yes",
+    "note": "begin"
+   },
+   {
+    "time": 16.083,
+    "id": "speech",
+    "note": "yes"
+   },
+   {
+    "time": 16.083,
+    "id": "yes",
+    "note": "done · 好。"
+   },
+   {
+    "time": 17.367,
+    "id": "down3",
+    "note": "begin"
+   },
+   {
+    "time": 17.367,
+    "id": "speech",
+    "note": "down3"
+   },
+   {
+    "time": 20.117,
+    "id": "down3",
+    "note": "done · 两侧车窗已打开"
+   },
+   {
+    "time": 20.5,
+    "id": "raise",
+    "note": "begin"
+   },
+   {
+    "time": 21.967,
+    "id": "raise",
+    "note": "done · set_window"
+   },
+   {
+    "time": 22.133,
+    "id": "close",
+    "note": "begin"
+   },
+   {
+    "time": 23.133,
+    "id": "close",
+    "note": "done · set_door"
+   },
+   {
+    "time": 24,
+    "id": "chapter",
+    "note": "service"
+   },
+   {
+    "time": 24.5,
+    "id": "frunk",
+    "note": "begin"
+   },
+   {
+    "time": 25.517,
+    "id": "frunk",
+    "note": "done · set_cover"
+   },
+   {
+    "time": 27.45,
+    "id": "hood",
+    "note": "begin"
+   },
+   {
+    "time": 28.467,
+    "id": "hood",
+    "note": "done · set_cover"
+   },
+   {
+    "time": 30.883,
+    "id": "stow",
+    "note": "begin"
+   },
+   {
+    "time": 31.75,
+    "id": "stow",
+    "note": "done · set_cover"
+   },
+   {
+    "time": 32.217,
+    "id": "seal",
+    "note": "begin"
+   },
+   {
+    "time": 33.083,
+    "id": "seal",
+    "note": "done · set_cover"
+   },
+   {
+    "time": 34,
+    "id": "chapter",
+    "note": "finish"
+   },
+   {
+    "time": 34.033,
+    "id": "fancy",
+    "note": "begin"
+   },
+   {
+    "time": 34.033,
+    "id": "speech",
+    "note": "fancy"
+   },
+   {
+    "time": 36.567,
+    "id": "fancy",
+    "note": "done · 已切换至钛银"
+   },
+   {
+    "time": 36.65,
+    "id": "try",
+    "note": "begin"
+   },
+   {
+    "time": 36.65,
+    "id": "speech",
+    "note": "try"
+   },
+   {
+    "time": 36.65,
+    "id": "try",
+    "note": "done · 试试这个。"
+   },
+   {
+    "time": 39.033,
+    "id": "red3",
+    "note": "begin"
+   },
+   {
+    "time": 39.033,
+    "id": "speech",
+    "note": "red3"
+   },
+   {
+    "time": 40.517,
+    "id": "red3",
+    "note": "done · 已切换至赛车红"
+   },
+   {
+    "time": 40.717,
+    "id": "photo",
+    "note": "begin"
+   },
+   {
+    "time": 40.717,
+    "id": "photo",
+    "note": "done · photo"
+   },
+   {
+    "time": 41.633,
+    "id": "shutter",
+    "note": "begin"
+   },
+   {
+    "time": 41.633,
+    "id": "shutter",
+    "note": "done · shutter"
+   },
+   {
+    "time": 42.95,
+    "id": "release",
+    "note": "begin"
+   },
+   {
+    "time": 42.95,
+    "id": "release",
+    "note": "done · release"
+   },
+   {
+    "time": 43,
+    "id": "chapter",
+    "note": "assembly"
+   },
+   {
+    "time": 43.083,
+    "id": "split3",
+    "note": "begin"
+   },
+   {
+    "time": 43.083,
+    "id": "speech",
+    "note": "split3"
+   },
+   {
+    "time": 47.9,
+    "id": "split3",
+    "note": "done · 拆解至 100%"
+   },
+   {
+    "time": 47.917,
+    "id": "catch",
+    "note": "begin"
+   },
+   {
+    "time": 47.917,
+    "id": "catch",
+    "note": "done · catch"
+   },
+   {
+    "time": 50.017,
+    "id": "join3",
+    "note": "begin"
+   },
+   {
+    "time": 50.017,
+    "id": "speech",
+    "note": "join3"
+   },
+   {
+    "time": 54.05,
+    "id": "join3",
+    "note": "done · 已复原整车"
+   },
+   {
+    "time": 54.067,
+    "id": "lock",
+    "note": "begin"
+   },
+   {
+    "time": 54.067,
+    "id": "lock",
+    "note": "done · lock"
+   },
+   {
+    "time": 55,
+    "id": "chapter",
+    "note": "enter"
+   },
+   {
+    "time": 55.067,
+    "id": "ride3",
+    "note": "begin"
+   },
+   {
+    "time": 55.067,
+    "id": "speech",
+    "note": "ride3"
+   },
+   {
+    "time": 56.55,
+    "id": "invite",
+    "note": "begin"
+   },
+   {
+    "time": 57.567,
+    "id": "invite",
+    "note": "done · set_door"
+   },
+   {
+    "time": 57.7,
+    "id": "go",
+    "note": "begin"
+   },
+   {
+    "time": 57.7,
+    "id": "speech",
+    "note": "go"
+   },
+   {
+    "time": 57.7,
+    "id": "go",
+    "note": "done · 我们出发吧。"
+   },
+   {
+    "time": 58.867,
+    "id": "sit",
+    "note": "begin"
+   },
+   {
+    "time": 58.867,
+    "id": "sit",
+    "note": "done · enter_cockpit"
+   },
+   {
+    "time": 59.1,
+    "id": "latch",
+    "note": "begin"
+   },
+   {
+    "time": 59.967,
+    "id": "latch",
+    "note": "done · set_door"
+   },
+   {
+    "time": 60.3,
+    "id": "instrument",
+    "note": "begin"
+   },
+   {
+    "time": 60.3,
+    "id": "instrument",
+    "note": "done · instrument"
+   },
+   {
+    "time": 60.717,
+    "id": "belt",
+    "note": "begin"
+   },
+   {
+    "time": 60.717,
+    "id": "belt",
+    "note": "done · belt"
+   },
+   {
+    "time": 63.833,
+    "id": "ride3",
+    "note": "done · 已进入试驾"
+   },
+   {
+    "time": 64,
+    "id": "chapter",
+    "note": "drive"
+   },
+   {
+    "time": 66.3,
+    "id": "launch",
+    "note": "begin"
+   },
+   {
+    "time": 66.717,
+    "id": "launch",
+    "note": "done · shift_gear"
+   },
+   {
+    "time": 68.283,
+    "id": "climb",
+    "note": "begin"
+   },
+   {
+    "time": 68.7,
+    "id": "climb",
+    "note": "done · shift_gear"
+   },
+   {
+    "time": 77,
+    "id": "chapter",
+    "note": "performance"
+   },
+   {
+    "time": 77.15,
+    "id": "power3",
+    "note": "begin"
+   },
+   {
+    "time": 77.15,
+    "id": "speech",
+    "note": "power3"
+   },
+   {
+    "time": 78.6,
+    "id": "power3",
+    "note": "done · 性能模式"
+   },
+   {
+    "time": 78.75,
+    "id": "perform",
+    "note": "begin"
+   },
+   {
+    "time": 78.75,
+    "id": "speech",
+    "note": "perform"
+   },
+   {
+    "time": 78.75,
+    "id": "perform",
+    "note": "done · 性能模式。"
+   },
+   {
+    "time": 80.433,
+    "id": "bridgeUp",
+    "note": "begin"
+   },
+   {
+    "time": 80.8,
+    "id": "bridgeUp",
+    "note": "done · shift_gear"
+   },
+   {
+    "time": 83.967,
+    "id": "bridgeDown",
+    "note": "begin"
+   },
+   {
+    "time": 84.333,
+    "id": "bridgeDown",
+    "note": "done · shift_gear"
+   },
+   {
+    "time": 86.333,
+    "id": "offDeck",
+    "note": "begin"
+   },
+   {
+    "time": 86.7,
+    "id": "offDeck",
+    "note": "done · shift_gear"
+   },
+   {
+    "time": 87,
+    "id": "chapter",
+    "note": "storm"
+   },
+   {
+    "time": 87.033,
+    "id": "dark3",
+    "note": "begin"
+   },
+   {
+    "time": 87.033,
+    "id": "speech",
+    "note": "dark3"
+   },
+   {
+    "time": 90.267,
+    "id": "dark3",
+    "note": "done · 已完成 2 项操作"
+   },
+   {
+    "time": 92.583,
+    "id": "heavier",
+    "note": "begin"
+   },
+   {
+    "time": 92.583,
+    "id": "heavier",
+    "note": "done · set_rain"
+   },
+   {
+    "time": 94.367,
+    "id": "approach",
+    "note": "begin"
+   },
+   {
+    "time": 94.733,
+    "id": "approach",
+    "note": "done · shift_gear"
+   },
+   {
+    "time": 96,
+    "id": "chapter",
+    "note": "tunnel"
+   },
+   {
+    "time": 96.233,
+    "id": "blip",
+    "note": "begin"
+   },
+   {
+    "time": 96.6,
+    "id": "blip",
+    "note": "done · shift_gear"
+   },
+   {
+    "time": 98.683,
+    "id": "run",
+    "note": "begin"
+   },
+   {
+    "time": 99.05,
+    "id": "run",
+    "note": "done · shift_gear"
+   },
+   {
+    "time": 101.883,
+    "id": "lastUp",
+    "note": "begin"
+   },
+   {
+    "time": 102.25,
+    "id": "lastUp",
+    "note": "done · shift_gear"
+   },
+   {
+    "time": 107,
+    "id": "chapter",
+    "note": "return"
+   },
+   {
+    "time": 109.4,
+    "id": "gallery",
+    "note": "begin"
+   },
+   {
+    "time": 109.4,
+    "id": "gallery",
+    "note": "done · 已完成"
+   },
+   {
+    "time": 109.783,
+    "id": "reveal",
+    "note": "begin"
+   },
+   {
+    "time": 110.133,
+    "id": "reveal",
+    "note": "done · set_drl + set_headlights"
+   },
+   {
+    "time": 115,
+    "id": "end",
+    "note": "complete"
+   }
+  ],
+  "chapters": [
+   {
+    "key": "wake",
+    "at": 0,
+    "frame": 0
+   },
+   {
+    "key": "design",
+    "at": 5,
+    "frame": 300
+   },
+   {
+    "key": "interaction",
+    "at": 13,
+    "frame": 780
+   },
+   {
+    "key": "service",
+    "at": 24,
+    "frame": 1440
+   },
+   {
+    "key": "finish",
+    "at": 34,
+    "frame": 2040
+   },
+   {
+    "key": "assembly",
+    "at": 43,
+    "frame": 2580
+   },
+   {
+    "key": "enter",
+    "at": 55,
+    "frame": 3300
+   },
+   {
+    "key": "drive",
+    "at": 64,
+    "frame": 3840
+   },
+   {
+    "key": "performance",
+    "at": 77,
+    "frame": 4620
+   },
+   {
+    "key": "storm",
+    "at": 87,
+    "frame": 5220
+   },
+   {
+    "key": "tunnel",
+    "at": 96,
+    "frame": 5760
+   },
+   {
+    "key": "return",
+    "at": 107,
+    "frame": 6420
+   }
+  ],
+  "actions": {
+   "doors0": [
+    [
+     15.75,
+     22.1333
+    ],
+    [
+     57.55,
+     59.1
+    ]
+   ],
+   "doors1": [
+    [
+     15.95,
+     22.2667
+    ]
+   ],
+   "windows0": [
+    [
+     20.1167,
+     20.5
+    ]
+   ],
+   "windows1": [
+    [
+     20.1167,
+     20.5
+    ]
+   ],
+   "covers0": [
+    [
+     25.5,
+     30.8833
+    ]
+   ],
+   "covers1": [
+    [
+     28.45,
+     32.2167
+    ]
+   ],
+   "fullSpread": [
+    [
+     47.8333,
+     50.8333
+    ]
+   ],
+   "paint": [
+    [
+     0,
+     0
+    ],
+    [
+     36.33333,
+     6
+    ],
+    [
+     40.28333,
+     0
+    ]
+   ],
+   "moving": [
+    [
+     63.8333,
+     109.4
+    ]
+   ],
+   "darkWet": [
+    [
+     94.6667,
+     96.85
+    ],
+    [
+     106.4833,
+     109.4
+    ]
+   ],
+   "inside": [
+    [
+     97.1167,
+     106.2667
+    ]
+   ],
+   "rainOnRoad": [
+    [
+     91.2833,
+     96.9
+    ],
+    [
+     106.4333,
+     109.4
+    ]
+   ],
+   "sameAdjacentOnRoad": []
+  },
+  "road": {
+   "topKmh": 194.55156943765633,
+   "erasedMax": 4944,
+   "wiperRange": [
+    0,
+    0.9999479227117352
+   ],
+   "maxReverb": 1,
+   "musicPlayback": 89.91,
+   "duckFrames": 1015
+  },
+  "shifts": [
+   {
+    "frame": 3985,
+    "sec": 66.41667,
+    "hand": "right",
+    "gear": [
+     1,
+     2
+    ],
+    "reach": 1,
+    "pull": 0.986303632702797,
+    "blip": 0,
+    "rpmAtChange": 6758,
+    "rpm360msLater": 4959
+   },
+   {
+    "frame": 4104,
+    "sec": 68.4,
+    "hand": "right",
+    "gear": [
+     2,
+     3
+    ],
+    "reach": 1,
+    "pull": 0.9863036327027264,
+    "blip": 0,
+    "rpmAtChange": 7439,
+    "rpm360msLater": 5703
+   },
+   {
+    "frame": 4833,
+    "sec": 80.55,
+    "hand": "right",
+    "gear": [
+     3,
+     4
+    ],
+    "reach": 1,
+    "pull": 0.986303632702797,
+    "blip": 0,
+    "rpmAtChange": 7142,
+    "rpm360msLater": 5822
+   },
+   {
+    "frame": 5045,
+    "sec": 84.08333,
+    "hand": "left",
+    "gear": [
+     4,
+     3
+    ],
+    "reach": 1,
+    "pull": 0.986303632702797,
+    "blip": 1,
+    "rpmAtChange": 5131,
+    "rpm360msLater": 6389
+   },
+   {
+    "frame": 5187,
+    "sec": 86.45,
+    "hand": "right",
+    "gear": [
+     3,
+     4
+    ],
+    "reach": 1,
+    "pull": 0.986303632702797,
+    "blip": 0,
+    "rpmAtChange": 6206,
+    "rpm360msLater": 4798
+   },
+   {
+    "frame": 5669,
+    "sec": 94.48333,
+    "hand": "right",
+    "gear": [
+     4,
+     5
+    ],
+    "reach": 1,
+    "pull": 0.9863036327027264,
+    "blip": 0,
+    "rpmAtChange": 5856,
+    "rpm360msLater": 4911
+   },
+   {
+    "frame": 5781,
+    "sec": 96.35,
+    "hand": "left",
+    "gear": [
+     5,
+     4
+    ],
+    "reach": 1,
+    "pull": 0.986303632702797,
+    "blip": 1,
+    "rpmAtChange": 5817,
+    "rpm360msLater": 7230
+   },
+   {
+    "frame": 5928,
+    "sec": 98.8,
+    "hand": "right",
+    "gear": [
+     4,
+     5
+    ],
+    "reach": 1,
+    "pull": 0.986303632702797,
+    "blip": 0,
+    "rpmAtChange": 7951,
+    "rpm360msLater": 6575
+   },
+   {
+    "frame": 6120,
+    "sec": 102,
+    "hand": "right",
+    "gear": [
+     5,
+     6
+    ],
+    "reach": 1,
+    "pull": 0.986303632702797,
+    "blip": 0,
+    "rpmAtChange": 7622,
+    "rpm360msLater": 6409
+   }
+  ],
+  "roadCuts": []
+ },
+ "douyin": {
+  "edition": "douyin",
+  "fps": 60,
+  "n": 2280,
+  "clock": "b3b879bbf29748cae536f139a7dfb1f2369a8facd668f93f89d239198cdd32f3",
+  "recipe": "6a8c47968b9d4800cfaf25f7f5ecb6bceaa982c983b8afa6378fc8cbd7786529",
+  "wallSeconds": 512.9850000000006,
+  "browser": "159.0.4402.78",
+  "microphones": 0,
+  "memoryPause": 147.54699999999866,
+  "resumedFrames": 0,
+  "joins": [],
+  "retries": [],
+  "recordedDialogue": [
+   "quick3",
+   "yes",
+   "down3",
+   "silver3",
+   "dis3",
+   "can3",
+   "board",
+   "storm3",
+   "power3"
+  ],
+  "audioEvents": {
+   "wipeUp": 15,
+   "servo": 30,
+   "wipeBack": 15,
+   "Score45": 1,
+   "splash": 6,
+   "paddle": 4,
+   "shiftUp": 3,
+   "unlock": 1,
+   "speech/quick3": 1,
+   "latch": 4,
+   "unseal": 5,
+   "speech/yes": 1,
+   "speech/down3": 1,
+   "liftStart": 4,
+   "liftEnd": 4,
+   "speech/silver3": 1,
+   "thunk": 2,
+   "tick": 4,
+   "speech/dis3": 1,
+   "tock": 1,
+   "speech/can3": 1,
+   "speech/board": 1,
+   "starter": 1,
+   "insideClose": 1,
+   "buckle": 1,
+   "joint": 4,
+   "speech/storm3": 1,
+   "speech/power3": 1,
+   "shiftDown": 1,
+   "lift": 1
+  },
+  "clipped": 0,
+  "live": 0,
+  "logs": [
+   {
+    "time": 0,
+    "id": "chapter",
+    "note": "hook"
+   },
+   {
+    "time": 1.867,
+    "id": "hookUp",
+    "note": "begin"
+   },
+   {
+    "time": 2.233,
+    "id": "hookUp",
+    "note": "done · shift_gear"
+   },
+   {
+    "time": 2.8,
+    "id": "chapter",
+    "note": "browser"
+   },
+   {
+    "time": 2.8,
+    "id": "gallery",
+    "note": "begin"
+   },
+   {
+    "time": 2.8,
+    "id": "gallery",
+    "note": "done · 已完成"
+   },
+   {
+    "time": 2.85,
+    "id": "arrival",
+    "note": "begin"
+   },
+   {
+    "time": 2.85,
+    "id": "arrival",
+    "note": "done · arrival"
+   },
+   {
+    "time": 2.883,
+    "id": "dawn",
+    "note": "begin"
+   },
+   {
+    "time": 3.233,
+    "id": "dawn",
+    "note": "done · set_drl"
+   },
+   {
+    "time": 5,
+    "id": "chapter",
+    "note": "interaction"
+   },
+   {
+    "time": 5.017,
+    "id": "quick3",
+    "note": "begin"
+   },
+   {
+    "time": 5.017,
+    "id": "speech",
+    "note": "quick3"
+   },
+   {
+    "time": 6.683,
+    "id": "quick3",
+    "note": "done · 两侧车门已打开"
+   },
+   {
+    "time": 6.733,
+    "id": "yes",
+    "note": "begin"
+   },
+   {
+    "time": 6.733,
+    "id": "speech",
+    "note": "yes"
+   },
+   {
+    "time": 6.733,
+    "id": "yes",
+    "note": "done · 好。"
+   },
+   {
+    "time": 7.3,
+    "id": "down3",
+    "note": "begin"
+   },
+   {
+    "time": 7.3,
+    "id": "speech",
+    "note": "down3"
+   },
+   {
+    "time": 8.95,
+    "id": "down3",
+    "note": "done · 两侧车窗已打开"
+   },
+   {
+    "time": 9,
+    "id": "chapter",
+    "note": "finish"
+   },
+   {
+    "time": 9.05,
+    "id": "silver3",
+    "note": "begin"
+   },
+   {
+    "time": 9.05,
+    "id": "speech",
+    "note": "silver3"
+   },
+   {
+    "time": 9.133,
+    "id": "close",
+    "note": "begin"
+   },
+   {
+    "time": 9.867,
+    "id": "close",
+    "note": "done · set_door + set_window"
+   },
+   {
+    "time": 10.3,
+    "id": "silver3",
+    "note": "done · 已切换至钛银"
+   },
+   {
+    "time": 10.983,
+    "id": "obsidian",
+    "note": "begin"
+   },
+   {
+    "time": 11.2,
+    "id": "obsidian",
+    "note": "done · set_car_color"
+   },
+   {
+    "time": 11.7,
+    "id": "rosso",
+    "note": "begin"
+   },
+   {
+    "time": 11.917,
+    "id": "rosso",
+    "note": "done · set_car_color"
+   },
+   {
+    "time": 12.5,
+    "id": "chapter",
+    "note": "assembly"
+   },
+   {
+    "time": 12.55,
+    "id": "dis3",
+    "note": "begin"
+   },
+   {
+    "time": 12.55,
+    "id": "speech",
+    "note": "dis3"
+   },
+   {
+    "time": 15.233,
+    "id": "dis3",
+    "note": "done · 拆解至 100%"
+   },
+   {
+    "time": 15.25,
+    "id": "catch",
+    "note": "begin"
+   },
+   {
+    "time": 15.25,
+    "id": "catch",
+    "note": "done · catch"
+   },
+   {
+    "time": 16.3,
+    "id": "join",
+    "note": "begin"
+   },
+   {
+    "time": 17.317,
+    "id": "join",
+    "note": "done · restore_vehicle"
+   },
+   {
+    "time": 17.333,
+    "id": "lock",
+    "note": "begin"
+   },
+   {
+    "time": 17.333,
+    "id": "lock",
+    "note": "done · lock"
+   },
+   {
+    "time": 17.5,
+    "id": "chapter",
+    "note": "enter"
+   },
+   {
+    "time": 17.533,
+    "id": "can3",
+    "note": "begin"
+   },
+   {
+    "time": 17.533,
+    "id": "speech",
+    "note": "can3"
+   },
+   {
+    "time": 18.317,
+    "id": "invite",
+    "note": "begin"
+   },
+   {
+    "time": 18.683,
+    "id": "invite",
+    "note": "done · set_door"
+   },
+   {
+    "time": 18.783,
+    "id": "board",
+    "note": "begin"
+   },
+   {
+    "time": 18.783,
+    "id": "speech",
+    "note": "board"
+   },
+   {
+    "time": 18.783,
+    "id": "board",
+    "note": "done · 上车吧。"
+   },
+   {
+    "time": 19.033,
+    "id": "sit",
+    "note": "begin"
+   },
+   {
+    "time": 19.033,
+    "id": "sit",
+    "note": "done · enter_cockpit"
+   },
+   {
+    "time": 19.1,
+    "id": "latch",
+    "note": "begin"
+   },
+   {
+    "time": 19.183,
+    "id": "instrument",
+    "note": "begin"
+   },
+   {
+    "time": 19.183,
+    "id": "instrument",
+    "note": "done · instrument"
+   },
+   {
+    "time": 19.55,
+    "id": "latch",
+    "note": "done · set_door"
+   },
+   {
+    "time": 19.783,
+    "id": "belt",
+    "note": "begin"
+   },
+   {
+    "time": 19.783,
+    "id": "belt",
+    "note": "done · belt"
+   },
+   {
+    "time": 20.833,
+    "id": "can3",
+    "note": "done · 已进入试驾"
+   },
+   {
+    "time": 21,
+    "id": "chapter",
+    "note": "drive"
+   },
+   {
+    "time": 23.183,
+    "id": "right",
+    "note": "begin"
+   },
+   {
+    "time": 23.6,
+    "id": "right",
+    "note": "done · shift_gear"
+   },
+   {
+    "time": 25,
+    "id": "chapter",
+    "note": "storm"
+   },
+   {
+    "time": 25.033,
+    "id": "storm3",
+    "note": "begin"
+   },
+   {
+    "time": 25.033,
+    "id": "speech",
+    "note": "storm3"
+   },
+   {
+    "time": 26.05,
+    "id": "storm3",
+    "note": "done · 已完成 3 项操作"
+   },
+   {
+    "time": 29,
+    "id": "chapter",
+    "note": "tunnel"
+   },
+   {
+    "time": 29.017,
+    "id": "power3",
+    "note": "begin"
+   },
+   {
+    "time": 29.017,
+    "id": "speech",
+    "note": "power3"
+   },
+   {
+    "time": 30.467,
+    "id": "power3",
+    "note": "done · 性能模式"
+   },
+   {
+    "time": 30.65,
+    "id": "blip",
+    "note": "begin"
+   },
+   {
+    "time": 31.017,
+    "id": "blip",
+    "note": "done · shift_gear"
+   },
+   {
+    "time": 32.233,
+    "id": "bridgeCut",
+    "note": "begin"
+   },
+   {
+    "time": 32.233,
+    "id": "bridgeCut",
+    "note": "done · bridgeCut"
+   },
+   {
+    "time": 32.633,
+    "id": "run",
+    "note": "begin"
+   },
+   {
+    "time": 33,
+    "id": "run",
+    "note": "done · shift_gear"
+   },
+   {
+    "time": 35,
+    "id": "chapter",
+    "note": "loop"
+   },
+   {
+    "time": 37.5,
+    "id": "restart",
+    "note": "begin"
+   },
+   {
+    "time": 37.5,
+    "id": "restart",
+    "note": "done · 已完成"
+   },
+   {
+    "time": 38,
+    "id": "end",
+    "note": "complete"
+   }
+  ],
+  "chapters": [
+   {
+    "key": "hook",
+    "at": 0,
+    "frame": 0
+   },
+   {
+    "key": "browser",
+    "at": 2.8,
+    "frame": 168
+   },
+   {
+    "key": "interaction",
+    "at": 5,
+    "frame": 300
+   },
+   {
+    "key": "finish",
+    "at": 9,
+    "frame": 540
+   },
+   {
+    "key": "assembly",
+    "at": 12.5,
+    "frame": 750
+   },
+   {
+    "key": "enter",
+    "at": 17.5,
+    "frame": 1050
+   },
+   {
+    "key": "drive",
+    "at": 21,
+    "frame": 1260
+   },
+   {
+    "key": "storm",
+    "at": 25,
+    "frame": 1500
+   },
+   {
+    "key": "tunnel",
+    "at": 29,
+    "frame": 1740
+   },
+   {
+    "key": "loop",
+    "at": 35,
+    "frame": 2100
+   }
+  ],
+  "actions": {
+   "doors0": [
+    [
+     6.5833,
+     9.1333
+    ],
+    [
+     18.6833,
+     19.1
+    ]
+   ],
+   "doors1": [
+    [
+     6.6667,
+     9.1333
+    ]
+   ],
+   "windows0": [
+    [
+     8.95,
+     9.1333
+    ]
+   ],
+   "windows1": [
+    [
+     8.95,
+     9.1333
+    ]
+   ],
+   "covers0": [],
+   "covers1": [],
+   "fullSpread": [
+    [
+     15.2167,
+     16.3167
+    ]
+   ],
+   "paint": [
+    [
+     0,
+     0
+    ],
+    [
+     10.06667,
+     6
+    ],
+    [
+     10.98333,
+     5
+    ],
+    [
+     11.7,
+     0
+    ]
+   ],
+   "moving": [
+    [
+     0.0,
+     2.8
+    ],
+    [
+     20.8333,
+     38.0
+    ]
+   ],
+   "darkWet": [
+    [
+     0.0,
+     0.9667
+    ],
+    [
+     28.35,
+     31.2
+    ],
+    [
+     34.6833,
+     38.0
+    ]
+   ],
+   "inside": [
+    [
+     1.2167,
+     2.8
+    ],
+    [
+     31.4667,
+     34.4667
+    ]
+   ],
+   "rainOnRoad": [
+    [
+     0.0,
+     1.0167
+    ],
+    [
+     26.7,
+     31.2667
+    ],
+    [
+     34.6333,
+     38.0
+    ]
+   ],
+   "sameAdjacentOnRoad": []
+  },
+  "road": {
+   "topKmh": 171.86005660269308,
+   "erasedMax": 5340,
+   "wiperRange": [
+    0,
+    0.9999979645294583
+   ],
+   "maxReverb": 1,
+   "musicPlayback": 29.066666666666666,
+   "duckFrames": 544
+  },
+  "shifts": [
+   {
+    "frame": 119,
+    "sec": 1.98333,
+    "hand": "right",
+    "gear": [
+     4,
+     5
+    ],
+    "reach": 1,
+    "pull": 0.9863036327029561,
+    "blip": 0,
+    "rpmAtChange": 7783,
+    "rpm360msLater": 6479
+   },
+   {
+    "frame": 1398,
+    "sec": 23.3,
+    "hand": "right",
+    "gear": [
+     4,
+     5
+    ],
+    "reach": 1,
+    "pull": 0.9863036327028677,
+    "blip": 0,
+    "rpmAtChange": 6918,
+    "rpm360msLater": 5729
+   },
+   {
+    "frame": 1846,
+    "sec": 30.76667,
+    "hand": "left",
+    "gear": [
+     5,
+     4
+    ],
+    "reach": 1,
+    "pull": 0.9863036327028855,
+    "blip": 1,
+    "rpmAtChange": 5740,
+    "rpm360msLater": 7147
+   },
+   {
+    "frame": 1965,
+    "sec": 32.75,
+    "hand": "right",
+    "gear": [
+     4,
+     5
+    ],
+    "reach": 1,
+    "pull": 0.9863036327028677,
+    "blip": 0,
+    "rpmAtChange": 7972,
+    "rpm360msLater": 6613
+   }
+  ],
+  "roadCuts": [
+   [
+    1934,
+    32.23333,
+    1093.2570066272106,
+    1405.943291222716
+   ],
+   [
+    2250,
+    37.5,
+    1642.0683654499667,
+    996.3
+   ]
+  ],
+  "loop": {
+   "metresToStart": 0.6400925498495553,
+   "predictedStep": 0.6398582831192192,
+   "kmh": [
+    138.20938915375135,
+    138.31093577970796
+   ],
+   "gear": [
+    4,
+    4
+   ],
+   "wiper": [
+    0.6650886638023501,
+    0.5922673513180587
+   ]
+  }
+ },
+ "social": {
+  "edition": "social",
+  "fps": 60,
+  "n": 2280,
+  "clock": "1eca30f45f9f81f06c8a60d36305d034496a8b7766687298e830da5dc5a617e1",
+  "recipe": "6a8c47968b9d4800cfaf25f7f5ecb6bceaa982c983b8afa6378fc8cbd7786529",
+  "wallSeconds": 379.85899999999674,
+  "browser": "159.0.4402.78",
+  "microphones": 0,
+  "memoryPause": 37.46799999999712,
+  "resumedFrames": 0,
+  "joins": [],
+  "retries": [],
+  "recordedDialogue": [
+   "quick3",
+   "yes",
+   "down3",
+   "silver3",
+   "dis3",
+   "can3",
+   "board",
+   "storm3",
+   "power3"
+  ],
+  "audioEvents": {
+   "wipeUp": 15,
+   "servo": 30,
+   "wipeBack": 15,
+   "Score45": 1,
+   "splash": 6,
+   "paddle": 4,
+   "shiftUp": 3,
+   "unlock": 1,
+   "speech/quick3": 1,
+   "latch": 4,
+   "unseal": 5,
+   "speech/yes": 1,
+   "speech/down3": 1,
+   "liftStart": 4,
+   "liftEnd": 4,
+   "speech/silver3": 1,
+   "thunk": 2,
+   "tick": 4,
+   "speech/dis3": 1,
+   "tock": 1,
+   "speech/can3": 1,
+   "speech/board": 1,
+   "starter": 1,
+   "insideClose": 1,
+   "buckle": 1,
+   "joint": 4,
+   "speech/storm3": 1,
+   "speech/power3": 1,
+   "shiftDown": 1,
+   "lift": 1
+  },
+  "clipped": 0,
+  "live": 0,
+  "logs": [
+   {
+    "time": 0,
+    "id": "chapter",
+    "note": "hook"
+   },
+   {
+    "time": 1.867,
+    "id": "hookUp",
+    "note": "begin"
+   },
+   {
+    "time": 2.233,
+    "id": "hookUp",
+    "note": "done · shift_gear"
+   },
+   {
+    "time": 2.8,
+    "id": "chapter",
+    "note": "browser"
+   },
+   {
+    "time": 2.8,
+    "id": "gallery",
+    "note": "begin"
+   },
+   {
+    "time": 2.8,
+    "id": "gallery",
+    "note": "done · 已完成"
+   },
+   {
+    "time": 2.85,
+    "id": "arrival",
+    "note": "begin"
+   },
+   {
+    "time": 2.85,
+    "id": "arrival",
+    "note": "done · arrival"
+   },
+   {
+    "time": 2.883,
+    "id": "dawn",
+    "note": "begin"
+   },
+   {
+    "time": 3.233,
+    "id": "dawn",
+    "note": "done · set_drl"
+   },
+   {
+    "time": 5,
+    "id": "chapter",
+    "note": "interaction"
+   },
+   {
+    "time": 5.017,
+    "id": "quick3",
+    "note": "begin"
+   },
+   {
+    "time": 5.017,
+    "id": "speech",
+    "note": "quick3"
+   },
+   {
+    "time": 6.683,
+    "id": "quick3",
+    "note": "done · 两侧车门已打开"
+   },
+   {
+    "time": 6.733,
+    "id": "yes",
+    "note": "begin"
+   },
+   {
+    "time": 6.733,
+    "id": "speech",
+    "note": "yes"
+   },
+   {
+    "time": 6.733,
+    "id": "yes",
+    "note": "done · 好。"
+   },
+   {
+    "time": 7.3,
+    "id": "down3",
+    "note": "begin"
+   },
+   {
+    "time": 7.3,
+    "id": "speech",
+    "note": "down3"
+   },
+   {
+    "time": 8.95,
+    "id": "down3",
+    "note": "done · 两侧车窗已打开"
+   },
+   {
+    "time": 9,
+    "id": "chapter",
+    "note": "finish"
+   },
+   {
+    "time": 9.05,
+    "id": "silver3",
+    "note": "begin"
+   },
+   {
+    "time": 9.05,
+    "id": "speech",
+    "note": "silver3"
+   },
+   {
+    "time": 9.133,
+    "id": "close",
+    "note": "begin"
+   },
+   {
+    "time": 9.867,
+    "id": "close",
+    "note": "done · set_door + set_window"
+   },
+   {
+    "time": 10.3,
+    "id": "silver3",
+    "note": "done · 已切换至钛银"
+   },
+   {
+    "time": 10.983,
+    "id": "obsidian",
+    "note": "begin"
+   },
+   {
+    "time": 11.2,
+    "id": "obsidian",
+    "note": "done · set_car_color"
+   },
+   {
+    "time": 11.7,
+    "id": "rosso",
+    "note": "begin"
+   },
+   {
+    "time": 11.917,
+    "id": "rosso",
+    "note": "done · set_car_color"
+   },
+   {
+    "time": 12.5,
+    "id": "chapter",
+    "note": "assembly"
+   },
+   {
+    "time": 12.55,
+    "id": "dis3",
+    "note": "begin"
+   },
+   {
+    "time": 12.55,
+    "id": "speech",
+    "note": "dis3"
+   },
+   {
+    "time": 15.233,
+    "id": "dis3",
+    "note": "done · 拆解至 100%"
+   },
+   {
+    "time": 15.25,
+    "id": "catch",
+    "note": "begin"
+   },
+   {
+    "time": 15.25,
+    "id": "catch",
+    "note": "done · catch"
+   },
+   {
+    "time": 16.3,
+    "id": "join",
+    "note": "begin"
+   },
+   {
+    "time": 17.317,
+    "id": "join",
+    "note": "done · restore_vehicle"
+   },
+   {
+    "time": 17.333,
+    "id": "lock",
+    "note": "begin"
+   },
+   {
+    "time": 17.333,
+    "id": "lock",
+    "note": "done · lock"
+   },
+   {
+    "time": 17.5,
+    "id": "chapter",
+    "note": "enter"
+   },
+   {
+    "time": 17.533,
+    "id": "can3",
+    "note": "begin"
+   },
+   {
+    "time": 17.533,
+    "id": "speech",
+    "note": "can3"
+   },
+   {
+    "time": 18.317,
+    "id": "invite",
+    "note": "begin"
+   },
+   {
+    "time": 18.683,
+    "id": "invite",
+    "note": "done · set_door"
+   },
+   {
+    "time": 18.783,
+    "id": "board",
+    "note": "begin"
+   },
+   {
+    "time": 18.783,
+    "id": "speech",
+    "note": "board"
+   },
+   {
+    "time": 18.783,
+    "id": "board",
+    "note": "done · 上车吧。"
+   },
+   {
+    "time": 19.033,
+    "id": "sit",
+    "note": "begin"
+   },
+   {
+    "time": 19.033,
+    "id": "sit",
+    "note": "done · enter_cockpit"
+   },
+   {
+    "time": 19.1,
+    "id": "latch",
+    "note": "begin"
+   },
+   {
+    "time": 19.183,
+    "id": "instrument",
+    "note": "begin"
+   },
+   {
+    "time": 19.183,
+    "id": "instrument",
+    "note": "done · instrument"
+   },
+   {
+    "time": 19.55,
+    "id": "latch",
+    "note": "done · set_door"
+   },
+   {
+    "time": 19.783,
+    "id": "belt",
+    "note": "begin"
+   },
+   {
+    "time": 19.783,
+    "id": "belt",
+    "note": "done · belt"
+   },
+   {
+    "time": 20.833,
+    "id": "can3",
+    "note": "done · 已进入试驾"
+   },
+   {
+    "time": 21,
+    "id": "chapter",
+    "note": "drive"
+   },
+   {
+    "time": 23.183,
+    "id": "right",
+    "note": "begin"
+   },
+   {
+    "time": 23.6,
+    "id": "right",
+    "note": "done · shift_gear"
+   },
+   {
+    "time": 25,
+    "id": "chapter",
+    "note": "storm"
+   },
+   {
+    "time": 25.033,
+    "id": "storm3",
+    "note": "begin"
+   },
+   {
+    "time": 25.033,
+    "id": "speech",
+    "note": "storm3"
+   },
+   {
+    "time": 26.05,
+    "id": "storm3",
+    "note": "done · 已完成 3 项操作"
+   },
+   {
+    "time": 29,
+    "id": "chapter",
+    "note": "tunnel"
+   },
+   {
+    "time": 29.017,
+    "id": "power3",
+    "note": "begin"
+   },
+   {
+    "time": 29.017,
+    "id": "speech",
+    "note": "power3"
+   },
+   {
+    "time": 30.467,
+    "id": "power3",
+    "note": "done · 性能模式"
+   },
+   {
+    "time": 30.65,
+    "id": "blip",
+    "note": "begin"
+   },
+   {
+    "time": 31.017,
+    "id": "blip",
+    "note": "done · shift_gear"
+   },
+   {
+    "time": 32.233,
+    "id": "bridgeCut",
+    "note": "begin"
+   },
+   {
+    "time": 32.233,
+    "id": "bridgeCut",
+    "note": "done · bridgeCut"
+   },
+   {
+    "time": 32.633,
+    "id": "run",
+    "note": "begin"
+   },
+   {
+    "time": 33,
+    "id": "run",
+    "note": "done · shift_gear"
+   },
+   {
+    "time": 35,
+    "id": "chapter",
+    "note": "loop"
+   },
+   {
+    "time": 37.5,
+    "id": "restart",
+    "note": "begin"
+   },
+   {
+    "time": 37.5,
+    "id": "restart",
+    "note": "done · 已完成"
+   },
+   {
+    "time": 38,
+    "id": "end",
+    "note": "complete"
+   }
+  ],
+  "chapters": [
+   {
+    "key": "hook",
+    "at": 0,
+    "frame": 0
+   },
+   {
+    "key": "browser",
+    "at": 2.8,
+    "frame": 168
+   },
+   {
+    "key": "interaction",
+    "at": 5,
+    "frame": 300
+   },
+   {
+    "key": "finish",
+    "at": 9,
+    "frame": 540
+   },
+   {
+    "key": "assembly",
+    "at": 12.5,
+    "frame": 750
+   },
+   {
+    "key": "enter",
+    "at": 17.5,
+    "frame": 1050
+   },
+   {
+    "key": "drive",
+    "at": 21,
+    "frame": 1260
+   },
+   {
+    "key": "storm",
+    "at": 25,
+    "frame": 1500
+   },
+   {
+    "key": "tunnel",
+    "at": 29,
+    "frame": 1740
+   },
+   {
+    "key": "loop",
+    "at": 35,
+    "frame": 2100
+   }
+  ],
+  "actions": {
+   "doors0": [
+    [
+     6.5833,
+     9.1333
+    ],
+    [
+     18.6833,
+     19.1
+    ]
+   ],
+   "doors1": [
+    [
+     6.6667,
+     9.1333
+    ]
+   ],
+   "windows0": [
+    [
+     8.95,
+     9.1333
+    ]
+   ],
+   "windows1": [
+    [
+     8.95,
+     9.1333
+    ]
+   ],
+   "covers0": [],
+   "covers1": [],
+   "fullSpread": [
+    [
+     15.2167,
+     16.3167
+    ]
+   ],
+   "paint": [
+    [
+     0,
+     0
+    ],
+    [
+     10.06667,
+     6
+    ],
+    [
+     10.98333,
+     5
+    ],
+    [
+     11.7,
+     0
+    ]
+   ],
+   "moving": [
+    [
+     0.0,
+     2.8
+    ],
+    [
+     20.8333,
+     38.0
+    ]
+   ],
+   "darkWet": [
+    [
+     0.0,
+     0.9667
+    ],
+    [
+     28.35,
+     31.2
+    ],
+    [
+     34.6833,
+     38.0
+    ]
+   ],
+   "inside": [
+    [
+     1.2167,
+     2.8
+    ],
+    [
+     31.4667,
+     34.4667
+    ]
+   ],
+   "rainOnRoad": [
+    [
+     0.0,
+     1.0167
+    ],
+    [
+     26.7,
+     31.2667
+    ],
+    [
+     34.6333,
+     38.0
+    ]
+   ],
+   "sameAdjacentOnRoad": []
+  },
+  "road": {
+   "topKmh": 171.86005660269308,
+   "erasedMax": 5340,
+   "wiperRange": [
+    0,
+    0.9999979645294583
+   ],
+   "maxReverb": 1,
+   "musicPlayback": 29.066666666666666,
+   "duckFrames": 544
+  },
+  "shifts": [
+   {
+    "frame": 119,
+    "sec": 1.98333,
+    "hand": "right",
+    "gear": [
+     4,
+     5
+    ],
+    "reach": 1,
+    "pull": 0.9863036327029561,
+    "blip": 0,
+    "rpmAtChange": 7783,
+    "rpm360msLater": 6479
+   },
+   {
+    "frame": 1398,
+    "sec": 23.3,
+    "hand": "right",
+    "gear": [
+     4,
+     5
+    ],
+    "reach": 1,
+    "pull": 0.9863036327028677,
+    "blip": 0,
+    "rpmAtChange": 6918,
+    "rpm360msLater": 5729
+   },
+   {
+    "frame": 1846,
+    "sec": 30.76667,
+    "hand": "left",
+    "gear": [
+     5,
+     4
+    ],
+    "reach": 1,
+    "pull": 0.9863036327028855,
+    "blip": 1,
+    "rpmAtChange": 5740,
+    "rpm360msLater": 7147
+   },
+   {
+    "frame": 1965,
+    "sec": 32.75,
+    "hand": "right",
+    "gear": [
+     4,
+     5
+    ],
+    "reach": 1,
+    "pull": 0.9863036327028677,
+    "blip": 0,
+    "rpmAtChange": 7972,
+    "rpm360msLater": 6613
+   }
+  ],
+  "roadCuts": [
+   [
+    1934,
+    32.23333,
+    1093.2570066272106,
+    1405.943291222716
+   ],
+   [
+    2250,
+    37.5,
+    1642.0683654499667,
+    996.3
+   ]
+  ],
+  "loop": {
+   "metresToStart": 0.6400925498495553,
+   "predictedStep": 0.6398582831192192,
+   "kmh": [
+    138.20938915375135,
+    138.31093577970796
+   ],
+   "gear": [
+    4,
+    4
+   ],
+   "wiper": [
+    0.6650886638023501,
+    0.5922673513180587
+   ]
+  }
+ },
+ "clean": {
+  "edition": "clean",
+  "fps": 60,
+  "n": 2280,
+  "clock": "c5f491b3c9c3611687615de9ecdc558fedda59607c504da9a157b199382c2485",
+  "recipe": "6a8c47968b9d4800cfaf25f7f5ecb6bceaa982c983b8afa6378fc8cbd7786529",
+  "wallSeconds": 271.5629999999983,
+  "browser": "159.0.4402.78",
+  "microphones": 0,
+  "memoryPause": 3.1090000000003783,
+  "resumedFrames": 112,
+  "joins": [
+   [
+    103,
+    9.162808641975309e-06
+   ],
+   [
+    110,
+    1.9290123456790124e-06
+   ],
+   [
+    111,
+    0.0
+   ]
+  ],
+  "retries": [],
+  "recordedDialogue": [],
+  "audioEvents": {
+   "wipeUp": 15,
+   "servo": 30,
+   "wipeBack": 15,
+   "splash": 6,
+   "paddle": 4,
+   "shiftUp": 3,
+   "unlock": 1,
+   "latch": 4,
+   "unseal": 5,
+   "liftStart": 4,
+   "liftEnd": 4,
+   "thunk": 2,
+   "tick": 4,
+   "tock": 1,
+   "starter": 1,
+   "insideClose": 1,
+   "buckle": 1,
+   "joint": 4,
+   "shiftDown": 1,
+   "lift": 1
+  },
+  "clipped": 0,
+  "live": 0,
+  "logs": [
+   {
+    "time": 0,
+    "id": "chapter",
+    "note": "hook"
+   },
+   {
+    "time": 1.867,
+    "id": "hookUp",
+    "note": "begin"
+   },
+   {
+    "time": 2.233,
+    "id": "hookUp",
+    "note": "done · shift_gear"
+   },
+   {
+    "time": 2.8,
+    "id": "chapter",
+    "note": "browser"
+   },
+   {
+    "time": 2.8,
+    "id": "gallery",
+    "note": "begin"
+   },
+   {
+    "time": 2.8,
+    "id": "gallery",
+    "note": "done · 已完成"
+   },
+   {
+    "time": 2.85,
+    "id": "arrival",
+    "note": "begin"
+   },
+   {
+    "time": 2.85,
+    "id": "arrival",
+    "note": "done · arrival"
+   },
+   {
+    "time": 2.883,
+    "id": "dawn",
+    "note": "begin"
+   },
+   {
+    "time": 3.233,
+    "id": "dawn",
+    "note": "done · set_drl"
+   },
+   {
+    "time": 5,
+    "id": "chapter",
+    "note": "interaction"
+   },
+   {
+    "time": 5.017,
+    "id": "quick3",
+    "note": "begin"
+   },
+   {
+    "time": 5.017,
+    "id": "speech",
+    "note": "quick3 · 仅动作"
+   },
+   {
+    "time": 6.683,
+    "id": "quick3",
+    "note": "done · 两侧车门已打开"
+   },
+   {
+    "time": 6.733,
+    "id": "yes",
+    "note": "begin"
+   },
+   {
+    "time": 6.733,
+    "id": "speech",
+    "note": "yes · 仅动作"
+   },
+   {
+    "time": 6.733,
+    "id": "yes",
+    "note": "done · 好。"
+   },
+   {
+    "time": 7.3,
+    "id": "down3",
+    "note": "begin"
+   },
+   {
+    "time": 7.3,
+    "id": "speech",
+    "note": "down3 · 仅动作"
+   },
+   {
+    "time": 8.95,
+    "id": "down3",
+    "note": "done · 两侧车窗已打开"
+   },
+   {
+    "time": 9,
+    "id": "chapter",
+    "note": "finish"
+   },
+   {
+    "time": 9.05,
+    "id": "silver3",
+    "note": "begin"
+   },
+   {
+    "time": 9.05,
+    "id": "speech",
+    "note": "silver3 · 仅动作"
+   },
+   {
+    "time": 9.133,
+    "id": "close",
+    "note": "begin"
+   },
+   {
+    "time": 9.867,
+    "id": "close",
+    "note": "done · set_door + set_window"
+   },
+   {
+    "time": 10.3,
+    "id": "silver3",
+    "note": "done · 已切换至钛银"
+   },
+   {
+    "time": 10.983,
+    "id": "obsidian",
+    "note": "begin"
+   },
+   {
+    "time": 11.2,
+    "id": "obsidian",
+    "note": "done · set_car_color"
+   },
+   {
+    "time": 11.7,
+    "id": "rosso",
+    "note": "begin"
+   },
+   {
+    "time": 11.917,
+    "id": "rosso",
+    "note": "done · set_car_color"
+   },
+   {
+    "time": 12.5,
+    "id": "chapter",
+    "note": "assembly"
+   },
+   {
+    "time": 12.55,
+    "id": "dis3",
+    "note": "begin"
+   },
+   {
+    "time": 12.55,
+    "id": "speech",
+    "note": "dis3 · 仅动作"
+   },
+   {
+    "time": 15.233,
+    "id": "dis3",
+    "note": "done · 拆解至 100%"
+   },
+   {
+    "time": 15.25,
+    "id": "catch",
+    "note": "begin"
+   },
+   {
+    "time": 15.25,
+    "id": "catch",
+    "note": "done · catch"
+   },
+   {
+    "time": 16.3,
+    "id": "join",
+    "note": "begin"
+   },
+   {
+    "time": 17.317,
+    "id": "join",
+    "note": "done · restore_vehicle"
+   },
+   {
+    "time": 17.333,
+    "id": "lock",
+    "note": "begin"
+   },
+   {
+    "time": 17.333,
+    "id": "lock",
+    "note": "done · lock"
+   },
+   {
+    "time": 17.5,
+    "id": "chapter",
+    "note": "enter"
+   },
+   {
+    "time": 17.533,
+    "id": "can3",
+    "note": "begin"
+   },
+   {
+    "time": 17.533,
+    "id": "speech",
+    "note": "can3 · 仅动作"
+   },
+   {
+    "time": 18.317,
+    "id": "invite",
+    "note": "begin"
+   },
+   {
+    "time": 18.683,
+    "id": "invite",
+    "note": "done · set_door"
+   },
+   {
+    "time": 18.783,
+    "id": "board",
+    "note": "begin"
+   },
+   {
+    "time": 18.783,
+    "id": "speech",
+    "note": "board · 仅动作"
+   },
+   {
+    "time": 18.783,
+    "id": "board",
+    "note": "done · 上车吧。"
+   },
+   {
+    "time": 19.033,
+    "id": "sit",
+    "note": "begin"
+   },
+   {
+    "time": 19.033,
+    "id": "sit",
+    "note": "done · enter_cockpit"
+   },
+   {
+    "time": 19.1,
+    "id": "latch",
+    "note": "begin"
+   },
+   {
+    "time": 19.183,
+    "id": "instrument",
+    "note": "begin"
+   },
+   {
+    "time": 19.183,
+    "id": "instrument",
+    "note": "done · instrument"
+   },
+   {
+    "time": 19.55,
+    "id": "latch",
+    "note": "done · set_door"
+   },
+   {
+    "time": 19.783,
+    "id": "belt",
+    "note": "begin"
+   },
+   {
+    "time": 19.783,
+    "id": "belt",
+    "note": "done · belt"
+   },
+   {
+    "time": 20.833,
+    "id": "can3",
+    "note": "done · 已进入试驾"
+   },
+   {
+    "time": 21,
+    "id": "chapter",
+    "note": "drive"
+   },
+   {
+    "time": 23.183,
+    "id": "right",
+    "note": "begin"
+   },
+   {
+    "time": 23.6,
+    "id": "right",
+    "note": "done · shift_gear"
+   },
+   {
+    "time": 25,
+    "id": "chapter",
+    "note": "storm"
+   },
+   {
+    "time": 25.033,
+    "id": "storm3",
+    "note": "begin"
+   },
+   {
+    "time": 25.033,
+    "id": "speech",
+    "note": "storm3 · 仅动作"
+   },
+   {
+    "time": 26.05,
+    "id": "storm3",
+    "note": "done · 已完成 3 项操作"
+   },
+   {
+    "time": 29,
+    "id": "chapter",
+    "note": "tunnel"
+   },
+   {
+    "time": 29.017,
+    "id": "power3",
+    "note": "begin"
+   },
+   {
+    "time": 29.017,
+    "id": "speech",
+    "note": "power3 · 仅动作"
+   },
+   {
+    "time": 30.467,
+    "id": "power3",
+    "note": "done · 性能模式"
+   },
+   {
+    "time": 30.65,
+    "id": "blip",
+    "note": "begin"
+   },
+   {
+    "time": 31.017,
+    "id": "blip",
+    "note": "done · shift_gear"
+   },
+   {
+    "time": 32.233,
+    "id": "bridgeCut",
+    "note": "begin"
+   },
+   {
+    "time": 32.233,
+    "id": "bridgeCut",
+    "note": "done · bridgeCut"
+   },
+   {
+    "time": 32.633,
+    "id": "run",
+    "note": "begin"
+   },
+   {
+    "time": 33,
+    "id": "run",
+    "note": "done · shift_gear"
+   },
+   {
+    "time": 35,
+    "id": "chapter",
+    "note": "loop"
+   },
+   {
+    "time": 37.5,
+    "id": "restart",
+    "note": "begin"
+   },
+   {
+    "time": 37.5,
+    "id": "restart",
+    "note": "done · 已完成"
+   },
+   {
+    "time": 38,
+    "id": "end",
+    "note": "complete"
+   }
+  ],
+  "chapters": [
+   {
+    "key": "hook",
+    "at": 0,
+    "frame": 0
+   },
+   {
+    "key": "browser",
+    "at": 2.8,
+    "frame": 168
+   },
+   {
+    "key": "interaction",
+    "at": 5,
+    "frame": 300
+   },
+   {
+    "key": "finish",
+    "at": 9,
+    "frame": 540
+   },
+   {
+    "key": "assembly",
+    "at": 12.5,
+    "frame": 750
+   },
+   {
+    "key": "enter",
+    "at": 17.5,
+    "frame": 1050
+   },
+   {
+    "key": "drive",
+    "at": 21,
+    "frame": 1260
+   },
+   {
+    "key": "storm",
+    "at": 25,
+    "frame": 1500
+   },
+   {
+    "key": "tunnel",
+    "at": 29,
+    "frame": 1740
+   },
+   {
+    "key": "loop",
+    "at": 35,
+    "frame": 2100
+   }
+  ],
+  "actions": {
+   "doors0": [
+    [
+     6.5833,
+     9.1333
+    ],
+    [
+     18.6833,
+     19.1
+    ]
+   ],
+   "doors1": [
+    [
+     6.6667,
+     9.1333
+    ]
+   ],
+   "windows0": [
+    [
+     8.95,
+     9.1333
+    ]
+   ],
+   "windows1": [
+    [
+     8.95,
+     9.1333
+    ]
+   ],
+   "covers0": [],
+   "covers1": [],
+   "fullSpread": [
+    [
+     15.2167,
+     16.3167
+    ]
+   ],
+   "paint": [
+    [
+     0,
+     0
+    ],
+    [
+     10.06667,
+     6
+    ],
+    [
+     10.98333,
+     5
+    ],
+    [
+     11.7,
+     0
+    ]
+   ],
+   "moving": [
+    [
+     0.0,
+     2.8
+    ],
+    [
+     20.8333,
+     38.0
+    ]
+   ],
+   "darkWet": [
+    [
+     0.0,
+     0.9667
+    ],
+    [
+     28.35,
+     31.2
+    ],
+    [
+     34.6833,
+     38.0
+    ]
+   ],
+   "inside": [
+    [
+     1.2167,
+     2.8
+    ],
+    [
+     31.4667,
+     34.4667
+    ]
+   ],
+   "rainOnRoad": [
+    [
+     0.0,
+     1.0167
+    ],
+    [
+     26.7,
+     31.2667
+    ],
+    [
+     34.6333,
+     38.0
+    ]
+   ],
+   "sameAdjacentOnRoad": []
+  },
+  "road": {
+   "topKmh": 171.86005660269308,
+   "erasedMax": 5340,
+   "wiperRange": [
+    0,
+    0.9999979645294583
+   ],
+   "maxReverb": 1,
+   "musicPlayback": 0,
+   "duckFrames": 0
+  },
+  "shifts": [
+   {
+    "frame": 119,
+    "sec": 1.98333,
+    "hand": "right",
+    "gear": [
+     4,
+     5
+    ],
+    "reach": 1,
+    "pull": 0.9863036327029561,
+    "blip": 0,
+    "rpmAtChange": 7783,
+    "rpm360msLater": 6479
+   },
+   {
+    "frame": 1398,
+    "sec": 23.3,
+    "hand": "right",
+    "gear": [
+     4,
+     5
+    ],
+    "reach": 1,
+    "pull": 0.9863036327028677,
+    "blip": 0,
+    "rpmAtChange": 6918,
+    "rpm360msLater": 5729
+   },
+   {
+    "frame": 1846,
+    "sec": 30.76667,
+    "hand": "left",
+    "gear": [
+     5,
+     4
+    ],
+    "reach": 1,
+    "pull": 0.9863036327028855,
+    "blip": 1,
+    "rpmAtChange": 5740,
+    "rpm360msLater": 7147
+   },
+   {
+    "frame": 1965,
+    "sec": 32.75,
+    "hand": "right",
+    "gear": [
+     4,
+     5
+    ],
+    "reach": 1,
+    "pull": 0.9863036327028677,
+    "blip": 0,
+    "rpmAtChange": 7972,
+    "rpm360msLater": 6613
+   }
+  ],
+  "roadCuts": [
+   [
+    1934,
+    32.23333,
+    1093.2570066272106,
+    1405.943291222716
+   ],
+   [
+    2250,
+    37.5,
+    1642.0683654499667,
+    996.3
+   ]
+  ],
+  "loop": {
+   "metresToStart": 0.6400925498495553,
+   "predictedStep": 0.6398582831192192,
+   "kmh": [
+    138.20938915375135,
+    138.31093577970796
+   ],
+   "gear": [
+    4,
+    4
+   ],
+   "wiper": [
+    0.6650886638023501,
+    0.5922673513180587
+   ]
+  }
+ }
+}

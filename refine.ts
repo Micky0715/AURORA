@@ -40,5 +40,12 @@ export function stillPass(renderer:T.WebGLRenderer,camera:T.PerspectiveCamera,sc
    p.elements[8]=x;p.elements[9]=y;camera.projectionMatrixInverse.copy(p).invert();
   }
  }
- return {reset,step,get samples(){return n;}};
+ function present(){
+   if(!mean||n!==offsets.length)return false;
+   // WebGL clears the default framebuffer between animation frames.
+   // Replay the settled accumulation only on a shutter request.
+   uniforms.source.value=mean.texture;uniforms.weight.value=1;quad.render(renderer);
+   return true;
+ }
+ return {reset,step,present,get samples(){return n;}};
 }

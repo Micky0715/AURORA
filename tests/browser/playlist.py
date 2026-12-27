@@ -2,16 +2,8 @@
 from pathlib import Path
 import runpy
 
-# Start with a short clean trailer, use the other variants, then replay it.
-# In particular a previously checked clean option must not silently suppress
-# the spoken handoff when the user explicitly unchecks it.
-playlist=[
- ('first30', {'rain','clean'}),
- ('quick45', {'quick'}),
- ('spoken30', {'rain'}),
- ('full150', set()),
- ('replay30', {'rain','clean'}),
-]
+# Replay the same short cut after the long one to exercise restoration.
+playlist=[('first38',{'quick'}),('full115',set()),('replay38',{'quick'})]
 assert not ({'quick','rain','clean','audit'} & flags), 'Use playlist without a single-film selection'
 record=[]
 # Avoid false positives where a reset to defaults happens to match the entry state.

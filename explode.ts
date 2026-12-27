@@ -73,7 +73,7 @@ export function explosion(car:T.Group,meshes:T.Mesh[]){
   });
   const wheelUpdates:((angle:number)=>void)[]=[];
   let lastAngle=0,rolling=0,selector=0;
-  const paddleUpdates:((amount:number)=>void)[]=[],strokes=[0,0];
+  const paddleUpdates:Array<Array<(amount:number)=>void>>=[[],[]],strokes=[0,0];
   let dialUpdate:(angle:number,value:number)=>void=()=>{};
   const spinners:((distance:number)=>void)[]=[];
   const xAxis=new T.Vector3(1,0,0);
@@ -104,7 +104,7 @@ export function explosion(car:T.Group,meshes:T.Mesh[]){
       bounds.get(id)!.expandByPoint(v.fromBufferAttribute(p,i));
     }
     const [piece,material]=mesh.name.split('_');
-    const part=mesh.userData.owner==='body'&&piece==='front'?'fixed':piece;
+    const part=mesh.userData.owner==='body'?(piece==='front'?'fixed':piece):mesh.userData.owner;
     // The OEM sun visors and hinges are independent connected components.
     // Stow the full assembly under the headliner without cutting the A-pillar.
     if(mesh.name==='fixed_16_37'){
@@ -121,7 +121,7 @@ export function explosion(car:T.Group,meshes:T.Mesh[]){
       p.needsUpdate=true;
     }
     const translations=new Map<number,Offset>();
-    bounds.forEach((box,id)=>translations.set(id,offset(part,material,box)));
+    bounds.forEach((box,id)=>translations.set(id,offset(part,mesh.userData.bridge?'joint':material,box)));
     // The steering rim, spokes and hub share batches with the dashboard.
     // Move entire islands about the measured steering column, never cut faces.
     if(part==='wheel'||part==='rim'){
@@ -146,12 +146,19 @@ export function explosion(car:T.Group,meshes:T.Mesh[]){
       // bolt to the stalk while the red selector rotates with the wheel.
       const blades=mesh.name==='fixed_2_7',dial=mesh.name==='fixed_16_37';
       if(blades&&p.count!==12105||dial&&p.count!==17531)throw Error('Unexpected steering topology');
-      const sides=blades?[[11983,11984],[11610,11611]]:dial?[[16960,17511]]:[];
+      // DOWN and UP occupy separate printed islands in the dashboard's
+      // material. They belong on the carbon blades, not on the rotating rim.
+      const sides=blades?[[11983,11984],[11610,11611]]:dial?[[17349],[17515],[16960,17511]]:[];
       const special=sides.map(index=>new Set(index.map(root)));
       const ids=new Set<number>();
       bounds.forEach(({min,max},id)=>{
         if(min.x>.142&&max.x<.544&&min.y>.535&&max.y<.904&&min.z>.26&&max.z<.43&&!special.some(group=>group.has(id)))ids.add(id);
       });
+      // Keep the column, letters and steering wheel on a single
+      // displacement path while the cabin leaves the shell.
+      const column:Offset=[0,.98,.68];
+      for(const group of special)for(const id of group)translations.set(id,column);
+      for(const id of ids)translations.set(id,column);
       const verts:number[]=[],moving=special.map(()=>[] as number[]);
       for(let i=0;i<p.count;i++){
         const id=root(i);
@@ -186,16 +193,16 @@ export function explosion(car:T.Group,meshes:T.Mesh[]){
           moving.forEach((group,k)=>group.forEach(i=>surface[i]=k?-1:1));
           g.setAttribute('bladeSide',new T.BufferAttribute(surface,1));
         }
-        if(blades)for(let k=0;k<2;k++){
+        if(blades||dial)for(let k=0;k<2;k++){
           const side=k===0?1:-1;
-          if(moving[k].length!==122+k)throw Error('Unexpected lever island');
+          if(moving[k].length!==(blades?122+k:5-k))throw Error('Unexpected lever island');
           const hinge=center.clone().add(new T.Vector3(side*.068,0,0)).addScaledVector(axis,.107);
-          paddleUpdates[k]=amount=>rotate(moving[k],hinge,local.setFromAxisAngle(up,side*amount*.117));
+          paddleUpdates[k].push(amount=>rotate(moving[k],hinge,local.setFromAxisAngle(up,side*amount*.117)));
         }
         if(dial){
-          if(moving[0].length!==22)throw Error('Unexpected selector island');
+          if(moving[2].length!==22)throw Error('Unexpected selector island');
           const pivot=center.clone().add(new T.Vector3(-.070,0,0)).addScaledVector(up,-.067).addScaledVector(axis,.006);
-          dialUpdate=(angle,value)=>rotate(moving[0],pivot,local.setFromAxisAngle(axis,value),rotor.setFromAxisAngle(axis,angle));
+          dialUpdate=(angle,value)=>rotate(moving[2],pivot,local.setFromAxisAngle(axis,value),rotor.setFromAxisAngle(axis,angle));
         }
       }
     }
@@ -215,7 +222,8 @@ export function explosion(car:T.Group,meshes:T.Mesh[]){
     for(let i=0;i<2;i++){
       const amount=side===(i?-1:1)?pull:0;
       if(amount===strokes[i])continue;
-      paddleUpdates[i](amount);strokes[i]=amount;
+      for(const update of paddleUpdates[i])update(amount);
+      strokes[i]=amount;
     }
     if(Math.abs(selector-dial)>.0001||dial===0&&selector!==0)dialUpdate(lastAngle,selector=dial);
   },steer(angle:number){
@@ -225,7 +233,7 @@ export function explosion(car:T.Group,meshes:T.Mesh[]){
     weights(amount);
     if(lastAngle||selector||strokes[0]||strokes[1]){
       lastAngle=selector=strokes[0]=strokes[1]=0;
-      wheelUpdates.forEach(update=>update(0));dialUpdate(0,0);paddleUpdates.forEach(fn=>fn(0));
+      wheelUpdates.forEach(update=>update(0));dialUpdate(0,0);for(const group of paddleUpdates)for(const fn of group)fn(0);
     }
     for(const {obj,base,delta,slot} of extras)obj.position.copy(base).addScaledVector(delta,advance[slot]);
     for(const {p,base,delta,g,slots} of batches){

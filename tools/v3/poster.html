@@ -1,0 +1,40 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><style>
+*{box-sizing:border-box}
+body{margin:0;width:1080px;height:1920px;color:#fff;overflow:hidden;background:#07090f;font-family:Arial,"Microsoft YaHei",sans-serif;position:relative}
+img{display:block;position:absolute;left:0;width:1080px;height:auto}
+#motor,#rain{overflow:hidden;position:absolute;inset:0}
+#motor{display:none}
+#rain img{top:151px}
+#rain:after,#motor:after{content:"";position:absolute;inset:0}
+#rain:after{background:linear-gradient(180deg,#06080d 0%,#06080def 7%,transparent 30%,transparent 82%,#060609 99%)}
+#identity{position:absolute;display:flex;left:0;width:100%;justify-content:center;align-items:center;gap:15px;top:322px;transform:skewX(-13deg);font:900 35px/1 Arial;letter-spacing:.1em;-webkit-text-stroke:1.7px}
+#identity i{width:9px;height:24px;background:#f22031;display:block;transform:skewX(-11deg)}
+#identity i+i{margin-left:-10px}
+#title{position:absolute;top:417px;left:-3px;right:0;font-size:106px;line-height:1.23;font-weight:900;letter-spacing:.02em;
+ text-align:center;text-indent:.50em;white-space:nowrap;transform:skewX(-7deg);
+ -webkit-text-stroke:.024em;text-shadow:0 7px 35px #010511ad,0 2px 4px #0008}
+#title em{font-style:normal;color:#ff303d;position:relative}
+#title em:after{display:block;content:'';position:absolute;left:.04em;bottom:-.105em;height:.05em;background:#fd2836;width:97%;transform:skewX(-27deg)}
+.salon{display:none}
+body.B{background:#08090d}
+.B #motor{display:block;bottom:48%}
+.B #motor img{top:253px}
+.B #motor:after{background:linear-gradient(180deg,#08090d 24%,transparent 35%,transparent 69%,#08090d 85%)}
+.B #rain{top:960px}
+.B #rain img{top:-353px}
+.B #rain:after{background:linear-gradient(180deg,#08090d 0%,#08090d70 7%,transparent 16%,transparent 74%,#05060a 98%)}
+.B #identity{top:260px;font-size:34px}
+.B .hook{display:none}
+.B .salon{display:block}
+.B #title{top:839px;font-size:88px;text-indent:0;letter-spacing:.02em}
+.B #title em:after{display:none}
+.B #title em{color:#ff3442}
+.B #bar{position:absolute;height:6px;background:#fb2335;width:78px;margin:0 auto;top:1000px;left:49.9%;transform:translateX(-50%) skewX(-29deg)}
+</style>
+<body class="STYLE">
+<div id=motor><img src="STUDIO"></div>
+<div id=rain><img src="INSIDE"></div>
+<div id=identity>AURORA<i></i><i></i><i></i></div>
+<div id=title><span class=hook>这居然是个<em>网页</em>？</span><span class=salon>我把跑车做进了<em>浏览器</em></span></div>
+<div id=bar></div>
+</body></html>

@@ -1,0 +1,32 @@
+{
+ "data": {
+  "first": {
+   "Tree ID": "B1340",
+   "Chunk ID": "11/0",
+   "World (m)": "247.765 -0.351 3.173",
+   "Car frame": "-4.205 -0.351 3.173",
+   "Root height": "-0.35130",
+   "Terrain": "-0.35130",
+   "LOD H/M/F": "100/0/0",
+   "Visibility": "in frustum",
+   "Distance XZ": "5.27 m",
+   "Scale": "4.241 3.335 4.415",
+   "Chunk": "resident / 3"
+  },
+  "later": {
+   "Tree ID": "B1340",
+   "Chunk ID": "11/0",
+   "World (m)": "247.765 -0.351 3.173",
+   "Car frame": "-4.092 -0.347 -37.792",
+   "Root height": "-0.35130",
+   "Terrain": "-0.35130",
+   "LOD H/M/F": "0/100/0",
+   "Visibility": "outside frustum",
+   "Distance XZ": "38.01 m",
+   "Scale": "4.241 3.335 4.415",
+   "Chunk": "resident / 3"
+  },
+  "nearest": "B1342"
+ },
+ "browser": "159.0.4402.78"
+}

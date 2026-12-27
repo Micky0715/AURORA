@@ -14,6 +14,8 @@ def memory(t):
  p.wait_for_timeout(400)
  rec={'gpu':gpu(),'heap':cdp.send('Runtime.getHeapUsage'),'dom':cdp.send("Memory.getDOMCounters")}
  if 'audit' in flags:
+  rec['stores']=ev('stores()')
+  rec['timerQuery']=ev('!!lab.timer')
   rec['gl']=ev("()=>{let a=lab.renderer.info;return [a.memory.geometries,a.memory.textures,a.programs.length]}")
  result['memory'][t]=rec
  print('memory',t,rec['gpu'],round(rec['heap']['usedSize']/1e6,2),rec['dom'],rec.get('gl'))
@@ -35,7 +37,7 @@ press=p.keyboard.press
 def collect(name,ms):
  data=ev("""async ms=>{
   const stats={},audit=!!window.lab;
-  if(audit)lab.log.length=0;
+  if(audit){lab.log.length=0;lab.probes.length=0;}
   window._longTasks.length=0;
   const elapsed=[],a=performance.now();let prev;
   await new Promise(resolve=>{
@@ -53,6 +55,9 @@ def collect(name,ms):
   return {frames:elapsed.length,ms:elapsed.reduce((a,b)=>a+b),fps:elapsed.length*1000/elapsed.reduce((a,b)=>a+b),
    p50:pct(elapsed,.5),p95:pct(elapsed,.95),p99:pct(elapsed,.99),max:Math.max(...elapsed),
    over33:elapsed.filter(v=>v>1000/30+.1).length,over50:elapsed.filter(v=>v>50).length,
+   cpu:audit?[.5,.95,.99].map(q=>pct(lab.probes.map(r=>r[3]),q)):null,
+   gpu:audit?[.5,.95,.99].map(q=>pct(lab.probes.map(r=>r[4]).filter(x=>x!=null),q)):null,
+   gpuSamples:audit?lab.probes.filter(r=>r[4]!=null).length:0,
    calls:median(1),tris:median(2),geometries:median(3),textures:median(4),programs:median(5),drew:log.filter(v=>v[1]>0).length,
    work:_longTasks.slice(),pixels:m.pixels,lens:m.drive.lens,speed:m.drive.speed,mode:m.drive.external?'chase':m.drive.active?'seat':'gallery',
    timestamps:elapsed.map(v=>Math.round(1000*v)/1000)}
@@ -94,16 +99,16 @@ memory('drive')
 p.keyboard.down('w')
 collect('throttle',6400)
 assert get()['drive']['speed']>5
-press('x');until('d.external')
+press('x');until('d.glance===1&&!d.external')
 p.wait_for_timeout(450)
-collect('chase',5600)
+collect('left',5600)
 p.keyboard.up('w')
-press('x');until('d.scenic');press('x');until('!d.scenic&&!d.external')
+press('x');until('d.glance===-1&&!d.external');press('x');until('!d.glance&&!d.external')
 p.keyboard.down('s');until('d.speed===0');p.keyboard.up('s')
 result['returnMs']=leave()
 memory('return')
 def rainy():
- # The same 30 second drive used by the release. No rAF substitution or frame capture.
+ # Same uncut passage as the final film, from daylight through the portal. No rAF substitution or frame capture.
  ev("""()=>{window.samples=[];window.edge=null;window.wetCuts={};let last=0,lastState='',idx=0,frame=0;
  const read=ts=>{
     const m=auroraMeasurement,t=m.tour,v=m.vehicle,d=m.drive;
@@ -121,22 +126,21 @@ def rainy():
      if(state!==lastState){base['section-'+idx++]=[state,t.now,d.travel];lastState=state;}
      last=ts;
     }
-    if(t.transferred){base.finish=performance.now();base.finishTick=ts;window.edge='ok';return}
+    if(base.first&&!t.running){base.finish=performance.now();base.finishTick=ts;window.edge='ok';return}
     requestAnimationFrame(read);
  };
  window._longTasks.splice(0);
  if(window.lab)lab.log.splice(0);
- document.getElementById('cutRain').addEventListener('click',()=>{window.wetCuts.click=performance.now();requestAnimationFrame(read)},{once:true})
+ if(window.lab)lab.probes.length=0;
+ window.wetCuts.click=performance.now();requestAnimationFrame(read);
  }""")
- click('#pickCut')
- if not p.locator('#cleanCapture').is_checked():click('#cleanCapture')
- click('#cutRain')
+ ev("()=>auroraDirector.start(false,'storm')")
  samples=[]
- for when in [2,10,18,22,28]:
+ for when in [88,93,96,101,106,109]:
   until('m.tour.now>'+str(when)+'||!!window.edge',18500)
   samples.append([get()['tour']['now'],gpu()])
- until('!!window.edge',11500)
- meta=ev('()=>({edge:window.edge,times:wetCuts,data:samples,tasks:_longTasks,final:auroraMeasurement})')
+ until('!!window.edge',20000)
+ meta=ev('()=>({edge:window.edge,times:wetCuts,metrics:window.lab?.probes.slice(),data:samples,tasks:_longTasks,final:auroraMeasurement})')
  meta['gpu']=samples
  cut=meta['times']
  meta['clickToFirstMs']=round(cut['first']-cut['click'],2)
@@ -153,19 +157,25 @@ def rainy():
   if 'audit' in flags:
    for stat in ['calls','triangles','geometries','textures','programs']:
     vals=[r[col(stat)] for r in rows];rec[stat]=median(vals);rec[stat+'Max']=max(vals)
+  prof=[r for r in meta.get('metrics',[]) if start<=r[1]<end and r[2] not in ('gallery','manual')]
+  if prof:
+   for i,k in [(3,'cpuMs'),(4,'gpuMs')]:
+    seq=sorted(r[i] for r in prof if r[i] is not None)
+    rec[k]={'n':len(seq),'p50':median(seq),'p95':seq[int((len(seq)-1)*.95)]} if seq else None
   result['sections'][name]=rec
   print(name,rec['frames'],rec['fps'],rec['p95'],rec['p99'],rec['max'],rec.get('calls'),flush=True)
- span('rainAll',0,30.1);span('approach',0,5.9);span('shelter',6.25,19.4);span('exit',19.7,24);span('parked',27,30.1)
+ span('rainAll',94.1,109.38);span('approach',94.1,96.9);span('shelter',97.25,106);span('exit',106.6,109.38);span('dusk',87.25,92.8)
+ meta.pop('metrics',None)
  meta['frames']=[[round(x,5) if isinstance(x,float) else x for x in r] for r in data]
  save()
- assert meta['edge']=='ok' and meta['final']['vehicle']['speed']==0 and meta['final']['tour']['clean']
+ assert meta['edge']=='ok' and meta['final']['vehicle']['speed']==0 and not meta['final']['tour']['error']
  assert not any(r[col('external')] for r in data)
  assert max(r[col('rain')] for r in data)>.7 and max(r[col('tunnel')] for r in data)>.99
  assert max(r[col('pull')] for r in data)>.95 and max(r[col('blip')] for r in data)>.2
- assert max(r[col('erased')] for r in data)>20 and len({r[col('hits')] for r in data if 7<r[0]<19})==1
+ assert max(r[col('erased')] for r in data)>20 and len({r[col('hits')] for r in data if 98.1<r[0]<105.8})==1
  assert meta['final']['audio']['contexts']==1
  memory('rain')
- click('#takeHome');ready();memory('restored')
+ ready();memory('restored')
 if 'rain' in flags:rainy()
 if 'cycles' in flags:
  for i in range(1,5):

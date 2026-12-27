@@ -2,6 +2,7 @@ import * as T from 'three';
 import {Droplets,maskW,maskH,width,height,atlasH,sideScale} from './droplets';
 import {base,rake} from './sweep';
 import {quality} from './quality';
+import {paneTravel,sillGLSL} from './glass';
 
 export const dropScale=()=>quality.msaa===4?1:quality.msaa?.7:.396;
 
@@ -68,14 +69,15 @@ export function wetGlass(gl:T.WebGLRenderer,water:Droplets,parts:T.Mesh[]){
   g.setAttribute('lensRest',part.geometry.getAttribute('lensRest'));
   g.setIndex(side?part.geometry.index:triangles);
   const mat=new T.ShaderMaterial({side:T.DoubleSide,depthWrite:false,depthTest:false,
-   uniforms:{...live,which:{value:side}},
+   uniforms:{...live,which:{value:side},dropY:paneTravel[part.userData.part]??{value:0}},
    vertexShader:`attribute vec3 lensRest;varying vec3 pane;
     void main(){
      pane=lensRest;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
     }`,
    fragmentShader:`varying vec3 pane;
     uniform vec2 texel,screen;
-    uniform float which,sideWater;
+    uniform float which,sideWater,dropY;
+    ${sillGLSL}
     uniform sampler2D sceneDepth,heights,sweepMask;
     vec2 hash(vec2 id){
      vec3 p3=fract(id.xyx*vec3(.1031,.1030,.0973));
@@ -86,6 +88,7 @@ export function wetGlass(gl:T.WebGLRenderer,water:Droplets,parts:T.Mesh[]){
      vec2 at=gl_FragCoord.xy/screen;
      if(texture2D(sceneDepth,at).r<gl_FragCoord.z-.000027)discard;
      bool front=which<.5;
+     if(!front&&pane.y+dropY<belt(pane.z))discard;
      vec2 metres=front?vec2(pane.x+.724,(${base}-pane.z)*${rake}):vec2(pane.z+.502,pane.y-.755);
      vec2 st=metres/vec2(${width},${height});
      vec2 address=front?metres:metres*${sideScale}+vec2(.006+(which-1.)*.724,.958);
@@ -115,8 +118,19 @@ export function wetGlass(gl:T.WebGLRenderer,water:Droplets,parts:T.Mesh[]){
      // driver panes face opposite directions as the driver looks sideways.
      vec2 tx=dFdx(metres),ty=dFdy(metres);
      vec2 normal=vec2(dot(slope,tx),dot(slope,ty))/max(.00001,.5*(length(tx)+length(ty)));
-     float smear=front?(1.-smoothstep(.007,.044,abs(length(metres-vec2(1.20,.19078))-.615))):.08;
-     gl_FragColor=vec4(.5+normal*.53,weight,clamp(mist*(.47+.26*edge+.14*smear),0.,1.));
+     // A thin comb of hydrophobic streaks follows both rubber blades.
+     // The field already accounts for the passing edge and evaporation.
+     float radialA=length(metres-vec2(1.20,.19078));
+     float radialB=length(metres-vec2(.589,.058536));
+     float radial=metres.x>.701?radialA:radialB;
+     float endDist=min(abs(radialA-.615),abs(radialB-.566));
+     float line=1.-smoothstep(.53,1.69,fwidth(radial)*226.);
+     float wipeArc=exp(-43.*endDist);
+     float comb=pow(max(0.,sin(radial*379.+2.*sin(61.*radial))),7.)*line;
+     float smear=front?max(wipeArc,.41*comb):.08;
+     float ringing=smear*mist*(1.-smoothstep(.33,.865,mist));
+     weight=max(weight,ringing*.28);
+     gl_FragColor=vec4(.5+normal*.53,weight,clamp(mist*(.43+.30*edge+.29*smear),0.,1.));
     }`});
   const mesh=new T.Mesh(g,mat);mesh.matrixAutoUpdate=false;mesh.frustumCulled=false;view.add(mesh);
   return {part,mesh};

@@ -2,149 +2,135 @@
   "units": "seconds",
   "clock": "tour.tick",
   "lines": {
-    "welcome": [
-      "aurora",
-      "欢迎来到 AURORA。",
-      1.88
-    ],
-    "black": [
+    "open3": [
       "driver",
-      "换成曜石黑。",
-      1.48
+      "帮我把车门打开。",
+      1.66
     ],
-    "painted": [
-      "aurora",
-      "曜石黑，怎么样？",
-      1.64
-    ],
-    "doors": [
-      "driver",
-      "打开两边的车门。",
-      1.84
-    ],
-    "panes": [
-      "driver",
-      "车窗也打开一半。",
-      1.84
-    ],
-    "engineering": [
-      "driver",
-      "让我看看里面的结构。",
-      2.08
-    ],
-    "look": [
-      "aurora",
-      "带你看看里面。",
-      1.45
-    ],
-    "enter": [
-      "driver",
-      "我想坐进去。",
-      1.46
-    ],
-    "start": [
-      "driver",
-      "启动发动机。",
-      1.52
-    ],
-    "rev": [
-      "driver",
-      "听听它的声音。",
-      1.72
-    ],
-    "drive": [
-      "driver",
-      "AURORA，带我出去兜兜风。",
-      2.67
-    ],
-    "depart": [
-      "aurora",
-      "那就出发吧。",
-      1.38
-    ],
-    "half": [
-      "driver",
-      "有点闷，左边车窗开一半。",
-      2.64
-    ],
-    "more": [
-      "driver",
-      "再开大一点。",
-      1.35
-    ],
-    "match": [
-      "driver",
-      "右边也一样。",
-      1.43
-    ],
-    "sport": [
-      "driver",
-      "把车窗关上，切换运动模式。",
-      2.84
-    ],
-    "sportMode": [
-      "aurora",
-      "运动模式。",
-      1.1
-    ],
-    "night": [
-      "driver",
-      "看看夜晚的样子。",
-      1.65
-    ],
-    "rain": [
-      "driver",
-      "来点雨。",
-      1.05
-    ],
-    "ok": [
+    "yes": [
       "aurora",
       "好。",
-      0.5
+      0.54
     ],
-    "heavier": [
+    "down3": [
       "driver",
-      "再大一点。",
-      1.13
+      "车窗也降下来。",
+      1.26
     ],
-    "handover": [
+    "fancy": [
+      "driver",
+      "换个颜色看看，银色怎么样？",
+      2.27
+    ],
+    "try": [
       "aurora",
-      "接下来，交给你了。",
-      1.98
+      "试试这个。",
+      0.87
+    ],
+    "red3": [
+      "driver",
+      "还是红色吧。",
+      1.22
+    ],
+    "split3": [
+      "driver",
+      "把它拆开看看。",
+      1.37
+    ],
+    "join3": [
+      "driver",
+      "恢复。",
+      0.72
+    ],
+    "ride3": [
+      "driver",
+      "带我去兜兜风。",
+      1.44
+    ],
+    "go": [
+      "aurora",
+      "我们出发吧。",
+      1.02
+    ],
+    "power3": [
+      "driver",
+      "切到性能模式。",
+      1.4
+    ],
+    "perform": [
+      "aurora",
+      "性能模式。",
+      1
+    ],
+    "dark3": [
+      "driver",
+      "换成晚上，再下点雨。",
+      2.03
+    ],
+    "quick3": [
+      "driver",
+      "把车门打开。",
+      0.99
+    ],
+    "silver3": [
+      "driver",
+      "换成银色。",
+      0.98
+    ],
+    "dis3": [
+      "driver",
+      "那把它拆了呢？",
+      1.23
+    ],
+    "can3": [
+      "driver",
+      "能开吗？",
+      0.8
+    ],
+    "board": [
+      "aurora",
+      "上车吧。",
+      0.83
+    ],
+    "storm3": [
+      "driver",
+      "换成雨夜。",
+      1
     ]
   },
   "full": {
-    "length": 150,
+    "length": 115,
     "chapters": [
       {
         "id": "wake",
-        "cn": "唤醒",
+        "cn": "苏醒",
         "title": "AWAKENING",
         "start": 0,
-        "end": 7,
+        "end": 5,
+        "needs": "静止，日行灯关闭",
+        "goal": "日行灯、头灯和尾灯点亮",
         "shots": [
           [
             0,
             "DRL",
-            "CAM_01",
-            2.2
+            "CAM_01"
           ],
           [
-            2.2,
+            1.48,
             "CAM_01",
-            "CAM_02",
-            4.2
+            "CAM_02"
           ]
         ],
         "events": [
           {
-            "at": 0.12,
+            "at": 0.08,
             "id": "chime",
-            "fx": "chime"
+            "fx": "chime",
+            "after": []
           },
           {
-            "at": 1.43,
-            "id": "drl",
+            "at": 0.48,
+            "id": "dawn",
             "acts": [
               {
                 "tool": "set_drl",
@@ -153,359 +139,148 @@
                 }
               }
             ],
-            "after": []
+            "after": [],
+            "motionScale": 2.25
           },
           {
-            "at": 3.96,
-            "id": "welcome",
-            "voice": "welcome",
-            "dispatch": [],
-            "after": []
-          }
-        ],
-        "needs": "展厅，静止整车",
-        "goal": "日行灯开启",
-        "limit": 13
-      },
-      {
-        "id": "design",
-        "cn": "个性化",
-        "title": "PERSONALIZATION",
-        "start": 7,
-        "end": 17,
-        "shots": [
-          [
-            7,
-            "CAM_02",
-            "SIDE"
-          ],
-          [
-            10.8,
-            "SIDE",
-            "CAM_03"
-          ],
-          [
-            13.38,
-            "CAM_04",
-            "FORGED"
-          ],
-          [
-            15.26,
-            "SPOILER",
-            "CAM_05"
-          ]
-        ],
-        "events": [
-          {
-            "at": 7.24,
-            "id": "black",
-            "voice": "black",
-            "dispatch": [
-              8.62
-            ],
-            "after": []
-          },
-          {
-            "at": 9.08,
-            "id": "painted",
-            "voice": "painted",
-            "dispatch": [],
-            "after": [
-              "black"
-            ]
-          },
-          {
-            "at": 11.15,
-            "id": "white",
-            "acts": [
-              {
-                "tool": "set_car_color",
-                "arguments": {
-                  "color": "white"
-                }
-              }
-            ],
-            "after": [
-              "black"
-            ]
-          },
-          {
-            "at": 11.88,
-            "id": "blue",
-            "acts": [
-              {
-                "tool": "set_car_color",
-                "arguments": {
-                  "color": "blue"
-                }
-              }
-            ],
-            "after": [
-              "white"
-            ]
-          },
-          {
-            "at": 12.61,
-            "id": "yellow",
-            "acts": [
-              {
-                "tool": "set_car_color",
-                "arguments": {
-                  "color": "yellow"
-                }
-              }
-            ],
-            "after": [
-              "blue"
-            ]
-          },
-          {
-            "at": 13.35,
-            "id": "rosso",
-            "acts": [
-              {
-                "tool": "set_car_color",
-                "arguments": {
-                  "color": "red"
-                }
-              }
-            ],
-            "after": [
-              "yellow"
-            ]
-          },
-          {
-            "at": 13.85,
-            "id": "rim1",
-            "acts": [
-              {
-                "tool": "configure",
-                "arguments": {
-                  "key": "wheelDesign",
-                  "index": 1
-                }
-              }
-            ],
-            "after": []
-          },
-          {
-            "at": 14.56,
-            "id": "rim2",
-            "acts": [
-              {
-                "tool": "configure",
-                "arguments": {
-                  "key": "wheelDesign",
-                  "index": 2
-                }
-              },
-              {
-                "tool": "configure",
-                "arguments": {
-                  "key": "brakes",
-                  "index": 0
-                }
-              }
-            ],
-            "after": [
-              "rim1"
-            ]
-          },
-          {
-            "at": 15.97,
-            "id": "rim3",
-            "acts": [
-              {
-                "tool": "configure",
-                "arguments": {
-                  "key": "wheelDesign",
-                  "index": 3
-                }
-              },
-              {
-                "tool": "configure",
-                "arguments": {
-                  "key": "brakes",
-                  "index": 1
-                }
-              }
-            ],
-            "after": [
-              "rim2"
-            ]
-          },
-          {
-            "at": 15.55,
-            "id": "rear",
-            "acts": [
-              {
-                "tool": "set_tail",
-                "arguments": {
-                  "enabled": true
-                }
-              }
-            ],
-            "after": []
-          }
-        ],
-        "needs": "完整整车",
-        "goal": "恢复赛车红",
-        "limit": 16
-      },
-      {
-        "id": "interaction",
-        "cn": "车身交互",
-        "title": "INTERACTION",
-        "start": 17,
-        "end": 33,
-        "shots": [
-          [
-            17,
-            "CAM_06",
-            "BUTTERFLY",
-            3.73
-          ],
-          [
-            20.91,
-            "CAM_07",
-            "PANE"
-          ],
-          [
-            25.15,
-            "NOSE",
-            "NOSE"
-          ],
-          [
-            27.28,
-            "CAM_10",
-            "CAM_10"
-          ],
-          [
-            29.18,
-            "SERVICE",
-            "SERVICE"
-          ],
-          [
-            31.19,
-            "CAM_05",
-            "REAR"
-          ]
-        ],
-        "events": [
-          {
-            "at": 17.16,
-            "id": "doors",
-            "voice": "doors",
-            "dispatch": [
-              18.76
-            ],
-            "after": []
-          },
-          {
-            "at": 20.49,
-            "id": "seats",
-            "acts": [
-              {
-                "tool": "configure",
-                "arguments": {
-                  "key": "seatDesign",
-                  "index": 2
-                }
-              },
-              {
-                "tool": "configure",
-                "arguments": {
-                  "key": "seat",
-                  "index": 1
-                }
-              }
-            ],
-            "after": [
-              "doors"
-            ]
-          },
-          {
-            "at": 20.96,
-            "id": "panes",
-            "voice": "panes",
-            "dispatch": [
-              22.52
-            ],
-            "after": [
-              "doors"
-            ]
-          },
-          {
-            "at": 23.94,
-            "id": "fullyOpen",
-            "acts": [
-              {
-                "tool": "set_window",
-                "arguments": {
-                  "side": "both",
-                  "openRatio": 1
-                }
-              }
-            ],
-            "after": [
-              "panes"
-            ]
-          },
-          {
-            "at": 25.27,
-            "id": "front",
-            "acts": [
-              {
-                "tool": "set_cover",
-                "arguments": {
-                  "cover": "front",
-                  "open": true
-                }
-              }
-            ],
-            "after": [
-              "fullyOpen"
-            ]
-          },
-          {
-            "at": 27.39,
-            "id": "engine",
-            "acts": [
-              {
-                "tool": "set_cover",
-                "arguments": {
-                  "cover": "engine",
-                  "open": true
-                }
-              }
-            ],
-            "after": []
-          },
-          {
-            "at": 28.81,
-            "id": "lit",
+            "at": 1.15,
+            "id": "beam",
             "acts": [
               {
                 "tool": "set_headlights",
                 "arguments": {
                   "enabled": true
                 }
-              },
+              }
+            ],
+            "after": [],
+            "motionScale": 2.32
+          }
+        ],
+        "limit": 8.2
+      },
+      {
+        "id": "design",
+        "cn": "车身曲线",
+        "title": "CONTOURS",
+        "start": 5,
+        "end": 13,
+        "needs": "赛车红，日行灯",
+        "goal": "回到左前方",
+        "shots": [
+          [
+            5,
+            "CAM_02",
+            "LOW"
+          ],
+          [
+            6.85,
+            "CAM_04",
+            "FORGED"
+          ],
+          [
+            8.18,
+            "SCOOP",
+            "INTAKE"
+          ],
+          [
+            9.51,
+            "SPOILER",
+            "TAIL"
+          ],
+          [
+            10.96,
+            "CAM_05",
+            "DARK"
+          ],
+          [
+            12.13,
+            "PORTRAIT",
+            "CAM_02"
+          ]
+        ],
+        "events": [
+          {
+            "at": 9.82,
+            "id": "dipped",
+            "acts": [
               {
-                "tool": "set_indicator",
+                "tool": "set_headlights",
                 "arguments": {
-                  "side": "both",
-                  "enabled": true
+                  "enabled": false
                 }
               }
             ],
+            "after": []
+          }
+        ],
+        "limit": 11.2
+      },
+      {
+        "id": "interaction",
+        "cn": "语音控车",
+        "title": "CONVERSATION",
+        "start": 13,
+        "end": 24,
+        "needs": "关好两侧车门、车窗和舱盖",
+        "goal": "关好两侧车门、车窗和舱盖",
+        "shots": [
+          [
+            13,
+            "CAM_02",
+            "BUTTERFLY",
+            2.93
+          ],
+          [
+            16.15,
+            "ENTRY",
+            "CAM_11"
+          ],
+          [
+            18.37,
+            "PANE",
+            "CAM_07"
+          ],
+          [
+            21.71,
+            "HINGE",
+            "CAM_02"
+          ]
+        ],
+        "events": [
+          {
+            "at": 13.05,
+            "id": "open3",
+            "voice": "open3",
+            "dispatch": [
+              14.72
+            ],
+            "after": [],
+            "pairDelay": 206
+          },
+          {
+            "at": 16.08,
+            "id": "yes",
+            "voice": "yes",
+            "dispatch": [],
             "after": [
-              "engine"
+              "open3"
             ]
           },
           {
-            "at": 29.62,
-            "id": "seal",
+            "at": 17.36,
+            "id": "down3",
+            "voice": "down3",
+            "dispatch": [
+              18.63
+            ],
+            "after": [
+              "open3"
+            ]
+          },
+          {
+            "at": 20.49,
+            "id": "raise",
             "acts": [
               {
                 "tool": "set_window",
@@ -516,35 +291,11 @@
               }
             ],
             "after": [
-              "fullyOpen"
+              "down3"
             ]
           },
           {
-            "at": 29.94,
-            "id": "covers",
-            "acts": [
-              {
-                "tool": "set_cover",
-                "arguments": {
-                  "cover": "front",
-                  "open": false
-                }
-              },
-              {
-                "tool": "set_cover",
-                "arguments": {
-                  "cover": "engine",
-                  "open": false
-                }
-              }
-            ],
-            "after": [
-              "front",
-              "engine"
-            ]
-          },
-          {
-            "at": 30.48,
+            "at": 22.12,
             "id": "close",
             "acts": [
               {
@@ -556,182 +307,370 @@
               }
             ],
             "after": [
-              "doors"
-            ]
-          },
+              "raise"
+            ],
+            "pairDelay": 122
+          }
+        ],
+        "limit": 14.2
+      },
+      {
+        "id": "service",
+        "cn": "独立机构",
+        "title": "MECHANISMS",
+        "start": 24,
+        "end": 34,
+        "needs": "关好两侧车门、车窗和舱盖",
+        "goal": "关好两侧车门、车窗和舱盖",
+        "shots": [
+          [
+            24,
+            "CAM_02",
+            "HINGE"
+          ],
+          [
+            25.72,
+            "NOSE",
+            "WELL"
+          ],
+          [
+            27.59,
+            "SERVICE",
+            "BACKLIT"
+          ],
+          [
+            29.29,
+            "CAM_10",
+            "VALVES"
+          ],
+          [
+            32.06,
+            "BACKLIT",
+            "CAM_05"
+          ]
+        ],
+        "events": [
           {
-            "at": 31.73,
-            "id": "factorySeat",
+            "at": 24.49,
+            "id": "frunk",
             "acts": [
               {
-                "tool": "configure",
+                "tool": "set_cover",
                 "arguments": {
-                  "key": "seatDesign",
-                  "index": 0
-                }
-              },
-              {
-                "tool": "configure",
-                "arguments": {
-                  "key": "seat",
-                  "index": 0
+                  "cover": "front",
+                  "open": true
                 }
               }
             ],
-            "after": [
-              "close"
-            ]
+            "after": []
           },
           {
-            "at": 32.17,
-            "id": "dark",
+            "at": 27.45,
+            "id": "hood",
             "acts": [
               {
-                "tool": "set_headlights",
+                "tool": "set_cover",
                 "arguments": {
-                  "enabled": false
-                }
-              },
-              {
-                "tool": "set_drl",
-                "arguments": {
-                  "enabled": false
-                }
-              },
-              {
-                "tool": "set_indicator",
-                "arguments": {
-                  "side": "both",
-                  "enabled": false
+                  "cover": "engine",
+                  "open": true
                 }
               }
             ],
+            "after": []
+          },
+          {
+            "at": 30.88,
+            "id": "stow",
+            "acts": [
+              {
+                "tool": "set_cover",
+                "arguments": {
+                  "cover": "front",
+                  "open": false
+                }
+              }
+            ],
+            "after": []
+          },
+          {
+            "at": 32.21,
+            "id": "seal",
+            "acts": [
+              {
+                "tool": "set_cover",
+                "arguments": {
+                  "cover": "engine",
+                  "open": false
+                }
+              }
+            ],
+            "after": []
+          }
+        ],
+        "limit": 13.2
+      },
+      {
+        "id": "finish",
+        "cn": "金属车漆",
+        "title": "FINISH",
+        "start": 34,
+        "end": 43,
+        "needs": "关好两侧车门、车窗和舱盖",
+        "goal": "冷银后恢复红色，退出摄影",
+        "shots": [
+          [
+            34,
+            "CAM_05",
+            "DARK"
+          ],
+          [
+            36.07,
+            "DARK",
+            "SIDE"
+          ],
+          [
+            39.06,
+            "SIDE",
+            "CAM_02",
+            1.65
+          ],
+          [
+            40.71,
+            "CAM_02",
+            "STILL",
+            0.83
+          ]
+        ],
+        "events": [
+          {
+            "at": 34.02,
+            "id": "fancy",
+            "voice": "fancy",
+            "dispatch": [
+              36.32
+            ],
+            "after": []
+          },
+          {
+            "at": 36.65,
+            "id": "try",
+            "voice": "try",
+            "dispatch": [],
             "after": [
-              "lit"
+              "fancy"
+            ]
+          },
+          {
+            "at": 39.03,
+            "id": "red3",
+            "voice": "red3",
+            "dispatch": [
+              40.27
+            ],
+            "after": [
+              "fancy"
+            ]
+          },
+          {
+            "at": 40.71,
+            "id": "photo",
+            "fx": "photo",
+            "after": [
+              "red3"
+            ]
+          },
+          {
+            "at": 41.63,
+            "id": "shutter",
+            "fx": "shutter",
+            "after": [
+              "photo"
+            ]
+          },
+          {
+            "at": 42.94,
+            "id": "release",
+            "fx": "release",
+            "after": [
+              "shutter"
             ]
           }
         ],
-        "needs": "静止，完整整车",
-        "goal": "所有门盖、车窗及灯光关闭",
-        "limit": 22
+        "limit": 12.2
       },
       {
         "id": "assembly",
         "cn": "机械美学",
         "title": "ENGINEERING",
-        "start": 33,
-        "end": 46,
+        "start": 43,
+        "end": 55,
+        "needs": "整车静止，发动机关闭",
+        "goal": "完整展开并复原",
         "shots": [
           [
-            33,
-            "CAM_08",
-            "CAM_08",
-            1.95
+            43,
+            "STILL",
+            "ASSEMBLED"
           ],
           [
-            34.95,
-            "CAM_08",
+            44.43,
+            "ASSEMBLED",
+            "CAM_09"
+          ],
+          [
+            47.81,
             "CAM_09",
-            3.65
+            "STRUCTURE"
           ],
           [
-            38.73,
-            "POWERTRAIN",
-            "MOTOR",
-            2.19
-          ],
-          [
-            40.92,
+            50.76,
             "STRUCTURE",
             "ASSEMBLED",
-            3.94
+            3.35
+          ],
+          [
+            54.11,
+            "ASSEMBLED",
+            "CAM_02"
           ]
         ],
         "events": [
           {
-            "at": 33.11,
-            "id": "engineering",
-            "voice": "engineering",
+            "at": 43.08,
+            "id": "split3",
+            "voice": "split3",
             "dispatch": [
-              35.01
+              44.48
             ],
-            "after": []
+            "after": [],
+            "assemblyMs": 3410
           },
           {
-            "at": 35.57,
-            "id": "look",
-            "voice": "look",
-            "dispatch": [],
-            "after": []
+            "at": 47.83,
+            "id": "catch",
+            "fx": "catch",
+            "after": [
+              "split3"
+            ]
           },
           {
-            "at": 41.12,
-            "id": "restore",
-            "acts": [
-              {
-                "tool": "restore_vehicle",
-                "arguments": {}
-              }
+            "at": 50.01,
+            "id": "join3",
+            "voice": "join3",
+            "dispatch": [
+              50.76
             ],
             "after": [
-              "engineering"
+              "split3"
+            ],
+            "assemblyMs": 3280
+          },
+          {
+            "at": 54.04,
+            "id": "lock",
+            "fx": "lock",
+            "after": [
+              "join3"
             ]
           }
         ],
-        "needs": "熄火，部件已闭合",
-        "goal": "拆至 100% 再复原",
-        "limit": 19
+        "limit": 15.2
       },
       {
         "id": "enter",
         "cn": "进入驾驶舱",
-        "title": "ENTER",
-        "start": 46,
-        "end": 57,
+        "title": "DEPARTURE",
+        "start": 55,
+        "end": 64,
+        "needs": "熄火，车门关闭",
+        "goal": "车门关闭，已点火，进入公路",
         "shots": [
           [
-            46,
+            55,
+            "CAM_02",
+            "ENTRY"
+          ],
+          [
+            57.36,
             "ENTRY",
-            "CAM_11",
-            3.66
+            "INGRESS"
           ],
           [
-            49.66,
-            "CAM_11",
-            "INGRESS",
-            2.2
-          ],
-          [
-            51.86,
+            58.86,
             "LATCH",
-            "LATCH",
-            1.34
+            "CAM_12"
           ],
           [
-            53.2,
-            "LATCH",
-            "HANDS",
-            2.63
+            60.54,
+            "CAM_12",
+            "HANDS"
           ],
           [
-            55.83,
-            "HANDS",
+            62.07,
+            "IGNI",
             "CAM_13"
+          ],
+          [
+            63.34,
+            "HANDS",
+            "CAM_12"
           ]
         ],
         "events": [
           {
-            "at": 46.17,
-            "id": "enter",
-            "voice": "enter",
+            "at": 55.06,
+            "id": "ride3",
+            "voice": "ride3",
             "dispatch": [
-              47.57,
-              51.83
+              62.15,
+              63.83
+            ],
+            "after": [],
+            "place": [
+              184,
+              0,
+              1
+            ]
+          },
+          {
+            "at": 56.54,
+            "id": "invite",
+            "acts": [
+              {
+                "tool": "set_door",
+                "arguments": {
+                  "side": "driver",
+                  "open": true
+                }
+              }
             ],
             "after": []
           },
           {
-            "at": 52.52,
+            "at": 57.7,
+            "id": "go",
+            "voice": "go",
+            "dispatch": [],
+            "after": [
+              "invite"
+            ]
+          },
+          {
+            "at": 58.86,
+            "id": "sit",
+            "acts": [
+              {
+                "tool": "enter_cockpit",
+                "arguments": {}
+              }
+            ],
+            "after": [
+              "invite"
+            ],
+            "snap": true
+          },
+          {
+            "at": 59.09,
             "id": "latch",
             "acts": [
               {
@@ -743,221 +682,41 @@
               }
             ],
             "after": [
-              "enter"
+              "sit"
             ]
           },
           {
-            "at": 54.25,
-            "id": "belt",
-            "fx": "belt"
-          },
-          {
-            "at": 55.09,
+            "at": 60.29,
             "id": "instrument",
-            "fx": "instrument"
+            "fx": "instrument",
+            "after": [
+              "latch"
+            ]
           },
           {
-            "at": 54.38,
-            "id": "cockpitDRL",
-            "acts": [
-              {
-                "tool": "set_drl",
-                "arguments": {
-                  "enabled": true
-                }
-              }
-            ],
+            "at": 60.71,
+            "id": "belt",
+            "fx": "belt",
             "after": [
               "latch"
             ]
           }
         ],
-        "needs": "静止，完整整车",
-        "goal": "进入主驾并关门",
-        "limit": 17
-      },
-      {
-        "id": "ignition",
-        "cn": "启动",
-        "title": "IGNITION",
-        "start": 57,
-        "end": 65,
-        "shots": [
-          [
-            57,
-            "CAM_13",
-            "IGNI",
-            2.18
-          ],
-          [
-            59.18,
-            "IGNI",
-            "HANDS",
-            4.29
-          ],
-          [
-            63.47,
-            "HANDS",
-            "CAM_12"
-          ]
-        ],
-        "events": [
-          {
-            "at": 57.04,
-            "id": "start",
-            "voice": "start",
-            "dispatch": [
-              58.36
-            ],
-            "after": []
-          },
-          {
-            "at": 60.52,
-            "id": "rev",
-            "voice": "rev",
-            "dispatch": [
-              62.1
-            ],
-            "after": [
-              "start"
-            ]
-          }
-        ],
-        "needs": "主驾视角，门盖闭合",
-        "goal": "引擎完成启动与升转",
-        "limit": 14
+        "limit": 12.2
       },
       {
         "id": "drive",
-        "cn": "出发",
-        "title": "THE DRIVE",
-        "start": 65,
-        "end": 82,
-        "shots": [
-          [
-            65,
-            "CAM_12",
-            "CAM_12",
-            2.26
-          ]
-        ],
-        "events": [
-          {
-            "at": 65.05,
-            "id": "drive",
-            "voice": "drive",
-            "dispatch": [
-              67.21
-            ],
-            "after": []
-          },
-          {
-            "at": 67.99,
-            "id": "depart",
-            "voice": "depart",
-            "dispatch": [],
-            "after": [
-              "drive"
-            ]
-          },
-          {
-            "at": 68.15,
-            "id": "daylight",
-            "acts": [
-              {
-                "tool": "set_tail",
-                "arguments": {
-                  "enabled": true
-                }
-              }
-            ],
-            "after": [
-              "drive"
-            ]
-          },
-          {
-            "at": 71.16,
-            "id": "half",
-            "voice": "half",
-            "dispatch": [
-              73.48
-            ],
-            "after": [
-              "drive"
-            ]
-          },
-          {
-            "at": 75.61,
-            "id": "more",
-            "voice": "more",
-            "dispatch": [
-              76.77
-            ],
-            "after": [
-              "half"
-            ]
-          },
-          {
-            "at": 78.65,
-            "id": "match",
-            "voice": "match",
-            "dispatch": [
-              79.88
-            ],
-            "after": [
-              "more"
-            ]
-          }
-        ],
-        "needs": "怠速，车门闭合",
-        "goal": "湖畔驾驶",
-        "limit": 23
-      },
-      {
-        "id": "performance",
-        "cn": "动力体验",
-        "title": "PERFORMANCE",
-        "start": 82,
-        "end": 95,
+        "cn": "秋日湖畔",
+        "title": "LAKESIDE",
+        "start": 64,
+        "end": 77,
+        "needs": "主驾座位，手动挡，封闭车门",
+        "goal": "两次主动升挡，视线回正",
         "shots": [],
         "events": [
           {
-            "at": 82.05,
-            "id": "sport",
-            "voice": "sport",
-            "dispatch": [
-              83.24,
-              84.61
-            ],
-            "after": []
-          },
-          {
-            "at": 85.21,
-            "id": "sportMode",
-            "voice": "sportMode",
-            "dispatch": [],
-            "after": [
-              "sport"
-            ]
-          },
-          {
-            "at": 85.61,
-            "id": "manual",
-            "acts": [
-              {
-                "tool": "set_transmission",
-                "arguments": {
-                  "mode": "manual"
-                }
-              }
-            ],
-            "after": [
-              "sport"
-            ]
-          },
-          {
-            "at": 86.37,
-            "id": "mountainShift",
+            "at": 66.29,
+            "id": "launch",
             "acts": [
               {
                 "tool": "shift_gear",
@@ -966,90 +725,68 @@
                 }
               }
             ],
-            "after": [
-              "manual"
-            ]
-          }
-        ],
-        "needs": "两侧车窗已开启",
-        "goal": "车窗关闭，运动模式与手动升挡",
-        "limit": 19
-      },
-      {
-        "id": "night",
-        "cn": "暮色降临",
-        "title": "NIGHTFALL",
-        "start": 95,
-        "end": 107,
-        "shots": [],
-        "events": [
+            "after": []
+          },
           {
-            "at": 95.81,
-            "id": "night",
-            "voice": "night",
-            "dispatch": [
-              97.17
+            "at": 68.28,
+            "id": "climb",
+            "acts": [
+              {
+                "tool": "shift_gear",
+                "arguments": {
+                  "direction": "up"
+                }
+              }
             ],
             "after": []
           }
         ],
-        "needs": "运动模式，朝向大桥",
-        "goal": "夜间灯光，手动四挡",
-        "limit": 18
+        "limit": 16.2
       },
       {
-        "id": "rain",
-        "cn": "雨夜降临",
-        "title": "RAIN",
-        "start": 107,
-        "end": 117,
+        "id": "performance",
+        "cn": "性能模式",
+        "title": "PERFORMANCE",
+        "start": 77,
+        "end": 87,
+        "needs": "主驾座位，手动挡，封闭车门",
+        "goal": "性能模式，桥上主动升降挡",
         "shots": [],
         "events": [
           {
-            "at": 107.14,
-            "id": "rain",
-            "voice": "rain",
+            "at": 77.14,
+            "id": "power3",
+            "voice": "power3",
             "dispatch": [
-              108.02
+              78.59
             ],
             "after": []
           },
           {
-            "at": 108.61,
-            "id": "ok",
-            "voice": "ok",
+            "at": 78.74,
+            "id": "perform",
+            "voice": "perform",
             "dispatch": [],
             "after": [
-              "rain"
+              "power3"
             ]
           },
           {
-            "at": 112.72,
-            "id": "heavier",
-            "voice": "heavier",
-            "dispatch": [
-              113.69
+            "at": 80.43,
+            "id": "bridgeUp",
+            "acts": [
+              {
+                "tool": "shift_gear",
+                "arguments": {
+                  "direction": "up"
+                }
+              }
             ],
-            "after": [
-              "rain"
-            ]
-          }
-        ],
-        "needs": "夜晚，干燥路面",
-        "goal": "增加降雨，自动雨刮已启动",
-        "limit": 16
-      },
-      {
-        "id": "tunnel",
-        "cn": "雨夜隧道",
-        "title": "RAINY NIGHT",
-        "start": 117,
-        "end": 144,
-        "shots": [],
-        "events": [
+            "after": []
+          },
           {
-            "at": 127.59,
-            "id": "downshift",
+            "at": 83.96,
+            "id": "bridgeDown",
             "acts": [
               {
                 "tool": "shift_gear",
@@ -1061,8 +798,8 @@
             "after": []
           },
           {
-            "at": 132.86,
-            "id": "acceleration",
+            "at": 86.33,
+            "id": "offDeck",
             "acts": [
               {
                 "tool": "shift_gear",
@@ -1071,163 +808,239 @@
                 }
               }
             ],
-            "after": [
-              "downshift"
-            ]
-          },
-          {
-            "at": 135.83,
-            "id": "summit",
-            "acts": [
-              {
-                "tool": "shift_gear",
-                "arguments": {
-                  "direction": "up"
-                }
-              }
-            ],
-            "after": [
-              "acceleration"
-            ]
+            "after": []
           }
         ],
-        "needs": "入口前，湿路，运动四挡",
-        "goal": "完成降挡与两次升挡，进入停车带",
-        "limit": 33
+        "limit": 13.2
       },
       {
-        "id": "turn",
-        "cn": "交给你了",
-        "title": "YOUR TURN",
-        "start": 144,
-        "end": 150,
+        "id": "storm",
+        "cn": "日落与雨",
+        "title": "NIGHTFALL",
+        "start": 87,
+        "end": 96,
+        "needs": "主驾座位，手动挡，封闭车门",
+        "goal": "夜间，自动大灯，雨刷扫动",
         "shots": [],
         "events": [
           {
-            "at": 144.01,
-            "id": "brake",
+            "at": 87.03,
+            "id": "dark3",
+            "voice": "dark3",
+            "dispatch": [
+              89.1,
+              90.25
+            ],
+            "after": []
+          },
+          {
+            "at": 92.57,
+            "id": "heavier",
             "acts": [
               {
-                "tool": "stop_vehicle",
-                "arguments": {}
+                "tool": "set_rain",
+                "arguments": {
+                  "intensity": 0.86
+                }
+              }
+            ],
+            "after": [
+              "dark3"
+            ]
+          },
+          {
+            "at": 94.36,
+            "id": "approach",
+            "acts": [
+              {
+                "tool": "shift_gear",
+                "arguments": {
+                  "direction": "up"
+                }
+              }
+            ],
+            "after": []
+          }
+        ],
+        "limit": 12.2
+      },
+      {
+        "id": "tunnel",
+        "cn": "穿越隧道",
+        "title": "AFTER DARK",
+        "start": 96,
+        "end": 107,
+        "needs": "主驾，五挡，雨夜",
+        "goal": "六挡，驶出隧道，回到雨中",
+        "shots": [],
+        "events": [
+          {
+            "at": 96.23,
+            "id": "blip",
+            "acts": [
+              {
+                "tool": "shift_gear",
+                "arguments": {
+                  "direction": "down"
+                }
               }
             ],
             "after": []
           },
           {
-            "at": 145.04,
-            "id": "handover",
-            "voice": "handover",
-            "dispatch": [],
-            "after": [
-              "brake"
-            ]
+            "at": 98.68,
+            "id": "run",
+            "acts": [
+              {
+                "tool": "shift_gear",
+                "arguments": {
+                  "direction": "up"
+                }
+              }
+            ],
+            "after": []
+          },
+          {
+            "at": 101.88,
+            "id": "lastUp",
+            "acts": [
+              {
+                "tool": "shift_gear",
+                "arguments": {
+                  "direction": "up"
+                }
+              }
+            ],
+            "after": []
           }
         ],
-        "needs": "道路试驾",
-        "goal": "停稳并归还控制权",
-        "limit": 12
-      }
-    ],
-    "cuts": [
-      [
-        13.38,
-        0.16
-      ],
-      [
-        15.26,
-        0.15
-      ],
-      [
-        17,
-        0.19
-      ],
-      [
-        20.91,
-        0.21
-      ],
-      [
-        25.15,
-        0.17
-      ],
-      [
-        27.28,
-        0.17
-      ],
-      [
-        29.18,
-        0.14
-      ],
-      [
-        31.19,
-        0.14
-      ],
-      [
-        33,
-        0.25
-      ],
-      [
-        38.73,
-        0.166
-      ],
-      [
-        40.92,
-        0.177
-      ],
-      [
-        46,
-        0.22
-      ],
-      [
-        51.86,
-        0.37
-      ],
-      [
-        67.21,
-        0.37
-      ],
-      [
-        85.94,
-        0.115
-      ],
-      [
-        87.26,
-        0.108
-      ]
-    ]
-  },
-  "quick": {
-    "length": 45,
-    "chapters": [
+        "limit": 14.2
+      },
       {
-        "id": "wake",
-        "cn": "唤醒",
-        "title": "AWAKENING",
-        "start": 0,
-        "end": 4,
+        "id": "return",
+        "cn": "回到展厅",
+        "title": "AURORA",
+        "start": 107,
+        "end": 115,
+        "needs": "隧道出口，雨夜",
+        "goal": "返回静止展车，恢复自由操作",
         "shots": [
           [
-            0,
-            "DRL",
-            "CAM_01",
-            1.22
-          ],
-          [
-            1.22,
-            "CAM_01",
-            "CAM_02",
-            2.52
+            109.4,
+            "WIDE",
+            "PORTRAIT"
           ]
         ],
         "events": [
           {
-            "at": 0.08,
-            "id": "chime",
-            "fx": "chime"
+            "at": 109.4,
+            "id": "gallery",
+            "fx": "gallery",
+            "after": []
           },
           {
-            "at": 0.84,
-            "id": "drl",
+            "at": 109.77,
+            "id": "reveal",
+            "acts": [
+              {
+                "tool": "set_drl",
+                "arguments": {
+                  "enabled": true
+                }
+              },
+              {
+                "tool": "set_headlights",
+                "arguments": {
+                  "enabled": true
+                }
+              }
+            ],
+            "after": [
+              "gallery"
+            ]
+          }
+        ],
+        "limit": 11.2
+      }
+    ],
+    "cuts": [
+      [
+        58.86,
+        0.141
+      ],
+      [
+        63.82,
+        0.195
+      ],
+      [
+        109.4,
+        0.647
+      ]
+    ]
+  },
+  "quick": {
+    "length": 38,
+    "chapters": [
+      {
+        "id": "hook",
+        "cn": "隧道序章",
+        "title": "IN MOTION",
+        "start": 0,
+        "end": 2.8,
+        "needs": "雨夜，四挡，快速雨刷",
+        "goal": "穿过入口，升入五挡",
+        "shots": [],
+        "events": [
+          {
+            "at": 1.853,
+            "id": "hookUp",
+            "acts": [
+              {
+                "tool": "shift_gear",
+                "arguments": {
+                  "direction": "up"
+                }
+              }
+            ],
+            "after": []
+          }
+        ],
+        "limit": 6
+      },
+      {
+        "id": "browser",
+        "cn": "浏览器展厅",
+        "title": "IN THE BROWSER",
+        "start": 2.8,
+        "end": 5,
+        "needs": "隧道内",
+        "goal": "红色车身，停止行驶",
+        "shots": [
+          [
+            2.8,
+            "PORTRAIT",
+            "SIDE",
+            2.19
+          ]
+        ],
+        "events": [
+          {
+            "at": 2.8,
+            "id": "gallery",
+            "fx": "gallery",
+            "after": []
+          },
+          {
+            "at": 2.85,
+            "id": "arrival",
+            "fx": "arrival",
+            "after": [
+              "gallery"
+            ]
+          },
+          {
+            "at": 2.87,
+            "id": "dawn",
             "acts": [
               {
                 "tool": "set_drl",
@@ -1236,49 +1049,131 @@
                 }
               }
             ],
-            "after": []
-          },
-          {
-            "at": 1.53,
-            "id": "welcome",
-            "voice": "welcome",
-            "dispatch": [],
-            "after": []
+            "after": [
+              "gallery"
+            ]
           }
         ],
-        "needs": "展厅，静止整车",
-        "goal": "日行灯开启",
-        "limit": 10
+        "limit": 5.4
       },
       {
-        "id": "design",
-        "cn": "个性化",
-        "title": "PERSONALIZATION",
-        "start": 4,
-        "end": 8,
+        "id": "interaction",
+        "cn": "语音控车",
+        "title": "CONVERSATION",
+        "start": 5,
+        "end": 9,
+        "needs": "关好两侧车门、车窗和舱盖",
+        "goal": "两侧门打开，玻璃降下",
         "shots": [
           [
-            4,
+            5,
             "CAM_02",
-            "SIDE",
-            1.97
+            "BUTTERFLY",
+            1.69
           ],
           [
-            5.97,
-            "CAM_04",
-            "FORGED",
-            1.37
+            6.84,
+            "ENTRY",
+            "CAM_11"
           ],
           [
-            7.34,
-            "SPOILER",
-            "CAM_05"
+            8.05,
+            "PANE",
+            "CAM_07"
           ]
         ],
         "events": [
           {
-            "at": 4.1,
-            "id": "black",
+            "at": 5.01,
+            "id": "quick3",
+            "voice": "quick3",
+            "dispatch": [
+              6.01
+            ],
+            "after": [],
+            "pairDelay": 96,
+            "motionScale": 0.55
+          },
+          {
+            "at": 6.72,
+            "id": "yes",
+            "voice": "yes",
+            "dispatch": [],
+            "after": [
+              "quick3"
+            ]
+          },
+          {
+            "at": 7.29,
+            "id": "down3",
+            "voice": "down3",
+            "dispatch": [
+              8.49
+            ],
+            "after": [
+              "quick3"
+            ],
+            "motionScale": 0.3
+          }
+        ],
+        "limit": 7.2
+      },
+      {
+        "id": "finish",
+        "cn": "车漆选配",
+        "title": "FINISH",
+        "start": 9,
+        "end": 12.5,
+        "needs": "车门已打开",
+        "goal": "车门车窗复位，恢复红色",
+        "shots": [
+          [
+            9,
+            "HINGE",
+            "CAM_02",
+            0.81
+          ],
+          [
+            9.81,
+            "CAM_02",
+            "CAM_02"
+          ]
+        ],
+        "events": [
+          {
+            "at": 9.13,
+            "id": "close",
+            "acts": [
+              {
+                "tool": "set_door",
+                "arguments": {
+                  "side": "both",
+                  "open": false
+                }
+              },
+              {
+                "tool": "set_window",
+                "arguments": {
+                  "side": "both",
+                  "openRatio": 0
+                }
+              }
+            ],
+            "after": [],
+            "motionScale": 0.51
+          },
+          {
+            "at": 9.05,
+            "id": "silver3",
+            "voice": "silver3",
+            "dispatch": [
+              10.055
+            ],
+            "after": []
+          },
+          {
+            "at": 10.97,
+            "id": "obsidian",
             "acts": [
               {
                 "tool": "set_car_color",
@@ -1287,36 +1182,12 @@
                 }
               }
             ],
-            "after": []
+            "after": [
+              "silver3"
+            ]
           },
           {
-            "at": 4.96,
-            "id": "blue",
-            "acts": [
-              {
-                "tool": "set_car_color",
-                "arguments": {
-                  "color": "blue"
-                }
-              }
-            ],
-            "after": []
-          },
-          {
-            "at": 5.46,
-            "id": "yellow",
-            "acts": [
-              {
-                "tool": "set_car_color",
-                "arguments": {
-                  "color": "yellow"
-                }
-              }
-            ],
-            "after": []
-          },
-          {
-            "at": 5.95,
+            "at": 11.7,
             "id": "rosso",
             "acts": [
               {
@@ -1326,270 +1197,66 @@
                 }
               }
             ],
-            "after": []
-          },
-          {
-            "at": 6.32,
-            "id": "rim1",
-            "acts": [
-              {
-                "tool": "configure",
-                "arguments": {
-                  "key": "wheelDesign",
-                  "index": 1
-                }
-              }
-            ],
-            "after": []
-          },
-          {
-            "at": 7,
-            "id": "rim3",
-            "acts": [
-              {
-                "tool": "configure",
-                "arguments": {
-                  "key": "wheelDesign",
-                  "index": 3
-                }
-              }
-            ],
-            "after": []
-          },
-          {
-            "at": 7.37,
-            "id": "rear",
-            "acts": [
-              {
-                "tool": "set_tail",
-                "arguments": {
-                  "enabled": true
-                }
-              },
-              {
-                "tool": "set_indicator",
-                "arguments": {
-                  "side": "both",
-                  "enabled": true
-                }
-              }
-            ],
-            "after": []
+            "after": [
+              "obsidian"
+            ]
           }
         ],
-        "needs": "完整整车",
-        "goal": "恢复赛车红",
-        "limit": 10
-      },
-      {
-        "id": "interaction",
-        "cn": "车身交互",
-        "title": "INTERACTION",
-        "start": 8,
-        "end": 14,
-        "shots": [
-          [
-            8,
-            "CAM_06",
-            "BUTTERFLY",
-            1.42
-          ],
-          [
-            9.42,
-            "PANE",
-            "CAM_07",
-            1.26
-          ],
-          [
-            10.68,
-            "HINGE",
-            "CAM_08",
-            1.37
-          ],
-          [
-            12.05,
-            "SERVICE",
-            "SERVICE"
-          ]
-        ],
-        "events": [
-          {
-            "at": 8.02,
-            "id": "doors",
-            "acts": [
-              {
-                "tool": "set_door",
-                "arguments": {
-                  "side": "both",
-                  "open": true
-                }
-              },
-              {
-                "tool": "set_headlights",
-                "arguments": {
-                  "enabled": true
-                }
-              }
-            ],
-            "after": []
-          },
-          {
-            "at": 9.28,
-            "id": "panes",
-            "acts": [
-              {
-                "tool": "set_window",
-                "arguments": {
-                  "side": "both",
-                  "openRatio": 1
-                }
-              }
-            ],
-            "after": [
-              "doors"
-            ]
-          },
-          {
-            "at": 10.73,
-            "id": "covers",
-            "acts": [
-              {
-                "tool": "set_cover",
-                "arguments": {
-                  "cover": "front",
-                  "open": true
-                }
-              },
-              {
-                "tool": "set_cover",
-                "arguments": {
-                  "cover": "engine",
-                  "open": true
-                }
-              }
-            ],
-            "after": []
-          },
-          {
-            "at": 11.88,
-            "id": "seal",
-            "acts": [
-              {
-                "tool": "set_window",
-                "arguments": {
-                  "side": "both",
-                  "openRatio": 0
-                }
-              }
-            ],
-            "after": [
-              "panes"
-            ]
-          },
-          {
-            "at": 12.45,
-            "id": "close",
-            "acts": [
-              {
-                "tool": "set_cover",
-                "arguments": {
-                  "cover": "front",
-                  "open": false
-                }
-              },
-              {
-                "tool": "set_cover",
-                "arguments": {
-                  "cover": "engine",
-                  "open": false
-                }
-              },
-              {
-                "tool": "set_door",
-                "arguments": {
-                  "side": "both",
-                  "open": false
-                }
-              }
-            ],
-            "after": [
-              "covers"
-            ]
-          },
-          {
-            "at": 13.4,
-            "id": "dark",
-            "acts": [
-              {
-                "tool": "set_headlights",
-                "arguments": {
-                  "enabled": false
-                }
-              },
-              {
-                "tool": "set_drl",
-                "arguments": {
-                  "enabled": false
-                }
-              },
-              {
-                "tool": "set_indicator",
-                "arguments": {
-                  "side": "both",
-                  "enabled": false
-                }
-              }
-            ],
-            "after": []
-          }
-        ],
-        "needs": "静止，完整整车",
-        "goal": "所有门盖、车窗及灯光关闭",
-        "limit": 12
+        "limit": 6.7
       },
       {
         "id": "assembly",
         "cn": "机械美学",
         "title": "ENGINEERING",
-        "start": 14,
-        "end": 20,
+        "start": 12.5,
+        "end": 17.5,
+        "needs": "整车静止，发动机关闭",
+        "goal": "复原至零",
         "shots": [
           [
-            14,
-            "ASSEMBLED",
-            "SECTION",
-            1.99
+            12.5,
+            "CAM_02",
+            "ASSEMBLED"
           ],
           [
-            15.99,
-            "SECTION",
-            "CAM_09",
-            1.96
+            13.96,
+            "ASSEMBLED",
+            "CAM_09"
           ],
           [
-            17.95,
+            15.23,
             "CAM_09",
+            "STRUCTURE"
+          ],
+          [
+            16.26,
+            "STRUCTURE",
             "ASSEMBLED",
-            2.05
+            1.12
           ]
         ],
         "events": [
           {
-            "at": 14.04,
-            "id": "engineering",
-            "acts": [
-              {
-                "tool": "set_exploded_view",
-                "arguments": {
-                  "amount": 1
-                }
-              }
+            "at": 12.54,
+            "id": "dis3",
+            "voice": "dis3",
+            "dispatch": [
+              13.98
             ],
-            "after": []
+            "after": [],
+            "assemblyMs": 1250
           },
           {
-            "at": 17.97,
-            "id": "restore",
+            "at": 15.23,
+            "id": "catch",
+            "fx": "catch",
+            "after": [
+              "dis3"
+            ]
+          },
+          {
+            "at": 16.29,
+            "id": "join",
             "acts": [
               {
                 "tool": "restore_vehicle",
@@ -1597,44 +1264,70 @@
               }
             ],
             "after": [
-              "engineering"
+              "dis3"
+            ],
+            "assemblyMs": 1020
+          },
+          {
+            "at": 17.31,
+            "id": "lock",
+            "fx": "lock",
+            "after": [
+              "join"
             ]
           }
         ],
-        "needs": "熄火，部件已闭合",
-        "goal": "拆至 100% 再复原",
-        "limit": 12
+        "limit": 8.2
       },
       {
         "id": "enter",
         "cn": "进入驾驶舱",
-        "title": "ENTER",
-        "start": 20,
-        "end": 23,
+        "title": "DEPARTURE",
+        "start": 17.5,
+        "end": 21,
+        "needs": "熄火，车门关闭",
+        "goal": "主驾、已点火、进入桥面",
         "shots": [
           [
-            20,
+            17.5,
+            "ASSEMBLED",
+            "ENTRY"
+          ],
+          [
+            18.4,
             "ENTRY",
-            "INGRESS",
-            1.48
+            "INGRESS"
           ],
           [
-            21.48,
+            19.03,
             "LATCH",
-            "LATCH",
-            0.86
+            "HANDS"
           ],
           [
-            22.34,
-            "LATCH",
+            19.93,
             "HANDS",
-            0.66
+            "CAM_12"
           ]
         ],
         "events": [
           {
-            "at": 20.07,
-            "id": "door",
+            "at": 17.52,
+            "id": "can3",
+            "voice": "can3",
+            "dispatch": [
+              19.24,
+              20.82
+            ],
+            "after": [],
+            "place": [
+              677,
+              28,
+              4
+            ]
+          },
+          {
+            "at": 18.31,
+            "id": "invite",
             "acts": [
               {
                 "tool": "set_door",
@@ -1644,11 +1337,21 @@
                 }
               }
             ],
-            "after": []
+            "after": [],
+            "motionScale": 0.37
           },
           {
-            "at": 21.46,
-            "id": "enter",
+            "at": 18.78,
+            "id": "board",
+            "voice": "board",
+            "dispatch": [],
+            "after": [
+              "invite"
+            ]
+          },
+          {
+            "at": 19.03,
+            "id": "sit",
             "acts": [
               {
                 "tool": "enter_cockpit",
@@ -1656,11 +1359,12 @@
               }
             ],
             "after": [
-              "door"
-            ]
+              "invite"
+            ],
+            "snap": true
           },
           {
-            "at": 21.72,
+            "at": 19.09,
             "id": "latch",
             "acts": [
               {
@@ -1672,169 +1376,42 @@
               }
             ],
             "after": [
-              "enter"
+              "sit"
+            ],
+            "motionScale": 0.52
+          },
+          {
+            "at": 19.18,
+            "id": "instrument",
+            "fx": "instrument",
+            "after": [
+              "sit"
             ]
           },
           {
-            "at": 22.62,
+            "at": 19.78,
             "id": "belt",
-            "fx": "belt"
-          },
-          {
-            "at": 22.72,
-            "id": "instrument",
-            "fx": "instrument"
-          },
-          {
-            "at": 22.62,
-            "id": "cockpitDRL",
-            "acts": [
-              {
-                "tool": "set_drl",
-                "arguments": {
-                  "enabled": true
-                }
-              }
-            ],
+            "fx": "belt",
             "after": [
               "latch"
             ]
           }
         ],
-        "needs": "静止，完整整车",
-        "goal": "进入主驾并关门",
-        "limit": 9
-      },
-      {
-        "id": "ignition",
-        "cn": "启动",
-        "title": "IGNITION",
-        "start": 23,
-        "end": 25,
-        "shots": [
-          [
-            23,
-            "HANDS",
-            "CAM_13",
-            1.06
-          ],
-          [
-            24.06,
-            "CAM_13",
-            "CAM_12"
-          ]
-        ],
-        "events": [
-          {
-            "at": 23.03,
-            "id": "start",
-            "acts": [
-              {
-                "tool": "start_engine",
-                "arguments": {}
-              }
-            ],
-            "after": []
-          }
-        ],
-        "needs": "主驾视角，门盖闭合",
-        "goal": "引擎完成启动",
-        "limit": 8
+        "limit": 6.7
       },
       {
         "id": "drive",
-        "cn": "出发",
-        "title": "THE DRIVE",
-        "start": 25,
-        "end": 29,
-        "shots": [
-          [
-            25,
-            "CAM_12",
-            "CAM_12",
-            0.1
-          ]
-        ],
-        "events": [
-          {
-            "at": 25.03,
-            "id": "drive",
-            "acts": [
-              {
-                "tool": "start_test_drive",
-                "arguments": {}
-              }
-            ],
-            "after": []
-          },
-          {
-            "at": 25.24,
-            "id": "tail",
-            "acts": [
-              {
-                "tool": "set_tail",
-                "arguments": {
-                  "enabled": true
-                }
-              }
-            ],
-            "after": [
-              "drive"
-            ]
-          }
-        ],
-        "needs": "怠速，车门闭合",
-        "goal": "湖畔驾驶",
-        "limit": 10
-      },
-      {
-        "id": "performance",
-        "cn": "动力体验",
-        "title": "PERFORMANCE",
-        "start": 29,
-        "end": 33,
+        "cn": "秋日湖畔",
+        "title": "LAKESIDE",
+        "start": 21,
+        "end": 25,
+        "needs": "主驾座位，手动挡，封闭车门",
+        "goal": "右手升入五挡",
         "shots": [],
         "events": [
           {
-            "at": 29.03,
-            "id": "sport",
-            "acts": [
-              {
-                "tool": "set_drive_mode",
-                "arguments": {
-                  "mode": "sport"
-                }
-              }
-            ],
-            "after": []
-          },
-          {
-            "at": 29.22,
-            "id": "sportMode",
-            "voice": "sportMode",
-            "dispatch": [],
-            "after": [
-              "sport"
-            ]
-          },
-          {
-            "at": 29.86,
-            "id": "manual",
-            "acts": [
-              {
-                "tool": "set_transmission",
-                "arguments": {
-                  "mode": "manual"
-                }
-              }
-            ],
-            "after": [
-              "sport"
-            ]
-          },
-          {
-            "at": 31.33,
-            "id": "mountainShift",
+            "at": 23.17,
+            "id": "right",
             "acts": [
               {
                 "tool": "shift_gear",
@@ -1843,64 +1420,55 @@
                 }
               }
             ],
-            "after": [
-              "manual"
-            ]
+            "after": []
           }
         ],
-        "needs": "湖畔，车窗闭合",
-        "goal": "车窗关闭，运动模式与手动升挡",
-        "limit": 10
+        "limit": 7.2
       },
       {
-        "id": "tunnel",
-        "cn": "雨夜隧道",
-        "title": "RAINY NIGHT",
-        "start": 33,
-        "end": 42,
+        "id": "storm",
+        "cn": "切换雨夜",
+        "title": "NIGHTFALL",
+        "start": 25,
+        "end": 29,
+        "needs": "主驾座位，手动挡，封闭车门",
+        "goal": "自动大灯，自动雨刷，路面湿润",
         "shots": [],
         "events": [
           {
-            "at": 33,
-            "id": "approach",
-            "place": [
-              1002,
-              24.1,
-              4,
-              -1.53,
-              0.816
+            "at": 25.02,
+            "id": "storm3",
+            "voice": "storm3",
+            "dispatch": [
+              26.04
             ],
-            "acts": [
-              {
-                "tool": "set_time",
-                "arguments": {
-                  "time": 1
-                }
-              },
-              {
-                "tool": "set_rain",
-                "arguments": {
-                  "intensity": 0.72
-                }
-              },
-              {
-                "tool": "set_wiper",
-                "arguments": {
-                  "speed": "auto"
-                }
-              },
-              {
-                "tool": "set_beam",
-                "arguments": {
-                  "beam": "low"
-                }
-              }
+            "after": []
+          }
+        ],
+        "limit": 7.2
+      },
+      {
+        "id": "tunnel",
+        "cn": "隧道冲刺",
+        "title": "AFTER DARK",
+        "start": 29,
+        "end": 35,
+        "needs": "雨夜，五挡",
+        "goal": "主驾，驶出隧道",
+        "shots": [],
+        "events": [
+          {
+            "at": 29.01,
+            "id": "power3",
+            "voice": "power3",
+            "dispatch": [
+              30.46
             ],
             "after": []
           },
           {
-            "at": 36.07,
-            "id": "downshift",
+            "at": 30.64,
+            "id": "blip",
             "acts": [
               {
                 "tool": "shift_gear",
@@ -1909,28 +1477,19 @@
                 }
               }
             ],
+            "after": []
+          },
+          {
+            "at": 32.22,
+            "id": "bridgeCut",
+            "fx": "bridgeCut",
             "after": [
-              "approach"
+              "blip"
             ]
           },
           {
-            "at": 37.62,
-            "id": "accelerate",
-            "place": [
-              1451.7,
-              31.3,
-              3,
-              -1.53,
-              0.846
-            ],
-            "acts": [],
-            "after": [
-              "downshift"
-            ]
-          },
-          {
-            "at": 38.31,
-            "id": "acceleration",
+            "at": 32.62,
+            "id": "run",
             "acts": [
               {
                 "tool": "shift_gear",
@@ -1939,306 +1498,40 @@
                 }
               }
             ],
-            "after": [
-              "accelerate"
-            ]
-          },
-          {
-            "at": 40.64,
-            "id": "pullIn",
-            "place": [
-              1625.3,
-              8.4,
-              2,
-              -5.71,
-              0.92
-            ],
-            "acts": [],
-            "after": [
-              "acceleration"
-            ]
+            "after": []
           }
         ],
-        "needs": "运动模式，剪接到入口前雨夜",
-        "goal": "四降三、三升四、进入停车带",
-        "limit": 15
+        "limit": 9.2
       },
       {
-        "id": "turn",
-        "cn": "交给你了",
-        "title": "YOUR TURN",
-        "start": 42,
-        "end": 45,
+        "id": "loop",
+        "cn": "回环",
+        "title": "AURORA",
+        "start": 35,
+        "end": 38,
+        "needs": "雨夜，出口外",
+        "goal": "回到入口前的匹配构图",
         "shots": [],
         "events": [
           {
-            "at": 42,
-            "id": "brake",
-            "acts": [
-              {
-                "tool": "stop_vehicle",
-                "arguments": {}
-              }
-            ],
+            "at": 37.5,
+            "id": "restart",
+            "fx": "restart",
             "after": []
-          },
-          {
-            "at": 42.18,
-            "id": "handover",
-            "voice": "handover",
-            "dispatch": [],
-            "after": [
-              "brake"
-            ]
           }
         ],
-        "needs": "道路试驾",
-        "goal": "停稳并归还控制权",
-        "limit": 9
+        "limit": 6.2
       }
     ],
     "cuts": [
       [
-        5.97,
-        0.106
+        19.03,
+        0.089
       ],
       [
-        7.34,
-        0.092
-      ],
-      [
-        8,
-        0.115
-      ],
-      [
-        9.42,
-        0.12
-      ],
-      [
-        10.68,
-        0.12
-      ],
-      [
-        12.05,
-        0.12
-      ],
-      [
-        14,
-        0.15
-      ],
-      [
-        20,
-        0.146
-      ],
-      [
-        21.48,
-        0.227
-      ],
-      [
-        25.03,
-        0.24
-      ],
-      [
-        30.98,
-        0.103
-      ],
-      [
-        32.19,
+        20.82,
         0.108
-      ],
-      [
-        33,
-        0.19
-      ],
-      [
-        37.62,
-        0.135
-      ],
-      [
-        40.64,
-        0.187
       ]
     ]
-  },
-  "tunnel": {
-    "length": 30,
-    "chapters": [
-      {
-        "id": "tunnel",
-        "cn": "雨夜隧道",
-        "title": "RAINY NIGHT",
-        "start": 0,
-        "end": 27,
-        "shots": [],
-        "events": [
-          {
-            "at": 10.590000000000003,
-            "id": "downshift",
-            "acts": [
-              {
-                "tool": "shift_gear",
-                "arguments": {
-                  "direction": "down"
-                }
-              }
-            ],
-            "after": []
-          },
-          {
-            "at": 15.860000000000014,
-            "id": "acceleration",
-            "acts": [
-              {
-                "tool": "shift_gear",
-                "arguments": {
-                  "direction": "up"
-                }
-              }
-            ],
-            "after": [
-              "downshift"
-            ]
-          },
-          {
-            "at": 18.830000000000013,
-            "id": "summit",
-            "acts": [
-              {
-                "tool": "shift_gear",
-                "arguments": {
-                  "direction": "up"
-                }
-              }
-            ],
-            "after": [
-              "acceleration"
-            ]
-          }
-        ],
-        "needs": "入口前，湿路，运动四挡",
-        "goal": "完成降挡与两次升挡，进入停车带",
-        "limit": 33
-      },
-      {
-        "id": "turn",
-        "cn": "交给你了",
-        "title": "YOUR TURN",
-        "start": 27,
-        "end": 30,
-        "shots": [],
-        "events": [
-          {
-            "at": 27.01,
-            "id": "brake",
-            "acts": [
-              {
-                "tool": "stop_vehicle",
-                "arguments": {}
-              }
-            ],
-            "after": []
-          },
-          {
-            "at": 27.23,
-            "id": "handover",
-            "voice": "handover",
-            "dispatch": [],
-            "after": [
-              "brake"
-            ]
-          }
-        ],
-        "needs": "道路试驾",
-        "goal": "停稳并归还控制权",
-        "limit": 9
-      }
-    ],
-    "cuts": []
-  },
-  "capture": {
-    "length": 30,
-    "chapters": [
-      {
-        "id": "tunnel",
-        "cn": "雨夜隧道",
-        "title": "RAINY NIGHT",
-        "start": 0,
-        "end": 27,
-        "shots": [],
-        "events": [
-          {
-            "at": 10.590000000000003,
-            "id": "downshift",
-            "acts": [
-              {
-                "tool": "shift_gear",
-                "arguments": {
-                  "direction": "down"
-                }
-              }
-            ],
-            "after": []
-          },
-          {
-            "at": 15.860000000000014,
-            "id": "acceleration",
-            "acts": [
-              {
-                "tool": "shift_gear",
-                "arguments": {
-                  "direction": "up"
-                }
-              }
-            ],
-            "after": [
-              "downshift"
-            ]
-          },
-          {
-            "at": 18.830000000000013,
-            "id": "summit",
-            "acts": [
-              {
-                "tool": "shift_gear",
-                "arguments": {
-                  "direction": "up"
-                }
-              }
-            ],
-            "after": [
-              "acceleration"
-            ]
-          }
-        ],
-        "needs": "入口前，湿路，运动四挡",
-        "goal": "完成降挡与两次升挡，进入停车带",
-        "limit": 33
-      },
-      {
-        "id": "turn",
-        "cn": "交给你了",
-        "title": "YOUR TURN",
-        "start": 27,
-        "end": 30,
-        "shots": [],
-        "events": [
-          {
-            "at": 27.01,
-            "id": "brake",
-            "acts": [
-              {
-                "tool": "stop_vehicle",
-                "arguments": {}
-              }
-            ],
-            "after": []
-          }
-        ],
-        "needs": "道路试驾",
-        "goal": "停稳并归还控制权",
-        "limit": 9
-      }
-    ],
-    "cuts": []
   }
 }

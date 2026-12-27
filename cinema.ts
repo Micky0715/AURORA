@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {pins} from './component-map.ts';
 
 type P=[number,number,number];
 type Zone='body'|'cockpit'|'road';
@@ -33,7 +34,8 @@ function measure(meshes:T.Mesh[],mounts:Mounts){
  const anchor=(key:string)=>mounts.get(key)?.position.clone()??ZERO.clone();
  const hinge=anchor('doorL'),power=anchor('engine');
  const glass=pane.getCenter(new V());
- const openGlass=glass.clone().sub(hinge).applyAxisAngle(UP,-1.03).add(hinge);
+ const axis=new V().fromArray(pins.doorL[1]).sub(hinge).normalize();
+ const openGlass=glass.clone().sub(hinge).applyAxisAngle(axis,-1.03).add(hinge);
  return {lamp:lamp.getCenter(new V()),rim:rim.getCenter(new V()),surface:body,glass,openGlass,hinge,power};
 }
 function catalog(m:ReturnType<typeof measure>){
@@ -59,6 +61,16 @@ function catalog(m:ReturnType<typeof measure>){
   CAM_13:lens([.342,.941,-.085],[.343,.737,.446],40.8,'cockpit'),
   CAM_14:lens([1.89,1.28,-5.79],[0,.674,.28],42,'road',true),
   CAM_15:lens([.342,.976,-.096],[.122,.862,.879],63,'road',true),
+  LOW:lens([3.494,.435,5.027],[.287,.475,.94],24.6),
+  PORTRAIT:lens([4.43,1.48,6.45],[-.12,.58,.091],22.58,'body',true),
+  WIDE:lens([3.66,1.741,8.45],[-.041,.664,.03],22.2,'body',true),
+  STILL:lens([5.29,.947,5.46],[-.12,.591,.062],22.35,'body',true),
+  SCOOP:lens([2.74,.717,.55],[.88,.613,-.511],30.4),
+  INTAKE:lens([2.91,.839,-.15],[.914,.603,-.757],30.8),
+  TAIL:lens([1.41,1.27,-4.537],[.1,.796,-1.693],29.8),
+  BACKLIT:lens([3.94,2.41,-5.54],[-.058,.81,-.18],28.71,'body',true),
+  VALVES:lens([1.57,2.56,-2.837],[.061,.734,-1.398],27.11),
+  WELL:lens([1.35,2.52,4.35],[.068,.598,1.525],36.44),
   DRL:lens([1.27,.742,2.96],xyz(lamp),19),
   REVEAL:lens([3.28,1.04,4.27],[.14,.605,.32],25.2),
   SIDE:lens([6.62,1.17,2.69],centre,24.1,'body',true),
@@ -116,6 +128,23 @@ export class CameraDirector{
    const {from,to,t}=this.cue,A=this.shots[from],B=this.shots[to];
    const cam=this.camera;
    this.p.fromArray(A.eye);this.q.fromArray(B.eye);this.u.fromArray(A.aim);this.v.fromArray(B.aim);
+   // Vertical lenses are laid out in 3D. Give wide body shots room in depth,
+   // including both door arcs, and keep the horizon in the upper half.
+   const vertical=1-T.MathUtils.smoothstep(cam.aspect,.6,1.31);
+   const project=(eye:T.Vector3,aim:T.Vector3,lens:Lens)=>{
+     if(!vertical||lens.zone!=='body')return;
+     const wide=lens.wide,split=eye.length()>14;
+     const pull=wide?(split?.057:.352):.075;
+     if(wide&&!split){
+       const angle=Math.atan2(eye.x,eye.z);
+       const move=.142*Math.sin(2*angle)*vertical;
+       eye.applyAxisAngle(UP,-move);
+       aim.x*=1-vertical*.69;aim.z*=1-vertical*.84;
+     }
+     eye.sub(aim).multiplyScalar(1+pull*vertical).add(aim);
+     if(wide)eye.y+=vertical*(split?1.35:.93);
+   };
+   project(this.p,this.u,A);project(this.q,this.v,B);
    this.target.lerpVectors(this.u,this.v,t);
    const span=Math.abs(angular(Math.atan2(this.p.x,this.p.z),Math.atan2(this.q.x,this.q.z)));
    if(A.zone==='body'&&span>.27){
@@ -133,7 +162,8 @@ export class CameraDirector{
    this.a.setFromRotationMatrix(this.rot.lookAt(cam.position,this.target,UP));
    cam.quaternion.slerp(this.a,A.zone==='body'?.945:.67);
    const f=lerp(A.fov,B.fov,t),wide=lerp(Number(A.wide),Number(B.wide),t);
-   const factor=1+wide*(T.MathUtils.clamp((A.zone==='cockpit'?16/9:1.67)/cam.aspect,1,A.zone==='cockpit'?1.35:2.3)-1);
+   const factor=A.zone==='cockpit'?1+(.28+.198*wide)*vertical:
+    1+wide*(T.MathUtils.clamp(1.7/cam.aspect,1,2.23)-1)+.46*vertical*(1-wide);
    cam.fov=2*Math.atan(Math.tan(f*rad/2)*factor)/rad;
    cam.updateProjectionMatrix();cam.updateMatrixWorld();
  }

@@ -1,7 +1,8 @@
 import * as T from 'three';
 
-// Height in car coordinates. A hinge turns about Y and never changes sill
-// height. Z in the original pane frame follows the rising rear shoulder.
+// The belt line is in the door's rest coordinates. An inclined hinge must
+// never alter the glass opening or clip the edge strip as the door swings.
+export const paneTravel:Record<string,{value:number}>={windowL:{value:0},windowR:{value:0}};
 export const beltLine=(z:number)=>.790-.011*z+.618*Math.max(0,-z-.021)**2;
 export const sillGLSL=`float belt(float z){float rise=max(0.,-z-.021);return .79-.011*z+.618*rise*rise;}`;
 export const optics={
@@ -39,7 +40,8 @@ export function addPolishedEdge(mesh:T.Mesh){
  const polish=new T.MeshPhysicalMaterial({color:0x829da0,metalness:.21,roughness:.21,clearcoat:1,
   clearcoatRoughness:.09,transparent:true,opacity:.81,depthWrite:false,emissive:0x142326});
  polish.onBeforeCompile=s=>{
-  s.vertexShader='varying float doorZ,doorH;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\ndoorZ=position.z;doorH=(modelMatrix*vec4(transformed,1.)).y;');
+  s.uniforms.dropY=paneTravel[mesh.userData.part];
+  s.vertexShader='uniform float dropY; varying float doorZ,doorH;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\ndoorZ=position.z;doorH=position.y+dropY;');
   s.fragmentShader='varying float doorZ,doorH;'+sillGLSL+'\n'+s.fragmentShader.replace('#include <opaque_fragment>','if(doorH<belt(doorZ)+.004)discard;\n#include <opaque_fragment>');
  };
  const edge=new T.Mesh(rim,polish);edge.renderOrder=5;

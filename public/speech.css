@@ -1,4 +1,11 @@
 #speech{position:fixed;z-index:35;left:50%;bottom:clamp(24px,4.65vh,80px);width:min(555px,95vw);min-width:0;transform:translateX(-50%);color:#f5f5f6;font-size:14px;letter-spacing:.01em;text-align:left;isolation:isolate}
+#speech.leaving{opacity:0;transition:opacity .17s ease}
+#speech[data-state=SPEAKING] .vGlyph:before{display:none}
+#speech[data-state=SPEAKING] #bands{display:flex;align-items:center;gap:1px;height:32px}
+#speech[data-state=SPEAKING] #bands i{animation:responseBar .52s alternate infinite ease-in-out}
+#speech[data-state=SPEAKING] #bands i:nth-child(2n){animation-delay:-.36s}
+#speech[data-state=SPEAKING] #bands i:nth-child(3n){animation-delay:-.21s}
+@keyframes responseBar{from{transform:scaleY(.13)}to{transform:scaleY(.71)}}
 #speech[hidden],#speech [hidden],.touring #speech,#speech :is(#cancel,#voiceState,#stop,#volume){display:none!important}
 #speech .utterance,#speechOptions{background:linear-gradient(123deg,#191a1ded,#0b0c0ee8);border:1px solid #ffffff30;box-shadow:0 12px 38px #0007,inset 0 1px #ffffff09;backdrop-filter:blur(24px)}
 #speech .utterance{display:flex;align-items:center;border-radius:34px;min-height:69px;padding:8px 11px 8px 17px;gap:3px;animation:extendMic .24s cubic-bezier(.2,.84,.3,1) both}

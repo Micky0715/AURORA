@@ -3,8 +3,8 @@
 import {writeFileSync} from 'node:fs';
 import {schema,validate,configDefaults,partNames} from '../vehicle.ts';
 import {lines} from '../dialogue.ts';
-import {experience,sprint,rainFeature,cuts45,cuts150} from '../score.ts';
-const rain=rainFeature(false),clean=rainFeature(true);
+import {experience,sprint,cuts38,cuts115} from '../score.ts';
+import {stages} from '../ride.ts';
 function save(name,data){
  writeFileSync(new URL('../docs/'+name,import.meta.url),typeof data==='string'?data:JSON.stringify(data,null,2)+'\n');
 }
@@ -19,27 +19,27 @@ save('TOOL_REGISTRY.md',['# 车辆工具注册表','',
 '|工具|功能|参数与合法值|执行前检查|','|---|---|---|---|',...table,'',
 '## 调用约定','',
 '左右均以驾驶员面向车头为准。driver 是主驾，passenger 是副驾，both 同时操作两侧。openRatio 代表车窗已打开的比例，0 为全关，1 为全开。amount 代表拆解比例。主灯联动尾灯，单独切换转向灯会取消另一侧，双闪须传 both。','',
-'configure 使用从零开始的整数。paint 为 0–5，seatDesign 为 0–2，wheelDesign、rim、brakes、accent、seat 和 detail 为 0–3。座椅保持原车结构时，额外缝线色板隐藏。','',
+'configure 使用从零开始的整数。paint 为 0–6，seatDesign 为 0–2，wheelDesign、rim、brakes、accent、seat 和 detail 为 0–3。座椅保持原车结构时，额外缝线色板隐藏。','',
 'set_time 和 set_rain 的参数范围是 0–1。时段从白天经过黄昏进入夜晚，雨量为零时停止降雨。shift_gear 的 up 对应右拨片，down 对应左拨片。超转、转速过低或越界时可能拒绝。','',
 'start_test_drive 还要求已点火。行驶中禁止开门、舱盖、熄火或空挡升转。engine 代表后动力舱盖，front 是前备箱。车辆不含单独的常规后备箱。','',
 '示例将主驾车窗降至一半。','','```json',JSON.stringify({tool:'set_window',arguments:{side:'driver',openRatio:.5}},null,2),'```','',
 '结果包含 ok 和 message，可带 cancelled 或 unchanged。动作在状态达到目标时完成，取消或超时会停止后续步骤。可用 node tests/export-spec.mjs 从源码重建本表与分镜。',''].join('\n'));
 const edition=(length,chapters,cuts=[])=>({length,chapters,cuts});
-const full=edition(150,experience,cuts150),quick=edition(45,sprint,cuts45),tunnel=edition(30,rain),capture=edition(30,clean);
-const sheets={full,quick,tunnel,capture};
+const full=edition(115,experience,cuts115),quick=edition(38,sprint,cuts38);
+const sheets={full,quick};
 const rows=c=>c.chapters.flatMap(x=>x.events);
 const dialogue=Object.fromEntries(Object.values(sheets).flatMap(rows).filter(e=>e.voice).map(e=>[e.voice,lines[e.voice]]));
 const rounded=n=>Number(n.toFixed(4));
 const show=s=>s==null?'—':rounded(s);
-const titles={150:'完整版',45:'快速版',30:'雨夜隧道'};
-const speechCount={150:22,45:3,30:1};
-const fx={belt:'座舱安全带锁扣',chime:'解锁迎宾声',instrument:'仪表上电自检，1.25 秒转速扫表'};
+const titles={115:'完整展示',38:'精彩速览'};
+const speechCount={115:13,38:9};
+const fx={belt:'驾驶位安全带锁扣',chime:'迎宾声',instrument:'仪表上电自检',arrival:'短转场',
+ photo:'开启实时摄影',shutter:'快门反馈，不下载文件',release:'退出摄影',lock:'机构扣合',catch:'完全展开反馈',
+ gallery:'切回展厅，关闭试驾',bridgeCut:'右手特写内省略隧道中段 '+stages.matchCut+' 米',restart:'回到入口前，为首帧预留 0.5 秒'};
 for(const [key,{length,chapters,cuts}] of Object.entries(sheets)){
- const intro=length===150?'片中驾驶者的预录句子同步进入助手。声音播放与工具调用的入点分别计算。':
-   length===45?'快览版的三句预录来自座舱助手。雨夜按三段实际行车剪接，换景参数见表。':
-   '起步时已在雨夜。第一视角连续行驶至停车带。以下是普通版。纯净画面跳过最后的交接语音，并隐藏全部网页文字和控件。';
- const body=['# AURORA EXPERIENCE 2.0 / '+length+' 秒'+titles[length],'',
- '由 [编排](../score.ts) 生成。另见 [时间轴数据](TIMELINE.json) 和 [放映手册](DEMO_TIMELINE.md)。秒数自本版放映开始计算。'+intro,'',
+ const intro=length===115?'入座后从起步连续行驶至隧道外。':'开场、湖畔和结尾是三个行车段。纯净版使用相同动作，关闭配乐、对白、宣传字幕及演示波形。';
+ const body=['# AURORA EXPERIENCE 3.0 / '+length+' 秒'+titles[length],'',
+ '由 [编排](../score.ts) 生成。另见 [时间轴数据](TIMELINE.json)。秒数自本版放映开始计算。'+intro,'',
  '展示不请求麦克风。动作须满足前置条件和依赖。入点表示最早允许触发的时间。章末核对事件和车辆状态，超时则退出展示，恢复展厅。','',
  '|章|时段 / 秒|标题|目标|','|---|---|---|---|',
  ...chapters.map((c,i)=>'|'+[String(i+1).padStart(2,'0'),c.start+'–'+c.end,c.title+' · '+c.cn,c.goal].join('|')+'|'),''];
@@ -68,18 +68,21 @@ for(const [key,{length,chapters,cuts}] of Object.entries(sheets)){
    }
    if(e.place){
     const [m,s,g,l,w]=e.place;
-    items.push('剪接至 '+m+' m，'+s+' m/s，M'+g+'，横向 '+l+' m，湿度 '+w);
+    items.push('起始位置 '+m+' m，'+s+' m/s，M'+g+'，横向 '+(l??-1.53)+' m，湿度 '+(w??0));
    }
    if(e.fx)items.push(fx[e.fx]);
+   if(e.motionScale)items.push('动作时长 × '+e.motionScale);
+   if(e.assemblyMs)items.push('机构行程 '+e.assemblyMs+' ms');
+   if(e.pairDelay)items.push('右门延迟 '+e.pairDelay+' ms');
    if(!items.length||items.some(x=>!x))throw Error(e.id);
    body.push('|'+[show(e.at),ticks(e.id),items.join('<br>'),e.dispatch?.length?e.dispatch.join(' → '):show(e.at),e.after?.join('、')||'—'].join('|')+'|');
   }
   body.push('');
  }
- if(last!==length||voices!==(key==='capture'?0:speechCount[length]))throw Error(key+' coverage');
+ if(last!==length||voices!==speechCount[length])throw Error(key+' coverage');
  body.push('## 转场与接管','',cuts.length?'压暗的中心点 / 单边秒数依次为 '+cuts.map(([t,w])=>t+' / '+w).join('，')+'。':'全程无切镜。','',
-  '停车后控制权交给操作者。可选择自己说话、自由试驾、回展厅或重播。','');
- if(key!=='capture')save('SCRIPT_'+length+'.md',body.join('\n'));
+  '放映结束或按 Esc 后恢复进入前的展厅状态。使用 T 或 Shift + T 可直接回放，播放中用 R 重播。','');
+ save('SCRIPT_'+length+'.md',body.join('\n'));
  console.log(key,length,chapters.length,'chapters,',seen.size,'events,',voices,'lines');
 }
 save('TIMELINE.json',{units:'seconds',clock:'tour.tick',lines:dialogue,...sheets});

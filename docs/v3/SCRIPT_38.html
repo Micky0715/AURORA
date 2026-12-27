@@ -1,0 +1,696 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>精彩速览 · 38 秒</title>
+<style>
+:root{color-scheme:dark;background:#0c0d10;color:#e8e9ec;font:16px/1.85 "Segoe UI","Microsoft YaHei",sans-serif;--red:#ff4554;--line:1px solid #303238}
+*{box-sizing:border-box}body{margin:0}header{border-bottom:var(--line);position:sticky;top:0;background:#0c0d10f5;z-index:4}
+nav,main{margin:auto;width:min(1160px,92vw)}nav{height:61px;display:flex;gap:25px;align-items:center;font-size:13px}nav b{margin-right:auto;font:900 italic 18px/1 Arial;letter-spacing:.08em;color:white}i{color:var(--red)}
+a{color:#f6f6f6;text-decoration-color:#ec4150;text-underline-offset:.21em}a:hover{color:#ff6571}nav a{text-decoration:none}
+main{padding-bottom:8vh}h1{font-size:clamp(28px,3.6vw,46px);letter-spacing:-.03em;line-height:1.23;margin:1.2em 0 .48em}h1+p{font-size:18px;max-width:59em}
+h2{font-size:clamp(22px,2.25vw,31px);margin:48px 0 14px;border-top:var(--line);padding-top:32px;line-height:1.4;scroll-margin-top:70px}
+h3{font-size:19px;margin:22px 0 4px;font-weight:600}
+p,li{color:#c8cbd2;overflow-wrap:anywhere}strong{color:#fefefe;font-weight:640}p{margin:10px 0 17px}li{margin:4px 0}code{color:#eeeef1;font:92%/1.5 Consolas,monospace;overflow-wrap:anywhere}pre{overflow:auto;background:#17181d;padding:20px;font-size:.87em}
+.table{width:100%;overflow-x:auto;margin:18px auto}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px;line-height:1.65}
+thead{background:#1c1d23;color:#fafafa}td,th{border-bottom:var(--line);padding:12px 14px;vertical-align:top;min-width:6.7em}
+th{font-weight:600;white-space:nowrap}td{color:#c8cbd4}td:first-child{color:#f2f2f4;font-weight:500}tr:hover td{background:#16181e}
+td:has(img){width:50%;padding:3px;background:#0b0b0b}td img{display:block;width:100%;margin:0}img{max-width:100%;height:auto}
+blockquote{padding:2px 18px;background:#16181c;border-left:3px solid var(--red);margin:25px 0}
+details{margin:20px 0}summary{cursor:pointer;color:#f8f8fa}
+#nav{display:flex;flex-wrap:wrap;gap:8px 19px;margin:14px 0 12px}#nav a{font-size:13px;text-decoration:none;color:#b8bcc5}#nav a:hover{color:white;text-decoration:underline}
+@media(max-width:650px){:root{font-size:15px}nav{gap:16px}nav a:nth-child(3){display:none}td,th{padding:9px 11px}table{font-size:13px}td:has(img){min-width:158px}h2{margin:25px 0 8px;padding-top:23px}nav b{font-size:15px}}
+@media print{:root{background:#fff;color:black;--line:1px solid #ccc}p,td,th,td:first-child,strong,code,li,a,h2{color:#171719}header,#nav{display:none}table{font-size:9pt}tr,figure{break-inside:avoid}.table{overflow:visible}}
+</style>
+<body><header><nav><b>AURORA <i>///</i></b><a href="../../开始使用.html">操作指南</a><a href="../../dist/changes3/index.html">画面对照</a><a href="../../dist/assets/CREDITS.txt">素材署名</a><a href="#top">回顶部</a></nav></header>
+<main id=top><h1 id="aurora-experience-3.0-38">AURORA EXPERIENCE 3.0 / 38 秒精彩速览</h1>
+<p>由 项目中的 score.ts 生成。另见 <a href="../TIMELINE.json">时间轴数据</a>。秒数自本版放映开始计算。开场、湖畔和结尾是三个行车段。纯净版使用相同动作，关闭配乐、对白、宣传字幕及演示波形。</p>
+<p>展示不请求麦克风。动作须满足前置条件和依赖。入点表示最早允许触发的时间。章末核对事件和车辆状态，超时则退出展示，恢复展厅。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>章</th>
+<th>时段 / 秒</th>
+<th>标题</th>
+<th>目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>0–2.8</td>
+<td>IN MOTION · 隧道序章</td>
+<td>穿过入口，升入五挡</td>
+</tr>
+<tr>
+<td>02</td>
+<td>2.8–5</td>
+<td>IN THE BROWSER · 浏览器展厅</td>
+<td>红色车身，停止行驶</td>
+</tr>
+<tr>
+<td>03</td>
+<td>5–9</td>
+<td>CONVERSATION · 语音控车</td>
+<td>两侧门打开，玻璃降下</td>
+</tr>
+<tr>
+<td>04</td>
+<td>9–12.5</td>
+<td>FINISH · 车漆选配</td>
+<td>车门车窗复位，恢复红色</td>
+</tr>
+<tr>
+<td>05</td>
+<td>12.5–17.5</td>
+<td>ENGINEERING · 机械美学</td>
+<td>复原至零</td>
+</tr>
+<tr>
+<td>06</td>
+<td>17.5–21</td>
+<td>DEPARTURE · 进入驾驶舱</td>
+<td>主驾、已点火、进入桥面</td>
+</tr>
+<tr>
+<td>07</td>
+<td>21–25</td>
+<td>LAKESIDE · 秋日湖畔</td>
+<td>右手升入五挡</td>
+</tr>
+<tr>
+<td>08</td>
+<td>25–29</td>
+<td>NIGHTFALL · 切换雨夜</td>
+<td>自动大灯，自动雨刷，路面湿润</td>
+</tr>
+<tr>
+<td>09</td>
+<td>29–35</td>
+<td>AFTER DARK · 隧道冲刺</td>
+<td>主驾，驶出隧道</td>
+</tr>
+<tr>
+<td>10</td>
+<td>35–38</td>
+<td>AURORA · 回环</td>
+<td>回到入口前的匹配构图</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="in-motion">01　IN MOTION / 隧道序章</h2>
+<p>入场条件为雨夜，四挡，快速雨刷。本章限时 6 秒。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>秒</th>
+<th>起始镜头</th>
+<th>终点镜头</th>
+<th>移动时长 / 秒</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>驾驶员眼点</td>
+<td>随路况与手部动作调整</td>
+<td>2.8</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>秒</th>
+<th>事件</th>
+<th>对白、动作或声音</th>
+<th>允许执行 / 秒</th>
+<th>依赖完成</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.853</td>
+<td><code>hookUp</code></td>
+<td>拨片换挡 <code>shift_gear {&quot;direction&quot;:&quot;up&quot;}</code></td>
+<td>1.853</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="in-the-browser">02　IN THE BROWSER / 浏览器展厅</h2>
+<p>入场条件为隧道内。本章限时 5.4 秒。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>秒</th>
+<th>起始镜头</th>
+<th>终点镜头</th>
+<th>移动时长 / 秒</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.8</td>
+<td>PORTRAIT</td>
+<td>SIDE</td>
+<td>2.19</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>秒</th>
+<th>事件</th>
+<th>对白、动作或声音</th>
+<th>允许执行 / 秒</th>
+<th>依赖完成</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.8</td>
+<td><code>gallery</code></td>
+<td>切回展厅，关闭试驾</td>
+<td>2.8</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2.85</td>
+<td><code>arrival</code></td>
+<td>短转场</td>
+<td>2.85</td>
+<td>gallery</td>
+</tr>
+<tr>
+<td>2.87</td>
+<td><code>dawn</code></td>
+<td>开关日间行车灯 <code>set_drl {&quot;enabled&quot;:true}</code></td>
+<td>2.87</td>
+<td>gallery</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="conversation">03　CONVERSATION / 语音控车</h2>
+<p>入场条件为关好两侧车门、车窗和舱盖。本章限时 7.2 秒。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>秒</th>
+<th>起始镜头</th>
+<th>终点镜头</th>
+<th>移动时长 / 秒</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>CAM_02</td>
+<td>BUTTERFLY</td>
+<td>1.69</td>
+</tr>
+<tr>
+<td>6.84</td>
+<td>ENTRY</td>
+<td>CAM_11</td>
+<td>1.21</td>
+</tr>
+<tr>
+<td>8.05</td>
+<td>PANE</td>
+<td>CAM_07</td>
+<td>0.95</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>秒</th>
+<th>事件</th>
+<th>对白、动作或声音</th>
+<th>允许执行 / 秒</th>
+<th>依赖完成</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5.01</td>
+<td><code>quick3</code></td>
+<td>驾驶者「把车门打开。」 · 0.99 秒<br>动作时长 × 0.55<br>右门延迟 96 ms</td>
+<td>6.01</td>
+<td>—</td>
+</tr>
+<tr>
+<td>6.72</td>
+<td><code>yes</code></td>
+<td>AURORA「好。」 · 0.54 秒</td>
+<td>6.72</td>
+<td>quick3</td>
+</tr>
+<tr>
+<td>7.29</td>
+<td><code>down3</code></td>
+<td>驾驶者「车窗也降下来。」 · 1.26 秒<br>动作时长 × 0.3</td>
+<td>8.49</td>
+<td>quick3</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="finish">04　FINISH / 车漆选配</h2>
+<p>入场条件为车门已打开。本章限时 6.7 秒。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>秒</th>
+<th>起始镜头</th>
+<th>终点镜头</th>
+<th>移动时长 / 秒</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9</td>
+<td>HINGE</td>
+<td>CAM_02</td>
+<td>0.81</td>
+</tr>
+<tr>
+<td>9.81</td>
+<td>CAM_02</td>
+<td>CAM_02</td>
+<td>2.69</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>秒</th>
+<th>事件</th>
+<th>对白、动作或声音</th>
+<th>允许执行 / 秒</th>
+<th>依赖完成</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9.05</td>
+<td><code>silver3</code></td>
+<td>驾驶者「换成银色。」 · 0.98 秒</td>
+<td>10.055</td>
+<td>—</td>
+</tr>
+<tr>
+<td>9.13</td>
+<td><code>close</code></td>
+<td>开关车门 <code>set_door {&quot;side&quot;:&quot;both&quot;,&quot;open&quot;:false}</code><br>调节侧窗开度 <code>set_window {&quot;side&quot;:&quot;both&quot;,&quot;openRatio&quot;:0}</code><br>动作时长 × 0.51</td>
+<td>9.13</td>
+<td>—</td>
+</tr>
+<tr>
+<td>10.97</td>
+<td><code>obsidian</code></td>
+<td>切换车漆 <code>set_car_color {&quot;color&quot;:&quot;black&quot;}</code></td>
+<td>10.97</td>
+<td>silver3</td>
+</tr>
+<tr>
+<td>11.7</td>
+<td><code>rosso</code></td>
+<td>切换车漆 <code>set_car_color {&quot;color&quot;:&quot;red&quot;}</code></td>
+<td>11.7</td>
+<td>obsidian</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="engineering">05　ENGINEERING / 机械美学</h2>
+<p>入场条件为整车静止，发动机关闭。本章限时 8.2 秒。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>秒</th>
+<th>起始镜头</th>
+<th>终点镜头</th>
+<th>移动时长 / 秒</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12.5</td>
+<td>CAM_02</td>
+<td>ASSEMBLED</td>
+<td>1.46</td>
+</tr>
+<tr>
+<td>13.96</td>
+<td>ASSEMBLED</td>
+<td>CAM_09</td>
+<td>1.27</td>
+</tr>
+<tr>
+<td>15.23</td>
+<td>CAM_09</td>
+<td>STRUCTURE</td>
+<td>1.03</td>
+</tr>
+<tr>
+<td>16.26</td>
+<td>STRUCTURE</td>
+<td>ASSEMBLED</td>
+<td>1.12</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>秒</th>
+<th>事件</th>
+<th>对白、动作或声音</th>
+<th>允许执行 / 秒</th>
+<th>依赖完成</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12.54</td>
+<td><code>dis3</code></td>
+<td>驾驶者「那把它拆了呢？」 · 1.23 秒<br>机构行程 1250 ms</td>
+<td>13.98</td>
+<td>—</td>
+</tr>
+<tr>
+<td>15.23</td>
+<td><code>catch</code></td>
+<td>完全展开反馈</td>
+<td>15.23</td>
+<td>dis3</td>
+</tr>
+<tr>
+<td>16.29</td>
+<td><code>join</code></td>
+<td>复原车体 <code>restore_vehicle</code><br>机构行程 1020 ms</td>
+<td>16.29</td>
+<td>dis3</td>
+</tr>
+<tr>
+<td>17.31</td>
+<td><code>lock</code></td>
+<td>机构扣合</td>
+<td>17.31</td>
+<td>join</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="departure">06　DEPARTURE / 进入驾驶舱</h2>
+<p>入场条件为熄火，车门关闭。本章限时 6.7 秒。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>秒</th>
+<th>起始镜头</th>
+<th>终点镜头</th>
+<th>移动时长 / 秒</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>17.5</td>
+<td>ASSEMBLED</td>
+<td>ENTRY</td>
+<td>0.9</td>
+</tr>
+<tr>
+<td>18.4</td>
+<td>ENTRY</td>
+<td>INGRESS</td>
+<td>0.63</td>
+</tr>
+<tr>
+<td>19.03</td>
+<td>LATCH</td>
+<td>HANDS</td>
+<td>0.9</td>
+</tr>
+<tr>
+<td>19.93</td>
+<td>HANDS</td>
+<td>CAM_12</td>
+<td>1.07</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>秒</th>
+<th>事件</th>
+<th>对白、动作或声音</th>
+<th>允许执行 / 秒</th>
+<th>依赖完成</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>17.52</td>
+<td><code>can3</code></td>
+<td>驾驶者「能开吗？」 · 0.8 秒<br>起始位置 677 m，28 m/s，M4，横向 -1.53 m，湿度 0</td>
+<td>19.24 → 20.82</td>
+<td>—</td>
+</tr>
+<tr>
+<td>18.31</td>
+<td><code>invite</code></td>
+<td>开关车门 <code>set_door {&quot;side&quot;:&quot;driver&quot;,&quot;open&quot;:true}</code><br>动作时长 × 0.37</td>
+<td>18.31</td>
+<td>—</td>
+</tr>
+<tr>
+<td>18.78</td>
+<td><code>board</code></td>
+<td>AURORA「上车吧。」 · 0.83 秒</td>
+<td>18.78</td>
+<td>invite</td>
+</tr>
+<tr>
+<td>19.03</td>
+<td><code>sit</code></td>
+<td>进入驾驶位 <code>enter_cockpit</code></td>
+<td>19.03</td>
+<td>invite</td>
+</tr>
+<tr>
+<td>19.09</td>
+<td><code>latch</code></td>
+<td>开关车门 <code>set_door {&quot;side&quot;:&quot;driver&quot;,&quot;open&quot;:false}</code><br>动作时长 × 0.52</td>
+<td>19.09</td>
+<td>sit</td>
+</tr>
+<tr>
+<td>19.18</td>
+<td><code>instrument</code></td>
+<td>仪表上电自检</td>
+<td>19.18</td>
+<td>sit</td>
+</tr>
+<tr>
+<td>19.78</td>
+<td><code>belt</code></td>
+<td>驾驶位安全带锁扣</td>
+<td>19.78</td>
+<td>latch</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="lakeside">07　LAKESIDE / 秋日湖畔</h2>
+<p>入场条件为主驾座位，手动挡，封闭车门。本章限时 7.2 秒。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>秒</th>
+<th>起始镜头</th>
+<th>终点镜头</th>
+<th>移动时长 / 秒</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>21</td>
+<td>驾驶员眼点</td>
+<td>随路况与手部动作调整</td>
+<td>4</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>秒</th>
+<th>事件</th>
+<th>对白、动作或声音</th>
+<th>允许执行 / 秒</th>
+<th>依赖完成</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>23.17</td>
+<td><code>right</code></td>
+<td>拨片换挡 <code>shift_gear {&quot;direction&quot;:&quot;up&quot;}</code></td>
+<td>23.17</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="nightfall">08　NIGHTFALL / 切换雨夜</h2>
+<p>入场条件为主驾座位，手动挡，封闭车门。本章限时 7.2 秒。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>秒</th>
+<th>起始镜头</th>
+<th>终点镜头</th>
+<th>移动时长 / 秒</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>25</td>
+<td>驾驶员眼点</td>
+<td>随路况与手部动作调整</td>
+<td>4</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>秒</th>
+<th>事件</th>
+<th>对白、动作或声音</th>
+<th>允许执行 / 秒</th>
+<th>依赖完成</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>25.02</td>
+<td><code>storm3</code></td>
+<td>驾驶者「换成雨夜。」 · 1 秒</td>
+<td>26.04</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="after-dark">09　AFTER DARK / 隧道冲刺</h2>
+<p>入场条件为雨夜，五挡。本章限时 9.2 秒。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>秒</th>
+<th>起始镜头</th>
+<th>终点镜头</th>
+<th>移动时长 / 秒</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>29</td>
+<td>驾驶员眼点</td>
+<td>随路况与手部动作调整</td>
+<td>6</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>秒</th>
+<th>事件</th>
+<th>对白、动作或声音</th>
+<th>允许执行 / 秒</th>
+<th>依赖完成</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>29.01</td>
+<td><code>power3</code></td>
+<td>驾驶者「切到性能模式。」 · 1.4 秒</td>
+<td>30.46</td>
+<td>—</td>
+</tr>
+<tr>
+<td>30.64</td>
+<td><code>blip</code></td>
+<td>拨片换挡 <code>shift_gear {&quot;direction&quot;:&quot;down&quot;}</code></td>
+<td>30.64</td>
+<td>—</td>
+</tr>
+<tr>
+<td>32.22</td>
+<td><code>bridgeCut</code></td>
+<td>右手特写内省略隧道中段 312 米</td>
+<td>32.22</td>
+<td>blip</td>
+</tr>
+<tr>
+<td>32.62</td>
+<td><code>run</code></td>
+<td>拨片换挡 <code>shift_gear {&quot;direction&quot;:&quot;up&quot;}</code></td>
+<td>32.62</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="aurora">10　AURORA / 回环</h2>
+<p>入场条件为雨夜，出口外。本章限时 6.2 秒。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>秒</th>
+<th>起始镜头</th>
+<th>终点镜头</th>
+<th>移动时长 / 秒</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>35</td>
+<td>驾驶员眼点</td>
+<td>随路况与手部动作调整</td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>秒</th>
+<th>事件</th>
+<th>对白、动作或声音</th>
+<th>允许执行 / 秒</th>
+<th>依赖完成</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>37.5</td>
+<td><code>restart</code></td>
+<td>回到入口前，为首帧预留 0.5 秒</td>
+<td>37.5</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section">转场与接管</h2>
+<p>压暗的中心点 / 单边秒数依次为 19.03 / 0.089，20.82 / 0.108。</p>
+<p>放映结束或按 Esc 后恢复进入前的展厅状态。使用 T 或 Shift + T 可直接回放，播放中用 R 重播。</p>
+<p><a href="REPORT.html">返回交付与验收报告</a></p>
+</main>
+<script>
+const nav=document.createElement('div');nav.id='nav';
+document.querySelectorAll('h2').forEach((h,i)=>{h.id='s'+i;const a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;nav.append(a)});
+document.querySelector('h1+p')?.after(nav);
+</script>
+</body></html>

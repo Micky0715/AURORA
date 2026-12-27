@@ -1,0 +1,1135 @@
+{
+ "summary": {
+  "cases": 43,
+  "passed": 43,
+  "wrong": 0
+ },
+ "report": [
+  {
+   "text": "把左边车门打开。",
+   "expected": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "driver",
+      "open": true
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "driver",
+      "open": true
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "yes"
+   ],
+   "reply": "主驾车门已打开"
+  },
+  {
+   "text": "帮我开一下驾驶位的门。",
+   "expected": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "driver",
+      "open": true
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "driver",
+      "open": true
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "yes"
+   ],
+   "reply": "主驾车门已打开"
+  },
+  {
+   "text": "让我看看里面。",
+   "expected": [
+    {
+     "tool": "set_camera",
+     "arguments": {
+      "view": "seats"
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_camera",
+     "arguments": {
+      "view": "seats"
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [],
+   "reply": "已切换视角"
+  },
+  {
+   "text": "两个门都打开。",
+   "expected": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "yes"
+   ],
+   "reply": "两侧车门已打开"
+  },
+  {
+   "text": "车窗降下来一点。",
+   "expected": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.15
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0.15
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "ok"
+   ],
+   "reply": "主驾车窗开度 15%"
+  },
+  {
+   "text": "把车换成银色。",
+   "expected": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "silver"
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "silver"
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "try"
+   ],
+   "reply": "已切换至钛银"
+  },
+  {
+   "text": "还是红色好看。",
+   "expected": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "red"
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "red"
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "changed"
+   ],
+   "reply": "已切换至赛车红"
+  },
+  {
+   "text": "我想看看发动机。",
+   "expected": [
+    {
+     "tool": "set_camera",
+     "arguments": {
+      "view": "rear"
+     }
+    },
+    {
+     "tool": "set_cover",
+     "arguments": {
+      "cover": "engine",
+      "open": true
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_camera",
+     "arguments": {
+      "view": "rear"
+     }
+    },
+    {
+     "tool": "set_cover",
+     "arguments": {
+      "cover": "engine",
+      "open": true
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "ok"
+   ],
+   "reply": "已完成 2 项操作"
+  },
+  {
+   "text": "把这些零件拆开看看。",
+   "expected": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "look"
+   ],
+   "reply": "拆解至 100%"
+  },
+  {
+   "text": "恢复一下。",
+   "expected": [
+    {
+     "tool": "restore_vehicle",
+     "arguments": {}
+    }
+   ],
+   "planned": [
+    {
+     "tool": "restore_vehicle",
+     "arguments": {}
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [],
+   "reply": "已复原整车"
+  },
+  {
+   "text": "进去坐坐。",
+   "expected": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "driver",
+      "open": true
+     }
+    },
+    {
+     "tool": "enter_cockpit",
+     "arguments": {}
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "driver",
+      "open": true
+     }
+    },
+    {
+     "tool": "enter_cockpit",
+     "arguments": {}
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [],
+   "reply": "已进入驾驶席"
+  },
+  {
+   "text": "带我去兜兜风。",
+   "expected": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    },
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "planned": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    },
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "go"
+   ],
+   "reply": "已进入试驾"
+  },
+  {
+   "text": "换成晚上。",
+   "expected": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [],
+   "reply": "试驾预设 · 夜间"
+  },
+  {
+   "text": "下点雨吧。",
+   "expected": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "ok"
+   ],
+   "reply": "试驾预设 · 雨量 40%"
+  },
+  {
+   "text": "切到性能模式。",
+   "expected": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "performance"
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_drive_mode",
+     "arguments": {
+      "mode": "performance"
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "perform"
+   ],
+   "reply": "试驾预设 · 性能模式"
+  },
+  {
+   "text": "让我听听发动机的声音。",
+   "expected": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    },
+    {
+     "tool": "rev_engine",
+     "arguments": {}
+    }
+   ],
+   "planned": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    },
+    {
+     "tool": "rev_engine",
+     "arguments": {}
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "listen"
+   ],
+   "reply": "已回到怠速"
+  },
+  {
+   "text": "回展厅吧。",
+   "expected": [
+    {
+     "tool": "return_showroom",
+     "arguments": {}
+    }
+   ],
+   "planned": [
+    {
+     "tool": "return_showroom",
+     "arguments": {}
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "home"
+   ],
+   "reply": "已回到展厅"
+  },
+  {
+   "text": "另一边也打开。",
+   "expected": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "passenger",
+      "open": true
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "passenger",
+      "open": true
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "yes"
+   ],
+   "reply": "副驾车门已打开"
+  },
+  {
+   "text": "还是刚才那个颜色吧。",
+   "expected": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "red"
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "red"
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "old"
+   ],
+   "reply": "已切换至赛车红"
+  },
+  {
+   "text": "换个颜色看看，银色怎么样？",
+   "expected": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "silver"
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "silver"
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "try"
+   ],
+   "reply": "已切换至钛银"
+  },
+  {
+   "text": "能开吗？",
+   "expected": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    },
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "planned": [
+    {
+     "tool": "start_engine",
+     "arguments": {}
+    },
+    {
+     "tool": "start_test_drive",
+     "arguments": {}
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "board"
+   ],
+   "reply": "已进入试驾"
+  },
+  {
+   "text": "帮我把车门打开。",
+   "expected": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "yes"
+   ],
+   "reply": "两侧车门已打开"
+  },
+  {
+   "text": "把车门打开。",
+   "expected": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_door",
+     "arguments": {
+      "side": "both",
+      "open": true
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "yes"
+   ],
+   "reply": "两侧车门已打开"
+  },
+  {
+   "text": "换成晚上，再下点雨。",
+   "expected": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    },
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    },
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.4
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "ok"
+   ],
+   "reply": "试驾预设 · 雨量 40%"
+  },
+  {
+   "text": "那把它拆了呢？",
+   "expected": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_exploded_view",
+     "arguments": {
+      "amount": 1
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "look"
+   ],
+   "reply": "拆解至 100%"
+  },
+  {
+   "text": "换成雨夜。",
+   "expected": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    },
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.91
+     }
+    },
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "auto"
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_time",
+     "arguments": {
+      "time": 1
+     }
+    },
+    {
+     "tool": "set_rain",
+     "arguments": {
+      "intensity": 0.91
+     }
+    },
+    {
+     "tool": "set_wiper",
+     "arguments": {
+      "speed": "auto"
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [],
+   "reply": "试驾预设 · 雨刮 · 自动"
+  },
+  {
+   "text": "车窗也降下来。",
+   "expected": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 1
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "both",
+      "openRatio": 1
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "ok"
+   ],
+   "reply": "两侧车窗已打开"
+  },
+  {
+   "text": "还是红色吧。",
+   "expected": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "red"
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_car_color",
+     "arguments": {
+      "color": "red"
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [
+    "changed"
+   ],
+   "reply": "已切换至赛车红"
+  },
+  {
+   "text": "关上车窗",
+   "expected": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0
+     }
+    }
+   ],
+   "planned": [
+    {
+     "tool": "set_window",
+     "arguments": {
+      "side": "driver",
+      "openRatio": 0
+     }
+    }
+   ],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "EXECUTING",
+    "SUCCESS"
+   ],
+   "cues": [],
+   "reply": "已处于目标状态"
+  },
+  {
+   "text": "车窗开了没",
+   "expected": [],
+   "planned": [],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "ERROR"
+   ],
+   "cues": [],
+   "reply": "这是在询问状态，请明确说出要执行的操作"
+  },
+  {
+   "text": "你说换成银色怎么样",
+   "expected": [],
+   "planned": [],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "ERROR"
+   ],
+   "cues": [],
+   "reply": "这是在询问状态，请明确说出要执行的操作"
+  },
+  {
+   "text": "我不想开车门",
+   "expected": [],
+   "planned": [],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "CANCELLED"
+   ],
+   "cues": [
+    "cancel"
+   ],
+   "reply": "已取消，不改变车辆状态"
+  },
+  {
+   "text": "朋友说能开吗",
+   "expected": [],
+   "planned": [],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "ERROR"
+   ],
+   "cues": [],
+   "reply": "请直接说出要执行的操作"
+  },
+  {
+   "text": "不要下雨",
+   "expected": [],
+   "planned": [],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "CANCELLED"
+   ],
+   "cues": [
+    "cancel"
+   ],
+   "reply": "已取消，不改变车辆状态"
+  },
+  {
+   "text": "打开左后车门",
+   "expected": [],
+   "planned": [],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "ERROR"
+   ],
+   "cues": [],
+   "reply": "当前车辆不支持这项操作"
+  },
+  {
+   "text": "切到清冷模式",
+   "expected": [],
+   "planned": [],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "ERROR"
+   ],
+   "cues": [],
+   "reply": "请明确说出一项驾驶设置"
+  },
+  {
+   "text": "打开车门然后打开天窗",
+   "expected": [],
+   "planned": [],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "ERROR"
+   ],
+   "cues": [],
+   "reply": "当前车辆不支持这项操作"
+  },
+  {
+   "text": "帮我打开车库门",
+   "expected": [],
+   "planned": [],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "ERROR"
+   ],
+   "cues": [],
+   "reply": "只支持车辆左右车门"
+  },
+  {
+   "text": "还是开门还是关门",
+   "expected": [],
+   "planned": [],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "ERROR"
+   ],
+   "cues": [],
+   "reply": "请只选择一种操作"
+  },
+  {
+   "text": "如果开车窗会怎样",
+   "expected": [],
+   "planned": [],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "ERROR"
+   ],
+   "cues": [],
+   "reply": "请直接说出要执行的操作"
+  },
+  {
+   "text": "帮我把折门打开",
+   "expected": [],
+   "planned": [],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "ERROR"
+   ],
+   "cues": [],
+   "reply": "请指明主驾或副驾车门"
+  },
+  {
+   "text": "关阀门",
+   "expected": [],
+   "planned": [],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "ERROR"
+   ],
+   "cues": [],
+   "reply": "请指明主驾或副驾车门"
+  },
+  {
+   "text": "打开防火门",
+   "expected": [],
+   "planned": [],
+   "pass": true,
+   "wrong": false,
+   "states": [
+    "UNDERSTANDING",
+    "ERROR"
+   ],
+   "cues": [],
+   "reply": "请指明主驾或副驾车门"
+  }
+ ]
+}

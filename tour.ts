@@ -1,8 +1,11 @@
 import {cockpitTake,quickTake} from './film-drive';
-import {experience,sprint,rainFeature,cuts45,cuts150,type Chapter,type Event as Cue} from './score';
+import {experience,sprint,cuts38,cuts115,type Chapter,type Place,type Event as Cue} from './score';
 import {action,validate,type Action,type Vehicle,type Reply} from './vehicle';
 import {lines} from './dialogue';
+import {stages} from './ride';
+import {tunnel} from './road-layout';
 import {ease,type CameraDirector} from './cinema';
+import {screenText} from './titles';
 import type {Soundstage} from './sound';
 import type {Assistant} from './assistant';
 import type {testDrive} from './drive';
@@ -10,9 +13,8 @@ import type {testDrive} from './drive';
 type Hooks={
  drive:ReturnType<typeof testDrive>,camera:CameraDirector,audio:Soundstage,vehicle:Vehicle,assistant:Assistant,
  save:()=>()=>void,reset:()=>void,refresh:()=>void,notice:(s:string)=>void,
- light:(level:number,scan:number,brand:boolean,day:number)=>void,hand:(ownsScreen:boolean)=>void,
- highlight:(name:string)=>void,voice:()=>void,manual:()=>void,
- suggest:(t:string)=>void
+ light:(level:number,scan:number,brand:boolean,day:number)=>void,photo:(on:boolean)=>void,
+ highlight:(name:string)=>void
 };
 const $=(id:string)=>document.getElementById(id)!;
 const btn=(id:string)=>$(id) as HTMLButtonElement;
@@ -22,30 +24,65 @@ const ramp=(t:number,from:number,to:number)=>ease((t-from)/(to-from));
 const pulse=(t:number,a:number,b:number,c:number,d:number)=>ramp(t,a,b)*(1-ramp(t,c,d));
 const counter=(i:number)=>String(i+1).padStart(2,'0');
 
+
 function verify(c:Chapter,v:Vehicle,quick:boolean,d:Hooks['drive']){
  const s=v.data,p=v.positions;
+ const seated=s.active&&!s.external&&!s.scenic&&s.speed>0&&v.ready;
+ const closed=v.closed&&!p.windowL&&!p.windowR;
  switch(c.id){
-  case 'wake':return p.day===1;
-  case 'design':return s.selected.paint===0;
-  case 'interaction':return Object.values(p).every(n=>n===0);
+  case 'wake':return p.day===1&&p.lights===1;
+  case 'design':return s.selected.paint===0&&!p.lights;
+  case 'hook':return seated&&d.climate.tunnel>.76&&s.gear===5;
+  case 'browser':return !s.active&&closed&&s.selected.paint===0;
+  case 'interaction':return quick?p.doorL*p.doorR*p.windowL*p.windowR===1:closed;
+  case 'service':return closed;
+  case 'finish':return s.selected.paint===0&&closed&&!body.classList.contains('plate');
   case 'assembly':return s.spread===0;
-  case 'enter':return v.closed&&s.view==='inside';
-  case 'ignition':return v.ready&&!s.revving;
-  case 'drive':return s.active&&!s.external&&s.speed>0&&(quick?d.distance>10:p.windowL===p.windowR&&p.windowL>.5);
-  case 'performance':return !p.windowL&&!p.windowR&&s.road.mode==='sport'&&s.road.transmission==='manual'&&s.gear===(quick?3:4);
-  case 'night':return d.climate.time>=.99&&p.lights===1;
-  case 'rain':return d.climate.rain>.6&&d.water.motor.cycles>0;
-  case 'tunnel':return s.active&&!s.external&&s.speed===0&&d.distance>1552&&d.distance<1678&&d.stats().offset<-4;
-  case 'turn':return s.active&&s.speed===0;
+  case 'enter':return s.active&&v.ready&&v.closed;
+  case 'drive':return seated&&s.gear===(quick?5:3);
+  case 'performance':return seated&&s.road.mode==='performance'&&s.road.transmission==='manual'&&s.gear===4;
+  case 'storm':return seated&&d.climate.time>.98&&p.lights===1&&d.climate.rainIntensity>.64&&d.water.motor.cycles>0;
+  case 'tunnel':return seated&&s.road.mode==='performance'&&s.gear===(quick?5:6)&&d.distance>tunnel.end;
+  case 'return':return !s.active&&closed&&p.lights===1;
+  case 'loop':return seated&&s.gear===4&&d.distance<tunnel.start;
  }
  return false;
 }
+// Snapshot only for explicit seeks. Real-time cuts in the long drive never
+// re-place the car. Stations are checked against the 60 Hz physics in route.mjs.
+const chapters:Record<string,Place>={
+ drive:[184,0,1],performance:[492.2,25.98,3],storm:[774.74,25.29,4],
+ tunnel:[1021.23,37.13,5,-1.53,.806],return:[1541.4,48.46,6,-1.53,.948]
+};
+const social:Record<string,Place>={
+ hook:[stages.teaser,38,4,-1.53,.93],drive:[682.57,28.02,4],
+ storm:[824.25,40.56,5],tunnel:[972.84,36.05,5,-1.53,.834],loop:[1531.22,47.67,5,-1.53,.971]
+};
+type Format='auto'|'landscape'|'portrait';
 export function exhibition(h:Hooks){
  const {drive,vehicle:v,assistant,camera,audio}=h;
- let sheet=experience,quick=false,solo=false,clean=false,length=150,cuts=cuts150;
+ const query=new URLSearchParams(location.search);
+ const recording=query.get('record')==='1',debug=recording||query.get('director')==='1';
+ const clean=debug&&query.get('clean')==='1';
+ let captions=!clean&&query.get('cc')!=='0',single=false;
+ let format:Format=query.get('frame')==='9x16'?'portrait':query.get('frame')==='16x9'?'landscape':'auto';
+ let sheet=experience,quick=false,length=115,cuts=cuts115;
+ const titles=screenText(audio);
  let suspendedAt=0;
- const stage=$('tour'),cc=$('caption'),progress=$('tourProgress').firstElementChild as HTMLElement;
- const end=$('handoff'),options=$('cutList');
+ const stage=$('tour'),progress=$('tourProgress').firstElementChild as HTMLElement;
+ const options=$('cutList');
+ const cutName=()=>quick?'social-showcase':'cinematic-showcase';
+ const portrait=()=>camera.camera.aspect<.96;
+ function reframe(){
+   if(!active)return;
+   body.dataset.frame=format;
+   h.refresh();
+   $('tourAspect').textContent=portrait()?'横屏':'竖屏';
+ }
+ function flip(){
+   format=portrait()?'landscape':'portrait';
+   reframe();compose();controls();
+ }
  const volume=$('tourVolume') as HTMLInputElement;
  const screenButton=btn('tourFullscreen');
  const playButton=btn('tourPlay'),glyph=playButton.querySelector('path')!;
@@ -68,9 +105,9 @@ export function exhibition(h:Hooks){
   controls();
  };
  screenButton.onclick=()=>{screen();controls();};
- let now=0,localTime=0,index=0,active=false,preparing=false,paused=false,loop=false,transferred=false;
+ let now=0,localTime=0,index=0,active=false,preparing=false,paused=false,loop=false;
  let rollback:(()=>void)|undefined,full=false,round=0,sequence=0,failReason='',held=false;
- let idle=0,captionStart=0,captionEnd=0,hideCaption=0,subtitleOnly=false,sceneLock=-1;
+ let idle=0,captionEnd=0,subtitleOnly=false,sceneLock=-1,remainder=0;
  let flow=new AbortController();
  let jobs:Map<string,'running'|'ok'>=new Map();
  let waits:{at:number,resolve:()=>void}[]=[];
@@ -82,11 +119,11 @@ export function exhibition(h:Hooks){
   trail.push({time:+now.toFixed(3),id,note});if(trail.length>160)trail.shift();
  }
  function closeOptions(){
-   options.hidden=true;$('pickCut').setAttribute('aria-expanded','false');
+   options.hidden=true;for(const k of ['pickCut','startTour'])$(k).setAttribute('aria-expanded','false');
  }
  function press(el:HTMLElement,value:boolean){el.setAttribute('aria-pressed',String(value));}
  function controls(){
-   if(!active)return;
+   if(!active||recording)return;
    body.classList.add('filmControls');idle=0;
    // focusin can run between pointerdown on the triangle and pointerup.
    // Replacing that path would detach the original hit target and lose click.
@@ -100,12 +137,12 @@ export function exhibition(h:Hooks){
    const mute=$('tourMute'),muteLabel=audio.muted?'取消静音':'静音';
    press(mute,audio.muted);
    if(mute.textContent!==muteLabel)mute.textContent=muteLabel;
-   press($('tourMusic'),audio.musicEnabled);press($('tourLoop'),loop);
+   press($('tourMusic'),audio.musicEnabled);press($('tourCC'),captions);press($('tourLoop'),loop);
    volume.value=String(Math.round(audio.settings.master*100));screenState();
  }
  function freeze(value:boolean){
    if(!active||paused===value||preparing)return;
-   if(!value&&now===sheet[index].start&&now>0){sceneLock=-1;}
+   if(!value&&now===sheet[index].start)sceneLock=-1;
    paused=value;
    if(value)suspendedAt=performance.now();
    else assistant.shiftClock(performance.now()-suspendedAt);
@@ -113,38 +150,29 @@ export function exhibition(h:Hooks){
    body.classList.toggle('filmPaused',value);
    log('pause',String(value));controls();
  }
- function clearJobs(keepCabin=false){
+
+ function clearJobs(){
    flow.abort();for(const w of waits)w.resolve();
-   jobs=new Map();waits=[];
-   flow=new AbortController();
-   assistant.cancel();v.cancel();
-   audio.stopGuide();if(!keepCabin)audio.silenceEffects();audio.stage(1);
-   camera.clear();drive.releasePilot();drive.detail();h.highlight('');
-   cc.hidden=true;captionEnd=hideCaption=0;
- }
- function cleanStage(keepCabin=false){
-   preparing=false;active=false;paused=false;sequence++;
-   audio.pause(false);clearJobs(keepCabin);$('tourMusic').hidden=false;
-   h.light(1,0,true,0);$('tour').hidden=true;
-   body.classList.remove('touring','filmControls','filmPaused','cleanCapture');
-   delete body.dataset.chapter;
-   $('curtain').style.opacity='0';
-   btn('startTour').disabled=false;btn('pickCut').disabled=false;
-   document.querySelectorAll<HTMLElement>('main,header,footer').forEach(n=>n.inert=false);
-   h.refresh();
- }
- function fullscreenExit(){
-   if(full&&document.fullscreenElement)void document.exitFullscreen().catch(()=>{});
-   full=false;
+   jobs=new Map();waits=[];remainder=0;flow=new AbortController();
+   assistant.cancel();v.cancel();audio.stopGuide();audio.silenceEffects();audio.stage(1);
+   camera.clear();drive.releasePilot();drive.detail();h.highlight('');h.photo(false);
+   titles.clear();captionEnd=0;
  }
  function leave(){
-   if(!active&&!transferred)return;
-   end.hidden=true;body.classList.remove('handoff');transferred=false;loop=false;
-   cleanStage();
+   if(!active)return;
+   preparing=false;active=false;paused=false;sequence++;loop=false;
+   clearJobs();audio.pause(false);
    if(drive.active)drive.toggle(false);
+   h.light(1,0,true,0);stage.hidden=true;
+   body.classList.remove('touring','filmControls','filmPaused','cleanCapture','recording');
+   delete body.dataset.chapter;delete body.dataset.reel;delete body.dataset.frame;
+   $('curtain').style.opacity='0';
+   document.querySelectorAll<HTMLElement>('main,header,footer').forEach(n=>n.inert=false);
    rollback?.();rollback=undefined;assistant.reset();
    audio.mute(savedAudio.mute);audio.music(savedAudio.music);
-   fullscreenExit();h.refresh();
+   if(full&&document.fullscreenElement)void document.exitFullscreen().catch(()=>{});
+   full=false;h.refresh();
+   if(!recording)btn('startTour').focus({preventScroll:true});
  }
  function failure(id:string,message:string){
    if(!active)return;
@@ -158,54 +186,69 @@ export function exhibition(h:Hooks){
  function release(){
    for(let i=waits.length-1;i>=0;i--)if(waits[i].at<=now)waits.splice(i,1)[0].resolve();
  }
+
  function caption(id:string){
    const [role,text,seconds]=lines[id];
-   const voice=!subtitleOnly&&audio.dialogue(id);
-   if(!voice)subtitleOnly=true;
-   $('castName').textContent=role==='driver'?'驾驶者':'AURORA';
-   $('castLine').textContent=text;
-   cc.dataset.speaker=role;cc.hidden=false;
-   captionStart=now;captionEnd=now+(audio.duration(id)||seconds);
-   hideCaption=now+Math.max(seconds+.21,1.34);
-   played.push(id);log('speech',id+(voice?'':' · 字幕'));
+   const voice=!clean&&!subtitleOnly&&audio.dialogue(id);
+   if(!voice&&!clean)subtitleOnly=true;
+   captionEnd=now+(audio.duration(id)||seconds);
+   titles.speech(id,role,text,now,captionEnd,subtitleOnly);
+   played.push(id);log('speech',id+(clean?' · 仅动作':voice?'':' · 字幕'));
  }
  function task(e:Cue){
    const signal=flow.signal,local=jobs;
-   local.set(e.id,'running');
-   log(e.id,'begin');
+   local.set(e.id,'running');log(e.id,'begin');
    async function perform():Promise<Reply>{
+    const timing={assemblyMs:e.assemblyMs,motionScale:e.motionScale,pairDelay:e.pairDelay,snap:e.snap};
     if(e.voice){
       caption(e.voice);
       const [role,text]=lines[e.voice];
-      if(role==='driver'){
-        // Parse the exact scripted text at cue-in. Only release the operator
-        // once the listener has heard the subject. All groups share one signal.
-        return assistant.executeText(text,{source:'demo',signal,
-          assemblyMs:quick?undefined:3690,beforeGroup:i=>waitFor(e.dispatch?.[i]??e.at)});
-      }
+      if(role==='driver')return assistant.executeText(text,{source:'demo',signal,...timing,
+        beforeGroup:i=>waitFor(e.dispatch?.[i]??e.at)});
       return {ok:true,message:text};
     }
     if(e.acts){
-      const result=await Promise.all(e.acts.map(a=>v.execute(a,{source:'timeline',signal,snap:!!e.place,assemblyMs:quick?undefined:3260})));
+      const result=await Promise.all(e.acts.map(a=>v.execute(a,{source:'timeline',signal,...timing})));
       const failure=result.find(r=>!r.ok);
       if(failure)return failure;
-      if(e.place&&!signal.aborted){
-       if(!drive.active)return {ok:false,message:'试驾场景未激活'};
-       drive.place(...e.place);
-       return {ok:true,message:'道路剪接 '+e.place[0]+' m'};
-      }
+      if(e.id==='obsidian'||e.id==='rosso')audio.sound('tick',.46,.08,e.id==='rosso'?1.19:1);
       return {ok:true,message:e.acts.map(a=>a.tool).join(' + ')};
     }
-    if(e.fx==='chime')audio.sound('ignis',.73,0,1,'assistant');
-    if(e.fx==='belt')audio.sound('buckle',.32,-.21);
-    if(e.fx==='instrument')drive.checkInstruments();
+    switch(e.fx){
+     case 'chime':audio.sound('ignis',.48,0,.95);break;
+     case 'arrival':audio.sound('unlock',.27,0,.9);break;
+     case 'belt':audio.sound('buckle',.36,-.21);break;
+     case 'instrument':drive.checkInstruments();break;
+     case 'photo':h.photo(true);break;
+     case 'shutter':audio.sound('tick',.55,0,.85);audio.sound('tock',.21,0,1.24,'ambient','curtain',0,.065);break;
+     case 'release':h.photo(false);break;
+     case 'catch':audio.sound('tock',.29,-.26,.84);break;
+     case 'lock':audio.sound('latch',.54,0,.86);break;
+     case 'bridgeCut':drive.splice(stages.matchCut);break;
+     case 'gallery':{
+       // Film cut to the existing studio. Never issue a request to open
+       // something on the moving car or carry the storm into the next drive.
+       drive.releasePilot();drive.toggle(false);h.reset();assistant.reset();
+       return v.sequence(settings(),{source:'timeline',signal,snap:true});
+     }
+     case 'restart':{
+       const result=await v.sequence(settings(true,true),{source:'timeline',signal,snap:true});
+       if(result.ok&&!signal.aborted)drive.place(...social.hook);
+       return result;
+     }
+    }
     return {ok:true,message:e.id};
    }
    void perform().then(r=>{
     if(signal.aborted||!active||local!==jobs)return;
     if(!r.ok){failure(e.id,r.message);return;}
+    if(e.place){
+     if(!drive.active){failure(e.id,'试驾场景未激活');return;}
+     drive.place(...e.place);
+    }
+    if(e.voice==='silver3'||e.voice==='fancy'||e.voice==='red3')audio.sound('tick',.42,-.06,1.09);
     local.set(e.id,'ok');lastSuccess=e.id;log(e.id,'done · '+r.message);
-   }).catch(e=>{if(!signal.aborted)failure('工具',String(e));});
+   }).catch(err=>{if(!signal.aborted)failure(e.id,String(err));});
  }
  function chapter(i:number){
    index=i;localTime=0;held=false;
@@ -221,13 +264,13 @@ export function exhibition(h:Hooks){
  function cameraTrack(c:Chapter){
    const t=now;
    if(drive.active){
-     if(quick)quickTake(drive,t);
-     else cockpitTake(drive,solo?t+117:t);
+     if(quick)quickTake(drive,t,portrait());
+     else cockpitTake(drive,t,portrait());
      camera.clear();return;
    }
    for(let i=c.shots.length-1;i>=0;i--){
      const [start,from,to,d]=c.shots[i];
-     if(t<start||drive.active&&camera.shots[from].zone!=='road')continue;
+     if(t<start)continue;
      const length=d??(c.shots[i+1]?.[0]??c.end)-start;
      camera.aim(from,to,(t-start)/Math.max(length,.01));
      return;
@@ -237,173 +280,146 @@ export function exhibition(h:Hooks){
  function compose(){
    const t=now,c=sheet[index];
    cameraTrack(c);
-   const wake=solo?t+117:t/(quick?.55:1);
-   let fade=1-ramp(wake,.34,1.68);
+   let fade=0;
    for(const [at,seconds] of cuts){
     const s=Math.abs(t-at)/seconds;
     if(s<1)fade=Math.max(fade,1-ease(s));
    }
-   if(sceneLock>=0){fade=Math.max(fade,1-ramp(t,sceneLock,sceneLock+.26));if(t>sceneLock+.28)sceneLock=-1;}
+   if(sceneLock>=0){fade=Math.max(fade,1-ramp(t,sceneLock,sceneLock+.21));if(t>sceneLock+.22)sceneLock=-1;}
    $('curtain').style.opacity=String(fade);
-   const mark=$('filmBrand');
-   mark.style.opacity=String(pulse(wake,.15,.72,1.46,2.53));
-   mark.style.transform='translate(-50%,-50%) scale('+(1+.045*ramp(wake,0,2.65))+')';
-   const start=now-c.start;
-   const titles=$('tourHeading');
-   const headline=quick?1.7:2.5;
-   titles.style.opacity=String((c.id==='wake'||c.id==='turn'||c.id==='tunnel')?0:pulse(start,.12,.57,headline,headline+.47));
-   titles.style.transform='translate3d(0,'+((1-ramp(start,0,.58))*10)+'px,0)';
-   const p=quick?pulse(t,14,15.85,18.05,19.91):pulse(t,34.91,38.2,41.09,44.44);
-   const black=quick?pulse(t,4.1,4.43,4.87,5.05):pulse(t,8.47,8.99,11.06,11.42);
-   h.light((.21+.79*ramp(wake,1.36,5.45))*(1-.068*p+.118*black),pulse(wake,1.16,4.91,4.91,5.74),
-     !solo&&(quick?t>2.78&&t<5.97||t>7.96&&t<9.42:t>4.39&&t<13.38||t>15.26&&t<21),
-     wake<3.35?ramp(wake,1.36,3.12):0);
-   const feature=!quick&&t>=38.73&&t<40.92;
-   const introspection=c.id==='enter'||c.id==='ignition';
-   const drivingGain=solo?0:quick?.62*(1-ramp(t,26.82,32.26)):.51*(1-ramp(t,78.3,87.36));
-   audio.stage(c.id==='ignition'?.17:introspection?.49:c.id==='turn'?0:drive.active?drivingGain:c.id==='assembly'?.916:.775);
-   const mode=subtitleOnly?'预设语音演示 · 字幕模式':'预设语音演示';
-   if($('labelMode').textContent!==mode)$('labelMode').textContent=mode;
-   $('labelMode').hidden=c.id==='tunnel'||c.id==='turn';
-   $('tourProgress').hidden=c.id==='tunnel'&&!body.classList.contains('filmControls');
-   const reveal=!clean&&now>length-(quick?2.35:2.85)&&v.data.speed===0;
-   $('filmEnd').style.opacity=String(reveal?ramp(t,length-(quick?2.35:2.85),length-(quick?1.58:1.99)):0);
-   $('filmEnd').style.transform='translateY('+(12*(1-ramp(t,length-2.5,length-1.85)))+'px)';
-   const total=v.data.spread;
-   const component=$('filmParts');
-   const hide=c.id!=='assembly'||total<=0;
-   if(component.hidden!==hide)component.hidden=hide;
-   if(!hide){
-    const percent=Math.round(total*100)+'%';
-    if($('partPercent').textContent!==percent)$('partPercent').textContent=percent;
-    $('partBand').style.transform='scaleX('+total+')';
-    const part=feature?'动力总成':'机械结构';
-    if($('partName').textContent!==part)$('partName').textContent=part;
-   }
-   if(t>hideCaption||reveal){if(!cc.hidden)cc.hidden=true;}
-   else if(!cc.hidden)cc.style.opacity=String(ramp(t,captionStart,captionStart+.135)*ramp(hideCaption-t,0,.17));
+   const dark=quick?pulse(t,10.85,11.15,11.68,11.97):0;
+   const silver=quick?pulse(t,10.05,10.32,10.91,11.07):pulse(t,36.32,36.72,40.24,40.53);
+   const level=quick?1:t<5?.131+.869*ramp(t,.48,4.13):t<109.4?1:.76+.22*ramp(t,109.4,110.9);
+   h.light(level*(1-.083*silver+.112*dark),quick?0:pulse(t,.64,3.68,3.68,4.56),
+    quick?t>=2.8&&t<6.18||t>=9.85&&t<12.94:t>=12.13&&t<14.44||t>=34&&t<40.64,
+    !quick&&t<2.52?pulse(t,.33,.89,1.41,2.52):0);
+   const gain=quick?pulse(t,2.77,3.1,19.02,20.41)*.676+pulse(t,20.5,21.1,25,29)*.275:
+    (.76-.45*ramp(t,54.67,59.96))*(1-ramp(t,78.2,87.5))*(1-.62*pulse(t,60.3,61.69,64.64,67.16));
+   // Keep the rain and motor together through the last exterior sound
+   // perspective. Let the final piano chord land on the showroom reveal.
+   const outro=quick?0:pulse(t,107.13,109.53,113.48,114.96);
+   const road=quick?1:1-pulse(t,107.01,109.15,109.56,110.49);
+   audio.stage(gain+.86*outro,road);
+   titles.frame(t,c.id,v.data.spread,quick,captions,clean);
    progress.style.transform='scaleX('+Math.min(1,t/length)+')';
    const time=mm(t)+' / '+mm(length);
    if($('tourTime').textContent!==time)$('tourTime').textContent=time;
  }
+ function scoreTime(){
+   if(clean)return -1;
+   if(!quick&&now>=107&&now<114.8)return now-24.89;
+   return now<(quick?29.08:87.62)?now:-1;
+ }
+ function music(){
+   const offset=scoreTime();
+   if(offset<0){if(audio.scorePosition>0)audio.endScore();return;}
+   audio.score(quick?45:90,offset);
+ }
  function tick(ms:number){
    if(!active||preparing||paused)return;
-   const delta=Math.min(.1,Math.max(0,ms*.001));
-   if((idle+=delta)>2.15)body.classList.remove('filmControls');
+   const delta=Math.min(.1,Math.max(0,ms*.001))+remainder;remainder=0;
+   if((idle+=delta)>2.15&&!paused)body.classList.remove('filmControls');
    const c=sheet[index];
    localTime+=delta;
-   now=now+delta>=c.end-.0000001?c.end:now+delta;
+   const next=now+delta;
+   now=next>=c.end-1e-7?c.end:next;
    release();
    for(const e of c.events){
-    if(jobs.has(e.id)||e.at>now||e.after?.some(id=>jobs.get(id)!=='ok'))continue;
+    if(jobs.has(e.id)||e.at>now+1e-7||e.after?.some(id=>jobs.get(id)!=='ok'))continue;
     if(e.voice&&captionEnd>now+.012)continue;
     task(e);
    }
    compose();
    if(localTime>c.limit){failure(c.id,'等待车辆响应超时，已恢复展厅');return;}
-   if(now>=c.end){
+   if(now===c.end){
     held=c.events.some(e=>jobs.get(e.id)!=='ok')||!verify(c,v,quick,drive);
     if(held)return;
-    if(index+1<sheet.length)chapter(index+1);
-    else if(loop){round++;void jump(0,false,true);}
-    else {finish();return;}
+    const carry=Math.max(0,next-c.end);
+    if(!single&&index+1<sheet.length){
+     chapter(index+1);
+     remainder=carry;
+     // The first frame of a new cut uses its own composition, even when
+     // its first camera and cues are on the exact frame boundary.
+     tick(0);return;
+    }
+    if(loop){
+     round++;
+     if(quick&&!single){
+      // The last half second is the real approach, including wiper phase.
+      // Continue the same simulation. No black frame or double ignition.
+      jobs.clear();played=[];chapterMarks=[];now=0;captionEnd=0;lastSuccess='';
+      assistant.reset();chapter(0);music();remainder=carry;tick(0);
+     }else void jump(single?index:0,false,true);
+     return;
+    }
+    log('end','complete');leave();return;
    }
-   if(!held&&audio.scorePosition>0){
-    if(solo||now>(quick?32.65:87.72))audio.endScore();
-    else if(Math.abs(audio.scorePosition-now)>.3)audio.score(quick?45:90,now);
+   const musicAt=scoreTime();
+   if(audio.scorePosition>0&&musicAt>=0)audio.followScore(musicAt);
+   if(audio.scorePosition>0&&(musicAt<0||Math.abs(audio.scorePosition-musicAt)>.38)||
+      !quick&&!clean&&musicAt>=0&&now>=107&&!audio.scorePosition&&!jobs.has('coda')){
+     if(!quick&&now>=107)jobs.set('coda','ok');
+     music();
    }
  }
- function finish(){
-   log('handoff','stopped');
-   body.classList.add('handoff');
-   cleanStage(true);
-   transferred=true;
-   end.hidden=false;assistant.reset();
-   if(v.positions.windowL>0)assistant.setContext({last:action('set_window',{side:'passenger',openRatio:v.positions.windowR})});
-   if(v.road.rain>0)assistant.setContext({last:action('set_rain',{intensity:v.road.rain})});
-   audio.stage(.28);
-   h.refresh();
- }
- function hand(){
-   if(!transferred)return;
-   // Leave the captured SPORT theme intact, but let an unprompted W input
-   // accelerate normally. The first explicit paddle returns to manual.
-   if(v.data.speed===0&&v.road.transmission==='manual')
-    void v.execute(action('set_transmission',{mode:'auto'}),{source:'timeline',snap:true});
-   transferred=false;end.hidden=true;body.classList.remove('handoff');
-   rollback=undefined;loop=false;
-   audio.stage(1);h.hand(full);full=false;
+ function settings(wet=false,fast=false):Action[]{
+   return [
+    action('set_drive_mode',{mode:fast?'performance':'comfort'}),action('set_transmission',{mode:'manual'}),
+    action('set_time',{time:+wet}),action('set_rain',{intensity:wet?(quick?.91:.86):0}),
+    action('set_wiper',{speed:wet&&fast&&quick?'high':'auto'}),action('set_headlights',{enabled:wet})];
  }
  async function seed(i:number,signal:AbortSignal){
    h.reset();
    const id=sheet[i].id;
-   const parked=id==='ignition'||id==='drive';
-   const road=['performance','night','rain','tunnel','turn'].includes(id);
-   const sport=road&&id!=='performance';
-   const night=['rain','tunnel','turn'].includes(id);
-   const wet=night&&id!=='rain';
-   const list:Action[]=[
-    action('set_drive_mode',{mode:sport?'sport':'comfort'}),
-    action('set_transmission',{mode:sport?'manual':'auto'}),
-    action('set_time',{time:+night}),action('set_rain',{intensity:wet?.72:0}),
-    action('set_wiper',{speed:'auto'}),action('set_headlights',{enabled:false})];
-   if(id==='design'||id==='interaction'||parked||road)list.push(action('set_drl',{enabled:true}));
-   if(id==='interaction'||road)list.push(action('set_tail',{enabled:true}));
-   if(parked)list.push(action('enter_cockpit'));
-   if(road||id==='drive')list.push(action('start_engine'));
-   if(road)list.push(action('start_test_drive'));
-   if(!quick&&id==='performance')list.push(action('set_window',{side:'both',openRatio:.7}));
-   if(night)list.push(action('set_beam',{beam:'low'}));
-   const r=await v.sequence(list,{source:'timeline',signal,snap:true});
-   if(!signal.aborted&&r.ok&&road){
-    switch(id){
-     case 'performance':if(quick)drive.place(26,13.77,2);else drive.place(192.9,15.72,3);break;
-     case 'night':drive.place(478,24.15,4);break;
-     case 'rain':drive.place(745,19.16,4);break;
-     case 'tunnel':if(!quick)drive.place(942,21.49,4,-1.53,.734);break;
-     case 'turn':drive.place(1631.6,0,1,-5.84,.905);break;
+   const place=(quick?social:chapters)[id];
+   const wet=['hook','tunnel','return','loop'].includes(id);
+   const fast=id==='hook'||id==='loop'||!quick&&(wet||id==='storm');
+   const list=settings(wet,fast);
+   if(id!=='wake')list.push(action('set_drl',{enabled:true}));
+   if(id==='design')list.push(action('set_headlights',{enabled:true}));
+   if(id==='finish'&&quick)list.push(action('set_door',{side:'both',open:true}),action('set_window',{side:'both',openRatio:1}));
+   if(place)list.push(action('enter_cockpit'),action('start_engine'),action('start_test_drive'));
+   const result=await v.sequence(list,{source:'timeline',signal,snap:true});
+   if(result.ok&&place&&!signal.aborted){
+    drive.place(...place);
+    if(id==='hook'){
+      // Prime the same 500 ms driven after the closing title. Fixed physics
+      // steps align the blades, acoustic space and seat at a cold start.
+      for(let n=1;n<=30;n++){quickTake(drive,37.5+n/60,portrait());drive.update(1/60,0,1,0);}
     }
    }
-   return r;
+   return result;
  }
  async function jump(i:number,first=false,repeat=false){
    if(!active||preparing&&!first)return;
    const wasPaused=paused;
-   if(!first){
-     audio.pause(false);clearJobs();
-   }
-   i=Math.max(0,Math.min(sheet.length-1,i));
+   // While seeking from pause the Web Audio clock must stay stopped.
+   // A resume/suspend pair in one task races the audio renderer in Chromium.
+   if(!first)clearJobs();
+   i=Math.max(0,Math.min(sheet.length-1,Math.floor(i)));
    const signal=flow.signal;
    paused=false;preparing=true;
    $('curtain').style.opacity='1';
    try{
     if(drive.active)drive.toggle(false);
-    assistant.reset();
-    const init=await seed(i,signal);
+    assistant.reset();const init=await seed(i,signal);
     if(!active||signal.aborted)return;
     if(!init.ok){failure('初始化',init.message);return;}
-    chapter(i);now=sheet[index].start;h.refresh();
-    if(i===0){lastSuccess='';played=[];chapterMarks=[sheet[0].id];}
-    sceneLock=first||clean||wasPaused?-1:now;
+    now=sheet[i].start;
+    lastSuccess='';played=[];chapterMarks=[];
+    chapter(i);h.refresh();
+    sceneLock=first||recording||wasPaused||repeat?-1:now;
     audio.silenceEffects();
-    if(solo&&drive.active&&(first||repeat)){
-     // Fullscreen resizes the framebuffer. Rehearse the actual starting
-     // camera, shadow, wet lens and mirrors behind the curtain while time,
-     // powertrain and soundtrack are held at zero. Avoid skipping the
-     // first metres of this continuous take on a cold GPU.
+    if(drive.active&&(first||repeat)){
      cameraTrack(sheet[index]);
-     for(let frames=0;frames<5;frames++){
+     for(let frames=0;frames<4;frames++){
       await new Promise<void>(done=>requestAnimationFrame(()=>done()));
       if(!active||signal.aborted)return;
-      if(frames<4)h.refresh();
+      if(frames<3)h.refresh();
      }
     }
-    if(!solo&&now<(quick?32.65:87.72))audio.score(quick?45:90,now);
-    preparing=false;tick(0);
-    if(wasPaused){
-     // A paused seek shows the destination rather than a frozen cut to black.
-     freeze(true);$('curtain').style.opacity=i===0&&!solo?'1':'0';
-    }
+    audio.silenceEffects();music();preparing=false;tick(0);
+    if(wasPaused){freeze(true);$('curtain').style.opacity='0';}
     if(!first&&!repeat)controls();
    }catch(e){if(!signal.aborted)failure('章节切换',String(e));}
  }
@@ -413,6 +429,7 @@ export function exhibition(h:Hooks){
    for(const chapter of sheet){
     for(const [,from,to] of chapter.shots)if(!camera.shots[from]||!camera.shots[to])throw Error('缺少镜头');
     for(const cue of chapter.events){
+     if(cue.at<chapter.start||cue.at>=chapter.end)throw Error('动作越界 '+cue.id);
      if(known.has(cue.id))throw Error('重复动作 '+cue.id);
      if(cue.after?.some(id=>!known.has(id)))throw Error('未知依赖 '+cue.id);
      known.add(cue.id);
@@ -424,67 +441,62 @@ export function exhibition(h:Hooks){
     }
    }
  }
- async function start(short=false,run=false){
-   if(active||preparing||drive.active&&!transferred||document.querySelector('dialog[open]'))return;
-   closeOptions();failReason='';quick=short;solo=run;
-   clean=solo&&($('cleanCapture') as HTMLInputElement).checked;
-   length=solo?30:quick?45:150;cuts=solo?[]:quick?cuts45:cuts150;sheet=solo?rainFeature(clean):quick?sprint:experience;
+
+ async function start(short=false,anchor='',only=false){
+   if(active||preparing||drive.active||document.querySelector('dialog[open]')||btn('startTour').disabled)return;
+   closeOptions();failReason='';quick=short;single=only;
+   sheet=quick?sprint:experience;cuts=quick?cuts38:cuts115;length=sheet.at(-1)!.end;
+   const entry=anchor?sheet.findIndex(c=>c.id===anchor):0;
+   if(entry<0){h.notice('无此镜头');return;}
    const session=++sequence;
-   if(!transferred){
-     savedAudio={mute:audio.muted,music:audio.musicEnabled};
-     rollback=h.save();
-   }
-   if(!full&&document.fullscreenEnabled&&!document.fullscreenElement){
+   savedAudio={mute:audio.muted,music:audio.musicEnabled};rollback=h.save();
+   if(!quick&&!debug&&!full&&document.fullscreenEnabled&&!document.fullscreenElement){
      full=true;
      void document.documentElement.requestFullscreen().catch(()=>full=false);
    }
-   active=true;preparing=true;transferred=false;round++;trail=[];played=[];chapterMarks=[];
-   now=0;lastSuccess='';index=0;subtitleOnly=false;
+   active=true;preparing=true;round++;trail=[];played=[];chapterMarks=[];
+   now=0;lastSuccess='';index=0;subtitleOnly=false;idle=3;
    screenState();volume.value=String(Math.round(audio.settings.master*100));
-   stage.hidden=false;end.hidden=true;$('filmEnd').style.opacity='0';
-   body.classList.remove('handoff','filmControls');
+   stage.hidden=false;titles.clear();
+   body.classList.remove('filmControls');
    body.classList.add('touring');body.classList.toggle('cleanCapture',clean);
-   $('tourMusic').hidden=solo;
+   body.classList.toggle('recording',recording);
+   body.dataset.reel=quick?'social':'cinematic';
    document.querySelectorAll<HTMLElement>('main,header,footer').forEach(n=>n.inert=true);
-   $('curtain').style.opacity='1';$('filmBrand').style.opacity='0';$('tourHeading').style.opacity='0';
-   $('filmParts').hidden=true;cc.hidden=true;
-   stage.focus({preventScroll:true});h.refresh();
+   $('curtain').style.opacity='1';
+   stage.focus({preventScroll:true});reframe();
    try{
      const [sound]=await Promise.all([audio.readyForFilm(flow.signal),ready]);
      if(session!==sequence||!active)return;
      subtitleOnly=!sound;
+     if(clean||query.get('music')==='0')audio.music(false);
      check();clearJobs();idle=3;
-     await jump(0,true);
+     await jump(entry,true);
    }catch(e){if(session===sequence)failure('准备',String(e));}
  }
  function cut(direction:number){
    if(index===sheet.length-1&&direction>0)return;
    void jump(Math.max(0,index+direction));
  }
- function toggleAudio(){
-   audio.mute();controls();
- }
- $('startTour').onclick=()=>start(false);
- $('pickCut').onclick=()=>{
-   options.hidden=!options.hidden;$('pickCut').setAttribute('aria-expanded',String(!options.hidden));
+ function toggleAudio(){audio.mute();controls();}
+ function toggleCaption(){captions=!captions;compose();controls();}
+ $('startTour').onclick=$('pickCut').onclick=()=>{
+   options.hidden=!options.hidden;
+   for(const id of ['pickCut','startTour'])$(id).setAttribute('aria-expanded',String(!options.hidden));
  };
- $('cutFull').onclick=()=>start(false);
- $('cutQuick').onclick=()=>start(true);
- $('cutRain').onclick=()=>start(false,true);
+ const launch=(quick:boolean)=>start(quick,debug?query.get('shot')??'':'',debug&&query.get('single')==='1');
+ $('cutFull').onclick=()=>launch(false);
+ $('cutQuick').onclick=()=>launch(true);
+ $('tourCC').onclick=toggleCaption;
+ $('tourAspect').onclick=flip;
  document.addEventListener('pointerdown',e=>{if(!(e.target as Element).closest('#experienceButton'))closeOptions();});
  playButton.onclick=()=>freeze(!paused);
  $('tourNext').onclick=()=>cut(1);$('tourPrev').onclick=()=>cut(-1);
  $('tourExit').onclick=leave;$('tourMute').onclick=toggleAudio;
  $('tourLoop').onclick=()=>{loop=!loop;controls();};
  $('tourMusic').onclick=()=>{audio.music(!audio.musicEnabled);controls();};
- $('tourRestart').onclick=()=>{round++;void jump(0);};
- $('takeWheel').onclick=()=>{hand();h.manual();};
- $('takeVoice').onclick=()=>{hand();h.voice();};
- $('takeHome').onclick=leave;
- $('replayFilm').onclick=()=>start(quick,solo);
- end.querySelectorAll<HTMLButtonElement>('[data-suggest]').forEach(b=>b.onclick=()=>{
-   hand();h.suggest(b.dataset.suggest!);
- });
+ $('tourRestart').onclick=()=>{round++;void jump(single?index:0);};
+
  stage.addEventListener('pointermove',controls,{passive:true});
  stage.addEventListener('pointerdown',e=>{if(e.target===stage)controls();});
  stage.addEventListener('focusin',e=>{if(e.target!==stage)controls();});
@@ -495,17 +507,11 @@ export function exhibition(h:Hooks){
  });
  window.addEventListener('keydown',e=>{
    if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
-   if(transferred){
-     if(e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();leave();return;}
-     if(['KeyW','ArrowUp','KeyV','Slash','KeyX','KeyH','KeyG','KeyS','KeyA','KeyD'].includes(e.code))hand();
-     else if(e.code==='KeyT'){e.preventDefault();e.stopImmediatePropagation();void start(quick,solo);return;}
-     else if(!['Enter','Tab','Space','KeyM'].includes(e.code))e.stopImmediatePropagation();
-     return;
-   }
+
    if(!active){
      if(e.target instanceof HTMLInputElement||e.target instanceof HTMLTextAreaElement)return;
      if(e.code==='Escape')closeOptions();
-     if(e.code==='KeyT'&&!drive.active&&!e.repeat){e.preventDefault();e.stopImmediatePropagation();void start(e.shiftKey);}
+     if(e.code==='KeyT'&&!drive.active&&!e.repeat){e.preventDefault();e.stopImmediatePropagation();void launch(e.shiftKey);}
      return;
    }
    e.stopImmediatePropagation();
@@ -516,14 +522,29 @@ export function exhibition(h:Hooks){
    const key=e.code;
    if(key==='Space')freeze(!paused);
    if(key==='KeyM')toggleAudio();
+   if(key==='KeyC')toggleCaption();
+   if(key==='KeyO')flip();
+   if(key==='KeyR')void jump(single?index:0);
+   if(key==='KeyL'){loop=!loop;controls();}
    if(key==='KeyF')screen();
    if(key==='ArrowLeft')cut(-1);
    if(key==='ArrowRight')cut(1);
    if(key==='Escape')leave();
    controls();
  },true);
- return {ready,get running(){return active;},get elapsed(){return now;},get paused(){return paused||preparing;},tick,
-  stats:()=>({running:active,paused,preparing,held,transferred,quick,solo,clean,round,chapter:sheet[index].id,index,now,length,
+
+ const stats=()=>({running:active,paused,preparing,held,quick,single,clean,recording,round,chapter:sheet[index].id,index,now,length,
+    reel:cutName(),portrait:portrait(),format,captions,
     lastSuccess,events:[...jobs],played:[...played],visited:[...chapterMarks],error:failReason,subtitleOnly,loop,
-    trail:trail.slice(-8)})};
+    trail:trail.slice(-8)});
+ if(debug)Object.defineProperty(window,'auroraDirector',{value:Object.freeze({
+   offline:recording?(seconds:number)=>audio.offline(seconds):undefined,
+   start,stop:leave,pause:freeze,replay:()=>jump(single?index:0),
+   seek:(id:string)=>{const i=sheet.findIndex(c=>c.id===id);if(i>=0)return jump(i);},
+   captions:(on:boolean)=>{if(on!==captions)toggleCaption();},
+   music:(on:boolean)=>{if(!clean)audio.music(on);},
+   frame:(value:Format)=>{format=value;reframe();},
+   stats,events:()=>trail.slice(),cuts:()=>sheet.map(({id,start,end})=>({id,start,end}))
+ })});
+ return {ready,get running(){return active;},get elapsed(){return now;},get paused(){return paused||preparing;},tick,stats};
 }

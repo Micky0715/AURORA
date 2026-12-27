@@ -1,6 +1,6 @@
 import {modeName,wiperName,skyName,type DriveMode,type Wiper} from './road-state.ts';
 import {interpret,paints,sides,type Context,type Plan} from './language.ts';
-import {abortReply,fail,partNames,paintIds,type Action,type Source,type Reply,type Vehicle} from './vehicle.ts';
+import {abortReply,fail,partNames,paintIds,type Action,type Timing,type Source,type Reply,type Vehicle} from './vehicle.ts';
 
 export type Feedback={state:'UNDERSTANDING'|'EXECUTING'|'SUCCESS'|'ERROR'|'CANCELLED',source:Source,text:string,
  message:string,cue?:string,object?:string,progress?:number,actual?:number,plan?:Plan};
@@ -62,15 +62,17 @@ export class Assistant{
    case 'set_drive_mode':case 'get_drive_mode':{
     if(/^(好|行|嗯|可以|确认|好的)$/.test(plan.normalized))return;
     const m=q.mode??this.vehicle.road.mode;
-    return m==='sport'?'sportMode':m;
+    return m==='sport'?'sportMode':m==='electric'?'ev':m==='performance'?'perform':m==='qualifying'?'qual':m;
    }
    case 'set_window':return /风.*大/.test(text)?'wind':q.openRatio===.5?'halfway':short;
-   case 'set_car_color':return /刚才|换回|上一个/.test(text)?'old':q.color==='black'?'painted':short;
+   case 'set_car_color':return /刚才|换回|上一个/.test(text)?'old':q.color==='black'?'painted':q.color==='silver'?'try':'changed';
    case 'set_exploded_view':return 'look';
    case 'rev_engine':return 'listen';
-   case 'start_test_drive':return 'depart';
+   case 'start_test_drive':return /能开吗/.test(text)?'board':'go';
    case 'return_showroom':return 'home';
-   case 'set_door':case 'set_rain':case 'set_cover':return short;
+   case 'set_door':return q.open?this.lastCue==='yes'?'already':'yes':'closed';
+   case 'set_wiper':return q.speed==='low'||q.speed==='high'?'wiping':undefined;
+   case 'set_rain':case 'set_cover':return short;
   }
  }
  get busy(){return !!this.request;}
@@ -82,11 +84,11 @@ export class Assistant{
  }
  preview(text:string){return interpret(text,this.vehicle.data,this.recent());}
  cancel(){this.request?.abort();this.request=undefined;}
- reset(){this.cancel();this.history={};this.last=undefined;}
+ reset(){this.cancel();this.history={};this.last=undefined;this.lastCue='';}
  // A paused showcase should not use up the conversation's turn timeout.
  shiftClock(ms:number){if(this.history.stamp!==undefined)this.history.stamp+=Math.max(0,ms);}
  setContext(context:Context){this.history={...context,stamp:performance.now()};}
- async executeText(text:string,opts:{source:Source,signal?:AbortSignal,snap?:boolean,assemblyMs?:number,beforeGroup?:(index:number)=>Promise<void>}={source:'text'}):Promise<Result>{
+ async executeText(text:string,opts:Timing&{source:Source,signal?:AbortSignal,snap?:boolean,beforeGroup?:(index:number)=>Promise<void>}={source:'text'}):Promise<Result>{
   this.cancel();
   const req=new AbortController(),source=opts.source;
   this.request=req;
@@ -144,11 +146,11 @@ export class Assistant{
      if(x>0&&x<1&&reporter.tool==='set_window'&&group.length===1){
       this.history={...this.history,last:reporter,priorWindows:windows,pending:undefined,stamp:performance.now()};
      }
-     const cue=x>0&&x<1&&index===plan.groups.length-1?this.response(text,plan,reporter):undefined;
-     notify({state:'EXECUTING',plan,message:status,cue,object:group.length>1?group.map(a=>describe(a).object).join(' · '):object,progress:x,actual});
+     // A pending actuator is not a confirmation. Only end() may speak.
+     notify({state:'EXECUTING',plan,message:status,object:group.length>1?group.map(a=>describe(a).object).join(' · '):object,progress:x,actual});
     };
     report(0);
-    const answers=await Promise.all(group.map((a,i)=>this.vehicle.execute(a,{source,signal:req.signal,snap:opts.snap,assemblyMs:opts.assemblyMs,progress:i?undefined:report})));
+    const answers=await Promise.all(group.map((a,i)=>this.vehicle.execute(a,{source,signal:req.signal,snap:opts.snap,assemblyMs:opts.assemblyMs,motionScale:opts.motionScale,pairDelay:opts.pairDelay,progress:i?undefined:report})));
     if(req.signal.aborted)return end(abortReply());
     const error=answers.find(r=>!r.ok);
     if(error)return end(error);
@@ -163,6 +165,7 @@ export class Assistant{
    }
    const a=finished.at(-1)!;
    const feedback=describe(a);
+   if(a.tool==='start_engine'&&['electric','hybrid'].includes(this.vehicle.road.mode))feedback.done='动力系统已就绪';
    const message=a.tool==='get_drive_mode'?modeName[this.vehicle.road.mode]+'模式':
     a.tool==='shift_gear'?this.vehicle.data.gear+' 挡':
     !this.vehicle.data.active&&['set_drive_mode','set_transmission','set_time','set_rain','set_wiper'].includes(a.tool)?'试驾预设 · '+feedback.done:

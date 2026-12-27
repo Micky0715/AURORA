@@ -20,7 +20,7 @@ def check():
  a=spot();p.wait_for_timeout(360);b1=spot()
  assert a[:10]==b1[:10] and b1[-1]==a[-1] and abs(a[10]-b1[10])<.1 and b1[11]=='suspended',(a,b1)
 def restored():
- w('!t.running&&!t.transferred&&auroraMeasurement.samples===8',22000)
+ w('!t.running&&auroraMeasurement.samples===8',22000)
  state=get()
  assert state['selected']['paint']==3 and state['parts']['windowR']==.37 and not state['drive']['active'] and state['tour']['error']=='' and not state['vehicle']['pending'],(state['selected'],state['parts'],state['tour'])
  assert p.evaluate('document.querySelector("#tour").hidden&&!document.body.classList.contains("touring")&&!document.querySelector("main").inert&&lab.controls.enabled')
@@ -29,8 +29,8 @@ def restored():
 p.evaluate("""async()=>{lab.shot('side',false);lab.choose('paint',3);await lab.vehicle.execute({tool:'set_window',arguments:{side:'passenger',openRatio:.37}},{snap:true})}""")
 ready();eye=p.evaluate('lab.camera.position.toArray()')
 run()
-starts=[0,4,8,14,20,23,25,29,33,42] if quick else [0,7,17,33,46,57,65,82,95,107,117,144]
-points=[1.15,.6,.53,1.11,.94,.87,2.4,1.64,2.41,.36] if quick else [1.56,1.39,2.34,2.56,2.9,1.92,6.58,3.08,4.56,4.14,10.55,.46]
+starts=[0,2.8,5,9,12.5,17.5,21,25,29,35] if quick else [0,5,13,24,34,43,55,64,77,87,96,107]
+points=[1.15,.6,1.48,1.11,2.58,.87,2.34,1.64,2.41,.36] if quick else [1.56,1.39,2.34,2.56,2.92,3.71,6.58,3.08,4.56,4.14,6.55,3.76]
 for i,st in enumerate(starts):
  if i:change(i)
  w(f't.now>{st+points[i]}||!t.running',15000)
@@ -38,6 +38,8 @@ for i,st in enumerate(starts):
  print('paused',i,stats()['now'],get()['audio']['state'],flush=True)
  if i in [1,3,5,6,len(starts)-2]:snap('paused'+str(i),50)
  if i==2:
+  key('c');assert not stats()['captions'];key('c');assert stats()['captions']
+  key('o');assert stats()['portrait'];key('o');assert not stats()['portrait']
   key('m');assert get()['audio']['muted'];key('m');assert not get()['audio']['muted']
   click('#tourMusic');click('#tourMusic');click('#tourLoop');assert stats()['loop'];click('#tourLoop')
  records.append(dict(paused=spot(),chapter=stats()['chapter'],events=stats()['events']))
@@ -51,8 +53,8 @@ for i in range(len(starts)):
  run()
  for j in range(1,i+1):change(j)
  p.wait_for_timeout(256)
- if i==3:
-  p.wait_for_timeout(1760);pause()
+ if i==4:
+  p.wait_for_timeout(1860);pause()
  if i==6 and not quick:p.wait_for_timeout(3000)
  if i==1 and p.evaluate('!!document.fullscreenElement'):
   p.evaluate('()=>document.exitFullscreen()')

@@ -1,0 +1,9 @@
+{
+ "label": "UP and DOWN",
+ "poses": 104,
+ "distances": 114608,
+ "reference": "pre-release 3.0 QA",
+ "fixedError": 0.07187508218237595,
+ "strokeError": 0.07274112261033305,
+ "spreadError": 0.7918103042046181
+}

@@ -48,7 +48,9 @@ entry('看一下侧面',cam('side'),{view:'side'});
 entry('去车尾看看',cam('back'),{view:'back'});
 entry('我想坐进去',[door(),sit],{view:'inside',doorL:1});
 entry('切换到驾驶视角',sit,{view:'inside'});
-entry('切换到车外',a('exit_cockpit'),{view:'chase'},parked);
+// 3.0 keeps the driving camera in the cabin. The showroom still supports exit.
+entry('切换到车外',a('exit_cockpit'),{view:'inside'},parked,{},'请先结束试驾');
+entry('切换到车外',a('exit_cockpit'),{view:'front'},{view:'inside'});
 entry('拆解这辆车',open(),{spread:1});
 entry('恢复原状',restore,{spread:0},{spread:.85});
 entry('启动发动机',power,{power:'on'});
@@ -324,5 +326,5 @@ if(recordings){
  }
  console.table(stats.byRate);
 }else console.log(stats);
-writeFileSync(new URL(windowReview?'../docs/WINDOW_REVIEW.json':fallback?'../docs/CHECKED_TASKS.json':recordings?'../docs/PRERECORDED_TASKS.json':'../docs/VOICE_CASES.json',import.meta.url),JSON.stringify({stats,results},null,1));
+writeFileSync(new URL(windowReview?'../docs/WINDOW_REVIEW.json':fallback?'../docs/CHECKED_TASKS.json':recordings?'../docs/PRERECORDED_TASKS.json':'../docs/v3/voice-cases.json',import.meta.url),JSON.stringify({stats,results},null,1));
 if(stats.passed!==stats.count)process.exitCode=1;

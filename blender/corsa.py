@@ -1,6 +1,6 @@
 import bpy,math
 from mathutils import Vector as V
-sc=bpy.data.scenes.new('AURORA | Corsa / articulated shifting')
+sc=bpy.data.scenes.new('AURORA 3 | Corsa / articulated shifting')
 bpy.context.window.scene=sc
 def loft(name,path,ref=(0,1,0),n=18):
  vs=[];fs=[]
@@ -71,6 +71,29 @@ def index(state):
   (166,44+u+y,66+z,10.9,10.1),(157,43+u+y,67+z,10.2,9.7),
   (151,43+u+y,68+z,8.6,8.7),(147,43+u+y,68+z,5.6,5.4),
   (146,43+u+y,68+z,1.7,2.1)]
+ # Three knuckles roll around the rim before the tip may close on the blade.
+ # Phases are exported as absolute shapes with a shared vertex order. The
+ # knuckle is fixed in the palm. +Y up, +Z away from the eye in these tables.
+ if state=='Ready':
+  path=[(176,18,-35),(183,28,-29),(189,33,-18),(193,34,-7),(194,35,2),
+        (193,35,10),(189,35,18),(184,35,24),(177,35,28),
+        (170,35,29),(162,35,28),(154,35,26),(148,34,20),
+        (145,33,13),(144,33,9),(144,33,6)]
+ elif state=='Unfold':
+  path=[(176,18,-35),(184,29,-30),(192,38,-19),(198,43,-8),(202,49,2),
+        (204,55,10),(204,62,19),(203,69,26),(201,76,30),
+        (198,81,31),(193,85,32),(188,88,32),(182,90,32),
+        (176,91,31),(172,91,30),(169,91,29)]
+ elif state=='Clear':
+  path=[(176,18,-35),(184,30,-30),(192,40,-20),(198,48,-9),(201,53,1),
+        (203,58,11),(204,62,23),(203,65,35),(200,67,47),
+        (197,68,56),(194,69,63),(190,69,69),(186,69,74),
+        (181,69,78),(177,69,80),(174,69,81)]
+ else:
+  lift=.83 if pull else 1
+  path=[(x+dx*lift,h+dh*lift,z) for (x,h,z,radius,width),(dx,dh) in zip(knots,
+   [(0,0),(0,1),(1,3),(1.6,6),(2,9),(2.1,11.8),(1.6,10),(1.1,7),(0,3)]+[(0,0)]*7)]
+ knots=[(*pt,*k[3:]) for pt,k in zip(path,knots)]
  finger=loft('Index' if state=='Ready' else state,knots,n=14)
  vs=[];fs=[]
  def position(point):
@@ -89,7 +112,7 @@ def index(state):
   direction=V((.53,.32*(1-min(1,step/32)),.83)).normalized()
   centre,normal=on_skin(p,direction)
   lateral=(end-start).normalized().cross(normal).normalized()
-  taper=.00074+.00146*math.sin(math.pi*step/64)**.48
+  taper=.00084+.00178*math.sin(math.pi*step/64)**.48
   for j in range(7):
    off=(j-3)/3.
    hit,surface=on_skin(p+lateral*taper*off,direction)
@@ -103,7 +126,7 @@ def index(state):
  return finger,welt
 finger,index_welt=index('Ready')
 for part in [finger,index_welt]:part.shape_key_add(name='Basis')
-for state in ['Reach','Pull']:
+for state in ['Unfold','Clear','Reach','Pull']:
  for part,target in zip([finger,index_welt],index(state)):
   key=part.shape_key_add(name=state,from_mix=False)
   assert len(key.data)==len(target.data.vertices)
@@ -116,7 +139,7 @@ for state in ['Reach','Pull']:
 for obj in (finger,index_welt):
  key=obj.shape_key_add(name='Pad',from_mix=False)
  key.slider_min=-1
- for dst,src in zip(key.data,obj.data.vertices):
+ for dst,src in zip(key.data,obj.data.shape_keys.key_blocks['Reach'].data):
   t=max(0,min(1,(-src.co.y+.007)/.056))
   dst.co.y-=.01*t*t*(3-2*t)
 
@@ -214,5 +237,5 @@ for o in sc.objects:
 print([(o.name,len(o.data.vertices)) for o in sc.objects])
 from pathlib import Path
 path=Path(DEST) if 'DEST' in globals() else Path(__file__).resolve().parent if '__file__' in globals() else Path(bpy.path.abspath('//'))
-bpy.ops.export_scene.gltf(filepath=str(path.parent/'public/assets/Corsa.glb'),use_active_scene=True,use_selection=True,export_format='GLB')
-bpy.data.libraries.write(str(path/'Corsa.blend'),{sc},fake_user=True,compress=True)
+bpy.ops.export_scene.gltf(filepath=str(path.parent/'public/assets/Corsa3.glb'),use_active_scene=True,use_selection=True,export_format='GLB')
+bpy.data.libraries.write(str(path/'Corsa3.blend'),{sc},fake_user=True,compress=True)

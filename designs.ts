@@ -38,15 +38,34 @@ function grainMap(){
 const noise=grainMap();
 
 // Microfinish is evaluated in object space. Fade subpixel texture at distance.
-export function surfaceDetail(m:Finish,kind:'hide'|'weave'|'paint'|'alloy'|'rubber'){
+export function surfaceDetail(m:Finish,kind:'hide'|'weave'|'paint'|'alloy'|'rubber'|'ceramic'){
  m.customProgramCacheKey=()=>kind;
  m.onBeforeCompile=shader=>{
   shader.vertexShader='varying vec3 finishPos;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfinishPos=position;');
   const effect={
-   hide:'roughnessFactor=clamp(.64+.31*(grain-.5)*fade,.4,.95);diffuseColor.rgb*=1.+.16*(grain-.5)*fade;',
-   weave:'float yarn=sin(1250.*(q.x+q.y))*sin(1250.*(q.y-q.x));roughnessFactor+=.105*yarn*fade;diffuseColor.rgb*=1.+.21*yarn*fade;',
-   rubber:'roughnessFactor+=.13*(grain-.5);diffuseColor.rgb*=1.+.1*(grain-.5);',
-   paint:'roughnessFactor+=.05*(grain-.5);diffuseColor.rgb*=1.+metalness*.27*(grain-.5);',
+   hide:`vec2 hideUV=q*vec2(1.25,.78);
+    float leather=texture2D(finishNoise,hideUV).r-.5;
+    float seam=sin(44.*q.y+2.*sin(q.x*19.)+.57*sin(17.*q.y));
+    roughnessFactor=clamp(.592+.22*(grain-.5)*fade+.147*leather+.025*seam,.46,.82);
+    diffuseColor.rgb*=1.03+.18*(grain-.5)*fade+.14*leather+.036*seam;`,
+   weave:`vec2 tow=vec2(q.x+q.y,q.y-q.x)*208.;
+    float twill=step(1.5,mod(floor(tow.x)-floor(tow.y),4.));
+    float yarn=sin(3.14159*fract(mix(tow.x,tow.y,twill)))-.62;
+    float w=1.-smoothstep(.34,1.09,length(fwidth(tow)));
+    roughnessFactor+=w*(.093*yarn+.057*(twill-.5));
+    diffuseColor.rgb*=1.+w*(.215*yarn+.149*(twill-.5));`,
+   rubber:`float compound=texture2D(finishNoise,q*.55).b-.5;
+    roughnessFactor=clamp(.662+.193*(grain-.5)+.132*compound,.49,.83);
+    diffuseColor.rgb*=1.19+.14*(grain-.5)+.21*compound;`,
+   ceramic:`float rho=length(finishPos.xy);
+    float activeTrack=smoothstep(.125,.129,rho)*(1.-smoothstep(.191,.198,rho));
+    float groove=rho*3170.;
+    float trace=(.54*cos(groove)+.21*cos(groove*1.69)+.22*sin(groove*.29))*(1.-smoothstep(.9,4.,fwidth(groove)));
+    float track=texture2D(finishNoise,vec2(rho*3.,.43)).g-.5;
+    float wash=activeTrack*(.246*trace+.25*track+.18*(grain-.5));
+    roughnessFactor=clamp(.48-.13*activeTrack+wash*.54,.25,.67);
+    diffuseColor.rgb*=.86+activeTrack*.38+wash;`,
+   paint:'roughnessFactor+=.05*(grain-.5);diffuseColor.rgb*=1.+metalness*.162*(grain-.5)*fade;',
    alloy:'float ring=length(finishPos.xy)*3000.;roughnessFactor+=.06*sin(ring)*(1.-smoothstep(.5,3.,fwidth(ring)));'
   }[kind];
   shader.uniforms.finishNoise={value:noise};
@@ -55,15 +74,31 @@ export function surfaceDetail(m:Finish,kind:'hide'|'weave'|'paint'|'alloy'|'rubb
     vec2 q=finishPos.xy+finishPos.z*vec2(.731,.39);
     float grain=texture2D(finishNoise,q*4.).b;
     float fade=1.-smoothstep(.0009,.004,length(fwidth(q)));`+effect);
+  if(kind==='hide'||kind==='rubber'||kind==='weave'){
+   shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+     vec3 detail=texture2D(finishNoise,q*1.8).rgb-.5;
+     vec3 bump=mat3(viewMatrix)*(detail*${kind==='rubber'?'.101':kind==='hide'?'.074':'.023'});
+     normal=normalize(normal+(bump-dot(normal,bump)*normal)*(.26+.74*fade));`);
+  }
+  if(kind==='ceramic'){
+   shader.fragmentShader=shader.fragmentShader.replace('#include <aomap_fragment>',`#include <aomap_fragment>
+     vec2 rdir=normalize(finishPos.xy+vec2(.0001));
+     float brush=pow(abs(dot(rdir,vec2(.865,.502))),5.);
+     vec3 vreflect=reflect(-geometryViewDir,normal);
+     reflectedLight.indirectSpecular+=vec3(.125,.114,.099)*activeTrack*(.29+brush*.87+.23*abs(vreflect.y))*(1.+wash);`);
+  }
   if(kind==='paint'){
+
    shader.vertexShader='varying mat3 finishAxes;\n'+shader.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nfinishAxes=mat3(modelViewMatrix);');
    shader.fragmentShader='varying mat3 finishAxes;\n'+shader.fragmentShader
     .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
      vec3 flakes=texture2D(finishNoise,q*5.).rgb-.5;
-     normal=normalize(normal+finishAxes*flakes*(.012+.12*metalness));`)
+     float detailWidth=1.-smoothstep(.00048,.0026,length(fwidth(q)));
+     vec3 flakeSlope=finishAxes*flakes;
+     normal=normalize(normal+(flakeSlope-normal*dot(flakeSlope,normal))*(.005+.046*metalness)*detailWidth);`)
     .replace('#include <clearcoat_normal_fragment_maps>',`#include <clearcoat_normal_fragment_maps>
      vec3 peel=texture2D(finishNoise,q*.82).rgb-.5;
-     clearcoatNormal=normalize(clearcoatNormal+finishAxes*peel*.004);`);
+     clearcoatNormal=normalize(clearcoatNormal+finishAxes*peel*.0029);`);
   }
  };
 }
@@ -92,6 +127,9 @@ export function installDesigns(car:T.Group, kit:T.Group, gallery:T.Group, colors
   kit.traverse(obj=>{
     if(!(obj instanceof T.Mesh))return;
     if(obj.material.name==='Forged')obj.material=finish;
+    else if(obj.material.name==='Ceramic'){
+     obj.material.metalness=.56;surfaceDetail(obj.material,'ceramic');
+    }
     else if(obj.material.name==='Cut')obj.material.envMapIntensity=1.18;
     obj.castShadow=true;
   });

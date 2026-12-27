@@ -1,9 +1,9 @@
 import {factoryRoad,gearboxes,modes,wipers,modeName} from './road-state.ts';
 // One command bus for picking, the configurator, speech, and the director.
 // Durations are advanced by the scene clock. No delayed "success" callbacks.
-export const paintIds=['red','yellow','white','blue','graphite','black'] as const;
+export const paintIds=['red','yellow','white','blue','graphite','black','silver'] as const;
 export const configDefaults={wheelDesign:3,seatDesign:0,rim:2,brakes:1,accent:2,paint:0,seat:0,detail:0};
-const ranges:Record<string,number>={wheelDesign:4,seatDesign:3,rim:4,brakes:4,accent:4,paint:6,seat:4,detail:4};
+const ranges:Record<string,number>={wheelDesign:4,seatDesign:3,rim:4,brakes:4,accent:4,paint:7,seat:4,detail:4};
 export const partNames={doorL:'主驾车门',doorR:'副驾车门',windowL:'主驾车窗',windowR:'副驾车窗',front:'前备箱',engine:'发动机盖',lights:'前大灯',day:'日行灯',tail:'尾灯',signalL:'左转向灯',signalR:'右转向灯'};
 export type Part=keyof typeof partNames;
 export const keys=Object.keys(partNames) as Part[];
@@ -20,7 +20,7 @@ export const schema={
  set_indicator:['操作转向灯',{side,enabled:flag},'车身已复原'],
  set_car_color:['切换车漆',{color:paintIds},'已加载'],
  configure:['调整选配',{key:Object.keys(ranges),index:'integer'},'索引在对应选项内'],
- set_camera:['切换观察角度',{view:['front','face','side','rear','back','wheel','seats','inside','cabin','scenic','chase']},'视角属于当前场景'],
+ set_camera:['切换观察角度',{view:['front','face','side','rear','back','wheel','seats','inside','cabin','scenic','leftGlass','rightGlass']},'视角属于当前场景'],
  enter_cockpit:['进入驾驶位',{},'车身已复原'],
  exit_cockpit:['从外部观察',{},'车身已复原'],
  set_exploded_view:['移动拆解进度',{amount:unit},'展厅，发动机关闭'],
@@ -73,16 +73,17 @@ export const partAction=(k:Part,value:number):Action=>{
 export type EventName='move'|'finish'|'interrupt'|'ignition'|'rev'|'shutdown'|'spread'|'select'|'tick'|'shift'|'ready'|'accept'|'dial'|'paddle';
 type DriveInfo={active:boolean,speed:number,gear:number,rpm:number,scenic:boolean,external:boolean,paused:boolean,gas:number,brake:number};
 export type VehiclePort={
- paddle?:(direction:1|-1)=>string; shifting?:()=>boolean;
+ paddle?:(direction:1|-1,showcase?:boolean)=>string; shifting?:()=>boolean;
  motion:()=>DriveInfo;
  view:()=>string;settled:()=>boolean;camera:(name:string,snap:boolean)=>void;stopCamera:()=>void;
  spread:()=>number;explode:(ratio:number)=>void;focus:(id:string)=>boolean;
- paint:(key:string,index:number)=>void;part:(k:Part,to:number)=>void;
+ paint:(key:string,index:number,snap?:boolean)=>void;paintDone?:()=>boolean;part:(k:Part,to:number)=>void;
  drive:(on:boolean)=>void;brake:(on:boolean)=>void;
  volume:(key:string,value:number)=>void; getVolume:(k:string)=>number;
  event:(name:EventName,k:string,v:number)=>void;
 };
-type Options={signal?:AbortSignal,snap?:boolean,source?:Source,assemblyMs?:number,progress?:(v:number)=>void};
+export type Timing={assemblyMs?:number,motionScale?:number,pairDelay?:number};
+type Options=Timing&{signal?:AbortSignal,snap?:boolean,source?:Source,progress?:(v:number)=>void};
 type Running={channels:string[],time:number,limit:number,step:(ms:number)=>number,stop:()=>void,resolve:(v:Reply)=>void};
 type Stroke={from:number,to:number,ms:number,duration:number};
 const smooth=(x:number)=>x*x*(3-2*x);
@@ -122,7 +123,7 @@ export class Vehicle {
    revving:this.revving,blinking:this.signalOn,pending:this.pending.size};
  }
  private emit(event:EventName,key='',v=0){this.port.event(event,key,v);}
- private setPart(k:Part,to:number,snap=false){
+ private setPart(k:Part,to:number,snap=false,scale=1,delay=0){
   const old=this.positions[k];
   if(!snap&&this.targets[k]===to&&this.strokes.has(k))return;
   if(this.strokes.delete(k))this.emit('interrupt',k,old);
@@ -135,8 +136,8 @@ export class Vehicle {
   }
   const window=k.startsWith('window'),panel=movingPanels.includes(k);
   const duration=window?150+Math.abs(to-old)*1320:panel?175+Math.abs(to-old)*(to>old?850:705):k.startsWith('signal')?55:355;
-  this.strokes.set(k,{from:old,to,ms:0,duration});
-  this.emit('move',k,to);
+  this.strokes.set(k,{from:old,to,ms:-delay,duration:duration*Math.max(.22,scale)});
+  if(!delay)this.emit('move',k,to);
  }
  resetParts(values:Record<string,number>={}){
   for(const k of keys)this.setPart(k,values[k]??0,true);
@@ -186,7 +187,8 @@ export class Vehicle {
   this.replacing=owned;
   try{if(owned.length)this.cut(owned);}finally{this.replacing=undefined;}
   const from={...this.positions};
-  for(const k of owned)this.setPart(k,dest[k]!,o.snap);
+  for(const k of owned)this.setPart(k,dest[k]!,o.snap,o.motionScale,
+   k==='doorR'&&owned.includes('doorL')?o.pairDelay:0);
   return this.follow(channels,o,()=>Math.min(...channels.map(k=>{
    const to=dest[k]!;
    return this.positions[k]===to?1:Math.min(.999,1-Math.abs(to-this.positions[k])/(Math.abs(to-from[k])||1));
@@ -213,7 +215,12 @@ export class Vehicle {
    case 'set_drive_mode':case 'set_transmission':case 'set_rain':case 'set_time':case 'set_wiper':{
     const [key,value]=tool==='set_drive_mode'?['mode',q.mode]:tool==='set_transmission'?['transmission',q.mode]:
      tool==='set_time'?['time',q.time]:tool==='set_rain'?['rain',q.intensity]:['wiper',q.speed];
+    if(key==='transmission'&&this.road.mode==='electric'&&value==='manual')return fail('纯电直驱，无需换挡');
     if(this.road[key]===value)return pass(true);
+    if(key==='mode'&&value==='electric'){
+     if(b.shifting?.()||this.revving)return fail('请等动力输出稳定后再切换');
+     this.road.transmission='auto';
+    }
     if(tool==='set_transmission'&&b.shifting?.())return fail('换挡中，请稍候');
     Object.assign(this.road,{[key]:value});this.changed=true;
     if(!o.snap&&['mode','transmission','wiper'].includes(key))this.emit('dial',key);
@@ -223,7 +230,7 @@ export class Vehicle {
     if(!m.active||!this.ready||!b.paddle)return fail('请在试驾时换挡');
     if(m.paused)return fail('请先继续驾驶');
     const dir=q.direction==='up'?1:-1;
-    const error=b.paddle(dir);
+    const error=b.paddle(dir,o.source==='demo'||o.source==='timeline');
     if(error)return fail(error);
     this.road.transmission='manual';
     const target=m.gear+dir;
@@ -244,13 +251,17 @@ export class Vehicle {
    case 'set_indicator':return q.enabled?this.operate({signalL:+(q.side!=='passenger'),signalR:+(q.side!=='driver')},o):both('signal',0);
    case 'set_car_color':case 'configure':{
     const k=tool==='configure'?q.key:'paint',n=tool==='configure'?q.index:paintIds.indexOf(q.color);
-    if(this.selected[k]===n)return pass(true);
-    b.paint(k,n);
-    return this.selected[k]===n?pass():fail('选配未生效');
+    const same=this.selected[k]===n;
+    if(!same){this.cut(['config-'+k]);b.paint(k,n,o.snap);}
+    if(this.selected[k]!==n)return fail('选配未生效');
+    if(k==='paint'&&b.paintDone&&!b.paintDone())return this.follow(['config-paint'],o,
+     ()=>b.paintDone!()?1:.5,()=>{},1800,()=>this.selected.paint!==n);
+    return pass(same);
    }
    case 'set_camera':case 'enter_cockpit':case 'exit_cockpit':{
-    const name=tool==='enter_cockpit'?'inside':tool==='exit_cockpit'?(m.active?'chase':'front'):q.view;
-    if(m.active?!['inside','scenic','chase'].includes(name):['scenic','chase'].includes(name))return fail(m.active?'请先回到展厅':'请先进入试驾');
+    if(m.active&&tool==='exit_cockpit')return fail('请先结束试驾');
+    const name=tool==='enter_cockpit'?'inside':tool==='exit_cockpit'?'front':q.view;
+    if(m.active?!['inside','scenic','leftGlass','rightGlass'].includes(name):['scenic','leftGlass','rightGlass'].includes(name))return fail(m.active?'请先回到展厅':'请先进入试驾');
     this.cut(['camera']);
     b.camera(name,!!o.snap);
     return this.follow(['camera'],o,()=>b.view()===name&&b.settled()?1:.5,b.stopCamera,3500);
@@ -285,10 +296,11 @@ export class Vehicle {
     if(o.snap){this.restorePower(on);return pass();}
     this.power=on?'starting':'stopping';
     this.powerClock=0;
-    this.emit(on?'ignition':'shutdown');
+    this.emit(on?'ignition':'shutdown',this.road.mode);
     return this.follow(['power'],o,()=>this.power===(on?'on':'off')?1:this.powerClock/(on?1480:780),()=>this.restorePower(!on));
    }
    case 'rev_engine':{
+    if(this.road.mode==='electric')return fail('纯电模式下无法轰油门');
     if(!this.ready)return fail('请先启动发动机');
     this.cut(['rev']);this.revClock=.001;this.emit('rev');
     return this.follow(['rev'],o,()=>this.revClock===0?1:this.revClock/2330,()=>{this.revClock=0;});
@@ -333,7 +345,10 @@ export class Vehicle {
   if(dt<=0)return false;
   let changed=this.changed;this.changed=false;
   for(const [k,s] of this.strokes){
+   const delayed=s.ms<0;
    s.ms+=dt;
+   if(s.ms<0)continue;
+   if(delayed)this.emit('move',k,s.to);
    const p=Math.min(1,s.ms/s.duration);
    const x=k.startsWith('window')?p*.69+smooth(p)*.31:smooth(p);
    this.positions[k]=p===1?s.to:s.from+(s.to-s.from)*x;
@@ -362,6 +377,7 @@ export class Vehicle {
     if(u===1)this.revClock=0;
    }
   }else this.idleRPM=0;
+  if(this.road.mode==='electric')this.idleRPM=0;
   for(const task of [...this.pending]){
    task.time+=dt;
    if(task.step(dt)>=1)task.resolve(pass());

@@ -2,6 +2,7 @@
 // a single normalised x/z tangent, shared by deck, verge, ferrules and bore.
 import {ease} from './powertrain.ts';
 export const bridge={start:513,end:780};
+export const deckJoints=[bridge.start,604,691,bridge.end];
 export const tunnel={start:1056,end:1511};
 export const turnout={start:1518,end:1680};
 export function section(s:number){

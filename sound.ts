@@ -1,9 +1,9 @@
-import {AcousticZone} from './acoustic-zone';
+import {AcousticZone,surroundings} from './acoustic-zone';
 import type {Shift,ShiftCue} from './powertrain';
 type Motion={
  active:boolean;paused:boolean;speed:number;gear:number;rpm:number;gas:number;brake:number;
  throttle:number;load:number;engineBrake:number;exhaust:number;cut:number;blip:number;
- rain:number;wet:number;tunnel:number;
+ rain:number;wet:number;tunnel:number;station:number;combustion:number;electric:number;regen:number;
 };
 import {lines,speechFile} from './dialogue';
 import type {EventName,Vehicle} from './vehicle';
@@ -17,7 +17,9 @@ for(const k of motor)clips[k]='motor-'+k+'.wav';
 // Two CC0 beds retain the same RPM anchors with the recorded sweep removed.
 clips.pull='acoustics/road/thrust.wav';
 clips.cruise='acoustics/road/cruise.wav';
-clips.high='acoustics/road/redline.wav';
+for(const [id,base] of Object.entries({low:'low',mid:'mid',coast:'roll',high:'high',rotor:'rotor',induction:'induction',joint:'joint'})){
+ clips[id]='acoustics/traction/'+base+'.wav';
+}
 for(const k of palette)clips[k]='acoustics/'+k+'.wav';
 for(const k of ['Score90','Score45'])clips[k]='acoustics/'+k+'.mp3';
 
@@ -36,7 +38,7 @@ export class Soundstage {
  readonly buffers=new Map<string,AudioBuffer>();
  readonly unavailable=new Set<string>();
  readonly ready:Promise<void>;
- private context?:AudioContext;
+ private context?:AudioContext|OfflineAudioContext;
  private master!:GainNode;
  private analyser!:AnalyserNode;
  private scratch=new Float32Array(1024);
@@ -59,7 +61,9 @@ export class Soundstage {
  private previousLatch=-1;
  private activeScore='';private scoreTime=0;private scoreStart=0;
  private scoreEnabled=true;
- private filmMix=1;
+ private tempo=1;
+ private queued?:[number,number];
+ private filmMix=1;private roadMix=1;
  private started=0;
  private isCoasting=false;
  private sideMix=[0,0];
@@ -90,8 +94,8 @@ export class Soundstage {
  get musicEnabled(){return this.scoreEnabled;}
  get unlocked(){return this.context?.state==='running';}
  get playingVoice(){return this.live.has('dialogue');}
- get scorePosition(){return this.context&&this.live.has('music')?this.scoreTime+this.context.currentTime-this.scoreStart:0;}
- private graph(c:AudioContext){
+ get scorePosition(){return this.context&&this.live.has('music')?this.scoreTime+(this.context.currentTime-this.scoreStart)*this.tempo:this.queued?.[1]??0;}
+ private graph(c:BaseAudioContext){
   this.started++;
   this.master=c.createGain();this.master.gain.value=.001;
   const limiter=c.createDynamicsCompressor();
@@ -120,12 +124,21 @@ export class Soundstage {
   }
   this.balance();this.connectLoops();
  }
+ // Same buffers, EQ, automation, IR sends and dynamics as the live graph.
+ // Only a dedicated, fresh recording page can bind an offline destination.
+ offline(duration:number){
+  if(this.context||!Number.isFinite(duration)||duration<1||duration>120||new URLSearchParams(location.search).get('record')!=='1')
+    throw Error('Use a fresh recording page');
+  const c=new OfflineAudioContext(2,Math.ceil(duration*48000),48000);
+  this.context=c;this.graph(c);return c;
+ }
  async unlock(){
   try{
    if(!this.context){
     this.context=new AudioContext({latencyHint:'interactive'});
     this.graph(this.context);
    }
+   if(this.context instanceof OfflineAudioContext)return true;
    if(this.context.state==='suspended'&&!this.pauseAudio)await this.context.resume();
    return this.unlocked;
   }catch{return false;}
@@ -136,6 +149,7 @@ export class Soundstage {
   void this.unlock();
   const c=this.context;
   if(!c||signal.aborted)return false;
+  if(c instanceof OfflineAudioContext)return true;
   if(c.state==='running'&&c.currentTime>0)return true;
   return new Promise<boolean>(resolve=>{
    let polls=0;
@@ -154,11 +168,11 @@ export class Soundstage {
   if(!this.context||!this.buses.engine||this.shut)return;
   const tail=this.buffers.get('vault');
   if(tail)void this.space?.install(tail).catch(()=>this.unavailable.add('vault'));
-  for(const key of [...motor,'cruise','roof','drops','shower','spray','lowRelease','highRelease','exhaust','liftRunL','liftRunR','tires','windL','windR','room','forest','lake']){
+  for(const key of [...motor,'cruise','rotor','induction','roof','drops','shower','spray','lowRelease','highRelease','exhaust','liftRunL','liftRunR','tires','windL','windR','room','forest','lake']){
    if(this.loops.has(key))continue;
    const id=key.replace(/(liftRun|wind)[LR]$/,'$1');
    const bus=['liftRun','roof','drops'].includes(id)?'ambient':['shower','spray','tires','wind','room','forest','lake'].includes(id)?'external':'effects';
-   const node=this.create(id,bus,0,key.endsWith('L')?-.78:key.endsWith('R')?.78:0,1);
+   const node=this.create(id,bus,0,key.endsWith('L')?-.78:key.endsWith('R')?.78:id==='induction'?-.21:id==='exhaust'?.19:0,1);
    if(!node)continue;
    if(id==='tires'||id==='spray')this.space?.tyre(node.pan);
    node.source.loop=true;
@@ -211,7 +225,7 @@ export class Soundstage {
   ramp(this.master.gain,this.silent?0:this.settings.master,t,.018);
   for(const key of ['engine','ambient','assistant','music'] as Bus[]){
    const scale=key==='assistant'?1:this.mic?.035:soft?(key==='engine'?.285:.34):1;
-   ramp(this.buses[key].gain,this.settings[key]*scale*(key==='music'?(this.scoreEnabled?this.filmMix:0.0):key==='engine'&&this.filmMix===.28?.63:1),t,soft?.035:.18);
+   ramp(this.buses[key].gain,this.settings[key]*scale*(key==='music'?(this.scoreEnabled?this.filmMix:0.0):key==='assistant'?1:this.roadMix),t,soft?.035:.18);
   }
  }
  volume=(key:string,value:number)=>{
@@ -224,26 +238,46 @@ export class Soundstage {
   this.silent=v;this.balance();
   document.querySelectorAll<HTMLElement>('[data-mute]').forEach(el=>{el.setAttribute('aria-pressed',String(v));el.textContent=v?'取消静音':'静音';});
  }
- stage(level:number){
-  if(this.filmMix===level)return;
-  this.filmMix=level;this.balance();
+ stage(level:number,traffic=1){
+  if(this.filmMix===level&&this.roadMix===traffic)return;
+  this.filmMix=level;this.roadMix=traffic;this.balance();
  }
  music(v:boolean){this.scoreEnabled=v;this.balance();}
  listenIfChanged(v:boolean){if(this.mic!==v)this.listen(v);}
  listen(v:boolean){this.mic=v;if(v)this.stop('dialogue');this.balance();}
  speak(v:boolean){this.speaking=v;this.balance();}
- dialogue(id:string,offset=0){
+ dialogue(id:string,offset=0,ended?:()=>void){
   if(this.mic)return false;
   const ok=this.sound('speech/'+id,1.1,0,1,'assistant','dialogue',offset);
+  if(ok&&ended)this.live.get('dialogue')?.source.addEventListener('ended',ended,{once:true});
   this.balance();return ok;
  }
+ // rAF clamps a long gap for the physics. Correct *only the score*,
+ // leaving speech and mechanical transients on their original clocks.
+ // Keep each change under 0.15% and avoid chasing audio-quantum jitter.
+ followScore(at:number){
+  const c=this.context,pair=this.live.get('music');
+  if(!c||!pair||this.pauseAudio||c instanceof OfflineAudioContext)return;
+  const now=c.currentTime;
+  const span=now-this.scoreStart;
+  if(span<.038)return;
+  const pos=this.scoreTime+span*this.tempo;
+  const error=at-pos;
+  const desired=Math.abs(error)<.032?1:1+clamp(error*.36,-.028,.028);
+  const rate=clamp(desired,this.tempo-.0015,this.tempo+.0015);
+  if(rate===this.tempo&&rate===1)return;
+  this.scoreTime=pos;this.scoreStart=now;this.tempo=rate;
+  pair.source.playbackRate.setValueAtTime(rate,now);
+ }
  score(duration:number,offset=0){
+  if(this.pauseAudio){this.queued=[duration,offset];return true;}
+  this.queued=undefined;this.tempo=1;
   this.activeScore='Score'+duration;
   this.scoreTime=offset;this.scoreStart=this.context?.currentTime??0;
   return this.sound(this.activeScore,.77,0,1,'music','music',offset);
  }
  endScore(){
-  this.stop('music',.14);this.activeScore='';
+  this.queued=undefined;this.stop('music',.14);this.activeScore='';
  }
  stopGuide(){
   this.stop('dialogue');this.endScore();this.speak(false);
@@ -254,14 +288,25 @@ export class Soundstage {
  pause(value:boolean){
   if(value===this.pauseAudio)return;
   this.pauseAudio=value;
-  if(this.context)void (value?this.context.suspend():this.context.resume()).catch(()=>{});
+  const c=this.context;
+  if(c&&!(c instanceof OfflineAudioContext)){
+   // If another key press overtakes this promise, reconcile once with
+   // the last requested state. Never resume just to seek a paused cut.
+   const apply=()=>(this.pauseAudio?c.suspend():c.resume());
+   void apply().then(()=>{
+    if(c.state!=='closed'&&this.pauseAudio!==(c.state==='suspended'))return apply();
+   }).catch(()=>{});
+  }
+  if(!value&&this.queued)this.score(...this.queued);
  }
  private gain(key:string,value:number,pitch=1,time=.045){
   const n=this.loops.get(key),c=this.context;
   if(!n||!c)return;
   const t=c.currentTime;
   ramp(n.volume.gain,value,t,time);
-  if(value>.001)ramp(n.source.playbackRate,clamp(pitch,.745,1.34),t,.039);
+  // Keep the inaudible neighbouring band already in tune before it fades
+  // in. Avoid re-triggering an old playback rate on a brisk gear change.
+  if(value>.001||Math.abs(1-pitch)<.58)ramp(n.source.playbackRate,clamp(pitch,.655,1.515),t,.026);
  }
  event=(ev:EventName,k:string,value:number)=>{
   if(!this.context||this.pauseAudio)return;
@@ -288,27 +333,33 @@ export class Soundstage {
    }else if(ev==='interrupt'){this.stop(k+'-seal');this.stop(k+'-latch');}
   }else if(ev==='tick')this.sound(value?'tick':'tock',.43);
   else if(ev==='spread')this.sound('unseal',.58,0,.78);
-  else if(ev==='ignition'){this.stop('cutout');this.sound('starter',.92,0,1.025,'effects');}
-  else if(ev==='shutdown'){this.stop('starter');this.stop('flare');this.sound('cutout',.71,0,.96,'effects');}
+  else if(ev==='ignition'){this.stop('cutout');if(k==='electric'||k==='hybrid')this.sound('ignis',.26,0,1.035);else this.sound('starter',.92,0,1.025,'effects');}
+  else if(ev==='shutdown'){this.stop('starter');this.stop('flare');if(k==='electric'||k==='hybrid')this.sound('tock',.29);else this.sound('cutout',.71,0,.96,'effects');}
   else if(ev==='rev')this.sound('flare',1.02,0,1.066,'effects');
   else if(ev==='select')this.sound('unlock',.25,0,1.08);
   else if(ev==='dial')this.sound('tick',.36,.17,k==='mode'?.84:1.16,'ambient','dial');
  };
- transmission(cue:ShiftCue,s:Shift,rpm:number,exhaust:number){
+ transmission(cue:ShiftCue,s:Shift,rpm:number,exhaust:number,combustion=1){
   const c=this.context;
   if(!c||this.shut||this.pauseAudio)return;
   const up=s.direction>0;
   if(cue==='contact')this.sound('paddle',.48,up?.39:-.39,up?1.055:.98,'ambient','paddle');
+  if(combustion<.08)return;
   if(cue==='blip'){
    this.blipAt=c.currentTime;
-   this.sound('shiftDown',(.18+rpm/23900)*exhaust,0,clamp(.81+rpm/16800,.8,1.24),'effects','downstroke');
+   this.sound('shiftDown',(.18+rpm/23900)*exhaust*combustion,0,clamp(.81+rpm/16800,.8,1.24),'effects','downstroke');
   }
-  if(cue==='engage'&&up)this.sound('shiftUp',.22+.16*exhaust,0,clamp(.82+rpm/22600,.89,1.22),'effects','upstroke');
+  if(cue==='engage'&&up)this.sound('shiftUp',(.22+.16*exhaust)*combustion,0,clamp(.82+rpm/22600,.89,1.22),'effects','upstroke');
  }
  sweep(up:boolean,duration:number,water:number){
   const k=up?'wipeUp':'wipeBack',time=Math.max(.26,duration);
   this.sound(k,.138+.09*water,up?-.16:.08,clamp(.737/time,1,2.38),'ambient','rubber');
   this.sound('servo',.061,.04,clamp(.502/time,.77,1.52),'ambient','motorArm');
+ }
+ expansion(speed:number){
+  const strength=.066+.106*clamp(speed/41);
+  this.sound('joint',strength,-.14,.92,'external','frontAxle');
+  this.sound('joint',strength*.87,.16,.81,'external','rearAxle',0,Math.min(.44,2.66/speed));
  }
  splash(speed:number,wet:number,side:number){
   if(speed>5&&wet>.2)this.sound('splash',(.12+.29*clamp(speed/36))*wet,side*.6,.85+speed/125,'external','water');
@@ -333,8 +384,13 @@ export class Soundstage {
   const rpm=running?(m.active&&(speed>.24||m.throttle>.025)?m.rpm:vehicle.idleRPM):0;
   this.throttle=m.active?m.throttle:0;
   const outside=1-m.tunnel,weather=road*quiet;
-  this.space?.update(m.tunnel,m.load,rpm,aperture,!!weather);
-  if(gas<this.oldGas-.34&&speed>9&&rpm>3500&&t>this.lastLift+.65){
+  const land=surroundings(m.station),mode=vehicle.road.mode;
+  const combustion=m.active?m.combustion:mode==='electric'||mode==='hybrid'&&!vehicle.revving?0:1;
+  this.space?.update(m.tunnel,m.load,rpm,aperture,!!weather,land);
+  const winding=weather*(.112*m.electric+.067*m.regen+.035*clamp(speed/22)*(1-combustion));
+  this.gain('rotor',running?winding:0,.72+speed/49+m.electric*.076,.079);
+  if(!combustion&&this.live.has('starter'))this.stop('starter',.18);
+  if(combustion>.65&&gas<this.oldGas-.34&&speed>9&&rpm>3500&&t>this.lastLift+.65){
    this.sound('lift',.27,0,clamp(rpm/6370,.8,1.1),'effects');this.lastLift=t;
   }
   this.oldGas=gas;
@@ -344,14 +400,15 @@ export class Soundstage {
   const cut=1-.51*m.cut*(1-boost);
   const coasting=clamp((1-this.throttle)*clamp((speed-1.1)/5)*.76+m.engineBrake*.33)*(1-boost);
   this.isCoasting=coasting>.25;
-  const envelope=clamp((rpm-130)/720)*quiet*cut*(vehicle.revving?.32:1);
+  const envelope=combustion*clamp((rpm-130)/720)*quiet*cut*(vehicle.revving?.32:1);
   const load=m.active?clamp(m.load+.45*boost):0;
   const volume=envelope*(.54+.406*load+.08*aperture+.14*boost)*(1-.012*m.tunnel);
   const pitch=clamp(rpm,tune[0],tune[4]);
   for(const [i,anchor] of tune.entries()){
    const edge=pitch<anchor?tune[i-1]:tune[i+1];
    const delta=pitch===anchor?0:clamp(Math.log(pitch/anchor)/Math.log(edge/anchor));
-   const band=volume*Math.cos(delta*Math.PI*.5)*Math.sqrt(1-.77*coasting**2);
+   const gain=clamp(delta*delta*(3-2*delta));
+   const band=volume*Math.cos(gain*Math.PI*.5)*Math.sqrt(1-.77*coasting**2);
    if(i===3){
     // The steady-load recording and the faster pull share an RPM anchor.
     // Crossfade them by torque, including the throttle blip on a downshift.
@@ -365,6 +422,8 @@ export class Soundstage {
   this.gain('lowRelease',coasting*volume*clamp((4050-rpm)/1340)*.45,rpm/3130);
   this.gain('coast',coasting*volume*(1-high)*.59,rpm/2720);
   this.gain('highRelease',coasting*volume*high*.87,rpm/6375);
+  const intake=clamp((rpm-1630)/3470)*(.16+.73*load+.3*boost)*(1-.78*coasting);
+  this.gain('induction',volume*intake*(inside?.205:.166)*(.78+.28*m.exhaust),.69+rpm/11200,.052);
   this.gain('exhaust',volume*clamp((rpm-3210)/2400)*(.105+load*.31+aperture*.105+.19*boost)*(m.active?m.exhaust:1),rpm/6220);
   ramp(this.motorEQ.frequency,inside?1280+load*(1190+2020*m.exhaust)+aperture*6380+boost*2100:8150+2700*load,t,.073);
   ramp(this.lows.gain,inside?2.45-aperture*1.72-m.tunnel*.66:.6,t,.08);
@@ -373,15 +432,15 @@ export class Soundstage {
   ramp(this.outsideEQ.frequency,inside?1050+aperture*9700:10500,t,.055);
   const opening=.23+.77*aperture;
   const roadGain=road*quiet*opening;
-  const rush=(speed/47)**1.58*quiet*(1-.44*m.tunnel);
+  const rush=(speed/47)**1.58*quiet*(1-.56*m.tunnel+.34*land.deck-.16*land.wood);
   const wet=weather*m.wet,fall=weather*Math.pow(m.rain,.78);
   this.gain('roof',fall*(inside?.3:.072),.981+m.rain*.082,.115);
   this.gain('drops',fall*(inside?.248:.153)*(.81+speed/46),.925+speed/180,.116);
   this.gain('shower',fall*(.198+.54*aperture),1,.187);
   this.gain('spray',wet*(.38+.36*opening)*clamp(speed/29)**.72,.819+speed/115,.138);
-  this.gain('forest',roadGain*.204*outside*(1-.68*m.rain));
-  this.gain('lake',roadGain*.284*outside*(1-.68*m.rain));
-  this.gain('tires',road*quiet*(.12+.16*opening)*(1-.51*wet)*clamp(speed/28)**.72,.81+speed/105);
+  this.gain('forest',roadGain*(.169+.21*land.wood+.038*land.gorge)*(1-.92*land.deck)*outside*(1-.68*m.rain));
+  this.gain('lake',roadGain*(.216+.193*land.deck)*(1-.72*land.wood-.29*land.gorge)*outside*(1-.68*m.rain));
+  this.gain('tires',road*quiet*(.12+.16*opening+.069*land.deck+.081*m.brake)*(1-.51*wet)*clamp(speed/28)**.72,.81+speed/105+.075*land.deck);
   this.gain('windL',rush*(inside?.076+.49*left:.34),.88+speed/159);
   this.gain('windR',rush*(inside?.076+.49*right:.34),.91+speed/168);
   this.gain('room',(1-road)*.046*opening);
@@ -394,7 +453,7 @@ export class Soundstage {
    this.analyser.getFloatTimeDomainData(this.scratch);
    for(const v of this.scratch)peak=Math.max(peak,Math.abs(v));
   }
-  return {peak,zone:this.space?.stats(),loops:this.loops.size,samples:motor.filter(id=>this.buffers.has(id)).length,
+  return {peak,layers:Object.fromEntries([...this.loops].map(([k,node])=>[k,+node.volume.gain.value.toFixed(5)])),zone:this.space?.stats(),loops:this.loops.size,samples:motor.filter(id=>this.buffers.has(id)).length,
    live:this.live.size,clips:this.buffers.size,missing:[...this.unavailable],contexts:this.started,
    state:this.context?.state||'locked',levels:{...this.settings},muted:this.silent,
    events:{...this.counters},ducking:this.duck,load:this.throttle,coasting:this.isCoasting,

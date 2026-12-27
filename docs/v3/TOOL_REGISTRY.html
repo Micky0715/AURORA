@@ -1,0 +1,240 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>动作表 · AURORA</title>
+<style>
+:root{color-scheme:dark;background:#0c0d10;color:#e8e9ec;font:16px/1.85 "Segoe UI","Microsoft YaHei",sans-serif;--red:#ff4554;--line:1px solid #303238}
+*{box-sizing:border-box}body{margin:0}header{border-bottom:var(--line);position:sticky;top:0;background:#0c0d10f5;z-index:4}
+nav,main{margin:auto;width:min(1160px,92vw)}nav{height:61px;display:flex;gap:25px;align-items:center;font-size:13px}nav b{margin-right:auto;font:900 italic 18px/1 Arial;letter-spacing:.08em;color:white}i{color:var(--red)}
+a{color:#f6f6f6;text-decoration-color:#ec4150;text-underline-offset:.21em}a:hover{color:#ff6571}nav a{text-decoration:none}
+main{padding-bottom:8vh}h1{font-size:clamp(28px,3.6vw,46px);letter-spacing:-.03em;line-height:1.23;margin:1.2em 0 .48em}h1+p{font-size:18px;max-width:59em}
+h2{font-size:clamp(22px,2.25vw,31px);margin:48px 0 14px;border-top:var(--line);padding-top:32px;line-height:1.4;scroll-margin-top:70px}
+h3{font-size:19px;margin:22px 0 4px;font-weight:600}
+p,li{color:#c8cbd2;overflow-wrap:anywhere}strong{color:#fefefe;font-weight:640}p{margin:10px 0 17px}li{margin:4px 0}code{color:#eeeef1;font:92%/1.5 Consolas,monospace;overflow-wrap:anywhere}pre{overflow:auto;background:#17181d;padding:20px;font-size:.87em}
+.table{width:100%;overflow-x:auto;margin:18px auto}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px;line-height:1.65}
+thead{background:#1c1d23;color:#fafafa}td,th{border-bottom:var(--line);padding:12px 14px;vertical-align:top;min-width:6.7em}
+th{font-weight:600;white-space:nowrap}td{color:#c8cbd4}td:first-child{color:#f2f2f4;font-weight:500}tr:hover td{background:#16181e}
+td:has(img){width:50%;padding:3px;background:#0b0b0b}td img{display:block;width:100%;margin:0}img{max-width:100%;height:auto}
+blockquote{padding:2px 18px;background:#16181c;border-left:3px solid var(--red);margin:25px 0}
+details{margin:20px 0}summary{cursor:pointer;color:#f8f8fa}
+#nav{display:flex;flex-wrap:wrap;gap:8px 19px;margin:14px 0 12px}#nav a{font-size:13px;text-decoration:none;color:#b8bcc5}#nav a:hover{color:white;text-decoration:underline}
+@media(max-width:650px){:root{font-size:15px}nav{gap:16px}nav a:nth-child(3){display:none}td,th{padding:9px 11px}table{font-size:13px}td:has(img){min-width:158px}h2{margin:25px 0 8px;padding-top:23px}nav b{font-size:15px}}
+@media print{:root{background:#fff;color:black;--line:1px solid #ccc}p,td,th,td:first-child,strong,code,li,a,h2{color:#171719}header,#nav{display:none}table{font-size:9pt}tr,figure{break-inside:avoid}.table{overflow:visible}}
+</style>
+<body><header><nav><b>AURORA <i>///</i></b><a href="../../开始使用.html">操作指南</a><a href="../../dist/changes3/index.html">画面对照</a><a href="../../dist/assets/CREDITS.txt">素材署名</a><a href="#top">回顶部</a></nav></header>
+<main id=top><h1 id="section">车辆工具注册表</h1>
+<p>共 30 个工具。源定义见 vehicle.ts，可机读版本见 <a href="../TOOL_REGISTRY.json">TOOL_REGISTRY.json</a>。交互端只能提交注册的名称和明确列出的参数。程序拒绝额外字段、缺失字段、非有限数字、越界索引和跨场景机位。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>功能</th>
+<th>参数与合法值</th>
+<th>执行前检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>set_window</code></td>
+<td>调节侧窗开度</td>
+<td><code>side</code> driver / passenger / both<br><code>openRatio</code> 0..1</td>
+<td>车身已复原</td>
+</tr>
+<tr>
+<td><code>set_door</code></td>
+<td>开关车门</td>
+<td><code>side</code> driver / passenger / both<br><code>open</code> boolean</td>
+<td>停车，车身已复原</td>
+</tr>
+<tr>
+<td><code>set_cover</code></td>
+<td>开关舱盖</td>
+<td><code>cover</code> front / engine<br><code>open</code> boolean</td>
+<td>停车，车身已复原</td>
+</tr>
+<tr>
+<td><code>set_headlights</code></td>
+<td>开关前照灯与尾灯</td>
+<td><code>enabled</code> boolean</td>
+<td>车身已复原</td>
+</tr>
+<tr>
+<td><code>set_drl</code></td>
+<td>开关日间行车灯</td>
+<td><code>enabled</code> boolean</td>
+<td>车身已复原</td>
+</tr>
+<tr>
+<td><code>set_tail</code></td>
+<td>开关尾灯</td>
+<td><code>enabled</code> boolean</td>
+<td>车身已复原</td>
+</tr>
+<tr>
+<td><code>set_indicator</code></td>
+<td>操作转向灯</td>
+<td><code>side</code> driver / passenger / both<br><code>enabled</code> boolean</td>
+<td>车身已复原</td>
+</tr>
+<tr>
+<td><code>set_car_color</code></td>
+<td>切换车漆</td>
+<td><code>color</code> red / yellow / white / blue / graphite / black / silver</td>
+<td>已加载</td>
+</tr>
+<tr>
+<td><code>configure</code></td>
+<td>调整选配</td>
+<td><code>key</code> wheelDesign / seatDesign / rim / brakes / accent / paint / seat / detail<br><code>index</code> integer</td>
+<td>索引在对应选项内</td>
+</tr>
+<tr>
+<td><code>set_camera</code></td>
+<td>切换观察角度</td>
+<td><code>view</code> front / face / side / rear / back / wheel / seats / inside / cabin / scenic / leftGlass / rightGlass</td>
+<td>视角属于当前场景</td>
+</tr>
+<tr>
+<td><code>enter_cockpit</code></td>
+<td>进入驾驶位</td>
+<td>无</td>
+<td>车身已复原</td>
+</tr>
+<tr>
+<td><code>exit_cockpit</code></td>
+<td>从外部观察</td>
+<td>无</td>
+<td>车身已复原</td>
+</tr>
+<tr>
+<td><code>set_exploded_view</code></td>
+<td>移动拆解进度</td>
+<td><code>amount</code> 0..1</td>
+<td>展厅，发动机关闭</td>
+</tr>
+<tr>
+<td><code>restore_vehicle</code></td>
+<td>复原车体</td>
+<td>无</td>
+<td>展厅</td>
+</tr>
+<tr>
+<td><code>focus_component</code></td>
+<td>查看部件</td>
+<td><code>part</code> doorL / doorR / windowL / windowR / front / engine / wheel / seat / lights / body / rim / brakes / glass</td>
+<td>已拆解</td>
+</tr>
+<tr>
+<td><code>start_engine</code></td>
+<td>启动发动机</td>
+<td>无</td>
+<td>车身已复原</td>
+</tr>
+<tr>
+<td><code>stop_engine</code></td>
+<td>熄火</td>
+<td>无</td>
+<td>停车</td>
+</tr>
+<tr>
+<td><code>rev_engine</code></td>
+<td>原地升转速</td>
+<td>无</td>
+<td>停车，已点火</td>
+</tr>
+<tr>
+<td><code>start_test_drive</code></td>
+<td>进入试驾</td>
+<td>无</td>
+<td>复原且门盖关闭</td>
+</tr>
+<tr>
+<td><code>stop_vehicle</code></td>
+<td>平稳制动至静止</td>
+<td>无</td>
+<td>已进入驾驶或已停车</td>
+</tr>
+<tr>
+<td><code>return_showroom</code></td>
+<td>退出试驾并返回展厅</td>
+<td>无</td>
+<td>停车</td>
+</tr>
+<tr>
+<td><code>set_drive_mode</code></td>
+<td>选择动力响应</td>
+<td><code>mode</code> comfort / sport / race / wet / electric / hybrid / performance / qualifying</td>
+<td>试驾及预设</td>
+</tr>
+<tr>
+<td><code>get_drive_mode</code></td>
+<td>当前动力模式</td>
+<td>无</td>
+<td>已载入</td>
+</tr>
+<tr>
+<td><code>set_transmission</code></td>
+<td>切换变速箱</td>
+<td><code>mode</code> auto / manual</td>
+<td>试驾及预设</td>
+</tr>
+<tr>
+<td><code>shift_gear</code></td>
+<td>拨片换挡</td>
+<td><code>direction</code> up / down</td>
+<td>试驾且允许换挡</td>
+</tr>
+<tr>
+<td><code>set_time</code></td>
+<td>时段过渡</td>
+<td><code>time</code> 0..1</td>
+<td>试驾及预设</td>
+</tr>
+<tr>
+<td><code>set_rain</code></td>
+<td>调整降雨</td>
+<td><code>intensity</code> 0..1</td>
+<td>试驾及预设</td>
+</tr>
+<tr>
+<td><code>set_wiper</code></td>
+<td>雨刮速度</td>
+<td><code>speed</code> off / intermittent / low / high / auto</td>
+<td>试驾及预设</td>
+</tr>
+<tr>
+<td><code>set_beam</code></td>
+<td>切换远近光</td>
+<td><code>beam</code> low / high</td>
+<td>车身已复原</td>
+</tr>
+<tr>
+<td><code>set_volume</code></td>
+<td>调整音量</td>
+<td><code>channel</code> master / engine / ambient / assistant / music<br><code>value</code> 0..1</td>
+<td>已载入</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-1">调用约定</h2>
+<p>左右均以驾驶员面向车头为准。driver 是主驾，passenger 是副驾，both 同时操作两侧。openRatio 代表车窗已打开的比例，0 为全关，1 为全开。amount 代表拆解比例。主灯联动尾灯，单独切换转向灯会取消另一侧，双闪须传 both。</p>
+<p>configure 使用从零开始的整数。paint 为 0–6，seatDesign 为 0–2，wheelDesign、rim、brakes、accent、seat 和 detail 为 0–3。座椅保持原车结构时，额外缝线色板隐藏。</p>
+<p>set_time 和 set_rain 的参数范围是 0–1。时段从白天经过黄昏进入夜晚，雨量为零时停止降雨。shift_gear 的 up 对应右拨片，down 对应左拨片。超转、转速过低或越界时可能拒绝。</p>
+<p>start_test_drive 还要求已点火。行驶中禁止开门、舱盖、熄火或空挡升转。engine 代表后动力舱盖，front 是前备箱。车辆不含单独的常规后备箱。</p>
+<p>示例将主驾车窗降至一半。</p>
+<pre><code class="language-json">{
+  &quot;tool&quot;: &quot;set_window&quot;,
+  &quot;arguments&quot;: {
+    &quot;side&quot;: &quot;driver&quot;,
+    &quot;openRatio&quot;: 0.5
+  }
+}
+</code></pre>
+<p>结果包含 ok 和 message，可带 cancelled 或 unchanged。动作在状态达到目标时完成，取消或超时会停止后续步骤。可用 node tests/export-spec.mjs 从源码重建本表与分镜。</p>
+<p><a href="REPORT.html">返回交付与验收报告</a></p>
+</main>
+<script>
+const nav=document.createElement('div');nav.id='nav';
+document.querySelectorAll('h2').forEach((h,i)=>{h.id='s'+i;const a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;nav.append(a)});
+document.querySelector('h1+p')?.after(nav);
+</script>
+</body></html>

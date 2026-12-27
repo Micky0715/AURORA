@@ -22,12 +22,12 @@ import serve
 
 def arguments():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('suite', choices=['showroom','drive','mechanisms','controls','playback','playlist','handoff','voice','engines','conversation','benchmark','road_controls','run_controls'])
+    parser.add_argument('suite', choices=['showroom','drive','mechanisms','vegetation','lifecycle','controls','playback','playlist','handoff','voice','engines','conversation','benchmark','road_controls','run_controls'])
     parser.add_argument('--edge', action='store_true')
     film = parser.add_mutually_exclusive_group()
-    film.add_argument('--quick', action='store_true', help='45-second film')
-    film.add_argument('--rain', action='store_true', help='30-second continuous wet tunnel run')
-    parser.add_argument('--clean', action='store_true', help='hide all UI in the rain run')
+    film.add_argument('--quick', action='store_true', help='38-second film')
+    film.add_argument('--rain', action='store_true', help='benchmark the rain transition, tunnel and exit')
+    parser.add_argument('--clean', action='store_true', help='clean showcase without publicity copy, music or controls')
     parser.add_argument('--tiers', action='store_true', help='compare rain at all 3 settings without reloading, starting on High')
     parser.add_argument('--cycles', action='store_true', help='four further chapter sweeps after benchmark')
     parser.add_argument('--audit', action='store_true', help='temporary Vite renderer telemetry, needs npm ci')
@@ -35,9 +35,14 @@ def arguments():
     parser.add_argument('--missing', action='store_true', help='deliberately corrupt dialogue decode, handoff test only')
     parser.add_argument('--denied', action='store_true', help='refuse input in a fresh headless profile')
     parser.add_argument('--output', type=Path, default=Path(tempfile.gettempdir())/'AuroraResults')
-    return parser.parse_args()
+    args=parser.parse_args()
+    if args.tiers:
+        if args.suite!='benchmark' or args.quality!='high' or args.quick:
+            parser.error('--tiers uses benchmark with High as the starting preset')
+        args.rain=True
+    return args
 
-def stage_audit(stage):
+def stage_audit(stage,artwork,profile=False,trees=False):
     """Attach read-only test probes and private camera setup only in a fresh staged build."""
     if not (root/'node_modules'/'vite').is_dir():
         raise RuntimeError('The temporary audit build needs npm ci in the project folder first.')
@@ -53,10 +58,20 @@ def stage_audit(stage):
  renderer.setAnimationLoop(now=>{
  if(l17)log17.push([now-l17,renderer.info.render.calls,renderer.info.render.triangles,renderer.info.memory.geometries,renderer.info.memory.textures,renderer.info.programs?.length]);
  l17=now;renderer.info.reset();"""
+    if trees:probe=probe.replace('window.lab={renderer','window.lab={T,renderer')
+    if profile:
+        timing=(cases/'frame-probe.ts').read_text('utf8')
+        probe=timing+probe.replace('window.lab={renderer','window.lab={probes,timer,renderer').replace(point,' renderer.setAnimationLoop(recordFrame(now=>{')
+        tail=' });\n pickingReady=true;'
+        assert source.count(tail)==1
+        source=source.replace(tail,' }));\n pickingReady=true;')
     file.write_text(source.replace(point,probe),'utf8')
-    command="import {build} from 'vite';await build({base:'./',publicDir:"+json.dumps((root/'public').as_posix())+"})"
+    # Keep module resolution next to the repository, but put the temporary
+    # 300+ MB public tree on the volume selected for test evidence.
+    command="import {build} from 'vite';await build("+json.dumps(dict(base='./',
+        publicDir=(root/'public').as_posix(),build=dict(outDir=artwork.resolve().as_posix(),emptyOutDir=False)))+")"
     subprocess.run(['node','--input-type=module','-e',command],cwd=stage,check=True)
-    return stage/'dist'
+    return artwork
 
 def input_device(scratch,clip='half'):
     """Pad the bundled generated driver utterance. No real input device is used."""
@@ -71,17 +86,17 @@ def input_device(scratch,clip='half'):
             dst.writeframes(bytes(int(.8*rate)*2)+src.readframes(src.getnframes())+bytes(rate*2*50))
     return str(path.resolve())
 
-def execute(args, pw, scratch, report):
+def execute(args, pw, scratch, report, artwork):
     label=args.suite
-    audit=args.audit or label in ['showroom','drive','mechanisms','controls','voice']
-    site=stage_audit(scratch) if audit else root/'dist'
+    audit=args.audit or label in ['showroom','drive','mechanisms','vegetation','lifecycle','controls','voice']
+    site=stage_audit(scratch,artwork,label in ("benchmark","playback","lifecycle"),label=="vegetation") if audit else root/'dist'
     if not (site/'index.html').is_file():
         raise RuntimeError('Missing dist/index.html. Run npm run build or use the full release.')
     flags={'hd','idle','audit' if audit else 'prod',args.quality}
     for name in ['quick','rain','clean','edge','cycles','missing','tiers']:
         if getattr(args,name):flags.add(name)
     browser_flags=['--use-fake-device-for-media-stream']
-    if not args.denied and label in ('voice','handoff','engines'):
+    if not args.denied and label in ('voice','engines'):
         browser_flags+=['--use-fake-ui-for-media-stream','--use-file-for-fake-audio-capture='+input_device(scratch)]
         flags.add('replay')
     ThreadingHTTPServer.request_queue_size=64
@@ -110,7 +125,13 @@ def execute(args, pw, scratch, report):
 new PerformanceObserver(e=>e.getEntries().forEach(i=>window._longTasks.push([Math.round(i.startTime),Math.round(i.duration)]))).observe({type:'longtask',buffered:true});
 function check(){if(document.getElementById('loading')?.hidden)performance.mark('first');else requestAnimationFrame(check)}
 requestAnimationFrame(check)""")
-            p.goto(f'http://127.0.0.1:{server.server_port}/?quality={args.quality}',timeout=150000)
+            if audit and label in ('benchmark','playback','lifecycle'):
+                p.add_init_script(path=str(cases/'texture-stores.js'))
+            mode='&director=1' if label in ['benchmark','run_controls','handoff','lifecycle'] else ''
+            if args.clean and label=='playback':mode='&record=1&clean=1'
+            if args.missing and label=='handoff':
+                p.route('**/acoustics/voice3/*.wav',lambda route:route.fulfill(status=200,content_type='audio/wav',body=b'bad'))
+            p.goto(f'http://127.0.0.1:{server.server_port}/?quality={args.quality}'+mode,timeout=150000)
             wait=p.wait_for_function
             def get():return p.evaluate('auroraMeasurement')
             def ready():wait('window.auroraMeasurement?.samples===8',timeout=150000)
@@ -123,12 +144,12 @@ requestAnimationFrame(check)""")
                 p.wait_for_timeout(t)
                 p.screenshot(path=str(report/(label+'-'+name+'.png')))
             ready()
-            if label not in ('benchmark','playback','playlist'):snap('home')
+            if label not in ('benchmark','playback','lifecycle','playlist'):snap('home')
             env=dict(p=p,b=b,d=report,label=label,wait=wait,get=get,ready=ready,click=click,view=view,snap=snap,
                      errors=errors,flags=flags,json=json,time=time,adapter=adapter,baseline=baseline,gpu=gpu,preset=args.quality)
             # Keep failure evidence even when a short-lived UI state expires
             # between two Playwright calls. This observer only runs in a test.
-            if label not in ('benchmark','playback','playlist'):
+            if label not in ('benchmark','playback','lifecycle','playlist'):
                 p.evaluate("""()=>{
                    const box=document.getElementById('speech'),trace=window.testEvents=[];
                    function event(tag){
@@ -167,6 +188,10 @@ if __name__=='__main__':
     report=Path(tempfile.mkdtemp(prefix=args.suite+'-',dir=args.output))
     print('Evidence',report,flush=True)
     # Staging inside the project makes the checked-in npm versions resolvable by Vite.
-    with tempfile.TemporaryDirectory(dir=root,prefix='.aurora-ui-') as tmp, sync_playwright() as pw:
-        execute(args,pw,Path(tmp),report)
+    begin=time.time()
+    with tempfile.TemporaryDirectory(dir=root,prefix='.aurora-ui-') as tmp, tempfile.TemporaryDirectory(dir=report,prefix='.test-build-') as art, sync_playwright() as pw:
+        execute(args,pw,Path(tmp),report,Path(art))
+    run={k:v for k,v in vars(args).items() if k!='output'}
+    run.update(passed=True,elapsed=round(time.time()-begin,2),startedUnix=int(begin))
+    (report/'passed.json').write_text(json.dumps(run,indent=1),'utf8')
     print('PASS',args.suite,report)

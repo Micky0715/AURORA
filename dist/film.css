@@ -7,42 +7,80 @@
 #cutList button{display:flex;align-items:center;justify-content:space-between;width:100%;background:transparent;border:0;color:white;padding:12px 13px;font-size:14px}
 #cutList small{font-size:12px;color:#b1b1b6}
 #cutList button:hover{border-radius:11px;background:#ffffff15}
-body:is(.driving,.presenting,[data-tool=tools]) #experienceButton,#cutList[hidden],#handoff[hidden],#tour [hidden],#partInfo[hidden],body.touring #viewer .assembly,body.touring #windowView,body.touring #notice,body.touring #partInfo{display:none!important}
+body:is(.driving,.presenting,[data-tool=tools]) #experienceButton,#cutList[hidden],#tour [hidden],#partInfo[hidden],body.touring #viewer .assembly,body.touring #windowView,body.touring #notice,body.touring #partInfo{display:none!important}
 #partInfo{position:fixed;bottom:calc(4.7vh + 56px);left:3.4%;border-left:2px solid #f3313c;border-radius:0 10px 10px 0;background:#101115da;backdrop-filter:blur(12px);width:min(285px,90%);padding:12px 30px 11px 17px;z-index:8}
 #partInfo b{font-size:15px}#partInfo p{font-size:12px;line-height:1.65;color:#c6c8cb;margin:6px 0}
 #partInfo button{position:absolute;right:5px;top:4px;font-size:19px;color:#999;padding:6px}
-#tour{isolation:isolate;outline:none;z-index:50;background:linear-gradient(#03060b54,transparent 18%,transparent 74%,#02040977);font-family:Arial,'Microsoft YaHei',sans-serif;color:white}
-#tour :is(#curtain,#caption,#tourHeading,#labelMode,#filmEnd,#filmParts,#filmBrand){pointer-events:none}
-#tour #curtain{z-index:1;background:#060708}
-#tourHeading{position:absolute;top:6.8%;left:5.2%;text-align:left;color:#fff;z-index:3;filter:drop-shadow(0 3px 14px #09090a66);text-shadow:0 1px 10px #0009}
-#tourHeading>div{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
-#tourHeading #tourCount{font:600 11px/1.2 Arial;letter-spacing:.18em;display:flex;align-items:center;gap:10px;margin:0;padding:0;color:#ffffffdc;font-variant-numeric:tabular-nums}
-#tourHeading #tourCount::before{content:'';height:2px;width:28px;background:#f2212d}
-#tourCount:after{display:none}
-#tourHeading #tourTitle{font:italic 900 clamp(21px,2.14vw,46px)/1.06 'Arial Black',Arial,sans-serif;letter-spacing:-.035em}
-#tourHeading #tourSub{display:block;font-size:clamp(12px,.87vw,17px);font-weight:400;letter-spacing:.35em;margin:8px 0 0 1px;color:#ffffffd7}
-#labelMode{font-size:clamp(10px,.78vw,14px);letter-spacing:.08em;color:#ffffffc7;position:absolute;right:4%;top:5%;z-index:3;text-shadow:0 1px 5px #000;background:#10111450;padding:5px 10px;border:1px solid #ffffff2a;border-radius:20px}
-#filmBrand{position:absolute;top:48%;left:50%;z-index:4;text-align:center;transform:translate(-50%,-50%);filter:drop-shadow(0 1px 18px #0009)}
-#filmBrand b,.turnKicker{font:italic 900 clamp(32px,4.2vw,84px)/1 'Arial Black',Arial,sans-serif;letter-spacing:.06em;color:#fff;white-space:nowrap}
-#filmBrand i,.turnKicker i{display:inline-block;width:.54em;height:.67em;margin-left:.24em;transform:skew(-27deg);background:linear-gradient(to right,#ff182a 25%,transparent 25% 37%,#ff182a 37% 62%,transparent 62% 74%,#ff182a 74%)}
-#filmBrand small{display:block;font-size:clamp(9px,.89vw,18px);letter-spacing:.73em;padding-left:.7em;margin-top:1.35em}
-#caption{position:absolute;bottom:8.7%;left:50%;transform:translateX(-50%);max-width:94%;display:flex;align-items:center;gap:16px;white-space:nowrap;z-index:3;filter:drop-shadow(0 2px 5px #000);text-shadow:0 1px 6px #000;transition:bottom .2s}
-#castName{font-size:clamp(11px,.94vw,17px);letter-spacing:.06em;font-weight:600;color:#eee;padding:3px 13px 3px 0;border-right:2px solid #ff2435}
-#castLine{font-size:clamp(16px,1.46vw,29px);font-weight:500;letter-spacing:.07em}
-#caption[data-speaker=aurora] #castName{font-weight:900;font-family:'Arial Black',Arial,sans-serif;font-style:italic;letter-spacing:.04em}
-body.filmControls #caption{bottom:max(15%,92px)}
-#filmParts{position:absolute;display:flex;align-items:center;gap:16px;top:14%;right:4%;font-size:13px;font-variant-numeric:tabular-nums;text-shadow:0 1px 5px #000}
-#filmParts em{width:8.2vw;height:2px;background:#ffffff42}
-#partPercent{text-align:right;min-width:38px}
-#partBand{display:block;background:#fc2b3f;height:100%;transform-origin:left}
-#filmEnd{position:absolute;top:31%;left:0;width:100%;text-align:center;text-shadow:0 4px 24px #000c;z-index:3}
-#filmEnd b,.turnContent h1{font:italic 900 clamp(45px,6.7vw,124px)/.98 'Arial Black',Arial,sans-serif;letter-spacing:-.065em;margin:0}
-#filmEnd span,.turnContent em{color:#ff2335}
-#filmEnd p,.turnContent p{font-size:clamp(16px,1.31vw,25px);letter-spacing:.1em;margin:18px 0 0}
+#experienceButton #cutList{width:242px;max-width:90vw;overflow:hidden}
+#experienceButton #cutList button{margin:0;letter-spacing:.01em;text-align:left;line-height:1.5;font-weight:600;white-space:nowrap}
+#experienceButton #cutList small{font:12px/1.5 Arial,'Microsoft YaHei',sans-serif;color:#b0b2b9}
+#experienceButton #pickCut svg{transition:transform .18s}
+#experienceButton #pickCut[aria-expanded=true] svg{transform:rotate(180deg)}
+body.touring,body.touring #viewer{background:#050608}
+body.touring[data-frame=portrait]{--box-w:min(100vw,56.25dvh);--box-h:min(177.777778vw,100dvh)}
+body.touring[data-frame=landscape]{--box-w:min(100vw,177.777778dvh);--box-h:min(56.25vw,100dvh)}
+body.touring #viewer>canvas,body.touring #tour{
+ width:var(--box-w,100%);height:var(--box-h,100%);inset:0;margin:auto
+}
+body.touring #tour{isolation:isolate;outline:none;z-index:50;container-type:size;container-name:screen;
+ background:linear-gradient(#03060b38,transparent 19%,transparent 76%,#0204095b);
+ font-family:Arial,'Microsoft YaHei',sans-serif;color:white;overflow:hidden;
+ --safe-top:8.5%;--safe-left:5%;--safe-right:5%;--safe-bottom:7.2%
+}
+#tour>:not(#tourBar){pointer-events:none}
+#tour #curtain{z-index:1;background:#050607}
+#tourHeading{clip-path:inset(100%);height:1px;width:1px;overflow:hidden;white-space:nowrap}
+#filmBrand,#filmEnd,#filmHeadline{position:absolute;top:var(--safe-top);left:var(--safe-left);right:var(--safe-right);text-align:center;filter:drop-shadow(0 .12em .54em #05060a99);text-shadow:0 2px 12px #0008;z-index:3}
+#filmBrand b,#filmEnd b{font:italic 900 3.15cqw/1 'Arial Black',Arial,sans-serif;letter-spacing:.067em;color:#fff;white-space:nowrap}
+#filmBrand i,#filmEnd i{display:inline-block;width:.53em;height:.64em;margin-left:.22em;transform:skew(-26deg);position:relative}
+#filmBrand i:before,#filmEnd i:before{content:"";position:absolute;inset:0 37.5%;background:#ff162a;box-shadow:-.197em 0 #ff162a,.197em 0 #ff162a}
+#filmBrand{top:10.2%}
+#filmBrand b{font-size:2.28cqw}
+#filmEnd p{font-size:1.17cqw;letter-spacing:.159em;line-height:1.35;margin:.66em auto 0;color:#e9eaea}
+body[data-reel=social] #filmEnd{top:20%;text-shadow:0 2px 17px #000}
+body[data-reel=social] #filmEnd b{font-size:4.96cqw}
+body[data-reel=social] #filmEnd p{font-size:1.59cqw;font-weight:600;letter-spacing:.09em}
+body[data-reel=social] #filmEnd #endQuestion{margin-top:1.3em;font-size:1.34cqw}
+body[data-reel=social][data-chapter=loop] #tour:before{position:absolute;content:"";inset:0 0 16%;background:linear-gradient(#030509bc,#03050900);will-change:opacity;opacity:var(--outro,0);pointer-events:none}
+#tour #filmHeadline{font-size:3.03cqw;font-weight:800;letter-spacing:.024em;line-height:1.3;white-space:nowrap;-webkit-text-stroke:.012em;filter:drop-shadow(0 1px 4px #000)}
+#filmHeadline strong{font-weight:900;position:relative}
+#filmHeadline strong:after{content:"";position:absolute;left:.05em;bottom:-.06em;background:#fd2538;width:calc(100% - .85em);height:.064em;box-shadow:0 2px 6px #16050939;transform:skew(-26deg)}
+body[data-chapter=browser] #tour #filmHeadline{top:18%}
+#tour #dialogue{position:absolute;bottom:var(--safe-bottom);left:var(--safe-left);right:var(--safe-right);z-index:3;display:flex;align-items:center;justify-content:center;gap:.98cqw;white-space:nowrap;text-shadow:0 .08em .32em #000;filter:drop-shadow(0 .1em .28em #000a)}
+#labelMode{display:flex;align-items:center;gap:.48em;font-size:max(10px,.86cqw);color:#fff;font-weight:500;letter-spacing:.05em}
+#labelMode svg{width:1.4em;height:1.4em}
+#labelMode[data-speaker=driver] svg{filter:drop-shadow(0 0 5px #fc254b)}
+#filmWave{height:1.21em;display:flex;gap:.105em;align-items:center;justify-content:center}
+#filmWave b{display:block;width:.152em;height:100%;background:#ff414a;border-radius:3px}
+#labelMode[data-speaker=aurora] #filmWave b{background:#fafafa}
+#caption{display:flex;align-items:center;gap:.9cqw}
+#castName{font-size:max(10px,.85cqw);letter-spacing:.05em;font-weight:900;font-style:italic;color:#fff}
+#caption[data-speaker=driver] #castName{display:none}
+#castLine{font-size:max(14px,1.61cqw);font-weight:600;letter-spacing:.058em}
+body.filmControls #tour #dialogue{bottom:max(var(--safe-bottom),96px)}
+#filmParts{position:absolute;display:flex;align-items:center;justify-content:center;gap:1.045cqw;bottom:9.4%;left:50%;transform:translateX(-50%);font:500 max(11px,1.06cqw)/1 Arial,'Microsoft YaHei';font-variant-numeric:tabular-nums;text-shadow:0 1px 5px #000}
+body[data-reel=cinematic] #filmParts{left:10.7%;bottom:7.9%}
+#filmParts em{width:7cqw;height:2px;background:#ffffff42}
+#partPercent{text-align:right;min-width:2.52em}
+#filmParts #partBand{display:block;width:100%;height:100%;margin:0;transform-origin:left;border:0;border-radius:1px;background:#ff2937}
+/* The four guide lines need only four edges, at any output resolution. */
+#plateGuide{position:absolute;inset:6.6%;border:1px solid #ffffff30}
+#plateGuide:before,#plateGuide:after{position:absolute;content:"";border:0 solid #fff3}
+#plateGuide:before{inset:33.3333% 0;border-block-width:1px}
+#plateGuide:after{inset:0 33.3333%;border-inline-width:1px}
+#plateGuide span{position:absolute;top:3%;left:2%;color:#fff;letter-spacing:.09em;font-size:1.06cqw;font-weight:550}
+#shutterFlash{position:absolute;inset:0;background:#fff;opacity:0}
+body.touring.plate #shutterBar{display:none!important}
+body.touring[data-chapter=browser]:not(.cleanCapture) :is(header,#dock){display:flex!important;pointer-events:none;opacity:1;transition:none}
+body.touring[data-chapter=browser] #experienceButton{display:flex!important}
+body.touring[data-chapter=browser] #tour{background:none}
+body.touring:not(.filmControls) #tourProgress{display:none}
+body.recording.touring #tour :is(#tourProgress,#tourBar){display:none!important}
+body.recording.touring,body.recording.touring *{cursor:none!important}
 #tour #tourBar{z-index:5;transition:opacity .19s;bottom:4%;max-width:97%;padding:6px 12px;gap:2px}
 #tour #tourBar button{color:#e4e5e8}
-#tour #tourBar :is(#tourMusic,#tourLoop)[aria-pressed=true]{color:white;background:#ffffff17}
-#tour #tourBar :is(#tourMusic,#tourLoop)[aria-pressed=false]{background:none;color:#a5a5aa}
+#tour #tourBar :is(#tourMusic,#tourLoop,#tourCC)[aria-pressed=true]{color:white;background:#ffffff17}
+#tour #tourBar :is(#tourMusic,#tourLoop,#tourCC)[aria-pressed=false]{background:none;color:#a5a5aa}
 #tour #tourBar #tourMusic[aria-pressed=false]{text-decoration:line-through}
 #tour #tourBar #tourMute[aria-pressed=true]{color:#ff7080}
 #tour #tourBar button:hover{background:#ffffff28}
@@ -51,41 +89,42 @@ body.filmControls #caption{bottom:max(15%,92px)}
 #tour:not([hidden]) #tourMark{font-size:12px;margin:0 7px 0 10px;font-weight:600}
 #tourTime{font-size:11px;color:#a7a8af;font-variant-numeric:tabular-nums;padding-right:9px}
 body.touring:not(.filmControls) #tour #tourBar{opacity:0;pointer-events:none}
-#handoff{position:fixed;inset:0;z-index:39;color:white;text-align:left;background:linear-gradient(90deg,#07080be8,#08090b80 42%,transparent 92%);display:flex;align-items:center}
-.turnContent{padding:3vh 6.2vw 0;text-shadow:0 1px 14px #0005;animation:takeIn .56s ease both}
-@keyframes takeIn{from{opacity:0;transform:translateY(8px)}}
-.turnKicker{font-size:16px;margin-bottom:20px}
-.suggestions,.takeActions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.suggestions{margin:36px 0 25px}
-#handoff button{border-radius:28px;white-space:nowrap;color:white;background:#12131684;border:1px solid #eee4;padding:10px 17px;backdrop-filter:blur(12px);font-size:14px}
-#handoff button:hover{border-color:#fff9;background:#45474bb5}
-#handoff .takeActions button{font-size:15px;font-weight:600;background:none;border:none;padding:13px 17px;backdrop-filter:none}
-#handoff .takeActions button:hover{background:#ffffff20}
-#handoff .takeActions #takeVoice{background:#da1424;display:flex;align-items:center;gap:8px;padding:14px 23px}
-#handoff .takeActions #takeVoice:hover{background:#f32131}
-@media(max-width:780px){
- #experienceButton #startTour{padding:8px 8px 8px 13px}
- #tour #tourBar button{font-size:11px;min-width:28px;padding:0 6px}
- #tour #tourBar{padding:3px 5px}
- #tourMark{display:none}
- #tourTime{margin-left:8px}
- #castName{font-size:11px}#castLine{font-size:14px}
- .turnContent{padding:4%;max-width:95%}
- #handoff button,#handoff .takeActions button{padding:9px 12px;font-size:13px}
+
+@media(max-width:780px){#experienceButton #startTour{padding:8px 8px 8px 13px}}
+@container screen (max-aspect-ratio: 1/1){
+ #tour #filmHeadline,#tour #filmEnd,#tour #dialogue,#tour #filmBrand{--safe-top:13.2%;--safe-left:4.4%;--safe-right:12.5%;--safe-bottom:23%}
+ #tour #filmHeadline{font-size:6.95cqw}
+ #tour #filmBrand b{font-size:5.68cqw}
+ #tour #filmEnd b{font-size:8.63cqw}
+ #tour #filmEnd p{font-size:3.07cqw;letter-spacing:.068em}
+ body[data-reel=social] #filmEnd b{font-size:10.64cqw}
+ body[data-reel=social] #filmEnd p{font-size:4.05cqw;letter-spacing:.017em}
+ body[data-reel=social] #filmEnd #endQuestion{font-size:4.5cqw}
+ #tour #dialogue{flex-direction:column;gap:1.48cqw}
+ #tour #labelMode,#tour #castName{font-size:3.17cqw}
+ body.touring.driving #tour #dialogue{bottom:auto;top:10.1%}
+ body.touring.driving #tour #castLine{font-size:4.86cqw}
+ #tour #caption{gap:2.38cqw}
+ #tour #castLine{font-size:5.06cqw;letter-spacing:.018em}
+ #tour #filmParts,body[data-reel=cinematic] #tour #filmParts{left:46%;bottom:18.98%;gap:2.15cqw;font-size:3.17cqw}
+ #tour #filmParts em{width:22cqw;height:.38cqw}
+ #tour #plateGuide span{font-size:3.27cqw}
 }
-@media(max-width:550px){
- #tourTime,#tourLoop,#tourRestart{display:none!important}
- #filmParts em{display:none}
- #filmParts{top:auto;bottom:22%;gap:5px}
- #caption{gap:9px}#castLine{font-size:13px}
- .suggestions{gap:6px;margin:23px 0 18px}
- #handoff .suggestions button{font-size:12px;padding:7px 9px}
+@container screen (max-width:790px){
+ #tour #tourBar button{font-size:12px;min-width:32px;padding:0 6px}
+ #tour #tourBar{padding:4px 5px}
+ #tour #tourBar :is(#tourMark,#tourTime,#tourVolume){display:none}
+}
+@container screen (max-width:515px){
+ #tour #tourBar{flex-wrap:wrap;justify-content:center;max-width:96%}
+ #tour #tourBar button{height:32px;min-width:29px;font-size:11px;padding:0 4px}
+ #tour #tourBar :is(#tourLoop,#tourRestart){display:none}
 }
 
 #viewer .assembly #explore{padding:0 2px 0 0;background:none;border:0;font:inherit;color:#fff;cursor:pointer}
 #viewer .assembly #explore:disabled{opacity:.62;cursor:default}
 body.exploring:not(.touring) #viewer .assembly{border-color:#ffffff52;background:#101116ec}
-#filmParts #partBand{width:100%;height:100%;margin:0;transform-origin:left;border:0;border-radius:1px;background:#ff2937}
+
 
 #mixSettings select,#seatSettings select{border:1px solid #ffffff33;border-radius:7px;padding:5px 7px;background:#1a1b20;color:#eee;max-width:55%;font:inherit}
 body.resting :is(header,#dock,#viewer .assembly){opacity:.56}
@@ -124,11 +163,6 @@ body:has(#loading.preview:not([hidden])) canvas:active{cursor:grabbing}
 @media(max-width:660px){#tourVolume{display:none}}
 @media(max-width:370px){#tour #tourBar #tourMusic{display:none}}
 
-#experienceButton #cutList{width:204px}
-#cleanOption{display:flex;align-items:center;gap:10px;padding:12px 11px 9px;border-top:1px solid #ffffff20;font-size:13px;cursor:pointer}
-#cleanOption input{width:15px;height:15px;accent-color:#e32131;cursor:pointer}
-#cleanOption b{display:block;color:#fff;font-weight:500;text-align:left;letter-spacing:.03em}
-#cleanOption small{display:block;margin-top:3px;font-size:10px;letter-spacing:.1em}
 body.cleanCapture.touring,body.cleanCapture.touring *{cursor:none!important}
 body.cleanCapture.touring #tour{background:none}
 body.cleanCapture.touring #tour>:not(#curtain){display:none!important}
